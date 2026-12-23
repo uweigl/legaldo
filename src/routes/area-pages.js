@@ -4,8 +4,13 @@ const services = require('../../config/services');
 const guides = require('../../config/guides');
 const content = require('../../config/area-content');
 const T = require('../tools');
+const govFees = require('../../config/gov-fees');
 
 const r = express.Router();
+
+// The State's part beside each fee, as in the catalog: a sum when it is fixed, 'var' when it depends on the case
+const govFixed = {};
+for (const s of services.list) { const g = govFees.get(s.id), t = govFees.fixedTotal(g); if (t) govFixed[s.id] = t; else if (g && !g.none && t == null) govFixed[s.id] = 'var'; }
 
 r.get('/areas/:id', (req, res, next) => {
   const area = services.areas.find((a) => a.id === req.params.id);
@@ -22,6 +27,7 @@ r.get('/areas/:id', (req, res, next) => {
     faqs: copy.faqs,
     services,
     areaServices: list,
+    govFixed,
     areaGuides: guides.filter((g) => ids.has(g.service)),
     areaTools: (copy.tools || []).map((id) => T.catalog.find((t) => t.id === id)).filter(Boolean),
     otherAreas: services.areas.filter((a) => a.id !== area.id),

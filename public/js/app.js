@@ -33,7 +33,7 @@ window.ldFind = (function () {
   const plain = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   // Words that carry no meaning on their own
   const STOP = new Set(('a al algo algun alguna alguien ante aqui asi ayuda ayudar como con cual cuando de del desde donde e el ella ellos en entre era es esa ese eso esta estan este esto estoy favor fue ha hace hacer hay hoy la las le les lo los mas me mi mis muy necesito nada ni no nos nuestra nuestro o os otra otro para pero por porque puede puedo que quien quiero se segun ser si sin sobre solo son su sus tambien tan tengo tiene tienen todo tu tus un una uno unas unos usted y ya yo ' +
-    'abogado abogada abogados lawyer attorney a about an and any are as at be can do does for from get have help how i in is it me my need of on or our please the to want we what with you your').split(' '));
+    'abogado abogada abogados anwalt anwaltin rechtsanwalt lawyer attorney a about an and any are as at be can do does for from get have help how i in is it me my need of on or our please the to want we what with you your').split(' '));
   // Everyday words and the word the catalog uses for the same thing
   const ALSO = {
     botaron: 'despido', boto: 'despido', botado: 'despido', despidieron: 'despido', echaron: 'despido', cancelaron: 'despido', liquidacion: 'prestaciones', liquidaron: 'prestaciones', chiripa: 'trabajo', jefe: 'empleador', patron: 'empleador', fired: 'dismissal',
@@ -104,8 +104,27 @@ window.ldFind = (function () {
     if (!list.length && top) { list = out.filter((r) => r.hit === top); loose = true; }
     return { list: list.sort((a, b) => b.sc - a.sc), loose };
   };
+  // blend(query, found, hits): the list above together with the services Leo's finder (leo-find.js) puts first, for the
+  // catalog and the area pages. found is rank()'s answer over { t: name } fields, hits is [{ x, sc, near }].
+  // A sentence goes by Leo's finder, which knows how clients tell each story (right service in the first three for 282 of
+  // the 321 test messages, 253 by the words alone); a word or two by both, so the plain name still counts.
+  const blend = (query, found, hits, nameOf) => {
+    if (!hits.length) return found;
+    const sentence = plain(query).split(' ').filter((w) => w.length > 2 && !STOP.has(w)).length > 2;
+    const near = hits.filter((r) => r.sc >= hits[0].sc * 0.3);
+    if (sentence) return hits[0].near >= 0.3 || !found ? { list: near, loose: hits[0].near < 0.3 } : found;
+    const top = found && !found.loose && found.list[0];
+    // The words themselves point there: they start a word of the service's name, or are one of its everyday phrases
+    const sure = top && (top.said || (' ' + plain(nameOf(top.x))).includes(' ' + plain(query)));
+    if (!sure && hits[0].near >= 0.3) return { list: near, loose: false };
+    if (!top) return found;
+    const at = new Map();
+    found.list.forEach((r, i) => at.set(r.x, (sure ? 1.5 : 0.33) / (i + 4)));
+    near.forEach((r, i) => at.set(r.x, (at.get(r.x) || 0) + 1 / (i + 4)));
+    return { list: [...at].sort((a, b) => b[1] - a[1]).map(([x, sc]) => ({ x, sc })), loose: false };
+  };
   // forget(x): words were added to x after it was first ranked (the phrases load with the search index)
-  return { plain, rank, forget: (x) => cache.delete(x) };
+  return { plain, rank, blend, forget: (x) => cache.delete(x) };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -581,47 +600,107 @@ document.addEventListener('DOMContentLoaded', () => {
     const smart = box.hasAttribute('data-filter-smart') && window.ldFind;
     const nameOf = (el) => el.querySelector('strong, h3, dt');
     // How clients describe each service is too long to print in the page; it comes with the quick-search index on first use
-    let phrased = false;
+    let phrased = false, finder = null, backTo = null;
+    const idOf = (el) => { const a = el.querySelector('a[href^="/servicios/"]'); return el.id || (a ? a.getAttribute('href').split('/')[2] : ''); };
     const addPhrases = () => {
       if (phrased || !window.ldIndex) return; phrased = true;
-      Promise.all([window.ldIndex(), document.documentElement.lang === 'de' && window.leoReady()]).then(([items]) => {   // German is read through Leo's glossary
+      Promise.all([window.ldIndex(), smart && window.leoReady()]).then(([items]) => {   // Leo's finder and his German glossary come with leoReady
         const by = {}; items.forEach((it) => { if (it.u && (it.p || it.w)) by[it.u.split('#')[1]] = (it.w || '') + ' ' + (it.p || []).join(' '); });
         scope.querySelectorAll('[data-filter-item]').forEach((el) => {
-          const a = el.querySelector('a[href^="/servicios/"]'), id = el.id || (a ? a.getAttribute('href').split('/')[2] : '');
+          const id = idOf(el);
           if (by[id]) { el.dataset.keywords = (el.dataset.keywords || '') + ' ' + by[id]; if (window.ldFind) window.ldFind.forget(el); }
         });
-        if (box.value.trim()) box.dispatchEvent(new Event('input'));
+        if (smart && window.LeoFind && window.LeoMind) {
+          const els = {}; scope.querySelectorAll('[data-filter-item]').forEach((el) => { els[idOf(el)] = el; });
+          const mine = items.filter((it) => it.u && it.u.startsWith('/servicios#') && els[it.u.slice(11)]), say = {};
+          mine.forEach((it) => { say[it.u.slice(11)] = it.p || []; });
+          const built = window.LeoFind.build(mine, say);
+          finder = (text) => built.search(window.LeoMind.norm(text), 60).map((r) => ({ x: els[r.id], sc: r.sc, near: r.near }));
+        }
+        if (box.value.trim()) { box.dispatchEvent(new Event('input')); if (backTo) { backTo(); backTo = null; } }
       }).catch(() => { phrased = false; });
     };
     box.addEventListener('focus', addPhrases);
+    // The results of a service search, best first in the page itself, so the keyboard and a screen reader meet them in that
+    // order too. In the catalog they leave their areas for one list ([data-cat-results]) with the area's name on each.
+    const flat = scope.querySelector('[data-cat-results]'), home = smart ? [...scope.querySelectorAll('[data-filter-item]')].map((el) => [el, el.parentNode]) : [];
+    const homeOf = new Map(home), FIRST = 12;
+    let moved = false, areaOn = '', allOn = false, ranked = [], words = '';
+    const areaOf = new Map(flat ? home.map(([el, ul]) => { const g = ul.closest('[data-filter-group]'); return [el, { id: g.id, name: g.querySelector('h2').firstChild.textContent.trim() }]; }) : []);
+    const goHome = () => { if (!moved) return; const lost = new Set(ranked.map((el) => homeOf.get(el))); home.forEach(([el, ul]) => { if (lost.has(ul)) ul.append(el); }); ranked.forEach((el) => { const tag = el.querySelector('.cat-in'); if (tag) tag.remove(); }); if (flat) flat.hidden = true; moved = false; };
+    const layResults = (next) => {
+      goHome(); if (next) ranked = next; moved = true;
+      if (!flat) { ranked.forEach((el) => scope.append(el)); return; }
+      const ul = flat.querySelector('ul'), only = flat.querySelector('[data-cat-in]'), more = flat.querySelector('[data-cat-rest]');
+      const per = new Map(); ranked.forEach((el) => { const a = areaOf.get(el); per.set(a.id, { name: a.name, n: ((per.get(a.id) || {}).n || 0) + 1 }); });
+      if (!per.has(areaOn)) areaOn = '';
+      const list = ranked.filter((el) => !areaOn || areaOf.get(el).id === areaOn), cut = allOn || list.length <= FIRST + 2 ? list.length : FIRST;
+      ranked.forEach((el) => { el.hidden = true; });
+      list.forEach((el, i) => {
+        el.hidden = i >= cut; ul.append(el);
+        const tag = document.createElement('small'); tag.className = 'cat-in'; tag.textContent = areaOf.get(el).name; el.querySelector('.cat-main').append(tag);
+      });
+      only.hidden = per.size < 2 || ranked.length < 6;
+      const sel = only.querySelector('select'); sel.textContent = '';
+      [['', { name: ldT('Todas las áreas', 'All areas', 'Alle Gebiete'), n: ranked.length }], ...[...per].sort((a, b) => b[1].n - a[1].n)].forEach(([id, a]) => sel.append(new Option(a.name + ' (' + a.n + ')', id, false, id === areaOn)));
+      more.hidden = cut === list.length; more.textContent = ldT('Ver los ' + list.length + ' resultados', 'See all ' + list.length + ' results', 'Alle ' + list.length + ' Ergebnisse ansehen');
+      flat.hidden = !ranked.length;
+    };
+    // The words stay in this browser's history entry only (never in the address): Back from a service finds the search as it was
+    const keep = () => { if (smart) try { history.replaceState(Object.assign({}, history.state, { svcQ: box.value, svcIn: areaOn, svcAll: allOn, svcY: Math.round(scrollY) }), ''); } catch (e) { /* not kept */ } };
+    if (flat) {
+      flat.querySelector('select').addEventListener('change', (e) => { areaOn = e.target.value; allOn = false; layResults(); keep(); });
+      flat.querySelector('[data-cat-rest]').addEventListener('click', () => { const next = flat.querySelector('[data-filter-item][hidden]'); allOn = true; layResults(); keep(); if (next) next.querySelector('a').focus({ preventScroll: true }); });
+    }
+    const was = smart && history.state;
+    if (was && typeof was.svcQ === 'string') {
+      box.value = was.svcQ; words = norm(was.svcQ.trim()); areaOn = was.svcIn || ''; allOn = Boolean(was.svcAll);
+      if (words) {
+        // Back where they were reading: the list comes in two steps (the words, then Leo's finder), so the browser's own guess misses
+        const y = was.svcY || 0; let left = false;
+        ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, () => { left = true; }, { once: true, passive: true }));
+        backTo = () => { if (!left) scrollTo({ top: y, behavior: 'instant' }); };
+        setTimeout(() => { box.dispatchEvent(new Event('input')); if (backTo) backTo(); }, 0);
+        addEventListener('load', () => setTimeout(() => { if (backTo) backTo(); }, 0), { once: true });
+      }
+    }
+    if (smart) scope.addEventListener('click', (e) => { if (box.value.trim() && e.target.closest('a[href]')) keep(); });
+    // Typing: a service search waits for a short pause, so a slow phone never lags behind the keys
+    let pause = 0;
+    if (smart) box.addEventListener('input', (e) => { clearTimeout(pause); if (e.isTrusted && box.value.trim()) { e.stopImmediatePropagation(); pause = setTimeout(() => box.dispatchEvent(new Event('input')), 140); } });
     box.addEventListener('input', () => {
       addPhrases();
       let q = norm(box.value.trim()), loose = false;
       let shown = 0;
+      if (q !== words) { words = q; areaOn = ''; allOn = false; }
+      goHome(); keep();
+      // "How much is a divorce?" is about the divorce: every service shows its price
+      const asked = smart ? box.value.replace(/(^|[^\p{L}])(cu[aá]nto (me |les? )?(cuestan?|costar[ií]a|valen?|sale|cobran?)|(qu[eé] )?(precios?|tarifas?|honorarios) (de|del|tienen?|para)|how much (is|are|does|do|for)|what does|prices? (of|for)|wie ?viel kostet|was kostet|preise? f[uü]r)(?=[^\p{L}]|$)/giu, '$1').trim() : box.value;
+      const onlyPrice = smart && q && (!norm(asked).replace(/[^a-z0-9]/g, '') || /^\W*(precios?|costos?|tarifas?|honorarios|prices?|costs?|fees?|preise?|kosten)\W*$/.test(norm(asked)));
       const all = [...scope.querySelectorAll('[data-filter-item]')];
       // German is read through Leo's glossary too, against the English phrasings each service carries: a sentence by the
       // English first, then the German names (99 of 150 German test messages right in the top two, against 23 without);
       // a word or two by both together, so the German names still count (test/fixtures-leo-gold-de.json)
       const fields = (el) => ({ t: nameOf(el) ? nameOf(el).textContent : '', b: el.textContent + ' ' + (el.dataset.keywords || ''), h: el.dataset.h ? el.dataset.h.split('|') : [] });
-      const gl = smart && q && document.documentElement.lang === 'de' && window.LeoDE ? window.LeoDE.gloss(box.value) : '';
-      let found = smart && q ? window.ldFind.rank(box.value, all, fields) : null;
+      const gl = smart && q && document.documentElement.lang === 'de' && window.LeoDE ? window.LeoDE.gloss(asked) : '';
+      let found = smart && q && !onlyPrice ? window.ldFind.rank(asked, all, fields) : null;
       if (gl && norm(gl) !== q) {
-        if (q.split(' ').length < 3) found = window.ldFind.rank(box.value + ' ' + gl, all, fields) || found;
+        if (q.split(' ').length < 3) found = window.ldFind.rank(asked + ' ' + gl, all, fields) || found;
         else { const g = window.ldFind.rank(gl, all, fields); if (g && !g.loose) { const seen = new Set(g.list.map((r) => r.x)); found = { loose: false, list: g.list.concat(found ? found.list.filter((r) => !seen.has(r.x)) : []) }; } }
       }
-      if (smart && q && !found) q = '';   // only small words such as "mi" or "de": show everything
+      if (finder && found) found = window.ldFind.blend(asked, found, finder(gl ? (q.split(' ').length < 3 ? asked + ' ' + gl : gl) : asked), (el) => nameOf(el).textContent);
+      const unsaid = smart && q.length > 2 && !found;
+      if (smart && q && !found) q = '';   // only small words such as "mi" or "de": show everything, and ask for the matter
       if (found) {
         loose = found.loose;
         const at = new Map(found.list.map((r, i) => [r.x, i]));
-        all.forEach((el) => { const i = at.get(el); el.hidden = i === undefined; el.style.setProperty('order', i === undefined ? '0' : String(i)); });
+        all.forEach((el) => { el.hidden = !at.has(el); });
         shown = at.size;
-        // Each group moves up to where its best match ranks
-        scope.querySelectorAll('[data-filter-group]').forEach((g) => { let b = 1e4; g.querySelectorAll('[data-filter-item]').forEach((el) => { if (at.has(el)) b = Math.min(b, at.get(el)); }); g.style.setProperty('order', String(b)); });
+        layResults(found.list.map((r) => r.x));
       } else {
         scope.querySelectorAll('[data-filter-item]').forEach((el) => { const hit = !q || norm(el.textContent + ' ' + (el.dataset.keywords || '')).includes(q); el.hidden = !hit; if (hit) shown++; });
         // Matches in the name come first; matches found only in the description or keywords follow
         scope.querySelectorAll('[data-filter-item]').forEach((el) => { const name = nameOf(el); el.style.setProperty('order', q && name && !norm(name.textContent).includes(q) ? '1' : '0'); });
-        if (smart) scope.querySelectorAll('[data-filter-group]').forEach((g) => g.style.removeProperty('order'));
       }
       scope.querySelectorAll('[data-check-group], [data-filter-group]').forEach((g) => { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
       scope.classList.toggle('searching', !!q);
@@ -629,11 +708,15 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.toggle('is-searching', !!q);
       let count = box.closest('label, .field, div').parentNode.querySelector('.filter-count');
       if (!count) { count = document.createElement('p'); count.className = 'filter-count'; count.setAttribute('aria-live', 'polite'); box.closest('label, .field, div').after(count); }
-      count.textContent = !q ? '' : shown === 0 ? ldT('Sin resultados. Pruebe con otra palabra.', 'No results. Try another word.', 'Keine Ergebnisse. Versuchen Sie ein anderes Wort.')
+      count.textContent = unsaid ? ldT('Escriba el trámite o lo que le pasó, por ejemplo «divorcio». El precio sale junto a cada servicio.', 'Type the matter or what happened, for example “divorce”. The price is next to each service.', 'Schreiben Sie, worum es geht oder was passiert ist, zum Beispiel „Scheidung“. Der Preis steht bei jeder Leistung.')
+        : !q ? '' : shown === 0 ? ldT('Sin resultados. Pruebe con otra palabra.', 'No results. Try another word.', 'Keine Ergebnisse. Versuchen Sie ein anderes Wort.')
         : loose ? ldT('Nada coincide con todas sus palabras. Esto es lo más parecido:', 'Nothing matches every word. These come closest:', 'Nichts passt zu allen Wörtern. Dies kommt am nächsten:')
         : shown === 1 ? ldT('1 resultado', '1 result', '1 Ergebnis') : shown + ldT(' resultados', ' results', ' Ergebnisse');
       // With only near matches, the way to a lawyer shows too
       if (none) none.hidden = !q || (shown > 0 && !loose);
+      // An area page looks in its own services only: the same words can go to the whole catalog
+      const wide = document.querySelector('[data-search-wide]');
+      if (wide) { wide.hidden = !q; const a = wide.querySelector('a'); a.href = '/servicios?q=' + encodeURIComponent(box.value.trim().slice(0, 60)); a.querySelector('b').textContent = box.value.trim().slice(0, 60); }
     });
   });
 
@@ -2833,11 +2916,11 @@ try {
       if (!id) return;
       var t = doc.getElementById(id);
       if (!t || !cat.contains(t)) return;
-      var g = t.closest('[data-cat-group]');
-      if (!g) return;
-      // A search in progress would hide the target: clear it first
+      // A search in progress holds the target in its results, or hides it: clear it first
       var box = doc.getElementById('cat-q');
       if (box && box.value) { box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); }
+      var g = t.closest('[data-cat-group]');
+      if (!g) return;
       setOpen(g, true);
       t.scrollIntoView({ block: 'start', behavior: smooth && !reduce ? 'smooth' : 'auto' });
       if (t !== g) {
@@ -2850,7 +2933,7 @@ try {
       if (focusEl) { if (t === g) focusEl.setAttribute('tabindex', '-1'); focusEl.focus({ preventScroll: true }); }
     };
     addEventListener('hashchange', function () { go(true); });
-    if (location.hash) { go(false); addEventListener('load', function () { go(false); }); }
+    if (location.hash && !(history.state && history.state.svcQ)) { go(false); addEventListener('load', function () { go(false); }); }
 
     // Search suggestions: one tap fills the box
     var try_ = doc.querySelector('[data-cat-try]'), q = doc.getElementById('cat-q');
@@ -2863,7 +2946,9 @@ try {
         q.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
       });
       // A link such as /servicios?q=marca starts with the search filled in
-      var pre = new URLSearchParams(location.search).get('q');
+      // (on the way back to a search changed since, the filter above restores the words from the history entry)
+      var kept = history.state && typeof history.state.svcQ === 'string';
+      var pre = kept ? '' : new URLSearchParams(location.search).get('q');
       // (this deferred script runs before DOMContentLoaded, when the filter above starts listening: search after it)
       if (pre && !location.hash) {
         q.value = pre.slice(0, 60);

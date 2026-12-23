@@ -2044,7 +2044,7 @@ html { scroll-padding-top: 5.5rem; scroll-padding-bottom: 5.5rem; }
 /* --- UX layer 10 --- */
 /* UX agent 10: services catalog (/servicios) and the shared shell (footer, phone tab bar, help bubble, Leo's guide) */
 /* ---------- Catalog: search first ---------- */
-.cat-head { padding-block: clamp(1.2rem, 4vw, 2.6rem) 0.4rem; }
+.section.cat-head { padding-block: clamp(1.2rem, 4vw, 2.6rem) 0.4rem; }
 .cat-head h1 { margin-bottom: 0.5rem; }
 .cat-head .lead { margin-bottom: 0; }
 .cat-find .big-search { margin: 0.9rem 0 0.5rem; }
@@ -2105,12 +2105,19 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 /* Collapsed: the first three services of each area; a search shows every match */
 .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-row:nth-child(n+4) { display: none; }
 .cat.searching .cat-more, .cat.searching .cat-blurb { display: none; }
-.cat.searching .cat-area { padding-block: 0.5rem 0.3rem; }
+/* A search: one list, best match first, each with its area's name; the list above them keeps one area */
+.cat-results { padding-block: 0.2rem 1rem; }
+.cat-results[hidden] { display: none; }
+.cat-only { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; font-size: 0.95rem; }
+.cat-only[hidden] { display: none; }
+.cat-only select { flex: 0 1 auto; width: auto; min-width: 0; max-width: 100%; min-height: 44px; text-overflow: ellipsis; }
+.cat-main .cat-in { color: #7a5200; font-size: 0.82rem; }
+.cat-rest { margin: 0.7rem 0 0; }
 /* Leo comments from a side column on wide screens with a pointer; elsewhere the rows already say it */
 .cat > .svc-guide { display: none; }
 @media (min-width: 1100px) and (hover: hover) {
   .cat { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 1.6rem; width: min(1120px, 100% - 2.5rem); margin-inline: auto; align-items: start; }
-  .cat > .cat-area { grid-column: 1; width: auto; margin: 0; }
+  .cat > .cat-area, .cat > .cat-results { grid-column: 1; width: auto; margin: 0; }
   .cat > .svc-guide { display: block; grid-column: 2; grid-row: 1 / span 14; position: sticky; top: 9rem; left: auto; bottom: auto; width: auto; margin: 1rem 0 0; padding: 0; z-index: 1; pointer-events: none; }
   .cat > .svc-guide .guide { position: static; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin: 0; }
   .cat > .svc-guide .guide-say { font-size: 0.95rem; }
@@ -2129,6 +2136,12 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .cat-area-head img { width: 36px; height: 36px; }
   .cat-blurb { font-size: 0.9rem; }
   .cat-more .btn { width: 100%; justify-content: center; }
+}
+/* Very narrow: the price takes its own line instead of a sliver beside the buttons */
+@media (max-width: 359px) {
+  .cat-row > .cat-meta { grid-column: 1 / -1; }
+  .cat-row > .cat-save { grid-column: 2; }
+  .cat-only { flex-wrap: wrap; gap: 0.2rem 0.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cat-tile, .cat-row, .cat-save { transition: none; }
@@ -3082,7 +3095,9 @@ details.c2-fold-quiet { border: 0; padding: 0; }
 .a2-search input { min-width: 0; text-overflow: ellipsis; }
 .a2-search ~ .filter-count { margin: 0.5rem 0 0; min-height: 0; }
 .a2-search ~ .filter-count:empty { display: none; }
-.a2-catalog { margin: 0.9rem 0 0; }
+.a2-catalog, .a2-wide { margin: 0.9rem 0 0; }
+.a2-wide[hidden] { display: none; }
+.a2-wide a { overflow-wrap: anywhere; }
 .a2-catalog a { display: inline-flex; align-items: center; min-height: 44px; }
 /* ---------- Area page ---------- */
 .a2-head { padding-bottom: 0.4rem; }
@@ -3133,6 +3148,7 @@ details.c2-fold-quiet { border: 0; padding: 0; }
   .a2-meta { text-align: left; }
   .a2-meta i { display: inline; }
   .a2-row .a2-meta .dot { display: inline; }
+  .a2-row .a2-meta .cat-gov + i .dot { display: none; }
   .a2-list.is-ready:not(.searching):not(.is-open) .a2-row:nth-child(n+5) { display: none; }
   .a2-head .icon-head { display: block; }
   .a2-head .icon-head img { display: block; width: 2.6rem; height: 2.6rem; margin-bottom: 0.6rem; }
@@ -3394,6 +3410,13 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .c6-fold[open] { padding-bottom: 0.9rem; }
 .c6-fold p, .c6-fold ul { color: inherit; }
 .c6-fold > :nth-child(2) { margin-top: 0.3rem; }
+.c6-offices { display: grid; gap: 1.1rem; margin: 0.8rem 0; }
+.c6-offices > div { border-left: 3px solid var(--teal); padding-left: 0.9rem; min-width: 0; }
+.c6-offices h3 { margin: 0 0 0.35rem; font-size: 1.08rem; }
+.c6-offices ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.c6-offices li { overflow-wrap: anywhere; }
+.c6-offices li strong { display: block; font-size: 0.95rem; }
+.c6-offices p { margin: 0.45rem 0 0; color: var(--muted); }
 /* A whole panel that folds */
 .c6-panel-fold { padding-top: 0.6rem; padding-bottom: 0.6rem; }
 .c6-panel-fold > summary { list-style: none; display: flex; align-items: center; gap: 0.5rem; min-height: 48px; margin: 0; cursor: pointer; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--ink); }
@@ -3490,9 +3513,6 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .site-footer .foot-top p { margin-block: 0.3rem; }
   .site-footer .foot-nav { margin-top: 1rem; padding-top: 0.6rem; }
 }
-/* While searching, a list can reorder its rows (name matches first) */
-.searching .cat-list, .searching.cat-list { display: flex; flex-direction: column; }
-.searching .cat-row { border-top: 1px solid var(--line); }
 @media (max-width: 640px) {
   section:has(> .case-jump) > .stepper { display: none; }
 }
@@ -3824,10 +3844,6 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 .proof-line li { display: inline-flex; gap: 0.4rem; align-items: baseline; }
 .proof-line a { color: #fff; text-underline-offset: 3px; }
 /* ---- Finding the right service: results in order of fit, a calm way out when nothing fits, the next step in reach ---- */
-.cat.searching, .cat.searching .cat-list, .a2-list.searching { display: flex; flex-direction: column; }
-@media (min-width: 1100px) and (hover: hover) {
-  .cat.searching { display: grid; }
-}
 .search-none { display: flex; gap: 0.9rem; align-items: flex-start; margin: 0.8rem 0 1rem; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: var(--radius); max-width: 44rem; }
 .search-none[hidden] { display: none; }
 .search-none img { flex: none; }
@@ -3918,7 +3934,7 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
   .t8-table td::before { content: attr(data-label); color: var(--muted); text-align: left; }
   .t8-table td:last-child { font-weight: 700; }
 }
-.cat-meta .cat-gov { display: block; }
+.cat-meta .cat-gov, .a2-meta .cat-gov { display: block; }
 /* ---------- Language menu (views/partials/lang-menu.ejs) ---------- */
 .lang-menu { position: relative; }
 .lang-menu > summary { list-style: none; }
