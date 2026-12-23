@@ -129,12 +129,14 @@
   // is already in the text. Leo asks only for the first one still missing.
   var MONEY = /((rd|us)?\$\s*[\d.,]+|[\d.,]+\s*(pesos|dolares|dollars|mil\b|millon\w*|thousand|million)|\b\d{4,}\b)/;
   var DURATION = /(\b\d+\s*(anos?|meses|mes|semanas?|dias?|years?|months?|weeks?|days?)\b|\b(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|one|two|three|four|five|six|seven|eight|nine|ten)\s+(anos?|meses|mes|semanas?|years?|months?|weeks?)\b)/;
+  // How long the job lasted: "hace 1 mes" / "1 month ago" says when something happened, not for how long ("desde hace 8 años" does)
+  var LASTED = { test: function (t) { return DURATION.test(t.replace(/\b(desde|for|since) hace\b/g, 'desde').replace(/\bhace\s+\S+\s+\S+/g, ' ').replace(/\S+\s+\S+\s+ago\b/g, ' ')); } };
   var DATE = /(\b\d{1,2}\s*de\s*(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)|\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2}|\b\d{1,2}[\/-]\d{1,2}([\/-]\d{2,4})?\b|\b(ayer|anteayer|hoy|anoche|la semana pasada|el mes pasado|el ano pasado|yesterday|today|last (week|month|year))\b|\bhace\s+\w+\s+(dias?|semanas?|meses|mes|anos?)|\b\w+\s+(days?|weeks?|months?|years?)\s+ago\b|\ben\s+(19|20)\d{2}\b|\bin\s+(19|20)\d{2}\b)/;
   var DEADLINE = /\b(audiencia|plazo|vence|vencimiento|citacion|citaron|me citan|notificacion|notificaron|intimacion|acto de alguacil|alguacil|me dieron \w+ dias|tengo hasta|hearing|deadline|court date|summons|served|i have until)\b/;
   var TOPICS = [
     { id: 'violencia', re: /\b(violenc\w*|me golpe\w*|me pega\w*|me pego|maltrat\w*|me amenaz\w*|agred\w*|abuso sexual|violacion|beat me|hits? me|abus(e|ive)|domestic violence)\b/, facts: [] },
     { id: 'trabajo', re: /\b(despid\w*|despido|prestaciones|cesantia|liquidacion|desahucio|mi trabajo|trabaj\w+ (en|para|alli|ahi)|emplead\w*|patron\w*|mi jefe|salario|sueldo|me botaron|me cancelaron|fired|laid off|severance|my employer|my job|my boss|que me vaya|salida del empleo|renunci\w*|leave (my|the) job|leave on good terms|exit (deal|package)|resign\w*|quit my job|wages)\b/, facts: [
-      ['fecha', DATE], ['tiempo', DURATION], ['salario', /\b(salario|sueldo|ganaba|gano|me pagaban|me pagan|salary|i earn\w*|paid me)\b[^.]{0,40}\d|\d[^.]{0,25}\b(mensual\w*|quincenal\w*|al mes|a month|monthly)\b/], ['motivo', /\b(porque|sin motivo|sin causa|sin explic\w*|sin razon|no me (dieron|dio|explicaron|dijeron) (ningun\w* |el |la )?(motivo|razon|causa|explicacion|nada)|me dieron (una )?carta|carta de (despido|desahucio)|embaraz\w*|renunci\w*|dijeron que|alegan\w*|because|no reason|without cause|pregnan\w*|resign\w*|they said)\b/]] },
+      ['fecha', DATE], ['tiempo', LASTED], ['salario', /\b(salario|sueldo|ganaba|gano|me pagaban|me pagan|salary|i earn\w*|paid me)\b[^.]{0,40}\d|\d[^.]{0,25}\b(mensual\w*|quincenal\w*|al mes|a month|monthly)\b/], ['motivo', /\b(porque|sin motivo|sin causa|sin explic\w*|sin razon|no me (dieron|dio|explicaron|dijeron) (ningun\w* |el |la )?(motivo|razon|causa|explicacion|nada)|me dieron (una )?carta|carta de (despido|desahucio)|embaraz\w*|renunci\w*|dijeron que|alegan\w*|because|no reason|without cause|pregnan\w*|resign\w*|they said)\b/]] },
     { id: 'alquiler', re: /\b(alquil\w*|inquilin\w*|caser[oa]|arrendamiento|la renta|desaloj\w*|deposito|landlord|tenant|lease|my rent|evict\w*)\b/, facts: [
       ['contrato', /\b(contrato|por escrito|escrito|verbal|de palabra|written|lease|verbal)\b/], ['tiempo', DURATION], ['monto', MONEY]] },
     { id: 'familia', re: /\b(divorci\w*|separa\w+|pension aliment\w*|manutencion|custodia|guarda|regimen de visitas|no me deja(n)? ver|ver a (mis|mi|los|nuestros) hij\w*|divorce|custody|child support|alimony)\b/, facts: [
@@ -256,7 +258,7 @@
   // else in the answer that settles a later question (a sum, a length of time, a date) is filed too, so he does
   // not ask for it again.
   var UNKNOWN = /^\s*(no\s*(lo\s*)?se\b|nose\b|ni idea|no estoy segur\w*|desconozco|no recuerdo|no me acuerdo|no tengo idea|i (do not|don't|dont) know|not sure|no idea|i (do not|don't|dont) remember)/;
-  var NONE = /^\s*(no|nada|ninguno|ninguna|none|no hay|no tengo|no tiene|nope)\s*[.!]?\s*$/;
+  var NONE = /^\s*(no|nada|ninguno|ninguna|none|no hay|no tengo|no tiene|nope|no es (de|por) dinero|it is not about money)\s*[.!]?\s*$/;
   var YES = /^\s*(si|claro|correcto|asi es|yes|yeah|yep|sure)\b/;
   var KIND = { salario: 'money', monto: 'money', tiempo: 'span', fecha: 'date', plazo: 'when' };
   var fmtMoney = function (a) { return (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
@@ -434,7 +436,7 @@
   // lang: 'es', 'en' or 'de' (true still means English, false Spanish)
   function describe(u, lang) {
     if (!u || !u.topic) return '';
-    var i = lang === 'de' ? 2 : lang === true || lang === 'en' ? 1 : 0, v = u.values || {}, bits = [TOPIC_NAME[u.topic][i]];
+    var i = lang === 'de' ? 2 : lang === true || lang === 'en' ? 1 : 0, v = u.values || {}, bits = TOPIC_NAME[u.topic] ? [TOPIC_NAME[u.topic][i]] : [];
     if (v.span) {
       var one = v.span.n === 1;
       var un = i === 2 ? { y: ['Jahr', 'Jahre'], m: ['Monat', 'Monate'], w: ['Woche', 'Wochen'], d: ['Tag', 'Tage'] }[v.span.unit][one ? 0 : 1]

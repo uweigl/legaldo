@@ -124,7 +124,7 @@ r.get('/casos/:id', ownCase, (req, res) => {
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
 r.post('/casos/:id/datos', ownCase, (req, res) => {
   const key = String(req.body.key || '');
-  const out = require('../leo-file').saveAnswer(req.case, key, req.body.value, services.allById[req.case.service_id], req.body.force === '1');
+  const out = require('../leo-file').saveAnswer(req.case, key, String(req.body.value || ''), services.allById[req.case.service_id], req.body.force === '1');
   if (out.retry && out.hint) {
     // Ask once more, with an example, keeping what they wrote; a second "save" files it as written.
     res.flash('error', out.hint.es, out.hint.en, out.hint.de);
@@ -195,7 +195,7 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
     if (reply && !c.quote_accepted_at) reply = require('../wording').preHireAll(reply);
     if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
   }
-  if (req.body.back === 'portal') { if (id) { res.flash('ok', 'Mensaje enviado. Queda guardado en su caso, junto con toda la conversación.', 'Message sent. It is saved in your case, with the whole conversation.', 'Nachricht gesendet. Sie ist in Ihrem Fall gespeichert, mit dem ganzen Gespräch.'); res.flashNow(nowLine(req.case.id)); } return res.redirect('/portal'); }
+  if (req.body.back === 'portal') { if (id) { res.flash('ok', 'Mensaje enviado. Queda guardado en su caso, junto con toda la conversación.', 'Message sent. It is saved in your case, with the whole conversation.', 'Nachricht gesendet. Sie ist in Ihrem Fall gespeichert, mit dem ganzen Gespräch.'); res.moment('sent'); res.flashNow(nowLine(req.case.id)); } return res.redirect('/portal'); }
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
 });
 
@@ -261,6 +261,20 @@ r.get('/documentos', (req, res) => {
 // Mis pagos: every fee of every case, what is confirmed, what is being checked and what is due now,
 // plus the consultations. Amounts come from pay.plan (the same as the case page), never recomputed here.
 // Buscar en mi oficina (src/office-search.js): the client's own cases, messages and documents.
+// What Leo says to "¿Cómo va mi caso?" in the chat: each open case with its next step, the same one its page shows.
+r.get('/leo.json', (req, res) => {
+  const { L } = res.locals, tr = res.locals.tr;
+  const mine = all(`SELECT * FROM cases c WHERE ${require('../companies').seeSql(req.user.id)} AND status != 'closed' ORDER BY status = 'completed', updated_at DESC, id DESC LIMIT 3`);
+  const live = mine.filter((c) => c.status !== 'completed');
+  const open = (live.length ? live : mine.slice(0, 1)).map((row) => {
+    const c = cases.loadCase(row.id), n = nextStep(c, checklistFor(c)), sv = services.allById[c.service_id];
+    return { id: c.id, ref: c.ref, service: sv ? L(sv.name) : '', wait: !n || Boolean(n.wait),
+      title: n ? L(n.title) : tr('Su caso está terminado', 'Your case is finished', 'Ihr Fall ist abgeschlossen'), text: n ? L(n.text) : '',
+      href: (n && n.href) || `/portal/casos/${c.id}`, cta: n && n.cta ? L(n.cta) : tr('Ver mi caso', 'See my case', 'Meinen Fall ansehen') };
+  });
+  res.set('Cache-Control', 'no-store').json({ cases: open });
+});
+
 r.get('/buscar', (req, res) => {
   const os = require('../office-search');
   const q = String(req.query.q || '').slice(0, 80);
@@ -481,6 +495,7 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   else res.flash('ok', `¡Recibido! Su documento quedó guardado en su caso. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.${more.es}`, `Got it! Your document is saved in your case. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.${more.en}`, `Erhalten! Ihr Dokument ist in Ihrem Fall gespeichert. ${left === 1 ? '1 Dokument fehlt' : left + ' Dokumente fehlen'} noch auf der Liste.${more.de}`);
   // A tiny photo is kept, but Leo asks the client to look at it: the lawyer needs to read it.
   if (req.leoSmall) res.flash('ok', '¡Recibido! La foto se ve muy pequeña y quizás no se lea bien. Si al abrirla no se distingue el texto, tómela otra vez más de cerca y súbala.', 'Got it! The photo looks very small and may not be readable. If you cannot make out the text when you open it, take it again closer up and upload it.', 'Erhalten! Das Foto wirkt sehr klein und ist vielleicht nicht lesbar. Wenn Sie den Text beim Öffnen nicht erkennen, fotografieren Sie näher und laden Sie es erneut hoch.');
+  res.moment('document');
   res.flashNow(nowLine(req.case.id, '📤')); // more documents: the message above already counts them
   if (req.body && req.body.back === 'portal') return res.redirect('/portal');
   if (req.body && req.body.back === 'documentos') return res.redirect('/portal/documentos#faltan');
@@ -541,6 +556,7 @@ r.post('/compartidos/:id/documentos', sharedCase, cases.receiveFile, (req, res) 
   const owner = get('SELECT email FROM users WHERE id = ?', c.user_id);
   if (owner) notify(owner.email, 'share_uploaded', { ref: c.ref, caseId: c.id });
   res.flash('ok', '¡Recibido! El documento quedó guardado en el caso.', 'Got it! The document is saved in the case.', 'Erhalten! Das Dokument ist im Fall gespeichert.');
+  res.moment('document');
   res.redirect(`/portal/compartidos/${c.id}#documentos`);
 });
 
@@ -605,6 +621,7 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     require('../consult-credit').apply(c.id, req.user.id);   // a paid consultation comes off the first payment
     notify(cases.lawyerEmail(c), 'quote_accepted', { ref: c.ref, caseId: c.id });
     res.flash('ok', 'Contratación confirmada. Ahora Leo le pide lo que falta, una cosa a la vez. El pago inicial se lo pedimos cuando esté todo.', 'Engagement confirmed. Leo now asks for what is missing, one thing at a time. We ask for the starting payment once everything is in.', 'Beauftragung bestätigt. Leo fragt jetzt nach dem, was fehlt, eins nach dem anderen. Die Startzahlung fordern wir an, sobald alles da ist.');
+    res.moment('seal');
     res.flashNow(nowLine(c.id));
   }
   res.redirect(`/portal/casos/${c.id}#expediente`);
@@ -638,6 +655,7 @@ r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
   else { run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id); cases.addEvent(c.id, 'payment_reported'); }
   notify(cases.lawyerEmail(c), 'payment_reported', { ref: c.ref, caseId: c.id });
   res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su Oficina Digital.', 'We received your receipt. We will verify it and confirm the payment here in your Digital Office.', 'Wir haben Ihren Beleg erhalten. Wir prüfen ihn und bestätigen die Zahlung hier in Ihrem Digitalen Büro.');
+  res.moment('receipt');
   res.flashNow(nowLine(c.id));
   res.redirect(`/portal/casos/${c.id}#honorarios`);
 });
@@ -761,6 +779,7 @@ r.post('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => {
   cases.addEvent(req.case.id, 'signed', { body: d.original_name });
   notify(cases.lawyerEmail(req.case), 'doc_signed', { ref: req.case.ref, caseId: req.case.id });
   res.flash('ok', 'Documento firmado. Esta es su constancia.', 'Document signed. This is your record.', 'Dokument unterschrieben. Das ist Ihr Nachweis.');
+  res.moment('sign');
   res.flashNow(nowLine(req.case.id));
   res.redirect(`/portal/archivos/${d.id}/constancia`);
 });
@@ -897,6 +916,7 @@ r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
   if (k.pay_status === 'due') notify(cases.lawyerEmail((k.case_id && get('SELECT lawyer_id FROM cases WHERE id = ?', k.case_id)) || req.user), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
   const when = (lang) => require('../i18n').dateFormat(require('../i18n').locale(lang), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(k.starts_at));
   res.flash('ok', `Recibimos su comprobante. Su horario (${when('es')}, hora de Santo Domingo) queda reservado: el abogado verifica el pago, confirma la consulta y usted recibe un correo.`, `We received your receipt. Your time (${when('en')}, Santo Domingo time) is held: the lawyer verifies the payment, confirms the consultation and you get an email.`, `Wir haben Ihren Beleg erhalten. Ihre Uhrzeit (${when('de')}, Ortszeit Santo Domingo) ist reserviert: Das Juris-Anwaltsteam prüft die Zahlung, bestätigt die Beratung, und Sie erhalten eine E-Mail.`);
+  res.moment('receipt');
   res.redirect('/portal#consultas');
 });
 

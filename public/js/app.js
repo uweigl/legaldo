@@ -88,25 +88,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // The sign-in link from the email posts itself once (a link scanner that only opens the page never signs in).
   const auto = document.querySelector('form[data-autosubmit]');
   if (auto && !auto.dataset.sent) { auto.dataset.sent = '1'; setTimeout(() => auto.requestSubmit ? auto.requestSubmit() : auto.submit(), 300); }
-  // ---- Sound: every kind of interaction has its own soft tone (see sound.js) ----
+  // ---- Sound: only a few moments have one (sound.js decides when, sound-kit.js holds the sounds) ----
   const snd = (name) => { if (window.LegalSound) window.LegalSound.play(name); };
-  document.addEventListener('pointerdown', (e) => {
+  document.addEventListener('click', (e) => {
     const t = e.target;
     if (t.closest('.guide-bird, .next-mascot, .guide-solo, .steps-leo')) return snd('hoot');
-    if (t.closest('[data-lia] summary')) return;
-    if (t.closest('.btn-xl, .btn-large, button[type=submit]')) return snd('select');
-    if (t.closest('a, button, summary, .copy')) snd('tap');
-  }, { passive: true });
-  document.addEventListener('change', (e) => {
-    const t = e.target;
-    if (t.type === 'radio' || t.type === 'checkbox' || t.tagName === 'SELECT') snd(t.type === 'checkbox' && !t.checked ? 'close' : 'select');
+    if (t.closest('.btn-xl, .btn-large, .area-tile')) snd('tap');
   });
-  document.addEventListener('submit', (e) => { if (!e.defaultPrevented) snd('send'); });
-  document.addEventListener('toggle', (e) => { if (e.target.matches && e.target.matches('details')) snd(e.target.open ? 'pop' : 'close'); }, true);
-  const flashEl = document.querySelector('.flash-lia');
-  if (document.querySelector('.celebrate')) snd('fanfare');
-  else if (flashEl) snd(flashEl.classList.contains('flash-error') ? 'error' : 'success');
-  else if (document.querySelector('.flash-error')) snd('error');
+  document.addEventListener('change', (e) => { if (e.isTrusted && (e.target.type === 'radio' || e.target.type === 'checkbox')) snd('tap'); });
 
   // ---- Leo reacts to what the visitor is doing ----
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -123,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const line = (guide._lines = guide._lines || JSON.parse(guide.dataset.lines))[key];
     if (!line) return false;
     liaSet(guide, line[0], line[1].replace('{x}', x || ''));
-    const tone = { invalid: 'error', badfile: 'error', consent: 'good', written: 'good', over: 'pop', uploading: 'send', password: 'lock' }[key];
+    const tone = { invalid: 'error', badfile: 'error', written: 'step' }[key];
     if (tone) snd(tone);
     guide._key = key;
     return true;
@@ -190,7 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
       fresh.forEach((li) => li.classList.add('stamp-new'));
       const tag = document.createElement('span'); tag.className = 'stamp-toast'; tag.setAttribute('role', 'status'); tag.textContent = '⭐ ' + stampBox.dataset.new;
       stampBox.appendChild(tag);
-      setTimeout(() => { snd('stamp'); }, 700);
     }
   }
   // Show the number of pending items in the browser tab too
@@ -317,10 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
     w.className = 'ripple'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
     w.appendChild(d); b.appendChild(w); setTimeout(() => w.remove(), 650);
   }, { passive: true });
-  if (document.querySelector('.flash-ok')) buzz([12, 60, 18]);
-  if (document.querySelector('.flash-error')) buzz([40, 50, 40]);
-  // The seal is pressed onto a signature record when it comes into view
-  document.querySelectorAll('[data-seal]').forEach((s) => setTimeout(() => { s.classList.add('is-pressed'); snd('stamp'); buzz(25); }, 500));
+  // The seal is pressed onto a signature record as it opens (right after signing, sound.js times it with its sound)
+  document.querySelectorAll('[data-seal]').forEach((s) => setTimeout(() => s.classList.add('is-pressed'), window.LegalSound && window.LegalSound.answer ? 1000 : 500));
 
   // ---- Context: what this visitor was doing, where their clock is, what language their device speaks ----
   // Everything here stays on the device (localStorage); nothing is sent to the server.
@@ -631,6 +617,7 @@ document.addEventListener('DOMContentLoaded', () => {
       icon.textContent = icon0; title.textContent = title0; input.value = '';
       const bar = form.querySelector('.drop-progress'); if (bar) bar.remove();
       error.textContent = msg; error.hidden = false;
+      snd('error');
     };
     // Send with a progress bar; the server answers with the page to open next (its message waits there)
     const upload = () => {
@@ -652,6 +639,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let to = null;
         try { to = JSON.parse(x.responseText).to; } catch { /* not our answer */ }
         if (x.status >= 200 && x.status < 300 && to) {
+          if (window.LegalSound) window.LegalSound.next();
           const u = new URL(to, location.href);
           // Uploaded from the documents list: come back to it, at the next missing document
           if (form.closest('#documentos') && u.pathname === location.pathname && u.hash === '#expediente') u.hash = '#doc-next';
@@ -673,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ? ldT('Ese tipo de archivo no se acepta aquí. Use una foto o un PDF' + (office ? ', o un Word o Excel.' : '.'), 'That file type is not accepted here. Use a photo or a PDF' + (office ? ', or a Word or Excel file.' : '.'), 'Dieser Dateityp wird hier nicht angenommen. Verwenden Sie ein Foto oder ein PDF' + (office ? ' oder eine Word- oder Excel-Datei.' : '.'))
         : f.size > max ? ldT('Ese archivo pasa de ' + mb + ' MB. Pruebe con una foto más pequeña o un PDF.', 'That file is over ' + mb + ' MB. Try a smaller photo or a PDF.', 'Diese Datei ist größer als ' + mb + ' MB. Versuchen Sie es mit einem kleineren Foto oder einem PDF.') : '';
       const guide = (form.closest('.panel') || document).querySelector('[data-lia-guide]');
-      if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; liaLine(guide, 'badfile'); return; }
+      if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; if (!liaLine(guide, 'badfile')) snd('error'); return; }
       error.hidden = true;
       // Sharing with a client is announced by email, so the lawyer confirms the file first
       if (form.dataset.confirmUpload && !window.confirm(form.dataset.confirmUpload.replace('{f}', f.name))) { input.value = ''; return; }
@@ -703,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
     b.hidden = false;
     const label = b.textContent;
     b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => {
-      b.textContent = b.dataset.done; b.classList.add('copied'); snd('good');
+      b.textContent = b.dataset.done; b.classList.add('copied'); snd('step');
       setTimeout(() => { b.textContent = label; b.classList.remove('copied'); }, 1800);
     }));
   });
@@ -783,7 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const done = fields.filter((f) => f.value.trim()).length;
       bar.value = done;
       text.textContent = done === fields.length ? '🎉 ' + box.dataset.done : done + ' ' + box.dataset.of + ' ' + fields.length + ' ' + box.dataset.left;
-      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) { snd('success'); }
+      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) { snd('step'); }
       box._seen = true;
       box.classList.toggle('form-progress-done', done === fields.length);
       const face = box.querySelector('[data-progress-lia]');
@@ -1079,6 +1067,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
 
 // ---------- Legal terms explained in place, saved services, and a service suggested from what is typed ----------
 (function () {
+  const snd = (name) => { if (window.LegalSound) window.LegalSound.play(name); };
   const plain = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const ls = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
@@ -1092,7 +1081,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       const cur = saved(), on = cur.some((x) => x.id === b.dataset.save);
       ls.set('ld-saved', on ? cur.filter((x) => x.id !== b.dataset.save) : [{ id: b.dataset.save, name: b.dataset.name }].concat(cur).slice(0, 12));
       paint(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
-      if (!on && typeof snd === 'function') snd('ok');
+      if (!on) snd('step');
       // Say where it went: the saved row is often far above the button tapped.
       const rowNow = document.querySelector('[data-saved-row]');
       if (!on && rowNow && rowNow.getBoundingClientRect().bottom < 0) {
@@ -1192,7 +1181,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       pick.addEventListener('click', () => {
         radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true }));
         box.textContent = '✅ ' + ta.dataset.suggestDone.replace('{s}', best.it.t); dismissed = true;
-        if (typeof snd === 'function') snd('ok');
+        snd('step');
       });
       no.addEventListener('click', () => { dismissed = true; box.hidden = true; });
     };
@@ -1252,6 +1241,7 @@ document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
 
 // ---------- Live conversation on the case page ----------
 (function () {
+  const snd = (name) => { if (window.LegalSound) window.LegalSound.play(name); };
   const list = document.querySelector('[data-thread]');
   if (!list || !window.fetch) return;
   const form = list.parentNode.querySelector('form'), box = form && form.querySelector('textarea'), send = form && form.querySelector('button[type=submit]');
@@ -1273,7 +1263,7 @@ document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
     if (m.leo) { const lp = el('p', 'msg-leo'); lp.append(el('strong', '', '🦉 Leo: '), document.createTextNode(m.leo)); li.append(lp); }
     list.appendChild(li);
     if (!m.mine) {
-      if (typeof snd === 'function') snd('ok');
+      snd('arrive');
       if (!seen() && !pill) { pill = el('button', 'new-pill', '💬 ' + list.dataset.new + ' ↓'); pill.type = 'button'; document.body.appendChild(pill); pill.addEventListener('click', () => { li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); pill.remove(); pill = null; }); }
     }
   };
@@ -1294,7 +1284,7 @@ document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
     const p = el('p', 'case-news'); const a = el('a', 'btn btn-small', list.dataset.reload); a.href = location.pathname;
     p.append(document.createTextNode('🔔 ' + list.dataset.changed + ' '), a);
     (document.querySelector('.next') || document.getElementById('expediente') || list.parentNode).before(p);   // it stays under the header while scrolling (style.css)
-    if (typeof snd === 'function') snd('ok');
+    snd('arrive');
   };
   const poll = () => {
     if (busy || document.hidden) return Promise.resolve();
@@ -1332,7 +1322,7 @@ document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
           if (!r.ok) throw r;
           box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); return poll();
         })
-        .then(() => { ready(); const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); if (typeof snd === 'function') snd('ok'); })
+        .then(() => { ready(); const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); snd('sent'); })
         .catch((why) => {
           ready();
           if (why && why.status) return form.submit();
@@ -3957,10 +3947,10 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     if (e.button || !e.target.closest) return;
     const a = e.target.closest('a[href]');
     if (!a) return;
-    if (a.closest('.case-jump')) return snd('paper'); // its tabs may switch in place (default prevented): still a page turned
+    if (a.closest('.case-jump')) return snd('page'); // its tabs may switch in place (default prevented): still a page turned
     if (e.defaultPrevented) return;
     const u = new URL(a.href, location.href);
-    if (u.origin === location.origin && /^\/portal\/casos\/\d+$/.test(u.pathname) && u.pathname !== location.pathname) snd('folder');
+    if (u.origin === location.origin && /^\/portal\/casos\/\d+$/.test(u.pathname) && u.pathname !== location.pathname) snd('page');
   });
 })();
 
@@ -4024,7 +4014,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
 
 // ---------- Oficina Digital: the page rings when the firm opens a video call ----------
 // The lawyer can call at any time (Despacho → client or case → 📹). Every client page asks every few seconds whether a
-// room is open for them; a new one shows "Juris le llama" once, with a soft tone made here (no sound files).
+// room is open for them; a new one shows "Juris le llama" once, with the firm's own three notes (sound.js).
 (function () {
   const dlg = document.querySelector('dialog[data-ring]');
   if (!dlg || !window.fetch || typeof dlg.showModal !== 'function') return;
@@ -4033,25 +4023,17 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   const mark = (t) => { try { localStorage.setItem(KEY, JSON.stringify(seen().concat(t).slice(-20))); } catch (e) { /* private mode */ } };
   const join = dlg.querySelector('[data-ring-join]'), no = dlg.querySelector('[data-ring-no]'), ref = dlg.querySelector('[data-ring-ref]');
   const baseTitle = document.title;
-  let audio = null, beat = null, flash = null, stopAt = 0;
+  let beat = null, flash = null, stopAt = 0;
+  const shake = (p) => { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p); };
 
   function tone() {
     if (Date.now() > stopAt) return quiet();
-    try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state === 'suspended') audio.resume().catch(() => {});
-      [[660, 0], [880, 0.22]].forEach(([f, at]) => {
-        const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at;
-        o.type = 'sine'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
-        o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.45);
-      });
-    } catch (e) { /* no sound: the dialog still shows */ }
-    if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+    if (window.LegalSound) window.LegalSound.play('ring');
+    shake([300, 150, 300]);
   }
   function quiet() {
     clearInterval(beat); clearInterval(flash); beat = flash = null; document.title = baseTitle;
-    if (navigator.vibrate) navigator.vibrate(0);
+    shake(0);
   }
   function ring(call) {
     mark(call.token);
@@ -4059,7 +4041,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     if (call.ref) { ref.textContent = call.ref; ref.hidden = false; }
     const banner = document.querySelector('.call-banner'); if (banner) banner.hidden = true;
     if (!dlg.open) dlg.showModal();
-    stopAt = Date.now() + 45000; tone(); beat = setInterval(tone, 2600);
+    stopAt = Date.now() + 45000; tone(); beat = setInterval(tone, 3200);
     const t = dlg.dataset.tTitle || '';
     flash = setInterval(() => { document.title = document.title === t ? baseTitle : t; }, 1200);
   }
@@ -4261,7 +4243,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     sendB.disabled = true; state.textContent = t('sending');
     fetch(box.dataset.url, { method: 'POST', body: fd, credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function () { blob = null; sendB.disabled = false; location.hash = 'mensajes'; location.reload(); })
+      .then(function () { blob = null; sendB.disabled = false; if (window.LegalSound) window.LegalSound.next('sent'); location.hash = 'mensajes'; location.reload(); })
       .catch(function () { sendB.disabled = false; state.textContent = t('failed'); });
   });
   addEventListener('pagehide', function () { stop(); release(); });

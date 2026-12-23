@@ -125,6 +125,8 @@ app.use((req, res, next) => {
   res.flash = (type, es, en, de) => { res.locals.flashSet = { type, es, en, de }; res.cookie('flash', JSON.stringify(res.locals.flashSet), sec.cookieOpts()); };
   // "What happens now": one more line under the last success message, e.g. the case's next step ({ es, en, de }).
   res.flashNow = (now) => { const f = res.locals.flashSet; if (f && f.type === 'ok' && now) { f.now = now; res.cookie('flash', JSON.stringify(f), sec.cookieOpts()); } };
+  // The moment behind that message (case, document, receipt, seal, paid, sign, sent): its sound and small motion (public/js/sound.js)
+  res.moment = (name) => { const f = res.locals.flashSet; if (f && f.type !== 'error') { f.moment = name; res.cookie('flash', JSON.stringify(f), sec.cookieOpts()); } };
   // An upload sent from the page (with a progress bar) asks where to go next instead of following a redirect,
   // so the flash message is still there for the page the browser then opens.
   if (req.method === 'POST' && req.get('x-upload') === '1') res.redirect = (a, b) => res.json({ to: typeof a === 'number' ? b : a });

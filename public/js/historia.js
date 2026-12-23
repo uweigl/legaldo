@@ -9,6 +9,8 @@
   var fill = function (t, v) { return t.replace(/\{(\w)\}/g, function (m, k) { return k in v ? v[k] : m; }); };
   var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
   root.classList.add('hx-on');
+  var sound = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
+  root.addEventListener('click', function (e) { if (e.target.closest('.hx-card > summary')) sound('page'); else if (e.target.closest('.hx-chips button, .hx-pill')) sound('tap'); });
 
   // ---------- the rail: years against the page's own height ----------
   var rail = $('[data-hx-rail]'), track = $('[data-hx-track]'), odo = $('[data-hx-odo]');
@@ -169,7 +171,7 @@
     duel.addEventListener('click', function (e) {
       var b = e.target.closest('button.hx-pick');
       if (b) {
-        var r = rounds[at], ok = b.dataset.first === '1'; if (ok) hits++;
+        var r = rounds[at], ok = b.dataset.first === '1'; if (ok) hits++; sound(ok ? 'step' : 'tap');
         $$('.hx-pick', r).forEach(function (x) { x.disabled = true; $('[data-year]', x).hidden = false; x.classList.add(x.dataset.first === '1' ? 'is-right' : 'is-wrong'); });
         var ans = $('.hx-ans', r); ans.hidden = false; ans.open = true;
         says.textContent = ok ? D.tRight : D.tWrong;
