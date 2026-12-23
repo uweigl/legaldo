@@ -3034,7 +3034,7 @@ test('lista para reunir sus papeles: printable per service, shares carry the lis
   const many = await (await a.get('/empezar/varios/lista?evento=mudarme&servicios=residencia-temporal&servicios=cuenta-bancaria&hl=es')).text();
   assert.match(many, /noindex/);
   assert.match(many, /Para varios trámites/);
-  assert.equal((many.match(/data-sl="Cédula o pasaporte"/g) || []).length, 1);
+  assert.equal((many.match(/data-sl="Pasaporte vigente"/g) || []).length, 1);
   assert.ok(many.includes('href="/empezar/varios?evento=mudarme&amp;servicios=residencia-temporal&amp;servicios=cuenta-bancaria"'));
   assert.doesNotMatch(many, /Licencia de conducir extranjera/, 'only what was ticked');
   assert.match(await (await a.get('/empezar/varios/lista?evento=mudarme&hl=es')).text(), /Licencia de conducir extranjera/, 'nothing ticked: the whole list');
@@ -3484,6 +3484,31 @@ test('a document asked for ends "Esperando al cliente" by itself, only when the 
   await u.c.upload(`${u.url}/pago`, 'recibo.pdf', PDF('recibo-u'));
   await law.post(`/admin/casos/${u.id}/pago`);
   assert.equal(st(), 'in_progress');
+});
+
+test('a paper needed only in some cases ("…, si ya la tiene") does not keep the case waiting; a required one does', async () => {
+  const cases = require('../src/cases'), { run } = require('../src/db');
+  const law = await lawyerIn();
+  const k = await caseUpTo('si-la-tiene@test.local', 'paid', law);
+  run("UPDATE cases SET service_id = 'confotur-comprador' WHERE id = ?", k.id);
+  await law.post(`/admin/casos/${k.id}/pedir`, { what: 'Recibo del último pago', as_doc: 'on' });
+  const status = () => get('SELECT status FROM cases WHERE id = ?', k.id).status;
+  const list = cases.checklist(cases.loadCase(k.id)), optional = list.filter((x) => /, si /.test(x.label.es));
+  assert.equal(optional.length, 1);
+  const need = list.filter((x) => !optional.includes(x) && !x.files.length);
+  for (const [n, x] of need.entries()) {
+    assert.equal(status(), 'waiting_client', x.label.es);
+    await k.c.upload(`${k.url}/documentos`, `papel-${n}.pdf`, PDF('papel-' + n), { fields: { slot: String(x.i) } });
+  }
+  assert.equal(status(), 'in_progress');
+});
+
+test('migration, abroad and investment: every service says which papers to bring, in three languages, none twice', () => {
+  for (const s of require('../config/services').list.filter((x) => ['migracion', 'exterior', 'inversion'].includes(x.area))) {
+    assert.ok(s.docs.length, `${s.id} has no document list`);
+    assert.equal(new Set(s.docs.map((d) => d.es)).size, s.docs.length, `${s.id} asks for a paper twice`);
+    for (const d of [...s.docs, s.summary, s.name]) for (const l of ['es', 'en', 'de']) assert.ok(d[l], `${s.id} ${l}`);
+  }
 });
 
 test('several lawyers: each case’s notices go to its own lawyer, and to the first one when it has none', async () => {
