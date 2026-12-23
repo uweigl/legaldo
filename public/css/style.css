@@ -4478,7 +4478,10 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 
 /* German: long compound words hyphenate, and break anywhere as a last resort, so nothing runs past a 320px screen. */
 html:lang(de) body { overflow-wrap: break-word; }
-html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, html:lang(de) h2, html:lang(de) h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, html:lang(de) h2, html:lang(de) h3 { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 16 6 6; overflow-wrap: anywhere; }
+/* A law's German title says itself where it may break (a soft hyphen between its words, src/routes/laws.js) */
+html:lang(de) .lw-law :is(h1, .lw-part > h2) { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word; }
+html:lang(de) .lw-text h1 { -webkit-hyphens: manual; hyphens: manual; }
 
 /* Home hero on wide screens: the example case is the picture. A white tracker card (title, progress bar, the five
    steps) lies on a tilted navy card, and Leo sits reading on its top edge. Narrow screens show the office band
@@ -6336,17 +6339,25 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-card > span:last-child { color: var(--muted); font-size: 0.95rem; }
 .lw-card:hover { border-color: var(--teal); box-shadow: var(--shadow); color: var(--ink); }
 .lw-num { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: var(--gold); text-transform: uppercase; }
-.lw-law h1 { overflow-wrap: anywhere; }
+.lw-law h1 { overflow-wrap: anywhere; font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.7rem); }
+.lw-nb { white-space: nowrap; }
 .lw-crumbs { font-size: 0.95rem; }
 .lw-note { margin: -0.4rem 0 1rem; }
 .lw-status { display: inline-block; font-size: 0.9rem; padding: 0.25rem 0.7rem; border-radius: 999px; background: #e7f3ec; color: var(--ok); margin: 0 0 1rem; }
 .lw-status.lw-derogada { background: #fbe9ea; color: #8f0c1c; }
 .lw-status.lw-modificada { background: #fbf2dc; color: #5c430d; }
-.lw-toc { background: var(--sand); border-radius: var(--radius); padding: 0.9rem 1.2rem; margin: 1.4rem 0; }
-.lw-toc p { margin: 0 0 0.4rem; }
-.lw-toc ol { margin: 0; padding-left: 1.3rem; }
-.lw-toc li { margin: 0.2rem 0; }
-.lw-part { margin: 1.8rem 0; }
+/* A fold of a law page: one line, 48px, opened by a tap */
+.lw-law details.lw-fold, .lw-text details.lw-fold { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 0 1rem; margin: 0.6rem 0; }
+details.lw-fold > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 0 0.4rem; position: relative; min-height: 48px; margin: 0; padding: 0.5rem 1.6rem 0.5rem 0; list-style: none; color: var(--teal); font-weight: 600; }
+details.lw-fold > summary::-webkit-details-marker { display: none; }
+details.lw-fold > summary::after { content: ""; position: absolute; right: 0.3rem; top: calc(50% - 0.4rem); width: 0.5rem; height: 0.5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+details.lw-fold[open] > summary::after { transform: rotate(-135deg); top: calc(50% - 0.1rem); }
+details.lw-fold > p { margin: 0 0 0.9rem; }
+.lw-fold ul { list-style: none; margin: 0 0 0.8rem; padding: 0; }
+.lw-fold li { margin: 0; padding: 0.45rem 0; border-top: 1px solid var(--line); line-height: 1.4; overflow-wrap: anywhere; }
+.lw-ways { margin: 1.2rem 0; clear: both; }
+.lw-part { margin: 2.2rem 0; }
+.lw-part > h2, .lw-history > h2, .lw-articles > h2, .lw-faq > h2, .lw-help > h2, .lw-card-facts > h2, .lw-more > h2 { margin-top: 0; }
 .lw-part::after { content: ''; display: table; clear: both; }
 .lw-story { background: #eef6f8; border-left: 4px solid #3f8fb0; border-radius: var(--radius); padding: 1rem 1.2rem; margin: 2rem 0; }
 .lw-story .eyebrow { color: #1f5f7a; margin-bottom: 0.4rem; }
@@ -6402,26 +6413,62 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-histlink { margin: 0.6rem 0 0; }
 .lw-quiz { margin: 2rem 0; background: #eef3fb; border-radius: var(--radius); padding: 1rem 1.1rem; }
 .lw-quiz h2 { margin-top: 0; }
-.lw-q { background: #fff; border-radius: var(--radius); margin: 0.6rem 0; padding: 0.7rem 0.9rem; }
-.lw-q summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
-.lw-qn { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #002d62; color: #fff; font-size: 0.85rem; margin-right: 0.3rem; }
-.lw-q p { margin: 0.6rem 0 0; }
+.lw-q { background: #fff; border-radius: var(--radius); margin: 0.6rem 0; padding: 0.9rem 1rem; }
+.lw-qt { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.lw-qt > span:last-child { min-width: 0; }
+.lw-qn { flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #002d62; color: #fff; font-size: 0.85rem; }
+.lw-tf { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.6rem; max-width: 24rem; margin: 0.8rem 0 0; }
+.lw-tf .btn { width: 100%; margin: 0; min-height: 48px; padding-inline: 0.5rem; }
+.lw-tf .btn:disabled { opacity: 0.55; }
+.lw-tf .lw-ok, .lw-tf .lw-ok:hover { background: #1f6b3c; border-color: #1f6b3c; color: #fff; }
+.lw-tf .lw-miss, .lw-tf .lw-miss:hover { background: #fbe9ea; border-color: #ce1126; color: #8f0c1c; }
+.lw-res { margin: 0.7rem 0 0; font-weight: 700; } .lw-res:empty { display: none; }
+.lw-q .lw-why { border: 0; margin: 0; padding: 0.3rem 0 0; }
+.lw-q .lw-why > summary { margin: 0; padding: 0.4rem 0; color: var(--teal); }
+.lw-q .lw-why > p { margin: 0.2rem 0 0; }
+.lw-play .lw-why > summary { display: none; }
+.lw-score { margin: 0.8rem 0 0; font-weight: 700; font-size: 1.1rem; }
 .lw-yes { color: #1f6b3c; }
 .lw-no { color: #ce1126; }
 
 /* Biblioteca Juris: the full text of a law */
-.lw-fulltext-link { margin: 0.8rem 0 0; }
+.lw-fulltext-link { margin: 0.9rem 0 0; }
 .lw-text { max-width: 46rem; }
 .lw-text h1 { font-size: clamp(1.4rem, 4vw, 2rem); overflow-wrap: anywhere; }
 .lw-text-note { background: var(--sand); border-radius: var(--radius); padding: 0.8rem 1rem; margin: 1rem 0; }
 .lw-text-note p { margin: 0.3rem 0; overflow-wrap: anywhere; }
-.lw-text-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin: 0.8rem 0 1.2rem; }
-.lw-goto { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
-.lw-goto input { width: 6rem; }
-.lw-text-body p { margin: 0 0 0.9rem; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
-.lw-text-body p[id] { scroll-margin-top: 5rem; }
+/* The bar for finding an article stays under the header while reading */
+.lw-bar { position: sticky; top: var(--hdr-h, 60px); z-index: 4; display: flex; align-items: center; gap: 0.5rem; margin: 1rem -0.6rem; padding: 0.45rem 0.6rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0 0 12px 12px; box-shadow: 0 8px 18px -14px rgba(0, 25, 60, 0.45); }
+.lw-here { flex: 1 1 auto; min-width: 0; margin: 0; font-weight: 700; color: var(--teal); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.lw-bar .btn { flex: none; display: inline-flex; align-items: center; justify-content: center; margin: 0; min-height: 44px; padding: 0.4rem 0.8rem; }
+.lw-goto { flex: none; display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+.lw-bar .lw-goto input[name='art'][id] { width: 5.2rem; min-height: 44px; padding: 0.3rem 0.6rem; }
+.lw-asked ul { margin: 0.4rem 0 0; padding-left: 1.1rem; } .lw-asked li { margin: 0.5rem 0; overflow-wrap: anywhere; } .lw-asked p { margin: 0; }
+.lw-index details { border: 0; border-top: 1px solid var(--line); padding: 0; }
+.lw-index details > summary { margin: 0; padding: 0.65rem 0; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
+.lw-index details[open] > summary { color: var(--teal); }
+.lw-index details > ul { margin: 0 0 0.6rem; padding-left: 0.9rem; border-left: 3px solid var(--line); }
+.lw-index div > p { margin: 0; padding: 0.65rem 0; border-top: 1px solid var(--line); }
+.lw-index small { color: var(--muted); white-space: nowrap; font-weight: 400; }
+.lw-index .lw-l4 { padding-left: 1rem; font-size: 0.95rem; }
+.lw-resume { margin: 0.8rem 0; } .lw-resume a { display: inline-block; padding: 0.6rem 0; font-weight: 600; }
+.lw-text-body p { margin: 0 0 0.9rem; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-line; }
+.lw-text-body p:focus { outline: none; }
+.lw-n { color: var(--teal); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(0, 45, 98, 0.25); text-underline-offset: 3px; }
+.lw-n:hover { text-decoration-color: currentColor; }
 .lw-text-body p[id]:target { background: #fff6d6; border-radius: 6px; box-shadow: 0 0 0 6px #fff6d6; }
-.lw-text-h { font-size: 1.05rem; margin: 1.6rem 0 0.6rem; text-transform: none; overflow-wrap: anywhere; }
+.lw-text-h { font-size: 1.12rem; margin: 2.2rem 0 0.4rem; text-transform: none; overflow-wrap: anywhere; }
+.lw-text-h + .lw-text-h { margin-top: 0.8rem; }
+.lw-text-body .lw-text-sub { font-family: var(--serif); font-weight: 700; line-height: 1.35; margin: 0 0 1rem; }
+.lw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin: 0 0 1.4rem; padding: 0.2rem 0 0; }
+.lw-tools .btn { display: inline-flex; align-items: center; margin: 0; min-height: 44px; }
+.lw-tools a:not(.btn), .lw-tools .link { padding: 0.6rem 0.2rem; }
+/* A code of law is many screens long: a jump lands at once, below the header and the bar */
+html.h-lwt { scroll-behavior: auto; scroll-padding-top: calc(var(--hdr-h, 60px) + 5rem); }
+@media (max-width: 1120px) { html:not(.js) .lw-bar { top: 0; } }
+@media (min-width: 1121px) { .lw-bar { top: var(--hdr-h, 68px); } }
+@media (max-width: 359px) { .lw-bar { flex-wrap: wrap; } .lw-bar .btn { padding-inline: 0.6rem; } .lw-bar .lw-goto input[name='art'][id] { width: 4.2rem; } }
+@media print { .lw-bar, .lw-tools, .lw-text-get, .lw-resume, .lw-text .lw-fold { display: none; } .lw-n { color: inherit; text-decoration: none; } .lw-text-body p[id]:target { background: none; box-shadow: none; } }
 
 /* Despacho → Textos de leyes por revisar */
 .lt-list { list-style: none; padding: 0; margin: 1rem 0; }
@@ -7213,12 +7260,14 @@ html:not(.js) .snd-btn { visibility: hidden; }
 /* Thirteen areas always leave one alone in its row: it takes the row */
 .cat-tiles > .cat-tile:last-child, .pk-tiles > .pk-tile:last-child { grid-column: 1 / -1; }
 /* A law: the picture beside the words on wide screens, the plain explanation first, its legal history behind a tap */
-details.lw-note { margin: 0.3rem 0 1rem; padding: 0; border: 0; }
-details.lw-note > summary { display: inline-block; padding: 0.55rem 0; cursor: pointer; color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-details.lw-note > .hint { margin: 0.2rem 0 0; }
+@media (max-width: 759px) {
+  .lw-top { display: flex; flex-direction: column; }
+  .lw-top > .lw-status { align-self: flex-start; }
+  .lw-top > .lw-hero { order: 1; margin: 0.4rem 0 0; }
+}
 @media (min-width: 760px) {
-  .lw-law > .lw-hero { float: right; width: 45%; margin: 0.4rem 0 1rem 1.8rem; }
-  .lw-law > .lw-deal { clear: both; }
+  .lw-top > .lw-hero { float: right; width: 45%; margin: 0.4rem 0 1rem 1.8rem; }
+  .lw-top::after { content: ""; display: block; clear: both; }
 }
 /* The library: the search is on the first screen, the picture beside it (wide) or after it (phone) */
 @media (min-width: 900px) {

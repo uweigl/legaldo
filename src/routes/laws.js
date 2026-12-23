@@ -13,6 +13,12 @@ function label(l, L) {
   if (l.kind === 'ley' && l.number) return `${L({ es: 'Ley', en: 'Law', de: 'Gesetz' })} ${l.number}`;
   return L(l.short);
 }
+// A text of the explanation as HTML: a law's number ("85-25") stays on one line
+const { escapeXML } = require('ejs');
+const say = (v) => escapeXML(String(v || '')).replace(/(?<![\w-])\d{1,5}-\d{2,4}(?![\w-])/g, '<span class="lw-nb">$&</span>');
+// A heading: also, a long German compound may break between its words ("Räumungs-gesetz"), never inside one
+const TAILS = /(\p{L}{4,})((?:gesetz(?:buch|es)?|ordnung|versicherung|erklärung(?:en)?|verfahren|gericht|ministerium|haft|gesellschaften|verwaltung|sicherheiten|souveränität|sicherheit|register|registers|geschenke|punkte|erlaubnis|gründung|berechtigung|fähigkeit|auskunfteien|mannschaft|verteidiger|förderung|gemeinschaft|beauftragten|investitionen|vereinbarungen|vermögen|kammern?|händler|mittel|schaft|plan))(?!\p{L})/giu;
+const head = (v, lang) => (lang === 'de' ? say(v).replace(/\p{L}{13,}/gu, (w) => w.replace(TAILS, '$1\u00ad$2').replace(/^(Telekommu)(?=nikation)/i, '$1\u00ad')) : say(v));
 // Accent-blind words of a law, for the search box: its names first (number with and without "ley", names, summary,
 // topic), then what it says (what it gives and asks, its parts' headings, the questions people ask), which count for less.
 const L2 = (v) => (v && typeof v === 'object' ? [v.es, v.en].filter(Boolean).join(' ') : v || '');
@@ -69,7 +75,37 @@ const fs = require('node:fs');
 const path = require('node:path');
 const TEXT_DIR = path.join(__dirname, '..', '..', 'config', 'leyes', 'texto');
 const HEAD = /^(LIBRO|T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N|PARTE|DISPOSICIONES|PRE[AÁ]MBULO|CONSIDERANDO|VISTA|VISTOS)\b/i;
-const ART = /^(?:ART[IÍ]CULO|Art[ií]culo|Art\.|ART\.)\s*(\d+)(?:\s*(bis|ter|quater))?\b/;
+// "Vista: La Ley núm. 160-21…" and "CONSIDERANDO: Que…" are paragraphs of the preamble, not headings, unless the word stands alone
+const PRE = /^(CONSIDERANDO|VISTA|VISTOS)\b.*[\p{L}\d]/isu;
+// "Art. 177.-", "Art. 371-1.-" (an article added later), "Artículo . 109." (a stray dot of the edition), "Artículos 8.-"
+const ART = /^(?:(?:ART[IÍ]CULO|Art[ií]culo|Art\.|ART\.)\s*\.?\s*|Art[ií]culos\s+(?=\d+\s*\.\s*-))(\d+)(?:-(\d+)(?=\s*\.))?(?:\s*(bis|ter|quater))?\b/;
+const LEVEL = [[/^(LIBRO|PARTE|PRE)/i, 1], [/^(T[IÍ]TULO|DISPOSICIONES)/i, 2], [/^CAP/i, 3], [/^SECC/i, 4]];
+// The index of a text: each heading with the title under it and the articles it holds, its parts inside it. Only what
+// the text itself says; a heading that holds no article (an edition's own table of contents) is left out.
+function outline(blocks) {
+  const heads = [];
+  blocks.forEach((b, i) => {
+    if (!b.head || b.sub) return;
+    // "TÍTULO II:" and its name in the next line; "Disposiciones generales" there is that name too
+    const next = blocks[i + 1];
+    const named = next && (!next.head || (/^DISPOSICIONES/i.test(next.t) && !/^DISPOSICIONES/i.test(b.t)));
+    const sub = named && !next.id && !next.pre && next.t.length <= 200 && b.t.split(/\s+/).length <= 4 ? next : null;
+    if (sub) sub.sub = true;
+    heads.push({ id: b.sec, i, level: (LEVEL.find(([re]) => re.test(b.t)) || [0, 2])[1], t: sub ? `${b.t.replace(/[\s:.]+$/, '')}: ${sub.t}` : b.t });
+  });
+  const rows = heads.map((h, k) => {
+    const end = heads.slice(k + 1).find((x) => x.level <= h.level);
+    const arts = blocks.slice(h.i, end ? end.i : blocks.length).filter((b) => b.id && !b.again);
+    return { ...h, from: arts.length ? arts[0].n : null, to: arts.length ? arts[arts.length - 1].n : null };
+  }).filter((h) => h.from);
+  const top = Math.min(...rows.map((h) => h.level));
+  const groups = [];
+  for (const h of rows) {
+    if (h.level === top || !groups.length) groups.push({ ...h, kids: [] });
+    else groups[groups.length - 1].kids.push(h);
+  }
+  return groups;
+}
 const textCache = new Map();
 // A lawyer's check in the Despacho (law_text_reviews) releases an OCR text and may hold the corrected text.
 function review(id) {
@@ -88,14 +124,24 @@ function fullText(law) {
   const raw = rawText(law);
   let out = null;
   if (raw && raw.trim()) {
-    const seen = new Set();
+    const seen = new Map();
+    let sec = 0;
     const blocks = raw.replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).map((t) => {
       const m = ART.exec(t);
-      let id = null;
-      if (m) { id = 'art-' + m[1] + (m[2] ? '-' + m[2].toLowerCase() : ''); if (seen.has(id)) id = null; else seen.add(id); }
-      return { t, id, head: !m && HEAD.test(t) && t.length < 200 };
+      if (m) {
+        // `lead` is the start of the paragraph up to the number, as written; `n` the number itself. A number that comes
+        // again (a law inside a code, an article quoted by another) keeps its own address: art-73_2
+        const n = m[1] + (m[2] ? '-' + m[2] : '') + (m[3] ? ' ' + m[3].toLowerCase() : '');
+        const base = 'art-' + n.replace(' ', '-');
+        const times = (seen.get(base) || 0) + 1;
+        seen.set(base, times);
+        return { t, id: times > 1 ? `${base}_${times}` : base, again: times > 1, n, lead: m[0].length, head: false };
+      }
+      const pre = PRE.test(t);
+      const head = !pre && HEAD.test(t) && t.length < 200;
+      return { t, id: null, head, pre, ...(head ? { sec: 'parte-' + (++sec) } : {}) };
     });
-    out = { blocks, articles: seen.size, words: raw.split(/\s+/).length };
+    out = { blocks, index: outline(blocks), articles: seen.size, words: raw.split(/\s+/).length };
   }
   textCache.set(law.id, out);
   return out;
@@ -170,20 +216,39 @@ r.get('/leyes/:id/texto', (req, res) => {
   const L = res.locals.L;
   const t = tr(res);
   const name = label(law, L);
+  // "Ir al artículo" sends here the numbers it cannot go to at once: one the law does not have, or one it has more than once
+  const asked = artNumber(req.query.art);
+  const hits = asked ? text.blocks.filter((b) => b.id && b.id.replace(/_\d+$/, '') === 'art-' + asked).map((b) => ({ b, part: partOf(text, b) })) : [];
   res.render('law-text', {
     title: t(`Texto completo: ${law.kind === 'ley' && law.number ? name + ' · ' : ''}${law.short.es}`, `Full text: ${law.kind === 'ley' && law.number ? name + ' · ' : ''}${law.short.es}`, `Volltext: ${law.kind === 'ley' && law.number ? name + ' · ' : ''}${law.short.es}`),
     description: t(`El texto completo de la ${law.official.slice(0, 90)}, como lo publica ${law.fulltext.name}. Con su explicación fácil en Juris.`,
       `The full text of ${law.official.slice(0, 90)}, as published by ${law.fulltext.name}, with its plain-words explanation.`,
       `Der vollständige Text von ${law.official.slice(0, 90)}, wie ihn ${law.fulltext.name} veröffentlicht.`),
-    law, name, text,
+    law, name, text, say, asked: asked.replace('-bis', ' bis').replace('-ter', ' ter'), hits, noindex: Boolean(asked),
+    used: (law.articles || []).filter((a) => (!a.ley || a.ley === law.id) && text.blocks.some((b) => b.id === artId(a.n))).map((a) => ({ a, id: artId(a.n) })),
+    textUrl: `${require('../notify').BASE_URL}/leyes/${law.id}/texto${res.locals.lang !== 'es' ? '?hl=' + res.locals.lang : ''}`,
   });
 });
+// "Art. 177", "artículo 371-1", "14 bis" → "177", "371-1", "14-bis"
+const artNumber = (v) => fold(v).slice(0, 40).replace(/^\s*art(iculos?|\.)?\s*/, '').replace(/[^0-9a-z]/g, ' ').trim().replace(/\s+/g, '-').slice(0, 16);
+const artId = (n) => 'art-' + String(n).toLowerCase().replace(/\s+/g, '-');
+// The heading an article stands under (the nearest one before it)
+function partOf(text, b) {
+  const rows = text.index.flatMap((g) => [g, ...g.kids]), at = text.blocks.indexOf(b);
+  return rows.filter((h) => h.i < at).pop() || null;
+}
 // "Ir al artículo": a form that works without script
 r.get('/leyes/:id/texto/ir', (req, res) => {
   const law = leyes.byId[req.params.id];
-  if (!fullText(law)) return res.status(404).render('error', { title: '404', code: 404 });
-  const n = String(req.query.art || '').toLowerCase().replace(/[^0-9a-z]/g, ' ').trim().replace(/\s+/g, '-').slice(0, 16);
-  res.redirect(303, `/leyes/${law.id}/texto${req.query.hl ? '?hl=' + encodeURIComponent(String(req.query.hl).slice(0, 2)) : ''}${n ? '#art-' + n : ''}`);
+  const text = fullText(law);
+  if (!text) return res.status(404).render('error', { title: '404', code: 404 });
+  const n = artNumber(req.query.art);
+  const q = new URLSearchParams();
+  if (/^(es|en|de)$/.test(req.query.hl || '')) q.set('hl', req.query.hl);
+  const found = text.blocks.filter((b) => b.id && b.id.replace(/_\d+$/, '') === 'art-' + n);
+  if (n && found.length !== 1) q.set('art', n);
+  const qs = q.toString();
+  res.redirect(303, `/leyes/${law.id}/texto${qs ? '?' + qs : ''}${n ? (found.length === 1 ? '#' + found[0].id : '#ir') : ''}`);
 });
 r.get('/leyes/:id/texto.txt', (req, res) => {
   const law = leyes.byId[req.params.id];
@@ -192,11 +257,11 @@ r.get('/leyes/:id/texto.txt', (req, res) => {
     .send(`${law.official}\nFuente: ${law.fulltext.name} — ${law.fulltext.url} (descargado el ${law.fulltext.fetched})\nReproducido en juris.do conforme al art. 41 de la Ley 65-00. Para fines oficiales vale la edición oficial.\n\n` + rawText(law));
 });
 
-// The same law as Markdown, for AI assistants and search tools (src/law-markdown.js); ?hl=en for English
+// The same law as Markdown, for AI assistants and search tools (src/law-markdown.js); ?hl=en for English, ?hl=de for German
 r.get(/^\/leyes\/([a-z0-9-]+)\.md$/, (req, res) => {
   const law = leyes.byId[req.params[0]];
   if (!law) return res.status(404).type('text').send('No encontrado');
-  const lang = res.locals.lang && res.locals.lang !== 'es' ? 'en' : 'es';
+  const lang = ['en', 'de'].includes(res.locals.lang) ? res.locals.lang : 'es';
   res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang })
     .send(require('../law-markdown').lawMarkdown(law, lang, { hasText: Boolean(fullText(law)), label }));
 });
@@ -204,7 +269,7 @@ r.get(/^\/leyes\/([a-z0-9-]+)\.md$/, (req, res) => {
 r.get('/leyes/:id', (req, res) => {
   const law = leyes.byId[req.params.id];
   if (!law) return res.status(404).render('error', { title: '404', code: 404 });
-  res.set('Link', `<${require('../notify').BASE_URL}/leyes/${law.id}.md${res.locals.lang && res.locals.lang !== 'es' ? '?hl=en' : ''}>; rel="alternate"; type="text/markdown"`);
+  res.set('Link', `<${require('../notify').BASE_URL}/leyes/${law.id}.md${['en', 'de'].includes(res.locals.lang) ? '?hl=' + res.locals.lang : ''}>; rel="alternate"; type="text/markdown"`);
   const L = res.locals.L;
   const t = tr(res);
   const name = label(law, L);
@@ -214,7 +279,7 @@ r.get('/leyes/:id', (req, res) => {
       : law.kind === 'constitucion' ? t('La Constitución dominicana explicada fácil', 'The Dominican Constitution explained simply', 'Die dominikanische Verfassung einfach erklärt')
         : t(`${name}, explicado fácil`, `${name}, explained simply`, `${name}, einfach erklärt`),
     description: L(law.summary),
-    law, name, both, leyes, label,
+    law, name, both, leyes, label, say, head,
     lawServices: (law.services || []).map((id) => services.byId[id]).filter(Boolean).slice(0, 3),
     // The phone tab bar's Empezar opens the intake with the law's first service already chosen
     tabStart: (law.services || []).some((id) => services.byId[id]) ? '/empezar?servicio=' + law.services.find((id) => services.byId[id]) : '/empezar?servicio=otro',
@@ -227,7 +292,7 @@ r.get('/leyes/:id', (req, res) => {
     // Where an article's number links: its own law's text, or the other law it belongs to (`ley`), when that text is shown
     artHref: (a) => {
       const owner = a.ley ? leyes.byId[a.ley] : law;
-      return owner && fullText(owner) ? `/leyes/${owner.id}/texto#art-${String(a.n).toLowerCase().replace(/\s+/g, '-')}` : null;
+      return owner && fullText(owner) ? `/leyes/${owner.id}/texto#${artId(a.n)}` : null;
     },
   });
 });

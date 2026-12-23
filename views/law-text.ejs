@@ -1,26 +1,61 @@
 <%- include('partials/top') %>
-<article class="wrap section lw-text">
+<% const arts = (h) => (h.from === h.to ? 'art. ' + h.from : 'arts. ' + h.from + '–' + h.to);
+   const rows = text.index.reduce((n, g) => n + 1 + g.kids.length, 0), folded = rows > 30 && text.index.length > 1; %>
+<article class="wrap section lw-text" data-lw-text="<%= law.id %>" data-url="<%= textUrl %>" data-name="<%= law.official %>" data-source="<%= law.fulltext.name %>">
   <p class="lw-crumbs"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a> · <a href="/leyes/<%= law.id %>"><%= tr('La explicación fácil', 'The plain-words explanation', 'Die einfache Erklärung') %></a></p>
   <p class="eyebrow"><%= tr('Texto completo', 'Full text', 'Volltext') %></p>
-  <h1><%= law.official %></h1>
+  <h1 lang="es"><%= law.official %></h1>
   <div class="lw-text-note">
-    <p><%= tr('Este es el texto de la ley tal como lo publica', 'This is the text of the law as published by', 'Dies ist der Gesetzestext, wie ihn veröffentlicht:') %> <a href="<%= law.fulltext.url %>" rel="noopener" target="_blank"><%= law.fulltext.name %></a><% if (law.fulltext.edition) { %> (<%= L(law.fulltext.edition) %>)<% } %>. <%= tr('Lo copiamos el', 'We copied it on', 'Kopiert am') %> <%= i18n.dateFormat(lang === 'es' ? 'es-DO' : lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(law.fulltext.fetched + 'T12:00:00Z')) %>.</p>
-    <% if (law.status.code !== 'vigente') { %><p><strong><%= law.status.code === 'derogada' ? tr('Esta ley ya no está vigente.', 'This law is no longer in force.', 'Dieses Gesetz gilt nicht mehr.') : tr('Esta ley fue modificada después.', 'This law was changed later.', 'Dieses Gesetz wurde später geändert.') %></strong> <% if (law.status.note) { %><%= L(law.status.note) %><% } %></p><% } %>
-    <p class="hint"><%= tr('Reproducido conforme al artículo 41 de la Ley 65-00 sobre Derecho de Autor. Para trámites oficiales vale la edición oficial (Gaceta Oficial). Si ve un error de copia, escríbanos.', 'Reproduced under article 41 of Law 65-00 on Copyright. For official purposes the official edition (Gaceta Oficial) prevails. If you spot a copying error, write to us.', 'Wiedergegeben nach Artikel 41 des Gesetzes 65-00 über das Urheberrecht. Für amtliche Zwecke gilt die amtliche Ausgabe (Gaceta Oficial).') %></p>
-    <% if (lang !== 'es') { %><p class="hint"><%= tr('', 'The law exists only in Spanish; this is the official Spanish text. The explanation page has it in plain English.', 'Das Gesetz gibt es nur auf Spanisch; dies ist der amtliche spanische Text. Die Erklärungsseite fasst es auf Englisch zusammen.') %></p><% } %>
+    <p><%= tr('Este es el texto de la ley tal como lo publica', 'This is the text of the law as published by', 'Dies ist der Gesetzestext, wie ihn veröffentlicht:') %> <a href="<%= law.fulltext.url %>" rel="noopener" target="_blank"><%= law.fulltext.name %></a><% if (law.fulltext.edition) { %> (<%- say(L(law.fulltext.edition)) %>)<% } %>. <%= tr('Lo copiamos el', 'We copied it on', 'Kopiert am') %> <%= i18n.dateFormat(lang === 'es' ? 'es-DO' : lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(law.fulltext.fetched + 'T12:00:00Z')) %>.</p>
+    <% if (lang !== 'es') { %><p><%= tr('', 'The law exists only in Spanish; this is the official Spanish text. The explanation page has it in plain English.', 'Das Gesetz gibt es nur auf Spanisch; dies ist der amtliche spanische Text. Die Erklärungsseite fasst es auf Deutsch zusammen.') %></p><% } %>
+    <% if (law.status.code !== 'vigente') { const st = law.status.code === 'derogada' ? tr('Esta ley ya no está vigente.', 'This law is no longer in force.', 'Dieses Gesetz gilt nicht mehr.') : tr('Esta ley fue modificada después.', 'This law was changed later.', 'Dieses Gesetz wurde später geändert.');
+         if (law.status.note && L(law.status.note)) { %><details class="lw-fold"><summary><strong><%= st %></strong> <%= tr('Vea los cambios', 'See the changes', 'Änderungen ansehen') %></summary><p><%- say(L(law.status.note)) %></p></details><% } else { %><p><strong><%= st %></strong></p><% } } %>
+    <p class="hint"><%= tr('Reproducido conforme al artículo 41 de la Ley 65-00 sobre Derecho de Autor. Para trámites oficiales vale la edición oficial (Gaceta Oficial). Si ve un error de copia, escríbanos.', 'Reproduced under article 41 of Law 65-00 on Copyright. For official purposes the official edition (Gaceta Oficial) prevails. If you spot a copying error, write to us.', 'Wiedergegeben nach Artikel 41 des Gesetzes 65-00 über das Urheberrecht. Für amtliche Zwecke gilt die amtliche Ausgabe (Gaceta Oficial). Wenn Sie einen Abschreibfehler sehen, schreiben Sie uns.') %></p>
   </div>
-  <div class="lw-text-tools">
-    <% if (text.articles > 5) { %><form method="get" action="/leyes/<%= law.id %>/texto/ir" class="lw-goto">
-      <label for="lw-art"><%= tr('Ir al artículo', 'Go to article', 'Zu Artikel') %></label>
-      <input id="lw-art" name="art" inputmode="numeric" maxlength="12" placeholder="177" autocomplete="off">
+
+  <%# Finding an article: the bar stays under the header while reading; public/js/law-read.js names in it the article in view %>
+  <% if (text.articles > 5) { %><div class="lw-bar" id="ir">
+    <p class="lw-here" data-lw-here><%= text.articles %> <%= tr('artículos', 'articles', 'Artikel') %></p>
+    <% if (rows > 1) { %><a class="btn btn-ghost" href="#indice" data-lw-index><%= tr('Índice', 'Contents', 'Inhalt') %></a><% } %>
+    <form method="get" action="/leyes/<%= law.id %>/texto/ir" class="lw-goto" data-lw-goto>
+      <label for="lw-art" class="sr-only"><%= tr('Ir al artículo', 'Go to article', 'Zu Artikel') %></label>
+      <input id="lw-art" name="art" maxlength="24" placeholder="Art." autocomplete="off" enterkeyhint="go"<% if (!text.blocks.some((b) => b.id && /\D/.test(b.n))) { %> inputmode="numeric"<% } %>>
       <% if (lang !== 'es') { %><input type="hidden" name="hl" value="<%= lang %>"><% } %>
       <button class="btn btn-ghost" type="submit"><%= tr('Ir', 'Go', 'Los') %></button>
-    </form><% } %>
-    <p class="hint"><a href="/leyes/<%= law.id %>/texto.txt" download><%= tr('Descargar el texto', 'Download the text', 'Text herunterladen') %></a> · <%= text.articles %> <%= tr('artículos', 'articles', 'Artikel') %></p>
+    </form>
+  </div><% } %>
+  <% if (asked && hits.length !== 1) { %><div class="flash flash-warn lw-asked" role="status">
+    <% if (!hits.length) { %><p><%= tr('Este texto no tiene un artículo', 'This text has no article', 'Dieser Text hat keinen Artikel') %> <strong><%= asked %></strong>.<% if (rows > 1) { %> <a href="#indice"><%= tr('Búsquelo en el índice', 'Look for it in the contents', 'Suchen Sie ihn im Inhalt') %></a><% } %></p>
+    <% } else { %><p><%= tr('Este texto tiene más de un artículo', 'This text has more than one article', 'Dieser Text hat mehr als einen Artikel') %> <strong><%= asked %></strong>:</p>
+    <ul lang="es"><% hits.forEach(({ b, part }) => { %><li><a href="#<%= b.id %>"><%= b.t.slice(0, b.lead) %></a><% if (part) { %> · <%= part.t %><% } %><br><span><%= b.t.slice(b.lead).replace(/^[\s.\-–—°ºo]+/, '').slice(0, 110) %>…</span></li><% }) %></ul><% } %>
+  </div><% } %>
+
+  <% if (rows > 1) { %><details class="lw-fold lw-index" id="indice"<%= rows <= 12 ? ' open' : '' %>>
+    <summary><%= tr('Índice de la ley', 'Contents of the law', 'Inhalt des Gesetzes') %></summary>
+    <% if (folded) { %><div lang="es"><% text.index.forEach((g) => { if (g.kids.length) { %><details><summary><%= g.t %> <small><%= arts(g) %></small></summary><ul><li><a href="#<%= g.id %>"><%= tr('Desde el principio', 'From the start', 'Von Anfang an') %></a></li><% g.kids.forEach((h) => { %><li class="lw-l<%= h.level %>"><a href="#<%= h.id %>"><%= h.t %></a> <small><%= arts(h) %></small></li><% }) %></ul></details><% } else { %><p><a href="#<%= g.id %>"><%= g.t %></a> <small><%= arts(g) %></small></p><% } }) %></div>
+    <% } else { %><ul lang="es"><% text.index.flatMap((g) => [g, ...g.kids]).forEach((h) => { %><li class="lw-l<%= h.level %>"><a href="#<%= h.id %>"><%= h.t %></a> <small><%= arts(h) %></small></li><% }) %></ul><% } %>
+  </details><% } %>
+  <% if (used.length) { %><details class="lw-fold lw-used">
+    <summary><%= tr('Los artículos que más se usan', 'The articles used most', 'Die wichtigsten Artikel') %></summary>
+    <ul><% used.forEach(({ a, id }) => { %><li><a href="#<%= id %>">Art. <%= a.n %></a>: <%- say(L(a)) %></li><% }) %></ul>
+  </details><% } %>
+  <p class="hint lw-text-get"><a href="/leyes/<%= law.id %>/texto.txt" download><%= tr('Descargar el texto', 'Download the text', 'Text herunterladen') %></a><% if (text.articles) { %> · <span data-lw-tip hidden><%= tr('Toque el número de un artículo para copiarlo con su cita o compartirlo.', 'Tap an article’s number to copy it with its citation or share it.', 'Tippen Sie auf die Nummer eines Artikels, um ihn mit Quellenangabe zu kopieren oder zu teilen.') %></span><% } %></p>
+  <p class="lw-resume" data-lw-resume hidden><a href="#"><%= tr('Seguir leyendo en el artículo', 'Keep reading at article', 'Weiterlesen bei Artikel') %> <span></span> →</a></p>
+
+  <%# The official text, word for word: only its headings, its articles' numbers (a link to themselves) and their addresses are marked %>
+  <div class="lw-text-body" lang="es" data-lw-body>
+    <% text.blocks.forEach((b) => { %><% if (b.head && !b.sub) { %><h2 class="lw-text-h" id="<%= b.sec %>"><%= b.t %></h2><% } else if (b.sub) { %><p class="lw-text-sub"><%= b.t %></p><% } else if (b.id) { %><p id="<%= b.id %>" data-n="<%= b.n %>"><a class="lw-n" href="#<%= b.id %>"><%= b.t.slice(0, b.lead) %></a><%= b.t.slice(b.lead) %></p><% } else { %><p><%= b.t %></p><% } %><% }) %>
   </div>
-  <div class="lw-text-body" lang="es">
-    <% text.blocks.forEach((b) => { %><% if (b.head) { %><h2 class="lw-text-h"><%= b.t %></h2><% } else { %><p<% if (b.id) { %> id="<%= b.id %>"<% } %>><%= b.t %></p><% } %><% }) %>
+  <%# What can be done with an article; law-read.js puts it under the one opened by its address or its number %>
+  <div class="lw-tools" lang="<%= lang %>" data-lw-tools hidden>
+    <button class="btn btn-small btn-ghost" type="button" data-lw-copy data-done="<%= tr('Copiado con su cita', 'Copied with its citation', 'Mit Quelle kopiert') %>" data-fail="<%= tr('No se pudo copiar', 'Could not copy', 'Kopieren nicht möglich') %>"><%= tr('Copiar con su cita', 'Copy with citation', 'Mit Quelle kopieren') %></button>
+    <button class="btn btn-small btn-ghost" type="button" data-lw-share data-done="<%= tr('Enlace copiado', 'Link copied', 'Link kopiert') %>" data-fail="<%= tr('No se pudo copiar', 'Could not copy', 'Kopieren nicht möglich') %>" data-native="<%= tr('Compartir', 'Share', 'Teilen') %>"><%= tr('Copiar enlace', 'Copy link', 'Link kopieren') %></button>
+    <a class="btn btn-small btn-wa" href="https://wa.me/" target="_blank" rel="noopener" data-lw-wa>WhatsApp</a>
+    <% if (used.length) { %><a href="/leyes/<%= law.id %>" data-lw-easy="<%= used.map((x) => x.id).join(' ') %>" hidden><%= tr('En palabras sencillas', 'In plain words', 'In einfachen Worten') %> →</a><% } %>
+    <button class="link" type="button" data-lw-back hidden>← <%= tr('Volver al artículo', 'Back to article', 'Zurück zu Artikel') %> <span></span></button>
+    <span class="sr-only" role="status" data-lw-msg></span>
   </div>
   <p><a class="btn" href="/leyes/<%= law.id %>"><%= tr('Volver a la explicación fácil', 'Back to the plain-words explanation', 'Zurück zur einfachen Erklärung') %></a></p>
 </article>
+<script src="<%= (locals.asset || ((p) => p))('/js/law-read.js') %>" defer></script>
 <%- include('partials/bottom') %>

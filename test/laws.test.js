@@ -124,6 +124,42 @@ test('a law page explains it, ends on the firm’s services and carries Legislat
   assert.match(await (await get('/llms.txt')).text(), /Dominican laws explained/);
 });
 
+test('the full text: word for word, with an index, every article within reach, and the numbers it does not have said', async () => {
+  const R = require('../src/routes/laws');
+  const { escapeXML } = require('ejs');
+  const plain = (s) => s.replace(/\s+/g, ' ').trim();
+  // the page marks headings and numbers but never changes a word of an official text (three laws of different editions)
+  for (const id of ['ley-16-92-codigo-de-trabajo', 'codigo-civil', 'ley-85-25-alquileres']) {
+    const html = await (await get(`/leyes/${id}/texto`)).text();
+    const body = html.slice(html.indexOf('data-lw-body>') + 13, html.indexOf('data-lw-tools')).replace(/<div class="lw-tools"[^>]*$/, '').replace(/<\/?a\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.equal(plain(body), plain(escapeXML(R.rawText(leyes.byId[id]))), id);
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, id + ': each address once');
+    for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(m[1]) || m[1] === 'contenido', `${id}: #${m[1]}`);
+  }
+  const work = R.fullText(leyes.byId['ley-16-92-codigo-de-trabajo']);
+  const rest = work.index.flatMap((g) => g.kids).find((h) => /De las vacaciones/.test(h.t));
+  assert.deepEqual([rest.from, rest.to], ['177', '191']);
+  // "Vista: La Ley…" is a paragraph of the preamble, not a heading
+  assert.ok(!R.fullText(leyes.byId['ley-85-25-alquileres']).blocks.some((b) => b.head && /^Vista/.test(b.t)));
+  const go = async (id, q) => (await get(`/leyes/${id}/texto/ir?art=${encodeURIComponent(q)}`, { redirect: 'manual' })).headers.get('location');
+  assert.match(await go('codigo-civil', 'Artículo 371-1'), /texto#art-371-1$/);
+  assert.match(await go('codigo-civil', '9999'), /\?art=9999#ir$/);
+  assert.match(await (await get('/leyes/codigo-civil/texto?art=9999')).text(), /no tiene un artículo <strong>9999/);
+  const two = await (await get('/leyes/codigo-de-procedimiento-civil/texto?art=73')).text();
+  assert.ok(two.includes('href="#art-73"') && two.includes('href="#art-73_2"'), 'two articles 73: the reader chooses');
+});
+
+test('German: the Markdown version, and long titles break between their words', async () => {
+  const id = 'ley-85-25-alquileres';
+  const md = await (await get(`/leyes/${id}.md?hl=de`)).text();
+  assert.match(md, /## Was Ihnen das Gesetz gibt/);
+  assert.ok(md.includes(leyes.byId[id].rights[0].de) && !/What the law|Lo que la ley/.test(md));
+  const r = await get(`/leyes/${id}?hl=de`);
+  assert.match(r.headers.get('link'), /\.md\?hl=de>/);
+  assert.match(await r.text(), /<h1>Miet- und Räumungs\u00adgesetz<\/h1>/);
+});
+
 test('for AI assistants: each law as Markdown, linked from the page, llms.txt and llms-full.txt, ending on Juris’s help', async () => {
   const l = leyes.byId['ley-85-25-alquileres'];
   const res = await get('/leyes/' + l.id + '.md');
@@ -209,7 +245,7 @@ test('Leo stands whole above the footer', async () => {
   assert.doesNotMatch(require('node:fs').readFileSync('public/js/app.js', 'utf8'), /querySelectorAll\('[^']*main h2'\)/);
   // a law starts with its plain explanation; what has been changed in it waits behind a tap
   const law = await (await get('/leyes/ley-16-92-codigo-de-trabajo')).text();
-  assert.ok(law.indexOf('class="lw-intro"') < law.indexOf('<details class="lw-note"') && law.includes('<details class="lw-note"'));
+  assert.ok(law.indexOf('class="lw-intro"') < law.indexOf('<details class="lw-fold lw-note"') && law.includes('<details class="lw-fold lw-note"'));
 });
 
 test('every law has a video kit for the Despacho; a finished video gets its page, player, subtitles and VideoObject', async () => {
