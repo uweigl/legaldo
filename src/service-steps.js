@@ -36,20 +36,23 @@ function stepsFor(id, tr, L) {
 
   // The fee, as published
   const per = s.per ? ' ' + L(s.per) : '';
-  if (s.pct) steps.push(tr(`Le confirmamos el precio: ${s.pct.n}% ${L(s.pct.of)}. Las tasas e impuestos del Estado se pagan aparte.`,
-    `We confirm the price: ${s.pct.n}% ${L(s.pct.of)}. Government taxes and fees are paid separately.`,
-    `Wir bestätigen Ihnen den Preis: ${s.pct.n} % ${L(s.pct.of)}. Steuern und Gebühren des Staates werden gesondert gezahlt.`));
-  else if (s.price) steps.push(tr(`Le confirmamos el precio: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fijo y publicado. Las tasas e impuestos del Estado se pagan aparte.`,
-    `We confirm the price: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fixed and published. Government taxes and fees are paid separately.`,
-    `Wir bestätigen Ihnen den Preis: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fest und veröffentlicht. Steuern und Gebühren des Staates werden gesondert gezahlt.`));
-  else steps.push(tr('Su abogado le dice el precio al revisar su caso, antes de que usted contrate.', 'Your lawyer tells you the price when reviewing your case, before you hire.', 'Ein Anwalt oder eine Anwältin von Juris nennt Ihnen den Preis bei der Prüfung Ihres Falls, bevor Sie beauftragen.'));
+  const gov = govFees.get(id), free = gov && (gov.none || govFees.fixedTotal(gov) === 0);
+  const state = free ? tr('No hay tasas del Estado ni gastos de terceros.', 'There are no government or third-party costs.', 'Es fallen keine staatlichen Gebühren und keine Kosten Dritter an.')
+    : tr('Las tasas e impuestos del Estado se pagan aparte.', 'Government taxes and fees are paid separately.', 'Steuern und Gebühren des Staates werden gesondert gezahlt.');
+  if (s.pct) steps.push(tr(`Le confirmamos el precio: ${s.pct.n}% ${L(s.pct.of)}. ${state}`,
+    `We confirm the price: ${s.pct.n}% ${L(s.pct.of)}. ${state}`,
+    `Wir bestätigen Ihnen den Preis: ${s.pct.n} % ${L(s.pct.of)}. ${state}`));
+  else if (s.price) steps.push(tr(`Le confirmamos el precio: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fijo y publicado. ${state}`,
+    `We confirm the price: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fixed and published. ${state}`,
+    `Wir bestätigen Ihnen den Preis: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fest und veröffentlicht. ${state}`));
+  else steps.push(tr('Un abogado de Juris le dice el precio al revisar su caso, antes de que usted contrate.', 'A Juris lawyer tells you the price when reviewing your case, before you hire.', 'Ein Anwalt oder eine Anwältin von Juris nennt Ihnen den Preis bei der Prüfung Ihres Falls, bevor Sie beauftragen.'));
   steps.push(tr('Revisa el precio y contrata en su Oficina Digital. Contratar no cobra nada.', 'You check the price and hire in your Digital Office. Hiring charges nothing.', 'Sie prüfen den Preis und beauftragen in Ihrem Digitalen Büro. Die Beauftragung kostet nichts.'));
 
   // What he will ask for
   const docs = (s.docs || []).map(L);
   steps.push(docs.length
     ? tr(`Le pido lo necesario y usted lo sube desde el teléfono: ${list(docs.map(low), 'y')}.`, `I ask for what is needed and you upload it from your phone: ${list(docs.map(low), 'and')}.`, `Ich frage nach dem Nötigen, und Sie laden es mit dem Handy hoch: ${list(docs, 'und')}.`)
-    : tr('Este servicio no pide documentos de entrada; si el abogado de Juris necesita alguno, se lo pido yo.', 'This service needs no documents up front; if the Juris lawyer needs one, I will ask you.', 'Diese Leistung verlangt zu Beginn keine Dokumente; wenn das Juris-Anwaltsteam eines braucht, frage ich Sie danach.'));
+    : tr('Los documentos dependen de su situación: al revisar su caso le decimos cuáles hacen falta, y yo se los pido.', 'The documents depend on your situation: when we review your case we tell you which are needed, and I ask you for them.', 'Die Dokumente hängen von Ihrer Situation ab: Bei der Prüfung Ihres Falls sagen wir Ihnen, welche nötig sind, und ich frage Sie danach.'));
 
   // How paying goes, exactly as src/pay.js charges it
   const recovery = s.pct && s.pct.recovery, deal = s.pct && !s.pct.recovery && s.pct.min;
@@ -67,10 +70,11 @@ function stepsFor(id, tr, L) {
 
   // The work itself
   const what = L(s.summary).trim().replace(/([^.!?])$/, '$1.');
-  const time = s.time ? tr(` Tiempo estimado: ${low(L(s.time)).replace(/\.$/, '')}.`, ` Estimated time: ${low(L(s.time)).replace(/\.$/, '')}.`, ` Geschätzte Dauer: ${L(s.time).replace(/\.$/, '')}.`) : '';
-  steps.push(tr(`Su abogado se pone a trabajar. Lo que incluye: ${what}${time} Usted ve cada avance en su Oficina Digital y le escribe cuando quiera.`,
-    `Your lawyer gets to work. What it includes: ${what}${time} You see every step in your Digital Office and can message them whenever you like.`,
-    `Ihre Anwältin oder Ihr Anwalt bei Juris beginnt mit der Arbeit. Das ist enthalten: ${what}${time} Sie sehen jeden Fortschritt in Ihrem Digitalen Büro und können jederzeit schreiben.`));
+  const est = s.time && /\d/.test(s.time.es), when = s.time ? L(s.time).replace(/\.$/, '') : '';
+  const time = est ? tr(` Tiempo estimado: ${low(when)}.`, ` Estimated time: ${low(when)}.`, ` Geschätzte Dauer: ${when}.`) : when ? tr(` Tiempo: ${low(when)}.`, ` Timing: ${low(when)}.`, ` Dauer: ${when}.`) : '';
+  steps.push(tr(`Un abogado de Juris se pone a trabajar. Lo que incluye: ${what}${time} Usted ve cada avance en su Oficina Digital y nos escribe cuando quiera.`,
+    `A Juris lawyer gets to work. What it includes: ${what}${time} You see every step in your Digital Office and can write to us whenever you like.`,
+    `Ein Anwalt oder eine Anwältin von Juris beginnt mit der Arbeit. Das ist enthalten: ${what}${time} Sie sehen jeden Fortschritt in Ihrem Digitalen Büro und können uns jederzeit schreiben.`));
 
   // The end
   if (deal) steps.push(tr(`Con el valor de la operación se calcula su ${s.pct.n}% (nunca menos de RD$${num(s.pct.min)}) y se descuenta el anticipo; ese saldo se paga antes de cerrar.`, `With the value of the transaction your ${s.pct.n}% is worked out (never below RD$${num(s.pct.min)}) and the advance is deducted; that balance is paid before closing.`, `Mit dem Wert des Geschäfts werden Ihre ${s.pct.n} % berechnet (nie weniger als RD$${num(s.pct.min)}) und der Vorschuss abgezogen; dieser Restbetrag wird vor dem Abschluss gezahlt.`));
@@ -107,6 +111,7 @@ function govShort(s, tr, L) {
   if (!e) return null;
   if (e.none) return tr('No hay tasas del Estado ni gastos de terceros.', 'There are no government or third-party costs.', 'Es fallen keine staatlichen Gebühren und keine Kosten Dritter an.');
   const total = govFees.fixedTotal(e), k = e.items.length;
+  if (total === 0) return tr('El trámite ante el Estado no tiene costo.', 'The State does not charge for it.', 'Der Staat erhebt dafür keine Gebühr.');
   if (total != null) return tr(`Aparte, al Estado y a terceros: RD$${num(total)}${s.price && s.price.dop ? `; en total, RD$${num(s.price.dop + total)}` : ''}. Pregúnteme por las tasas y se las detallo.`,
     `Separately, to the State and third parties: RD$${num(total)}${s.price && s.price.dop ? `; RD$${num(s.price.dop + total)} in all` : ''}. Ask me about the fees and I will list them.`,
     `Gesondert an den Staat und an Dritte: RD$${num(total)}${s.price && s.price.dop ? `; insgesamt RD$${num(s.price.dop + total)}` : ''}. Fragen Sie mich nach den Gebühren, dann liste ich sie auf.`);
@@ -116,7 +121,7 @@ function govShort(s, tr, L) {
 }
 
 function factsOf(s, tr, L, { per, docs, recovery }) {
-  const n = L(s.name), time = s.time ? L(s.time).replace(/\.$/, '') : null, varies = time && /según|depende|depends|varies|case/i.test(time);
+  const n = L(s.name), time = s.time ? L(s.time).replace(/\.$/, '') : null, varies = time && !/\d/.test(time);
   const fee = s.pct ? `${s.pct.n}% ${L(s.pct.of)}` : s.price ? `RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}` : null;
   const split = !recovery && pay.listed(s), h = split ? pay.half(s.price.dop) : 0;
   const deal = s.pct && !s.pct.recovery && s.pct.min;
@@ -147,7 +152,7 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
       : tr(`Cuánto tarda «${n}» depende del caso: un abogado de Juris se lo dice al revisarlo.`, `How long “${n}” takes depends on the case: a Juris lawyer tells you when reviewing it.`, `Wie lange „${n}“ dauert, hängt vom Fall ab: Ein Anwalt oder eine Anwältin von Juris sagt es Ihnen bei der Prüfung.`),
     docs: docs.length
       ? tr(`Para «${n}» le pido: ${list(docs.map(low), 'y')}. Los sube con una foto desde el teléfono; si falta algo, se lo digo.`, `For “${n}” I ask for: ${list(docs.map(low), 'and')}. You upload them with a photo from your phone; if anything is missing, I will tell you.`, `Für „${n}“ brauche ich: ${list(docs, 'und')}. Sie laden alles als Foto mit dem Handy hoch; wenn etwas fehlt, sage ich es Ihnen.`)
-      : tr(`«${n}» no pide documentos de entrada; si el abogado de Juris necesita alguno, se lo pido yo.`, `“${n}” needs no documents up front; if the Juris lawyer needs one, I will ask you.`, `„${n}“ verlangt zu Beginn keine Dokumente; wenn das Juris-Anwaltsteam eines braucht, frage ich Sie danach.`),
+      : tr(`Los documentos para «${n}» dependen de su situación. Puede empezar sin ninguno: al revisar su caso le decimos cuáles hacen falta, y yo se los pido.`, `The documents for “${n}” depend on your situation. You can start without any: when we review your case we tell you which are needed, and I ask you for them.`, `Welche Dokumente für „${n}“ nötig sind, hängt von Ihrer Situation ab. Sie können ohne beginnen: Bei der Prüfung Ihres Falls sagen wir Ihnen, welche nötig sind, und ich frage Sie danach.`),
     includes: tr(`«${n}» incluye: ${L(s.summary).trim()}`, `“${n}” includes: ${L(s.summary).trim()}`, `„${n}“ umfasst: ${L(s.summary).trim()}`),
     fees: govFacts(s, tr, L) || tr('El precio publicado son los honorarios de la firma, y no incluye los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) ni los gastos de terceros: esos van aparte, y se los detallamos antes de cada pago.',
       'The published price is the firm’s fee, and it does not include government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) or third-party costs: those are separate, and we itemise them before each payment.',

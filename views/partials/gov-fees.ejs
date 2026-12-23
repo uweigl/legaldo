@@ -9,7 +9,7 @@
 <% } else if (g && rows.length) { %>
 <details class="gov-fees gov-fold" id="costos-estado">
   <summary><h2 id="gov-h"><%= tr('Lo que se paga aparte, al Estado y a terceros', 'What is paid separately, to the State and third parties', 'Was gesondert an den Staat und an Dritte gezahlt wird') %></h2>
-    <span class="gov-sum"><% if (locals.govTotal) { %><strong><%= rdx(govTotal) %></strong> <%= tr('en total', 'in all', 'insgesamt') %><% } else { %><%= rows.length === 1 ? tr('1 cargo, según el caso', '1 charge, depending on the case', '1 Posten, je nach Fall') : tr(rows.length + ' cargos, según el caso', rows.length + ' charges, depending on the case', rows.length + ' Posten, je nach Fall') %><% } %> · <span class="gov-see"><%= tr('ver detalle', 'see details', 'Details ansehen') %></span></span></summary>
+    <span class="gov-sum"><% if (locals.govTotal === 0) { %><strong><%= tr('Sin costo', 'No charge', 'Kostenlos') %></strong><% } else if (locals.govTotal) { %><strong><%= rdx(govTotal) %></strong> <%= tr('en total', 'in all', 'insgesamt') %><% } else { %><%= rows.length === 1 ? tr('1 cargo, según el caso', '1 charge, depending on the case', '1 Posten, je nach Fall') : tr(rows.length + ' cargos, según el caso', rows.length + ' charges, depending on the case', rows.length + ' Posten, je nach Fall') %><% } %> · <span class="gov-see"><%= tr('ver detalle', 'see details', 'Details ansehen') %></span></span></summary>
   <p class="hint"><%= tr('No son honorarios de la firma: los cobra cada institución o profesional, y usted los paga directamente o se los rendimos con recibo.', 'These are not the firm’s fees: each institution or professional charges them, and you pay them directly or we account for them with a receipt.', 'Das ist kein Honorar der Kanzlei: Diese Beträge erhebt die jeweilige Behörde oder Fachperson, und Sie zahlen sie direkt oder wir rechnen sie mit Beleg ab.') %></p>
   <ul class="gov-list">
     <% rows.forEach((r) => { %>
@@ -18,7 +18,7 @@
       <% if (r.src) { %><small class="gov-src"><%= tr('Fuente', 'Source', 'Quelle') %>: <% if (r.src.u) { %><a href="<%= r.src.u %>" rel="noopener nofollow" target="_blank"><%= r.src.t %></a><% } else { %><%= r.src.t %><% } %></small><% } %></li>
     <% }) %>
   </ul>
-  <% if (locals.govTotal != null && s.price && s.price.dop) { %>
+  <% if (locals.govTotal && s.price && s.price.dop) { %>
   <p class="gov-total"><%= tr('Total de este servicio', 'Total for this service', 'Gesamt für diese Leistung') %>: <strong><%= rdx(s.price.dop + govTotal) %></strong> <small>(<%= tr('honorarios', 'fee', 'Honorar') %> <%= rdx(s.price.dop) %> + <%= tr('costos', 'costs', 'Kosten') %> <%= rdx(govTotal) %>)</small></p>
   <% } %>
   <% if (g.note) { %><p class="hint"><%= L(g.note) %></p><% } %>
