@@ -36,7 +36,7 @@ function faq(lang) {
   if (!faqDocs) {
     faqDocs = { es: [], en: [], de: [] };
     // German answers not written yet are the English ones, as everywhere on the site
-    require('../config/faq').groups.forEach((g) => g.items.forEach((it) => ['es', 'en', 'de'].forEach((l) => faqDocs[l].push({ q: it.q[l] || it.q.en, a: it.a[l] || it.a.en, u: '/preguntas#' + g.id }))));
+    require('../config/faq').groups.forEach((g) => g.items.forEach((it) => ['es', 'en', 'de'].forEach((l) => faqDocs[l].push({ q: it.q[l] || it.q.en, a: it.a[l] || it.a.en, u: '/preguntas#' + it.id }))));
   }
   return faqDocs[lang];
 }

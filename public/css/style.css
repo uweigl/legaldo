@@ -3747,10 +3747,15 @@ nav.c5-tabs a:focus-visible { outline: 3px solid var(--gold, #c9a227); outline-o
 .glossary dt.c5-hit, .glossary dt.c5-hit + dd { background: var(--gold-soft); box-shadow: -0.6rem 0 0 var(--gold-soft), 0.6rem 0 0 var(--gold-soft); }
 .glossary dt.c5-hit { border-radius: 8px 8px 0 0; padding-top: 0.3rem; }
 .glossary dt.c5-hit + dd { border-radius: 0 0 8px 8px; padding-bottom: 0.4rem; }
+/* Where to go on from a term or an answer: its law, its service */
+.gl-more { display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; margin: 0.1rem 0 0; font-size: 0.95rem; }
+.gl-more a { display: inline-block; padding: 0.35rem 0; min-width: 0; overflow-wrap: anywhere; }
+.gl-more small { color: var(--muted); }
 
 /* ---------- Questions ---------- */
 .c5-faq > details > summary { min-height: 44px; display: list-item; padding: 0.55rem 0; margin: 0; }
 .c5-faq > details { padding: 0.3rem 0; }
+.c5-faq > details { scroll-margin-top: 6rem; }
 .c5-faq > details[open] { padding-bottom: 1rem; }
 .c5-faq + .panel, .c5-faq:last-of-type { margin-bottom: 2rem; }
 
