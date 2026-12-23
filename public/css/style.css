@@ -4232,6 +4232,9 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 /* The landscape's height is a fraction of the width, so its bottom can land between pixels and leave a hairline of
    page background above the footer: the footer (same navy) tucks 2px under it */
 .paisaje + .site-footer { margin-top: -2px; }
+/* A page that ends in a dark band (the history of the laws): the picture starts right under it, without the fade */
+main:has(.hx-end:last-child) { padding-bottom: 0; }
+main:has(.hx-end:last-child) + .paisaje { margin-top: 0; --pj-fade: none; }
 
 /* ===== motion: finishing polish (page transitions, smooth folds, form feedback, gentle reveals). Every piece is still without motion when the visitor asks for less. ===== */
 /* Moving between pages: a short cross-fade; the header and the phone tab bar stay put. CSS only. */
