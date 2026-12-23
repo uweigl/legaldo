@@ -4441,16 +4441,51 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   if (!f || !out) return;
   var n = function (x) { return x.toLocaleString('en-US'); };
   var show = function () {
-    var dop = 0, usd = 0, other = false, any = false;
+    var dop = 0, usd = 0, min = 0, other = false, any = false, unit = false, q = 'evento=' + encodeURIComponent(f.elements.evento.value);
     [].forEach.call(f.querySelectorAll('input[name="servicios"]:checked'), function (c) {
-      any = true;
-      if (c.dataset.dop) { dop += Number(c.dataset.dop); usd += Number(c.dataset.usd); } else other = true;
+      any = true; q += '&servicios=' + encodeURIComponent(c.value);
+      if (c.dataset.unit) unit = true;
+      if (c.dataset.dop) { dop += Number(c.dataset.dop); usd += Number(c.dataset.usd); } else { other = true; min += Number(c.dataset.min || 0); }
     });
+    // The paper list and the sign-in detour carry what is ticked
+    var papers = f.querySelector('[data-ms-papers]'); if (papers) papers.href = '/empezar/varios/lista?' + q;
+    [].forEach.call(document.querySelectorAll('a[data-ms-signin]'), function (a) {
+      var u = new URL(a.href); u.searchParams.set('next', '/empezar/varios?' + q); a.href = u.pathname + u.search;
+    });
+    out.hidden = false;
     if (!any) { out.textContent = out.dataset.none; return; }
-    out.textContent = (dop ? out.dataset.sum.replace('{dop}', 'RD$' + n(dop)).replace('{usd}', 'US$' + n(usd)) : '') + (other ? (dop ? out.dataset.other : out.dataset.other.trim()) : '');
+    out.textContent = (dop ? out.dataset.sum.replace('{dop}', 'RD$' + n(dop)).replace('{usd}', 'US$' + n(usd)) : '') + (other ? (dop ? out.dataset.other : out.dataset.only) + (min ? out.dataset.min.replace('{min}', 'RD$' + n(min)) : '') : '') + '.';
+    if (unit) { var sm = document.createElement('small'); sm.textContent = out.dataset.unit; out.append(sm); }
   };
   f.addEventListener('change', show);
+  // The draft goes once the cases exist: marked here, cleared on the page of the Oficina Digital that follows (below)
+  f.addEventListener('submit', function () { try { sessionStorage.setItem('ld-varios-sent', '1'); } catch (e) { /* storage off */ } });
+  addEventListener('pageshow', show);   // the browser puts the ticks back after "Atrás"
   show();
+})();
+(function () {
+  try {
+    if (!sessionStorage.getItem('ld-varios-sent')) return;
+    if (/^\/portal(\/casos\/\d+)?$/.test(location.pathname)) localStorage.removeItem('ld-draft-varios');
+    if (!document.querySelector('form[data-ms]')) sessionStorage.removeItem('ld-varios-sent');
+  } catch (e) { /* storage off */ }
+})();
+
+// Lista para reunir sus papeles: the ticks stay in this browser only, one entry per list, none when nothing is ticked.
+(function () {
+  var page = document.querySelector('[data-sl-key]');
+  if (!page) return;
+  var key = 'ld-lista-' + page.dataset.slKey, boxes = [].slice.call(page.querySelectorAll('input[data-sl]')), had = [];
+  try { had = JSON.parse(localStorage.getItem(key)) || []; localStorage.setItem('ld-lista-x', '1'); localStorage.removeItem('ld-lista-x'); } catch (e) { return; }
+  boxes.forEach(function (b) { b.checked = had.indexOf(b.dataset.sl) >= 0; });
+  var kept = page.querySelector('[data-sl-kept]'); if (kept) kept.hidden = false;
+  page.addEventListener('change', function (e) {
+    if (!e.target.matches('input[data-sl]')) return;
+    // Papers of the same moment that this selection does not show keep their tick
+    var here = boxes.map(function (b) { return b.dataset.sl; });
+    had = had.filter(function (d) { return here.indexOf(d) < 0; }).concat(boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.dataset.sl; }));
+    try { if (had.length) localStorage.setItem(key, JSON.stringify(had)); else localStorage.removeItem(key); } catch (x) { /* storage full */ }
+  });
 })();
 
 // Despacho header menus ("Más" and the lawyer's account, views/partials/top.ejs): a button opens its panel;

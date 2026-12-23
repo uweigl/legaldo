@@ -336,20 +336,22 @@ const intakeView = (req, res, status, form, errors, extra = {}) =>
 
 // Varios trámites a la vez (config/life-events.js): one form opens a case for each service the visitor ticks.
 const EVENTS = require('../../config/life-events');
+const pickedOf = (ev, v) => { const raw = [].concat(v || []).map(String); return ev.services.filter((id) => raw.includes(id) && services.byId[id]); };
 const multiView = (req, res, status, ev, form, errors, existing) => res.status(status).render('intake-multi', {
-  title: res.locals.tr('Varios trámites a la vez', 'Several matters at once', 'Mehrere Anliegen auf einmal'),
+  title: ev ? ev.name : res.locals.tr('Varios trámites a la vez', 'Several matters at once', 'Mehrere Anliegen auf einmal'),
+  description: ev ? res.locals.L(ev.hint) + ' ' + res.locals.tr('Marque los que necesita y envíelos en un solo paso, cada uno a su precio publicado.', 'Tick the ones you need and send them in one step, each at its published price.', 'Kreuzen Sie an, was Sie brauchen, und senden Sie alles in einem Schritt, jedes zu seinem veröffentlichten Preis.') : undefined,
   events: EVENTS, ev, form, errors, existing: Boolean(existing), services, govFixed,
   companies: req.user ? require('../companies').forUser(req.user.id) : [],
 });
 r.get('/empezar/varios', (req, res) => {
   const ev = EVENTS.find((e) => e.id === req.query.evento) || null;
-  multiView(req, res, 200, ev, { picked: [] }, [], false);
+  // `servicios` only brings back the visitor's own ticks (from the sign-in detour or the paper list).
+  multiView(req, res, 200, ev, { picked: ev ? pickedOf(ev, req.query.servicios) : [] }, [], false);
 });
 r.post('/empezar/varios', (req, res) => {
   const ev = EVENTS.find((e) => e.id === req.body.evento);
   if (!ev) return res.redirect('/empezar/varios');
-  const raw = [].concat(req.body.servicios || []);
-  const picked = ev.services.filter((id) => raw.includes(id) && services.byId[id]);
+  const picked = pickedOf(ev, req.body.servicios);
   const form = { picked, description: clean(req.body.description, 5000), para: /^\d+$/.test(String(req.body.para || '')) ? Number(req.body.para) : null };
   let errors = [], account = null;
   if (!picked.length) errors.push({ field: 'ms-list', es: 'Marque al menos un trámite.', en: 'Tick at least one matter.', de: 'Wählen Sie mindestens ein Anliegen.' });
@@ -373,7 +375,12 @@ r.post('/empezar/varios', (req, res) => {
   }
   // One case per service; each says what else was asked for together, so the lawyer sees the whole picture.
   const names = picked.map((id) => services.byId[id].name.es);
-  const ids = picked.map((id, i) => cases.createCase(user, id, form.description + '\n\n(' + ev.name.es + ': ' + names.join(', ') + ')',
+  const told = form.description + '\n\n(' + ev.name.es + ': ' + names.join(', ') + ')';
+  // The same form sent twice (a second tap, a slow connection) does not open every case again.
+  const twin = req.user && require('../db').get('SELECT id FROM cases WHERE user_id = ? AND description = ? AND company_id IS ? AND created_at > ?',
+    user.id, told, form.para && require('../companies').membership(form.para, user.id) ? form.para : null, new Date(Date.now() - 60e3).toISOString());
+  if (twin) return res.redirect(picked.length === 1 ? `/portal/casos/${twin.id}` : '/portal');
+  const ids = picked.map((id, i) => cases.createCase(user, id, told,
     req.user ? form.para : null, { notifyClient: i === 0 }));
   require('../site-stats').goal(req, 'case');
   res.flash('ok', ids.length === 1 ? 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.' : 'Se crearon sus ' + ids.length + ' casos. Cada uno tiene su precio y sus documentos; contrate cada uno cuando quiera.',

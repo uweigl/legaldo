@@ -81,6 +81,7 @@ function entries() {
     ...published.map((t) => ({ path: `/plantillas/${t.id}`, lastmod: t.updated_at })),
     '/verificar',
     '/empezar',
+    '/empezar/varios',
     '/nosotros',
     '/seguridad',
     '/contacto',

@@ -2778,6 +2778,7 @@ test('copia de seguridad: a lawyer downloads the database and every document in 
 test('varios trámites a la vez: one form opens a case per ticked service, one email, nothing ticked for the visitor', async () => {
   const events = require('../config/life-events'), svcs = require('../config/services');
   for (const e of events) for (const id of e.services) assert.ok(svcs.byId[id], `${e.id}: ${id} is in the catalog`);
+  for (const e of events) for (const id of Object.keys(e.notes || {})) assert.ok(e.services.includes(id), `${e.id}: the note on ${id} belongs to a listed service`);
   const a = browser();
   const page = await (await a.get('/empezar/varios?evento=empresa')).text();
   assert.match(page, /Abrir mi empresa/);
@@ -2796,6 +2797,17 @@ test('varios trámites a la vez: one form opens a case per ticked service, one e
   assert.match(made[0].description, /Abrir mi empresa: Constitución de SRL, Registro de marca/);
   assert.equal(made[0].quote_amount, svcs.byId.srl.price.dop, 'each at its published price');
   assert.equal(outbox.slice(sent).filter((m) => m.key === 'case_received').length, 1, 'one email for the client');
+  // The same form sent twice does not open the cases again; the visitor's own ticks come back from the sign-in page
+  const again = { evento: 'empresa', servicios: ['srl', 'ncf'], description: 'Una segunda sociedad, con sus comprobantes fiscales.', consent: 'on' };
+  await a.post('/empezar/varios', again);
+  await a.post('/empezar/varios', again);
+  assert.equal(get('SELECT COUNT(*) AS n FROM cases WHERE user_id = ?', uid).n, 4);
+  const back = await (await browser().get('/empezar/varios?evento=empresa&servicios=marca&servicios=no-existe')).text();
+  assert.deepEqual([...back.matchAll(/name="servicios" value="([^"]+)" checked/g)].map((m) => m[1]), ['marca']);
+  // An email that already has an account: the way through keeps the ticks
+  const known = await (await browser().post('/empezar/varios', { ...account('varios@test.local'), evento: 'empresa', servicios: ['marca'], description: 'Quiero registrar la marca de mi negocio.', consent: 'on' })).text();
+  assert.match(known, /Ese correo ya tiene una cuenta/);
+  assert.ok(known.includes(encodeURIComponent('/empezar/varios?evento=empresa&servicios=marca')));
 });
 
 test('lista para reunir sus papeles: printable per service, shares carry the list, out of search', async () => {
@@ -2818,6 +2830,15 @@ test('lista para reunir sus papeles: printable per service, shares carry the lis
   const en = await (await a.get('/servicios/srl/lista?hl=en')).text();
   assert.match(en, /Checklist to gather your papers/);
   assert.equal((await a.get('/servicios/no-existe/lista')).status, 404);
+  assert.equal((page.match(/data-sl="/g) || []).length, s.docs.length, 'a real box to tick for each paper');
+  // Several services together: a paper two of them ask for is listed once
+  const many = await (await a.get('/empezar/varios/lista?evento=mudarme&servicios=residencia-temporal&servicios=cuenta-bancaria&hl=es')).text();
+  assert.match(many, /noindex/);
+  assert.match(many, /Para varios trámites/);
+  assert.equal((many.match(/data-sl="Cédula o pasaporte"/g) || []).length, 1);
+  assert.ok(many.includes('href="/empezar/varios?evento=mudarme&amp;servicios=residencia-temporal&amp;servicios=cuenta-bancaria"'));
+  assert.doesNotMatch(many, /Licencia de conducir extranjera/, 'only what was ticked');
+  assert.match(await (await a.get('/empezar/varios/lista?evento=mudarme&hl=es')).text(), /Licencia de conducir extranjera/, 'nothing ticked: the whole list');
 });
 
 test('despacho: says plainly when emails are not being sent, and when the latest one failed', () => {
