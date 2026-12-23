@@ -91,4 +91,13 @@ const LEY = [
   row('ley-171-07-jubilados-y-rentistas', /necesita un rentista/, b('Ingreso para la residencia de rentista', 'Income for a residence on private means', 'Einkommen für den Aufenthalt mit eigenen Mitteln'), b('US$2,000 al mes', 'US$2,000 a month', 'US$2.000 im Monat'), b('más US$250 por cada dependiente', 'plus US$250 per dependant', 'plus US$250 je Angehörigen')),
 ];
 
-module.exports = { WAGE, GROUPS, PLAZOS, LEY };
+// Taxes: the figures are those of the library's answers, whose laws give their DGII sources (Resolución DDG-AR1-2026-00001
+// for the exempt amount of 2026, Ley 30-26 for the surcharge, Ley 173-07 for the transfer tax). When a law's page is
+// brought up to date for a new year, the test stops here until this row says the same.
+const IMPUESTOS = [
+  row('ley-18-88-impuesto-a-la-vivienda', /exento del IPI/, b('Hasta dónde no se paga el IPI (impuesto a la vivienda)', 'No property tax (IPI) up to', 'Keine Immobiliensteuer (IPI) bis'), b('RD$10,695,494', 'RD$10,695,494', 'RD$10,695,494'), b('en 2026, sumando todos los inmuebles de la persona; se paga 1 % de lo que pase de ahí', 'in 2026, adding up all of a person’s property; 1% is paid on what goes above it', '2026, alle Immobilien einer Person zusammen; auf den Teil darüber fällt 1 % an')),
+  row('ley-173-07-eficiencia-recaudatoria', /transferencia inmobiliaria en 20/, b('Impuesto al comprar un inmueble', 'Tax when you buy property', 'Steuer beim Immobilienkauf'), b('3 % del valor', '3% of the value', '3 % des Wertes'), b('más RD$20; se paga dentro de los seis meses de la compra', 'plus RD$20; due within six months of the purchase', 'plus RD$20; zahlbar binnen sechs Monaten nach dem Kauf')),
+  row('ley-11-92-codigo-tributario', /recargo de la DGII/, b('Recargo por pagar tarde a la DGII', 'Surcharge for paying the DGII late', 'Säumniszuschlag der DGII'), b('3 % por mes', '3% a month', '3 % pro Monat'), b('por cada mes o fracción, hasta el 100 % del impuesto; desde el 1 de julio de 2026. El interés va aparte', 'for each month or part of one, up to 100% of the tax; since 1 July 2026. Interest is separate', 'je angefangenem Monat, höchstens 100 % der Steuer; seit 1. Juli 2026. Zinsen kommen hinzu')),
+];
+
+module.exports = { WAGE, GROUPS, PLAZOS, LEY, IMPUESTOS };

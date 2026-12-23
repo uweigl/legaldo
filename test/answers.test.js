@@ -43,6 +43,7 @@ test('an article is quoted only when it is this law’s own', () => {
   const n = (es) => A.numbers({ a: { es } });
   assert.deepStrictEqual(n('No vale (artículo 233). Lo dice el artículo 40 de la Constitución y los artículos 5 y 6.'), ['233', '5', '6']);
   assert.deepStrictEqual(n('Está en el artículo 12 del Código Civil.'), []);
+  assert.deepStrictEqual(A.numbers({ law: { number: '150-14' }, a: { es: 'Lo dice el artículo 33 de la Ley 150-14, no el artículo 8 de la Ley 5-07 ni el artículo 369-6.' } }), ['33']);
 });
 
 test('the article shown has its body, not only its title, and never a wording a later law changed', () => {
@@ -61,6 +62,7 @@ test('what was chosen for a question exists: its address, its article, its servi
   assert.ok(gone.length < 25, 'config/respuestas.js: questions reworded since: ' + gone.join(', '));
   for (const [s, x] of Object.entries(P)) {
     if (x.svc) assert.ok(byId[x.svc], s + ': ' + x.svc);
+    if (x.part && A.bySlug[s]) assert.ok(A.bySlug[s].law.parts.some((p) => p.h.es.startsWith(x.part)), s + ': ' + x.part);
     const it = A.bySlug[s], text = it && x.art && laws.fullText(it.law);
     if (text) x.art.forEach((n) => assert.ok(A.showable(it.law, text, n), `${s}: article ${n}`));
   }
@@ -88,9 +90,12 @@ test('official figures: each with its source and date, taken from the fees of th
   }
   assert.strictEqual(require('../src/routes/answers').deadlines().length, C.PLAZOS.length, 'every deadline still finds its question');
   assert.strictEqual(require('../src/routes/answers').legal().length, C.LEY.length);
+  const taxes = require('../src/routes/answers').taxes();
+  assert.strictEqual(taxes.length, C.IMPUESTOS.length);
+  taxes.forEach((x) => assert.ok(x.it.law.sources.some((s) => /^https:\/\/(www\.)?dgii\.gov\.do\//.test(s.url)), x.what.es + ': DGII source'));
   // The short of it says the same number as the answer it stands for
   const said = { 2: /\b(?:2|dos)\b/i, 60: /\b60\b|sesenta/i, 1: /\bun\b/i, 20: /\b20\b|veinte/i, 30: /\b30\b|treinta/i, 15: /\b15\b/, 5: /\b5\b|cinco/i };
-  for (const x of [...require('../src/routes/answers').deadlines(), ...require('../src/routes/answers').legal()]) for (const n of x.short.es.match(/\d[\d,.]*\d|\d/g) || []) assert.match(x.it.a.es, said[n] || new RegExp('(?:^|\\D)' + n.replace(/[.,]/g, '\\$&') + '(?!\\d)'), x.what.es);
+  for (const x of [...require('../src/routes/answers').deadlines(), ...require('../src/routes/answers').legal(), ...taxes]) for (const n of x.short.es.match(/\d[\d,.]*\d|\d/g) || []) assert.match(x.it.a.es, said[n] || new RegExp('(?:^|\\D)' + n.replace(/[.,]/g, '\\$&') + '(?!\\d)'), x.what.es);
   
   assert.ok((await (await fetch(base + '/cifras.md')).text()).includes('RD$24,633'));
 });

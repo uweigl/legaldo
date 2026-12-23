@@ -40,7 +40,7 @@ function closest(slug) {
 // found everywhere ("tiempo"). Words by their first six letters, without accents or plural.
 const COMMON = new Set('que por para con los las una uno unos unas del sus como cuando donde cual cuales cuanto cuantos cuanta cuantas puedo puede pueden debe deben tengo tiene tienen esta este esto estos estas ese esa eso hay son ser mas sin sobre ley leyes dominicana dominicano republica pais persona personas hago hace hacer dice dicen usted ustedes sigue siguen todavia quien quienes algo todo toda todos todas otro otra otros otras tambien solo cada desde hasta entre segun porque pero nada muy fue han haya sea articulo articulos juris abogado caso casos'.split(' '));
 // Two questions are not alike for asking "how much is the fine" or "where do I report it"
-const ASKING = new Set('significa denuncio denuncia denunciar quejo queja cuesta pagan paga pago dura duran multa multas pena diferencia requisitos necesito vigente derogada derogo fija saca saco edad dias meses anos tiempo plazo reclamar obligatorio obligatoria permiso nueva nuevo pais precio pasa dan dar tienen qu dinero cobrar empresa hoy'.split(' '));
+const ASKING = new Set('significa denuncio denuncia denunciar quejo queja cuesta pagan paga pago dura duran multa multas pena diferencia requisitos necesito vigente derogada derogo fija saca saco edad dias meses anos tiempo plazo reclamar obligatorio obligatoria permiso nueva nuevo pais precio pasa dan dar tienen qu quito quita quitar quitaron gano gana entro dinero cobrar empresa hoy'.split(' '));
 const stem = (w) => (/\d/.test(w) ? w : (w.length > 4 ? w.replace(/s$/, '') : w).slice(0, 6));
 const ASK = new Set([...ASKING].map(stem));
 const terms = (s) => new Set(fold(s).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !COMMON.has(w)).map(stem));
@@ -52,12 +52,15 @@ const size = (set) => { let t = 0; for (const w of set) t += rare(w) ** 2; retur
 const like = (a, b) => { let t = 0; for (const w of a) if (b.has(w)) t += rare(w) ** 2; return t ? t / (size(a) * size(b)) : 0; };
 for (const it of list) { it.tq = terms(it.q.es); it.ta = terms(it.q.es + ' ' + it.a.es); it.tk = new Set([...it.tq].filter((w) => !ASK.has(w) && !/^20\d\d$/.test(w))); }
 
-// What was chosen by reading (not yet by a lawyer) for a question (config/respuestas.js): its article, its service. A question no longer
+// What was chosen by reading (not yet by a lawyer) for a question (config/respuestas.js): its article, its service, the
+// part of the explanation. A question no longer
 // there under the same address simply falls back to the rules below.
 const chosen = (it, kind) => (PICKS[it.slug] || {})[kind];
 
 // The part of the law's explanation that speaks most about this question; its heading counts most
 function partOf(it) {
+  const pick = chosen(it, 'part');
+  if (pick !== undefined) { const p = (it.law.parts || []).find((x) => pick && x.h.es.startsWith(pick)); if (p || !pick) return p || null; }
   let best = null, top = 0.22;
   for (const p of it.law.parts || []) {
     const h = terms(p.h.es), s = like(it.tq, h) + like(it.ta, terms(p.h.es + ' ' + p.p.es));
@@ -71,18 +74,21 @@ function partOf(it) {
 function numbers(it) {
   const out = [], re = /\bart(?:[ií]culos?|s?\.)\s+(\d+(?:\s*(?:,|y|e)\s*\d+)*)(?=([^.;)]{0,40}))/gi;
   for (let m; (m = re.exec(it.a.es));) {
-    if (/^\s*(?:de la|del|de)\s+(?:nuev[oa]\s+|actual\s+)?(?:ley|constituci|c[oó]digo|decreto|reglamento|convenio|resoluci)/i.test(m[2])) continue;
+    if (/^\s*(?:-\d|bis\b)/i.test(m[2])) continue;   // "369-6" and "6 bis" are articles of their own, not the 369 or the 6
+    const own = /^\s*de la ley\s+(\d[\d-]*)/i.exec(m[2]);
+    if (!(own && it.law && own[1] === it.law.number) && /^\s*(?:de la|del|de)\s+(?:nuev[oa]\s+|actual\s+)?(?:ley|constituci|c[oó]digo|decreto|reglamento|convenio|resoluci)/i.test(m[2])) continue;
     for (const n of m[1].match(/\d+/g)) if (!out.includes(n)) out.push(n);
   }
   return out.slice(0, 4);
 }
-// A question whose answer names no article gets the one chosen for it, or, when it is new, the key article of its law
+// The article chosen by reading goes first ([]: none, when the one named is another law's); then the ones the answer
+// names; for a new question that names none, the key article of its law
 // (`articles`) that says the same thing beyond doubt.
 function cited(it) {
-  const named = numbers(it);
-  if (named.length) return named;
   const pick = chosen(it, 'art');
   if (pick !== undefined) return pick;
+  const named = numbers(it);
+  if (named.length) return named;
   let best = null, top = 1.1;
   for (const a of it.law.articles || []) { const t = terms(a.es), s = like(it.tq, t) + like(it.ta, t); if (s > top) { top = s; best = a.n; } }
   return best ? [best] : [];
@@ -108,6 +114,7 @@ function excerpt(paras, w) {
   take(bits[0]);
   if (bits[0].t.length < 170 && bits[1]) take(bits[1]);
   bits.map((b) => [b, like(w, terms(b.t)) * Math.sqrt(Math.min(1, b.t.length / 120))]).filter(([, s]) => s > 0.08).sort((a, b) => b[1] - a[1]).slice(0, 5).forEach(([b]) => { if (!keep.has(b.k)) take(b); });
+  if (LONG - room < 170) { const b = bits.find((x) => !keep.has(x.k)); if (b) keep.add(b.k); }   // never the title alone
   const out = []; let last = -1, para = -1;
   for (const b of bits.filter((x) => keep.has(x.k))) {
     const gap = b.k !== last + 1, t = b.t.length > LONG ? b.t.slice(0, LONG).replace(/\s+\S*$/, '') + ' […]' : b.t;
@@ -132,8 +139,7 @@ function articles(it, text) {
     const x = excerpt(all, it.ta);
     return { n, ...x, t: x.paras.join(' '), gist: key && key.es ? { es: key.es, en: key.en, de: key.de } : null };
   }).filter(Boolean);
-  const own = quote(cited(it));
-  return own.length ? own : quote(chosen(it, 'art') || []);
+  return quote(cited(it));
 }
 
 // The service that fits the question: the one chosen for it, or the law's first

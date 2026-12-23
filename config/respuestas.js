@@ -1,19 +1,23 @@
 // What was chosen by reading, question by question, for the pages of /respuestas (src/answers.js). The key is the address
 // of the question. Without an entry the page follows the rules: the articles the answer names, the law's first service.
-//   art: the articles of its own law that answer it, read in the official text we host (never one a later law changed)
+//   art: the articles of its own law that answer it, read in the official text we host (never one a later law changed);
+//        it goes before the ones the answer names, and [] shows none (the one named is another law's)
 //   svc: the service that fits it best (null: none; the page then offers to tell us the case)
+//   part: how the heading (es) of the part of the law's explanation to show begins, where the closest words mislead; null: none
 module.exports = {
   // constitucion-dominicana
   'cual-es-la-constitucion-vigente-en-republica-dominicana': { svc: null },
   'cuanto-tiempo-me-pueden-tener-detenido-sin-ver-a-un-juez': { svc: 'habeas-corpus' },
   'cuantas-veces-puede-reelegirse-el-presidente-segun-la-constitucion-de-2024': { svc: null },
   'la-constitucion-protege-la-union-libre': { svc: 'union-libre' },
+  'puede-la-policia-entrar-a-mi-casa-o-revisar-mi-celular': { svc: 'abuso-policial' },
   // codigo-civil
   'que-dice-el-articulo-1382-del-codigo-civil-dominicano': { art: ['1382'], svc: 'responsabilidad-civil' },
-  'la-esposa-hereda-al-esposo-en-republica-dominicana': { svc: 'conyuge-sobreviviente' },
+  'la-esposa-hereda-al-esposo-en-republica-dominicana': { art: ['1474'], svc: 'conyuge-sobreviviente' },
   'un-testamento-escrito-a-mano-es-valido': { svc: 'testamento' },
   'puedo-vender-un-bien-del-matrimonio-sin-la-firma-de-mi-pareja': { svc: 'inmueble-pareja' },
   'tengo-derecho-a-paso-si-mi-finca-no-tiene-salida-al-camino': { svc: 'servidumbre' },
+  'en-cuanto-tiempo-prescribe-una-deuda': { svc: 'prescripcion-deuda' },
   // codigo-de-comercio
   'el-codigo-de-comercio-dominicano-sigue-vigente': { svc: 'consulta-inicial' },
   'que-es-un-acto-de-comercio-segun-el-codigo-de-comercio': { svc: 'consulta-inicial' },
@@ -25,10 +29,18 @@ module.exports = {
   'que-bienes-no-se-pueden-embargar': { svc: 'levantamiento-embargo' },
   'que-es-el-embargo-retentivo': { svc: 'levantamiento-embargo' },
   'cuanto-tiempo-hay-para-recurrir-en-casacion': { svc: 'apelacion' },
+  'que-es-un-referimiento': { art: [], svc: 'referimiento' },
+  // ley-30-26-medidas-fiscales
+  'cuando-empieza-la-nueva-escala-del-impuesto-sobre-la-renta': { svc: 'impuestos-personales' },
+  'me-quitan-impuesto-del-preaviso-y-la-cesantia': { svc: 'prestaciones-reclamo' },
+  'subio-el-impuesto-por-traspasar-una-casa': { svc: 'ganancia-capital-inmueble' },
+  'me-conviene-esperar-a-2027-para-formar-mi-compania': { svc: 'srl' },
+  'la-leche-el-agua-y-la-pasta-ya-no-pagan-itbis-por-esta-ley': { svc: null },
   // ley-47-25-contrataciones-publicas
   'que-ley-sustituyo-a-la-ley-340-06-de-compras-y-contrataciones': { art: ['247'] },
   'cuanto-es-la-garantia-de-fiel-cumplimiento-en-contrataciones-publicas': { svc: 'fianzas-garantias-bancarias' },
   'como-impugno-una-licitacion': { art: ['204', '207'], svc: 'licitacion-impugnacion' },
+  'en-cuanto-tiempo-me-tiene-que-pagar-el-estado': { art: ['148'], svc: 'ejecucion-contrato-estado' },
   // ley-74-25-codigo-penal
   'es-delito-meterse-en-un-terreno-ajeno': { svc: 'invasion' },
   // ley-82-25-bien-de-familia
@@ -37,6 +49,7 @@ module.exports = {
   'me-pueden-embargar-la-casa-si-es-bien-de-familia': { art: ['20'], svc: 'bien-de-familia' },
   'los-terrenos-del-plan-nacional-de-titulacion-son-bien-de-familia': { art: ['14'] },
   'cuanto-cuesta-constituir-un-bien-de-familia': { art: ['26'], svc: 'bien-de-familia' },
+  'murio-el-dueno-de-una-casa-que-es-bien-de-familia-que-hacemos': { art: ['20'], svc: 'bien-de-familia' },
   // ley-85-25-alquileres
   'cuantos-meses-de-deposito-me-pueden-cobrar-por-un-apartamento': { art: ['13'] },
   'todavia-hay-que-depositar-en-el-banco-agricola': { art: ['15'], svc: 'registro-alquiler' },
@@ -48,6 +61,7 @@ module.exports = {
   'cuanto-tiempo-puede-durar-la-prision-preventiva': { svc: 'revision-coercion' },
   'que-diferencia-hay-entre-denuncia-y-querella': { svc: 'querella' },
   'me-pueden-apresar-por-difamacion': { svc: 'difamacion-injuria' },
+  'cuanto-tiempo-tengo-para-apelar-una-sentencia-penal': { svc: 'apelacion' },
   // ley-18-24-camara-de-cuentas
   'que-hace-la-camara-de-cuentas': { svc: null },
   'como-denuncio-un-mal-uso-del-dinero-publico': { art: ['57'], svc: 'querella' },
@@ -91,11 +105,17 @@ module.exports = {
   'que-pasa-si-compre-un-animal-robado-sin-saberlo': { art: ['4'], svc: 'defensa-penal' },
   'que-necesito-para-transportar-ganado': { art: ['4'], svc: 'agro' },
   'me-pagan-la-cerca-que-rompieron': { art: ['7'] },
+  'puedo-matar-un-animal-ajeno-que-se-metio-en-mi-conuco': { art: ['4'], svc: 'agro' },
   // ley-339-22-justicia-digital
   'que-es-el-buzon-judicial-digital': { art: ['10'], svc: 'consulta-inicial' },
   'es-obligatorio-hacer-los-tramites-judiciales-por-internet': { svc: 'consulta-inicial' },
   'una-sentencia-firmada-digitalmente-es-valida': { art: ['6'] },
   'hay-audiencias-virtuales-en-casos-penales': { svc: 'victimas' },
+  // ley-340-22-extincion-de-dominio
+  'que-es-la-extincion-de-dominio-en-republica-dominicana': { art: [] },
+  'me-pueden-quitar-una-casa-que-compre-sin-saber-de-donde-venia': { art: ['68'] },
+  'una-persona-comun-puede-comprar-en-las-subastas-del-incabide': { svc: null },
+  'puedo-denunciar-un-bien-del-narcotrafico-sin-que-sepan-quien-soy': { svc: null },
   // ley-342-22-primera-infancia
   'hasta-que-edad-reciben-a-un-nino-en-un-caipi': { svc: null },
   'cual-es-la-diferencia-entre-caipi-y-cafi': { svc: null },
@@ -105,11 +125,14 @@ module.exports = {
   'quien-da-el-permiso-de-uso-de-suelo-el-alcalde-o-los-regidores': { svc: 'municipal' },
   'la-ley-368-22-derogo-la-ley-6232': { svc: 'municipal' },
   'cual-es-el-reglamento-de-la-ley-368-22': { svc: 'municipal' },
+  'la-alcaldia-no-me-contesta-puedo-empezar-a-construir': { svc: 'licencia-construccion' },
+  'valen-todavia-los-permisos-que-dieron-los-regidores': { svc: 'licencia-construccion' },
   // ley-1-21-matrimonio-infantil
   'a-que-edad-se-puede-casar-uno-en-republica-dominicana': { art: ['3'], svc: 'matrimonio-civil' },
   'puede-casarse-un-menor-con-permiso-de-los-padres': { art: ['3'], svc: 'matrimonio-civil' },
   'cuando-entro-en-vigor-la-ley-contra-el-matrimonio-infantil': { art: ['10'] },
   'se-puede-inscribir-aqui-un-matrimonio-de-menores-hecho-en-otro-pais': { art: ['4'], svc: 'matrimonio-extranjero' },
+  'quien-puede-oponerse-a-una-boda': { art: ['8'], svc: 'matrimonio-civil' },
   // ley-113-21-sistema-penitenciario
   'que-necesito-para-visitar-a-un-familiar-preso': { art: ['103'], svc: 'familiar-detenido' },
   'mi-familiar-esta-enfermo-en-la-carcel-y-no-lo-atienden-que-hago': { svc: 'amparo-salud' },
@@ -121,12 +144,14 @@ module.exports = {
   'una-persona-fisica-puede-acogerse-a-la-ley-12-21': { svc: 'incentivos-sectoriales' },
   'cuantos-empleados-de-la-zona-debe-tener-la-empresa': { art: ['15'], svc: 'incentivos-sectoriales' },
   'que-hago-si-el-consejo-me-niega-la-clasificacion': { art: ['19'], svc: 'recurso-administrativo' },
+  'que-cambio-con-la-reforma-de-impuestos-de-2026': { svc: 'incentivos-sectoriales' },
   // ley-160-21-vivienda
   'donde-se-saca-la-licencia-de-construccion-en-republica-dominicana': { art: ['12'] },
   'el-mivhed-da-el-permiso-de-uso-de-suelo': { art: ['13'], svc: 'municipal' },
   'que-paso-con-el-invi': { art: ['92'], svc: 'vivienda-estado' },
   'como-se-si-un-supervisor-o-gestor-esta-autorizado': { svc: 'construccion' },
   'que-es-el-codigo-de-construccion-de-2026': { svc: 'construccion' },
+  'como-me-anoto-para-un-apartamento-del-gobierno': { art: ['68'], svc: 'vivienda-estado' },
   // ley-167-21-mejora-regulatoria
   'que-hago-si-una-oficina-publica-me-pide-papeles-que-no-estan-en-ninguna-lista': { art: ['40'] },
   'cuantos-dias-tengo-para-completar-una-solicitud-incompleta': { art: ['20'] },
@@ -134,16 +159,19 @@ module.exports = {
   'cuanto-dinero-puedo-traer-sin-declarar': { svc: 'efectivo-retenido' },
   'los-regalos-de-navidad-pagan-impuestos': { svc: 'compras-internet' },
   'mi-paquete-esta-retenido-en-la-aduana-que-hago': { svc: 'mercancia-retenida' },
+  'hasta-cuanto-puedo-comprar-por-internet-sin-pagar-impuestos': { svc: 'compras-internet' },
   // ley-225-20-residuos-solidos
   'es-delito-quemar-basura-en-republica-dominicana': { svc: 'cumplimiento-ambiental' },
   'quien-es-responsable-de-recoger-la-basura': { art: ['16'] },
   'es-obligatorio-separar-la-basura-en-la-casa': { art: ['82'], svc: null },
   'que-es-la-contribucion-especial-de-residuos-solidos': { svc: 'fiscal' },
+  'estan-prohibidas-las-fundas-plasticas-gratis-en-los-supermercados': { svc: null },
   // ley-45-20-garantias-mobiliarias
   'puedo-usar-mi-cosecha-o-mi-ganado-para-pedir-un-prestamo': { art: ['7'] },
   'que-es-el-segm': { art: ['49'] },
   'me-pueden-quitar-el-vehiculo-si-me-atraso': { art: ['88'], svc: 'vehiculo-financiado' },
   'sigue-existiendo-la-prenda-agricola-sin-desapoderamiento': { art: ['131'] },
+  'y-si-venden-mi-motor-por-mas-de-lo-que-yo-debia': { art: ['104'], svc: 'vehiculo-financiado' },
   // ley-16-19-prohibicion-de-la-hookah
   'es-ilegal-tener-una-hookah-en-mi-casa': { art: ['3'], svc: null },
   'se-puede-fumar-hookah-en-una-terraza-abierta': { art: ['3'] },
@@ -155,6 +183,7 @@ module.exports = {
   'puedo-vender-medicinas-por-internet': { svc: 'registro-sanitario' },
   'me-cerraron-el-negocio-que-puedo-hacer': { art: ['46'], svc: 'recurso-administrativo' },
   'cuanto-tiempo-tienen-para-perseguir-estos-delitos': { art: ['54'], svc: 'defensa-penal' },
+  'que-pena-tiene-vender-alcohol-adulterado': { svc: 'defensa-penal' },
   // ley-192-19-fotos-de-fallecidos-y-accidentados
   'es-delito-compartir-fotos-de-un-accidente-por-whatsapp': { art: ['17'], svc: 'difamacion-injuria' },
   'publicaron-el-video-de-mi-familiar-muerto-que-hago': { art: ['17'], svc: 'retiro-contenido' },
@@ -174,16 +203,19 @@ module.exports = {
   'que-diferencia-hay-entre-un-partido-una-agrupacion-y-un-movimiento-politico': { art: ['3'] },
   'me-pueden-expulsar-de-un-partido-sin-escucharme': { art: ['31'] },
   'quien-vigila-el-dinero-de-los-partidos': { art: ['66'] },
+  'cuando-son-las-primarias-de-los-partidos': { art: ['46'] },
   // ley-44-18-pago-por-servicios-ambientales
   'me-pueden-pagar-por-cuidar-el-bosque-de-mi-finca': { art: ['7'] },
   'necesito-tener-titulo-de-la-tierra-para-cobrar': { art: ['7'], svc: 'titulo' },
   // ley-57-18-forestal
   'cual-es-la-multa-por-cortar-arboles-sin-permiso': { svc: 'ambiental-litigio' },
+  'que-pasa-si-me-paran-con-madera-sin-papeles': { art: ['67', '63'], svc: 'defensa-penal' },
   // ley-155-17-lavado-de-activos
   'por-que-el-banco-me-pide-justificar-un-deposito': { svc: 'origen-fondos' },
   'desde-que-monto-en-efectivo-reporta-el-banco': { svc: 'origen-fondos' },
   'cuanto-dinero-puedo-llevar-al-viajar-sin-declarar': { svc: 'efectivo-retenido' },
   // ley-184-17-sistema-9-1-1
+  'puedo-ponerle-sirena-o-luces-del-9-1-1-a-mi-carro': { svc: 'defensa-penal' },
   'cuanto-cuesta-llamar-al-9-1-1': { svc: null },
   'que-pasa-si-mi-hijo-llama-al-9-1-1-jugando': { svc: null },
   'como-consigo-el-video-de-una-camara-del-9-1-1': { art: ['41'], svc: 'derechos-datos' },
@@ -194,8 +226,8 @@ module.exports = {
   'como-se-si-una-inversion-esta-autorizada-en-rd': { art: ['48'], svc: 'fraude-inversiones' },
   'que-es-la-simv': { art: ['7'] },
   'un-fondo-de-inversion-autorizado-me-garantiza-ganancias': { art: ['53'] },
+  'que-hago-si-perdi-dinero-en-una-piramide': { svc: 'fraude-inversiones' },
   // ley-63-17-movilidad-y-transito
-  'cuanto-es-la-multa-por-no-usar-casco-en-el-motor': { art: ['157'] },
   'cuantas-personas-pueden-ir-en-un-motor': { art: ['78'] },
   'cuanto-tiempo-tengo-para-pagar-una-multa-de-la-digesett': { art: ['295'] },
   'cuanto-alcohol-puedo-tener-para-manejar': { art: ['258'] },
@@ -210,6 +242,11 @@ module.exports = {
   'que-es-un-producto-sensible': { svc: null },
   // ley-590-16-policia
   'un-policia-me-puede-detener-sin-orden-de-un-juez': { svc: 'habeas-corpus' },
+  // ley-630-16-consulados-y-servicio-exterior
+  'puedo-hacer-un-poder-en-el-consulado': { svc: 'poder', part: '¿Cómo firmo un poder' },
+  'que-hago-si-mi-familiar-esta-preso-en-otro-pais': { svc: 'detenidos-exterior' },
+  'donde-se-apostilla-un-documento-dominicano': { svc: 'apostilla' },
+  'puedo-registrar-en-el-consulado-a-mi-hijo-nacido-fuera': { svc: 'nacionalidad-descendencia', part: '¿Qué papeles puedo' },
   // ley-631-16-armas
   'que-edad-hay-que-tener-para-sacar-licencia-de-armas-en-republica-dominicana': { art: ['23'] },
   'cual-es-la-pena-por-porte-ilegal-de-arma': { svc: 'defensa-penal' },
@@ -225,6 +262,12 @@ module.exports = {
   // ley-141-15-reestructuracion-y-liquidacion
   'que-pasa-con-los-empleados-si-la-empresa-se-liquida': { svc: 'cierre-empresa-trabajadores' },
   'una-persona-que-no-es-comerciante-puede-usar-esta-ley': { svc: 'deudas' },
+  // ley-150-14-catastro-nacional
+  'el-papel-del-catastro-sirve-como-titulo': { art: ['33'], svc: 'titulo' },
+  'puedo-declarar-mi-casa-si-no-tengo-titulo': { art: ['14', '47'] },
+  'necesito-el-papel-del-catastro-para-desalojar-a-un-inquilino': { art: ['35'], svc: 'desalojo' },
+  'cual-es-la-diferencia-entre-el-catastro-y-mensuras-catastrales': { svc: 'deslinde' },
+  'me-ponen-una-multa-si-no-declaro-mi-inmueble': { art: ['23', '35'], svc: null },
   // ley-169-14-regimen-especial
   'que-es-el-grupo-a-de-la-ley-169-14': { art: ['1'] },
   'que-es-el-grupo-b-de-la-ley-169-14': { art: ['1'] },
@@ -233,6 +276,7 @@ module.exports = {
   'como-hago-para-que-una-empresa-deje-de-mandarme-mensajes': { art: ['10'], svc: 'derechos-datos' },
   'donde-denuncio-el-spam': { art: ['12'], svc: 'derechos-datos' },
   'tengo-un-negocio-que-debo-hacer-para-mandar-ofertas-por-correo': { art: ['4'] },
+  'puede-una-empresa-vender-una-lista-con-mi-correo': { svc: 'derechos-datos' },
   // ley-311-14-declaracion-jurada
   'que-funcionarios-estan-obligados-a-presentar-declaracion-jurada': { art: ['2'] },
   'cual-es-el-plazo-para-presentar-la-declaracion-jurada-de-patrimonio': { art: ['5', '6'] },
@@ -244,6 +288,9 @@ module.exports = {
   'que-ley-se-aplica-a-la-herencia-de-alguien-que-vivia-fuera-y-tenia-casa-aqui': { svc: 'sucesion-internacional' },
   'tengo-que-traducir-los-documentos-de-afuera': { svc: 'documento-extranjero' },
   'puedo-divorciarme-en-el-pais-si-vivo-fuera': { svc: 'divorcio-extranjeros' },
+  // ley-103-13-vehiculos-electricos-e-hibridos
+  'cuanto-se-paga-por-traer-un-carro-electrico-a-republica-dominicana': { art: ['3'], part: '¿Qué me rebaja' },
+  'aduanas-me-nego-la-rebaja-que-hago': { svc: 'aduanas', part: '¿Qué papeles pide' },
   // ley-107-13-derechos-ante-la-administracion
   'cuanto-tiempo-tiene-una-institucion-publica-para-responder-mi-solicitud': { art: ['20'] },
   'tengo-que-agotar-el-recurso-administrativo-antes-de-ir-al-tribunal': { art: ['51'] },
@@ -262,6 +309,7 @@ module.exports = {
   'como-saco-mi-nombre-del-buro-si-ya-pague': { art: ['25'] },
   'me-pueden-poner-en-el-buro-por-la-deuda-de-alguien-de-quien-fui-fiador': { art: ['68'] },
   'que-es-una-accion-de-habeas-data': { art: ['17', '21'], svc: 'derechos-datos' },
+  'es-delito-usar-mi-cedula-o-mis-datos-sin-mi-permiso': { svc: 'suplantacion-identidad' },
   // ley-5-13-discapacidad
   'como-saco-el-certificado-de-discapacidad-en-republica-dominicana': { art: ['8'] },
   'cuantos-empleados-con-discapacidad-debe-tener-una-empresa': { art: ['14'], svc: 'auditoria-laboral' },
@@ -275,15 +323,22 @@ module.exports = {
   'cuanto-peso-puede-cargar-un-burro-o-un-caballo-segun-la-ley': { art: ['23'], svc: 'animales-mascotas' },
   'abandonar-un-perro-es-delito': { art: ['66'], svc: 'animales-mascotas' },
   'quien-puede-denunciar-el-maltrato-animal': { art: ['74'], svc: 'animales-mascotas' },
+  'quien-recoge-a-un-perro-abandonado-o-enfermo-en-la-calle': { svc: 'animales-mascotas' },
+  'es-ilegal-tener-un-perro-amarrado-o-encerrado': { svc: 'animales-mascotas' },
   // ley-253-12-fortalecimiento-recaudatorio
   'cuanto-me-retiene-el-banco-de-los-intereses': { svc: 'impuestos-personales' },
   'cuanto-se-retiene-a-un-alquiler-en-2026': { svc: 'impuestos-personales' },
+  'las-compras-por-internet-de-menos-de-us-200-pagan-impuestos': { svc: 'compras-internet' },
+  'cuanto-se-le-quita-a-un-premio-de-loteria-o-de-banca': { svc: 'impuestos-personales' },
   // ley-133-11-ministerio-publico
   'que-hace-el-ministerio-publico-en-republica-dominicana': { art: ['26'] },
   'el-fiscal-tiene-que-informarme-como-va-mi-denuncia': { art: ['16'], svc: 'victimas' },
   'quien-nombra-al-procurador-general-de-la-republica': { svc: null },
   'donde-se-saca-el-certificado-de-no-antecedentes-penales': { art: ['26'], svc: 'antecedentes' },
+  'que-hago-si-el-fiscal-archiva-mi-caso': { svc: 'querella-archivada' },
   // ley-135-11-vih-sida
+  'me-pueden-negar-la-atencion-en-una-clinica-por-tener-vih': { svc: 'amparo-salud' },
+  'me-pueden-hacer-la-prueba-del-vih-sin-mi-permiso': { svc: 'querella' },
   'me-pueden-pedir-la-prueba-del-vih-para-un-trabajo-en-republica-dominicana': { art: ['6'], svc: 'privacidad-trabajo' },
   'me-pueden-despedir-por-tener-vih': { art: ['90'] },
   'tengo-que-decirle-a-mi-jefe-que-tengo-vih': { art: ['13'], svc: 'privacidad-trabajo' },
@@ -291,10 +346,17 @@ module.exports = {
   // ley-137-11-tribunal-constitucional
   'cuanto-cuesta-poner-un-amparo': { art: ['66'] },
   'cuanto-tiempo-hay-para-recurrir-una-sentencia-de-amparo': { art: ['95'], svc: 'apelacion' },
+  'puedo-llevar-una-sentencia-de-la-suprema-corte-al-tribunal-constitucional': { svc: 'apelacion' },
   // ley-189-11-mercado-hipotecario-y-fideicomiso
   'cual-es-el-tope-de-la-vivienda-de-bajo-costo-en-2026': { art: ['129'] },
   'es-seguro-comprar-un-apartamento-en-planos-con-fideicomiso': { svc: 'proyecto-inmobiliario' },
   'en-cuanto-tiempo-el-banco-puede-embargar-mi-casa-si-no-pago': { art: ['153'], svc: 'ejecucion-hipotecaria' },
+  'es-verdad-que-va-a-bajar-el-impuesto-por-registrar-una-hipoteca': { svc: 'hipoteca' },
+  // ley-198-11-matrimonios-religiosos
+  'tengo-que-casarme-tambien-por-lo-civil': { art: ['5', '7'], part: '¿Qué cambió' },
+  'como-se-si-mi-matrimonio-por-la-iglesia-esta-inscrito': { art: ['5'], svc: 'actas-civil', part: '¿Quién lleva el acta' },
+  'que-necesita-mi-iglesia-para-poder-casar': { art: ['3'], svc: 'iglesias' },
+  'nos-casamos-por-la-iglesia-en-otro-pais-vale-aqui': { svc: 'matrimonio-extranjero', part: null },
   // ley-157-09-seguro-agropecuario
   'que-cubre-el-seguro-agropecuario-en-republica-dominicana': { art: ['4'], svc: 'seguros-contratos' },
   'el-gobierno-paga-parte-del-seguro-agricola': { art: ['6'], svc: 'seguros-contratos' },
@@ -309,15 +371,18 @@ module.exports = {
   'a-un-empleado-publico-le-pagan-prestaciones': { art: ['60'], svc: 'servidor-publico' },
   'que-es-un-empleado-de-carrera-administrativa': { art: ['18'], svc: 'carrera-administrativa' },
   'cuanto-tiempo-tengo-para-reclamar-si-me-destituyen-del-estado': { art: ['73'], svc: 'servidor-publico' },
+  'me-pueden-botar-del-estado-sin-darme-explicacion': { art: ['94'], svc: 'servidor-publico' },
   // ley-42-08-defensa-de-la-competencia
   'donde-denuncio-un-acuerdo-de-precios': { svc: 'libre-competencia' },
   // ley-479-08-sociedades-comerciales
   'cual-es-la-diferencia-entre-una-srl-y-una-eirl': { art: ['89', '450'] },
   'que-es-una-sas-y-para-quien-es': { svc: 'sas' },
+  'puedo-venderle-mi-parte-de-la-srl-a-alguien-de-afuera': { svc: 'salida-socios' },
   // ley-488-08-mipymes
   'cuanto-cuesta-el-certificado-mipyme': { svc: 'certificacion-mipymes' },
   'que-porcentaje-de-las-compras-del-estado-es-para-mipymes': { svc: 'certificacion-mipymes' },
   'un-negocio-informal-puede-ser-mipyme': { svc: 'certificacion-mipymes' },
+  'una-microempresa-paga-anticipos-del-impuesto-sobre-la-renta': { svc: 'anticipos-activos' },
   // ley-489-08-arbitraje-comercial
   'necesito-abogado-para-un-arbitraje': { art: ['28'] },
   'cuantos-arbitros-decide-mi-caso': { art: ['14'] },
@@ -327,15 +392,26 @@ module.exports = {
   'vendi-mi-carro-y-no-lo-han-traspasado-que-hago': { art: ['1'], svc: 'vehiculo-tramites' },
   'que-pasa-si-choca-un-carro-que-ya-vendi': { art: ['5'], svc: 'vehiculo-tramites' },
   'puedo-hacer-el-descargo-sin-el-contrato-de-venta': { svc: 'vehiculo-tramites' },
+  'se-puede-traspasar-un-vehiculo-si-hay-multas-de-transito-sin-pagar': { svc: 'vehiculo-tramites' },
+  // ley-502-08-libro-y-bibliotecas
+  'los-libros-pagan-itbis-en-republica-dominicana': { art: ['17'], svc: null },
+  'los-libros-que-compro-por-internet-pagan-aduanas': { svc: null },
+  'me-pueden-cobrar-por-entrar-o-leer-en-una-biblioteca-publica': { svc: null },
+  'que-hago-si-en-mi-municipio-no-hay-biblioteca': { art: ['43'], svc: 'municipal' },
+  'tengo-que-pagar-impuestos-por-lo-que-gano-con-mi-libro': { svc: 'impuestos-personales' },
   // ley-13-07-tribunal-contencioso
-  'cual-es-el-plazo-para-ir-al-tribunal-superior-administrativo': { },
   'tengo-que-agotar-la-via-administrativa-antes-de-demandar': { art: ['4'] },
   'que-es-una-medida-cautelar-contra-el-estado': { art: ['7'] },
-  'que-es-la-via-de-hecho-administrativa': { },
   // ley-171-07-jubilados-y-rentistas
   'cuanto-necesito-para-la-residencia-de-jubilado-en-republica-dominicana': { art: ['3'] },
   'cuanto-necesita-un-rentista': { art: ['3'] },
   'mi-pension-paga-impuesto-sobre-la-renta-en-el-pais': { svc: 'impuestos-pensionados' },
+  'que-cambio-con-la-reforma-de-impuestos-de-2026-171-07': { svc: 'impuestos-pensionados' },
+  // ley-173-07-eficiencia-recaudatoria
+  'cuanto-es-el-impuesto-de-transferencia-inmobiliaria-en-2026': { art: ['20'] },
+  'compre-hace-anos-y-nunca-hice-el-traspaso-todavia-puedo': { art: ['20'], svc: 'venta-no-transferida', part: '¿Cuánto tiempo tengo' },
+  'pago-el-3-si-compro-con-prestamo-del-banco': { svc: 'prestamo-hipotecario' },
+  'el-que-vende-tambien-paga-algo': { svc: 'ganancia-capital-inmueble', part: '¿Qué se paga al comprar' },
   // ley-176-07-municipios
   'que-servicios-tiene-que-dar-el-ayuntamiento': { art: ['19'] },
   'que-es-una-junta-de-distrito-municipal': { art: ['80'], svc: null },
@@ -343,40 +419,54 @@ module.exports = {
   'como-reclamo-una-decision-del-ayuntamiento': { art: ['138'] },
   'puedo-pedirle-informacion-al-ayuntamiento': { art: ['225'], svc: 'acceso-informacion' },
   'quien-sustituye-al-alcalde-si-renuncia-o-fallece': { svc: null },
+  // ley-218-07-declaracion-tardia
+  'declararon-a-mi-hijo-con-la-amnistia-su-acta-vale-igual': { svc: 'actas-civil' },
   // ley-392-07-proindustria
   'como-se-califica-una-fabrica-en-proindustria': { art: ['42'] },
+  'que-cambio-con-la-reforma-de-impuestos-de-2026-392-07': { svc: 'incentivos-sectoriales' },
   // ley-53-07-alta-tecnologia
   'que-hago-si-me-hackearon-el-whatsapp': { art: ['6'] },
   'es-delito-publicar-fotos-intimas-de-otra-persona': { svc: 'imagenes-intimas' },
   'donde-se-denuncia-una-estafa-por-internet-en-republica-dominicana': { art: ['15'] },
   'insultar-a-alguien-en-redes-sociales-es-delito': { svc: 'difamacion-injuria' },
+  'que-pena-tiene-hacerse-pasar-por-otra-persona-en-internet': { svc: 'suplantacion-identidad' },
   // ley-57-07-energias-renovables
   'los-paneles-solares-pagan-impuestos-en-republica-dominicana': { art: ['9'], svc: 'paneles-solares' },
   'cuanto-es-el-credito-fiscal-por-instalar-paneles-solares': { svc: 'paneles-solares' },
   'puedo-vender-a-la-red-la-luz-que-me-sobra': { art: ['20'], svc: 'paneles-solares' },
+  'cuanto-tarda-la-distribuidora-en-aprobar-mis-paneles-solares': { svc: 'paneles-solares' },
+  'cuanto-me-pagan-por-la-energia-solar-que-le-mando-a-la-red': { svc: 'paneles-solares' },
   // ley-12-06-salud-mental
+  'pueden-internar-a-un-familiar-en-un-psiquiatrico-contra-su-voluntad': { svc: 'salud-mental' },
+  'como-sale-alguien-que-esta-internado-contra-su-voluntad': { svc: 'salud-mental' },
+  'puedo-ver-mi-historial-de-psiquiatria-o-psicologia': { svc: 'expediente-clinico' },
   'que-dice-la-ley-12-06-de-salud-mental': { svc: 'salud-mental' },
-  'hay-una-ley-nueva-de-salud-mental-en-republica-dominicana': { svc: 'salud-mental' },
+  'hay-una-ley-nueva-de-salud-mental-en-republica-dominicana': { art: [], svc: 'salud-mental' },
   'cuando-es-el-dia-nacional-de-la-salud-mental': { svc: null },
   // ley-491-06-aviacion-civil
   'que-diferencia-hay-entre-el-idac-y-la-jac': { svc: null },
   'donde-pongo-una-queja-contra-una-linea-aerea': { art: ['293'] },
+  'cuanto-se-paga-de-tasa-de-salida-del-aeropuerto': { svc: null },
   // ley-108-05-registro-inmobiliario
   'la-carta-de-venta-sirve-como-titulo-de-propiedad': { art: ['91'], svc: 'compraventa-mejora' },
   'que-es-el-saneamiento-de-un-terreno': { art: ['21'], svc: 'deslinde' },
   'que-es-un-deslinde': { svc: 'deslinde' },
   'todavia-dan-constancias-anotadas': { art: ['129'], svc: 'constancia-anotada-compra' },
   'como-saco-a-un-intruso-de-mi-finca-con-titulo': { art: ['48'], svc: 'invasion' },
+  'tengo-que-pagar-impuesto-por-la-ganancia-si-vendo-mi-casa': { svc: 'ganancia-capital-inmueble' },
   // ley-122-05-asociaciones-sin-fines-de-lucro
   'una-junta-de-vecinos-o-un-club-tambien-tiene-que-incorporarse': { svc: 'asociacion-residencial' },
   'mi-asociacion-tiene-que-declarar-a-la-dgii-si-no-gana-dinero': { svc: 'asfl-cumplimiento' },
   'necesito-un-contador-para-los-estados-financieros': { svc: 'asfl-cumplimiento' },
+  'que-pasa-si-no-me-contestan-la-solicitud-de-incorporacion': { art: ['5'] },
   // ley-356-05-deportes
   'me-pueden-botar-del-trabajo-por-ir-a-competir-con-la-seleccion-nacional': { svc: 'despido-revision' },
   'como-registro-un-club-deportivo-en-republica-dominicana': { art: ['51'], svc: 'clubes-deportivos' },
   'que-es-el-miderec': { svc: null },
   'un-nino-puede-firmar-como-pelotero-profesional': { art: ['9'] },
   'quien-resuelve-un-pleito-con-mi-federacion': { art: ['135'], svc: 'disputas-deportivas' },
+  // ley-358-05-proteccion-al-consumidor
+  'puedo-devolver-algo-que-compre-por-internet': { svc: 'compras-internet' },
   // ley-200-04-acceso-a-la-informacion
   'cuantos-dias-tiene-una-institucion-para-responder-una-solicitud-de-informacion': { art: ['8'] },
   'tengo-que-decir-para-que-quiero-la-informacion': { art: ['7'] },
@@ -392,11 +482,13 @@ module.exports = {
   'la-defensa-publica-lleva-casos-de-divorcio-o-de-tierras': { svc: 'consulta-inicial' },
   'puedo-quejarme-de-mi-defensor-publico': { svc: 'cambio-abogado' },
   'puedo-cambiar-el-defensor-publico-por-un-abogado-privado': { svc: 'cambio-abogado' },
+  'soy-la-victima-y-no-puedo-pagar-abogado-me-ponen-uno': { svc: 'victimas' },
   // ley-285-04-migracion
   'cuales-son-los-tipos-de-residencia-en-republica-dominicana': { art: ['31'] },
   'cuanto-tiempo-hay-que-tener-la-residencia-temporal-para-pedir-la-permanente': { svc: 'residencia-renovacion' },
   'puedo-contratar-a-un-extranjero-sin-residencia': { svc: 'permiso-trabajo' },
   'que-es-el-permiso-de-reentrada': { svc: 'permiso-reentrada' },
+  'soy-extranjera-y-mi-hijo-nacio-aqui-es-dominicano': { art: ['28'], svc: 'nacimiento-hijo-extranjeros' },
   // ley-287-04-ruidos
   'puede-el-ayuntamiento-permitir-mas-ruido-en-una-fiesta-del-pueblo': { svc: 'municipal' },
   // ley-307-04-pesca-y-acuicultura
@@ -405,6 +497,7 @@ module.exports = {
   'cuando-es-la-veda-del-lambi': { art: ['58', '59'], svc: 'cumplimiento-ambiental' },
   'que-multa-hay-por-pescar-con-veneno-o-explosivos': { art: ['63'], svc: 'cumplimiento-ambiental' },
   'que-es-el-codopesca': { art: ['3'], svc: 'cumplimiento-ambiental' },
+  'que-multa-hay-por-pescar-sin-licencia': { art: ['82', '83'], svc: 'cumplimiento-ambiental' },
   // ley-136-03-codigo-de-ninos-ninas-y-adolescentes
   'donde-pongo-una-demanda-de-manutencion': { art: ['174'] },
   'cuanto-le-pueden-descontar-del-sueldo-por-pension': { art: ['187'], svc: 'demandado-pension' },
@@ -420,8 +513,11 @@ module.exports = {
   'los-correos-sirven-como-prueba-en-un-juicio': { art: ['9'], svc: 'prueba-digital' },
   'la-firma-digital-vale-igual-que-la-firma-a-mano': { art: ['31'] },
   'quien-regula-la-firma-digital-en-el-pais': { art: ['56'] },
+  'una-foto-de-mi-firma-pegada-en-un-pdf-es-una-firma-digital': { art: ['31'] },
+  'puede-un-notario-firmar-en-digital': { svc: 'notarial' },
   // ley-146-02-seguros-y-fianzas
   'cual-es-la-multa-por-andar-sin-seguro': { svc: 'accidente-sin-seguro' },
+  'puedo-demandar-solo-a-la-aseguradora-del-que-me-choco': { svc: 'accidente-transito' },
   // ley-147-02-gestion-de-riesgos
   'que-ley-regula-el-coe-en-republica-dominicana': { art: ['12'], svc: null },
   'quien-declara-una-zona-de-desastre': { art: ['23'], svc: null },
@@ -434,6 +530,7 @@ module.exports = {
   'hay-un-tope-para-los-intereses-de-un-prestamo-en-republica-dominicana': { svc: 'revision-prestamo' },
   // ley-3-02-registro-mercantil
   'cual-es-la-multa-por-no-tener-registro-mercantil': { svc: 'regularizacion' },
+  'que-hago-si-se-me-vencio-el-registro-mercantil': { art: ['12'], svc: 'regularizacion' },
   // ley-125-01-electricidad
   'cual-es-la-pena-por-fraude-electrico-en-una-casa': { svc: 'fraude-electrico' },
   'me-pueden-cortar-la-luz-por-un-acta-de-fraude': { svc: 'fraude-electrico' },
@@ -451,6 +548,7 @@ module.exports = {
   'que-bienes-son-de-los-dos-en-el-matrimonio': { svc: 'regimen-matrimonial' },
   'las-deudas-de-mi-pareja-tambien-son-mias': { svc: 'proteccion-bienes-conyuge' },
   'puedo-cambiar-la-separacion-de-bienes-despues-de-casado': { svc: 'regimen-matrimonial' },
+  'vivimos-juntos-sin-casarnos-lo-que-compramos-es-de-los-dos': { svc: 'bienes-union-libre' },
   // ley-42-01-salud
   'que-dice-el-articulo-28-de-la-ley-42-01': { art: ['28'], svc: 'consulta-inicial' },
   'me-pueden-negar-una-emergencia-en-un-hospital': { svc: 'negligencia-medica' },
@@ -461,6 +559,8 @@ module.exports = {
   'a-que-edad-me-puedo-pensionar-en-republica-dominicana': { art: ['45'], svc: 'pension-afp' },
   'puedo-cambiarme-de-afp-o-de-ars': { art: ['4'], svc: 'pension-afp' },
   'quien-paga-la-seguridad-social-el-patron-o-el-empleado': { art: ['14'], svc: 'empleador' },
+  'como-reclamo-el-dinero-de-la-afp-de-un-familiar-que-murio': { art: ['51'], svc: 'beneficiarios' },
+  'cuanto-me-descuentan-del-sueldo-para-la-afp-y-la-ars': { svc: null },
   // ley-112-00-impuesto-a-los-combustibles
   'cuanto-impuesto-tiene-un-galon-de-gasolina-en-republica-dominicana': { svc: null },
   'quien-fija-el-precio-de-los-combustibles-cada-semana': { art: ['8'], svc: null },
@@ -476,20 +576,36 @@ module.exports = {
   'como-consigo-una-beca-o-apoyo-del-ministerio-de-cultura-para-mi-proyecto': { art: ['36'] },
   'puedo-vender-o-sacar-del-pais-una-pieza-taina-o-una-antiguedad': { art: ['47'], svc: null },
   'que-es-el-patrimonio-cultural': { art: ['1'], svc: null },
+  // ley-48-00-prohibido-fumar
+  'es-obligatorio-el-letrero-de-no-fumar-en-mi-negocio': { part: 'Tengo un negocio' },
+  'se-puede-fumar-en-un-restaurante-en-republica-dominicana': { art: ['1'], svc: null },
+  'a-que-edad-se-puede-comprar-cigarrillos': { svc: null },
+  'la-ley-48-00-habla-de-los-vapeadores': { svc: null },
+  // ley-49-00-juventud
+  'me-pueden-discriminar-en-el-trabajo-por-ser-joven': { svc: 'acoso-laboral' },
   // ley-64-00-medio-ambiente
   'cuanto-es-la-multa-por-un-dano-ambiental': { svc: 'ambiental-litigio' },
   'donde-denuncio-que-estan-contaminando-un-rio': { svc: 'ambiental-litigio' },
+  'se-puede-ir-preso-por-danar-el-medio-ambiente': { art: ['183'], svc: 'ambiental-litigio' },
   // ley-65-00-derecho-de-autor
   'tengo-que-pagar-por-poner-musica-en-mi-negocio': { svc: 'musica-en-negocios' },
   'si-le-pago-a-un-disenador-por-mi-logo-de-quien-son-los-derechos': { svc: 'creativos-encargos' },
   'que-pena-tiene-la-pirateria-en-republica-dominicana': { svc: 'defensa-infraccion-pi' },
+  'usaron-mi-foto-o-mi-cancion-sin-permiso-cuanto-puedo-reclamar': { svc: 'defensa-infraccion-pi' },
   // ley-86-00-tarifas-de-colegios-privados
   'donde-denuncio-el-aumento-de-un-colegio': { art: ['6'] },
   'la-ley-dice-cuanto-es-lo-maximo-que-puede-subir-un-colegio': { art: ['5'] },
+  // ley-153-98-telecomunicaciones
+  'cuantas-veces-y-a-que-hora-me-pueden-llamar-para-cobrarme-una-deuda': { svc: 'acoso-cobradores' },
+  // ley-329-98-donacion-de-organos
+  'es-legal-vender-un-rinon': { art: ['2'], svc: null },
+  'puedo-donarle-un-rinon-a-un-amigo': { svc: null },
+  'puede-un-menor-de-edad-donar': { svc: null },
   // ley-352-98-personas-envejecientes
   'que-descuentos-tienen-los-envejecientes-en-republica-dominicana': { art: ['46'] },
   'los-hijos-estan-obligados-a-mantener-a-sus-padres-mayores': { art: ['13'], svc: 'alimentos-padres' },
   'cuanto-dura-el-carnet-de-envejeciente': { art: ['2'] },
+  'me-pueden-negar-un-trabajo-por-ser-mayor': { art: ['8'], svc: 'acoso-laboral' },
   // ley-139-97-dias-feriados
   'que-dias-feriados-se-mueven-al-lunes-en-republica-dominicana': { svc: null },
   'que-feriados-son-inamovibles': { svc: null },
@@ -504,6 +620,7 @@ module.exports = {
   'puedo-mandar-mis-ganancias-a-mi-pais-sin-permiso': { svc: 'inversion-salida' },
   'un-extranjero-puede-comprar-una-casa-o-un-terreno-en-el-pais': { art: ['6'], svc: 'compra-extranjeros' },
   // ley-8-95-lactancia-materna
+  'me-dan-tiempo-en-el-trabajo-para-llevar-al-bebe-al-pediatra': { svc: 'denuncia-ministerio-trabajo' },
   'pueden-regalar-leche-de-formula-en-el-hospital': { art: ['9'], svc: null },
   'hasta-que-edad-se-recomienda-dar-el-pecho': { art: ['2'], svc: null },
   'donde-me-quejo-si-no-me-dejan-amamantar-en-el-trabajo': { svc: 'denuncia-ministerio-trabajo' },
@@ -512,15 +629,18 @@ module.exports = {
   'hasta-cuando-es-la-amnistia-fiscal-de-la-ley-30-26': { svc: 'regularizacion-fiscal' },
   'cuantos-anos-tiene-la-dgii-para-cobrarme': { art: ['21'], svc: 'prescripcion-fiscal' },
   'sacar-el-rnc-cuesta-dinero': { art: ['50'], svc: 'rnc' },
+  'cuanto-me-cobran-de-impuesto-por-una-transferencia-bancaria': { svc: null },
   // ley-16-92-codigo-de-trabajo
   'me-pueden-botar-del-trabajo-si-estoy-embarazada': { svc: 'despido-revision' },
+  'cuantas-horas-se-trabaja-por-ley': { art: ['147'], svc: 'salarios-atrasados' },
   'cuantos-dias-de-vacaciones-me-tocan-por-ley-en-republica-dominicana': { art: ['177'], svc: 'salarios-atrasados' },
   'cuando-se-paga-el-doble-sueldo': { art: ['219'], svc: 'salarios-atrasados' },
   'cual-es-la-diferencia-entre-desahucio-y-despido': { art: ['69'], svc: 'despido-revision' },
   'cuanto-tiempo-tengo-para-reclamar-mis-prestaciones': { art: ['702'] },
-  'cuantas-horas-se-trabaja-por-ley': { art: ['147'], svc: 'salarios-atrasados' },
+  'cuantas-semanas-de-licencia-tocan-por-un-parto-y-cuantos-dias-al-papa': { svc: 'maternidad' },
   // ley-8-92-cedula
   'a-que-edad-se-puede-sacar-la-cedula': { art: ['7'] },
+  'me-pueden-retener-la-cedula': { svc: 'querella' },
   // ley-8-90-zonas-francas
   'que-impuestos-no-pagan-las-zonas-francas-en-republica-dominicana': { art: ['24'] },
   'los-trabajadores-de-zona-franca-tienen-los-mismos-derechos': { svc: 'prestaciones-reclamo' },
@@ -529,6 +649,7 @@ module.exports = {
   // ley-18-88-impuesto-a-la-vivienda
   'cuando-se-paga-el-ipi': { art: ['7'] },
   'las-empresas-pagan-ipi': { art: ['1'] },
+  'ya-vendi-la-casa-y-el-ipi-sigue-llegando-a-mi-nombre-que-hago': { svc: 'venta-no-transferida' },
   // ley-50-88-drogas
   'puedo-perder-mi-casa-si-alguien-vende-drogas-en-ella': { svc: 'bienes-incautados' },
   // ley-50-87-camaras-de-comercio
@@ -545,10 +666,12 @@ module.exports = {
   'puedo-trabajar-en-el-estado-y-cobrar-la-pension-al-mismo-tiempo': { svc: 'pension-servidor-publico' },
   'que-reciben-la-viuda-y-los-hijos-cuando-muere-un-pensionado-del-estado': { svc: 'pension-servidor-publico' },
   'la-pension-del-estado-paga-impuestos': { svc: 'pension-servidor-publico' },
+  'cuanto-por-ciento-del-sueldo-da-la-pension-del-estado': { svc: 'pension-servidor-publico' },
   // ley-116-80-infotep
   'cuanto-es-el-aporte-al-infotep': { art: ['24'] },
   'el-infotep-se-descuenta-del-sueldo-del-empleado': { art: ['24'] },
   'puedo-sacar-un-certificado-del-infotep-si-aprendi-el-oficio-por-mi-cuenta': { art: ['5'], svc: null },
+  'tengo-que-haber-terminado-la-escuela-para-estudiar-en-el-infotep': { svc: null },
   // ley-146-71-mineria
   'una-minera-puede-entrar-a-mi-terreno': { svc: 'litis-tierras' },
   'que-pasa-si-alguien-saca-minerales-sin-permiso': { svc: 'ambiental-litigio' },
@@ -557,17 +680,21 @@ module.exports = {
   'mi-pasaporte-se-mojo-todavia-sirve': { art: ['11'] },
   'me-pueden-quitar-el-pasaporte-por-una-deuda': { svc: 'recurso-administrativo' },
   'el-nombre-de-mi-acta-no-coincide-con-el-de-mi-cedula-que-hago': { svc: 'actas-civil' },
+  'el-pasaporte-electronico-trae-alguna-ayuda-para-la-familia': { svc: 'repatriacion-restos' },
   // ley-127-64-cooperativas
   'quien-supervisa-a-las-cooperativas': { svc: 'cooperativa-operacion' },
   'si-la-cooperativa-quiebra-pierdo-mis-ahorros': { svc: 'cooperativa-socios' },
+  'que-me-devuelven-si-me-salgo-de-la-cooperativa': { svc: 'cooperativa-socios' },
   // ley-1306-bis-divorcio
   'cuanto-tiempo-hay-para-pronunciar-el-divorcio': { svc: 'divorcio-no-registrado' },
   'la-mujer-debe-esperar-10-meses-para-casarse-otra-vez': { svc: 'matrimonio-civil' },
   'quien-decide-la-guarda-de-los-hijos-en-un-divorcio': { svc: 'cambio-guarda' },
   'como-se-reparten-los-bienes-al-divorciarse': { svc: 'particion-divorcio' },
+  'mi-pareja-se-fue-de-la-casa-puedo-divorciarme': { svc: 'divorcio-conyuge-ausente' },
   // ley-1683-naturalizacion
   'cuantos-anos-necesito-para-naturalizarme-dominicano': { art: ['1'] },
   'que-es-la-naturalizacion-privilegiada': { art: ['20'] },
+  'un-naturalizado-tiene-los-mismos-derechos-que-un-dominicano': { art: [] },
   // ley-173-agentes-importadores
   'que-es-la-ley-173-en-republica-dominicana': { art: ['3'], svc: 'terminacion-distribucion' },
   'como-se-calcula-la-indemnizacion-de-la-ley-173': { svc: 'terminacion-distribucion' },
@@ -579,6 +706,8 @@ module.exports = {
   'quien-firma-el-alquiler-de-un-local-del-estado': { art: ['17'], svc: 'consulta-inicial' },
   'que-pasa-con-los-bienes-de-una-persona-que-muere-sin-herederos': { art: ['19'], svc: 'acreedor-sucesion' },
   'desde-cuando-existe-la-direccion-general-de-bienes-nacionales': { art: ['1'], svc: null },
+  'por-que-algunas-ventas-del-estado-tienen-que-ir-al-congreso': { svc: null },
+  'puedo-hacerme-dueno-de-una-calle-o-un-area-verde-por-vivir-ahi-muchos-anos': { svc: null },
   // ley-2334-registro-de-actos
   'cuanto-cuesta-registrar-un-acto-en-la-conservaduria-de-hipotecas': { svc: 'reconocimiento-deuda' },
   'hay-que-registrar-el-contrato-de-alquiler': { svc: 'registro-alquiler' },
@@ -586,25 +715,32 @@ module.exports = {
   'cual-es-el-plazo-para-declarar-una-sucesion': { art: ['26'] },
   'que-pasa-si-no-pago-el-impuesto-sucesoral': { art: ['36'] },
   'cuanto-se-paga-por-una-donacion': { svc: 'donacion' },
+  'puedo-sacar-del-banco-el-dinero-de-un-familiar-que-murio': { svc: 'bienes-fallecido' },
   // ley-302-honorarios-de-abogados
   'puedo-cambiar-de-abogado-sin-pagarle-al-anterior': { svc: 'cambio-abogado' },
   'un-abogado-puede-cobrar-mas-de-lo-que-dice-la-tarifa-de-la-ley-302': { svc: 'reclamo-profesional' },
   'el-contrato-de-cuota-litis-paga-impuestos': { svc: 'fiscal' },
+  'cuanto-puede-cobrar-un-abogado-por-cuota-litis': { svc: 'reclamo-profesional' },
   // ley-3143-trabajo-realizado-y-no-pagado
   'que-hago-si-hice-un-trabajo-y-no-me-pagan': { svc: 'cobro' },
   'puedo-denunciar-a-un-maestro-de-obra-que-cobro-y-no-termino': { svc: 'querella' },
+  // ley-344-expropiacion
+  'puedo-llevar-mi-propio-tasador-al-tribunal': { art: ['5'] },
   // ley-387-casas-de-empeno
   'puede-la-compraventa-vender-mi-articulo': { art: ['4'] },
   'perdi-el-recibo-de-la-compraventa-que-hago': { art: ['2'] },
   // ley-4990-sanidad-vegetal
   'que-es-una-cuarentena-vegetal': { art: ['9'] },
   'por-que-suspendieron-la-exportacion-de-mango': { svc: 'comercio-internacional' },
+  'puedo-traer-frutas-o-semillas-en-la-maleta': { art: ['1'], svc: null },
+  'me-pagan-si-agricultura-destruye-mis-plantas-por-una-plaga': { art: ['21'] },
   // ley-5038-condominios
   'me-pueden-obligar-a-pagar-el-mantenimiento-si-no-vivo-en-el-apartamento': { art: ['4'], svc: 'administracion-condominio' },
   'que-pasa-si-debo-cuotas-de-mantenimiento-y-quiero-vender': { art: ['18'], svc: 'administracion-condominio' },
   'quien-nombra-al-administrador-del-condominio': { art: ['13'], svc: 'administracion-condominio' },
   'puedo-alquilar-mi-apartamento-sin-permiso-de-la-junta': { art: ['6'], svc: 'administracion-condominio' },
   'se-pueden-cambiar-los-porcentajes-de-la-cuota': { art: ['4'], svc: 'modificacion-condominio' },
+  'como-quitamos-al-administrador-del-condominio': { art: ['12'], svc: 'administracion-condominio' },
   // ley-5778-autonomia-uasd
   'que-ley-le-dio-la-autonomia-a-la-uasd': { art: ['1'] },
   'que-significa-que-la-uasd-sea-autonoma': { art: ['1'] },
@@ -616,24 +752,37 @@ module.exports = {
   'si-el-rio-pasa-por-mi-terreno-el-agua-es-mia': { svc: 'servidumbre' },
   // ley-5879-reforma-agraria
   'que-es-el-iad': { art: ['1'] },
-  'que-pasa-con-la-parcela-si-muere-el-parcelero': { },
   // ley-6132-expresion-del-pensamiento
   'que-articulos-de-la-ley-6132-anulo-el-tribunal-constitucional': { svc: 'defensa-periodistas' },
   'cuanto-tiempo-tengo-para-pedir-una-rectificacion-a-un-medio': { svc: 'rectificacion-medios' },
   // ley-6186-fomento-agricola
   'que-ley-rige-el-banco-agricola': { svc: null },
+  'es-obligatorio-llevar-el-deposito-del-alquiler-al-banco-agricola': { svc: 'registro-alquiler' },
+  'el-banco-agricola-me-pide-seguro-para-prestarme': { svc: 'agro' },
+  // ley-6232-planeamiento-urbano
+  'hace-falta-permiso-para-poner-un-letrero-en-mi-negocio': { art: ['8'], svc: 'licencias' },
   // ley-675-urbanizacion-y-ornato
   'cuantos-metros-hay-que-dejar-del-lindero-para-construir': { art: ['13'], svc: 'licencia-construccion' },
+  'sigue-vigente-la-ley-675': { art: [] },
   'mi-vecino-puede-construir-pegado-a-mi-pared': { art: ['13'], svc: 'obra-vecina' },
   'que-altura-debe-tener-una-verja': { art: ['22'], svc: 'licencia-construccion' },
   'que-pasa-si-construyo-sin-licencia': { svc: 'obra-paralizada' },
+  'que-pasa-si-el-ayuntamiento-declara-mi-casa-un-peligro-publico': { svc: 'municipal' },
   // ley-687-reglamentos-de-construccion
   'que-es-la-ley-687-de-1982': { svc: 'licencia-construccion' },
   'quien-aprueba-hoy-los-reglamentos-de-construccion-de-viviendas-y-edificios': { svc: 'licencia-construccion' },
+  'donde-denuncio-una-obra-peligrosa-en-obras-publicas-o-en-el-mivhed': { svc: 'obra-vecina' },
   // ley-821-organizacion-judicial
   'cual-es-la-diferencia-entre-primera-instancia-y-corte-de-apelacion': { svc: 'apelacion' },
   'cuantos-jueces-juzgan-un-delito-grave': { svc: 'defensa-penal' },
   'la-justicia-es-gratis-en-republica-dominicana': { svc: 'consulta-inicial' },
+  'hasta-cuanto-dinero-puedo-cobrar-en-el-juzgado-de-paz': { svc: 'cobro' },
   // ley-985-filiacion
   'un-hijo-de-afuera-hereda-igual-que-los-del-matrimonio': { svc: 'heredero-no-reconocido' },
+  'reconoci-a-un-nino-y-no-es-mio-se-puede-anular': { art: ['5'] },
+  // ley-483-venta-condicional-de-muebles
+  'puedo-pasar-mi-motor-a-plazos-a-otra-persona': { part: '¿Y si lo vendo' },
+  'cuantas-cuotas-tengo-que-deber-para-que-me-incauten-el-motor': { part: 'Me atrasé' },
+  // ley-19-01-defensor-del-pueblo
+  'puedo-quejarme-por-un-familiar-que-no-puede-ir': { art: ['19'] },
 };
