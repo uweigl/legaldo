@@ -2,7 +2,7 @@
 <%
   const A = locals.asset || ((p) => p);
   const nameOf = (l) => (l.kind === 'ley' && l.number ? label(l, L) + ' · ' + L(l.short) : L(l.short));
-  // The law files speak Spanish and English: on a German page the line is English, and says so to a screen reader
+  // A history line whose German does not exist yet is shown in English on a German page, and says so to a screen reader
   const lineLang = (h) => (lang === 'de' && !h.de ? ' lang="en"' : '');
   const span = (e) => e.from + '–' + (e.to || tr('hoy', 'today', 'heute'));
 %>
@@ -29,7 +29,10 @@
       <h2 id="su-ano-t"><%= tr('¿Qué leyes había el año en que usted nació?', 'Which laws existed the year you were born?', 'Welche Gesetze gab es in Ihrem Geburtsjahr?') %></h2>
       <p class="hx-sub"><%= tr('Cosas que hoy damos por hechas llegaron a la ley en una fecha. Mire cuáles ya estaban cuando usted llegó.', 'Things we take for granted today entered the law on a date. See which ones were already there when you arrived.', 'Vieles, was heute selbstverständlich ist, kam erst an einem bestimmten Tag ins Gesetz. Sehen Sie, was es schon gab, als Sie kamen.') %></p>
       <div class="hx-dial" data-hx-dial hidden data-law-years="<%= lawYears.join(',') %>"
-        data-t-sum="<%= tr('En {y}, {n} de estos {m} ya estaban en la ley.', 'In {y}, {n} of these {m} were already law.', '{y} standen {n} dieser {m} Dinge schon im Gesetz.') %>"
+        data-t-none="<%= tr('En {y}, ninguna de estas {m} cosas estaba en la ley.', 'In {y}, none of these {m} things was law yet.', '{y} stand noch keines dieser {m} Dinge im Gesetz.') %>"
+        data-t-single="<%= tr('En {y}, solo 1 de estas {m} cosas ya estaba en la ley.', 'In {y}, only 1 of these {m} things was already law.', '{y} stand nur 1 dieser {m} Dinge schon im Gesetz.') %>"
+        data-t-every="<%= tr('En {y}, estas {m} cosas ya estaban todas en la ley.', 'In {y}, all {m} of these things were already law.', '{y} standen alle {m} Dinge schon im Gesetz.') %>"
+        data-t-sum="<%= tr('En {y}, {n} de estas {m} cosas ya estaban en la ley.', 'In {y}, {n} of these {m} things were already law.', '{y} standen {n} dieser {m} Dinge schon im Gesetz.') %>"
         data-t-laws="<%= tr('Y de las {m} leyes que explica esta biblioteca, {n} ya se habían promulgado.', 'And of the {m} laws this library explains, {n} had already been enacted.', 'Und von den {m} Gesetzen dieser Bibliothek waren {n} schon verkündet.') %>"
         data-t-had="<%= tr('Ya estaba', 'Already there', 'Gab es schon') %>" data-t-same="<%= tr('Llegó ese mismo año', 'Arrived that very year', 'Kam genau in diesem Jahr') %>" data-t-one="<%= tr('Faltaba 1 año', '1 year to go', 'Noch 1 Jahr') %>" data-t-wait="<%= tr('Faltaban {n} años', '{n} years to go', 'Noch {n} Jahre') %>" data-t-go="<%= tr('Viajar a {y}', 'Travel to {y}', 'Reise nach {y}') %>">
         <label for="hx-year"><%= tr('Su año', 'Your year', 'Ihr Jahr') %></label>
@@ -73,6 +76,7 @@
           </details></li><% }) %>
         </ul>
         <p class="hx-none" data-hx-none hidden><%= tr('En esta parada no hay un momento grande de ese tema. Mire la lista año por año.', 'No big moment on that topic at this stop. See the year-by-year list.', 'An diesem Halt gibt es zu diesem Thema keinen großen Moment. Sehen Sie in die Liste Jahr für Jahr.') %></p>
+        <p class="hx-none" data-hx-gone hidden><%= tr('Sobre ese tema, la biblioteca no tiene nada de esta época. El camino sigue.', 'On that topic, the library has nothing from this period. The road goes on.', 'Zu diesem Thema hat die Bibliothek nichts aus dieser Epoche. Der Weg geht weiter.') %></p>
         <details class="hx-all" data-hx-all>
           <summary><span><%= tr('Todo lo que pasó, año por año', 'Everything that happened, year by year', 'Alles, was geschah, Jahr für Jahr') %></span> <span class="hx-n"><b data-hx-n><%= e.rows.length %></b> <%= tr('momentos', 'moments', 'Momente') %></span></summary>
           <ol class="lw-timeline"><% let last = null; e.rows.forEach((x) => { %><li data-t="<%= x.t %>"<% if (x.year !== last) { %> id="y<%= x.year %>"<% } %>><span class="lw-year"><%= x.year %></span><p<%- lineLang(x.h) %>><a href="/leyes/<%= x.law.id %>#historia"><strong><%= nameOf(x.law) %>:</strong></a> <%= L(x.h) %></p></li><% last = x.year; }) %></ol>

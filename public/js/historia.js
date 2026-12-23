@@ -183,20 +183,25 @@
     pill = document.createElement('button'); pill.type = 'button'; pill.className = 'hx-pill'; pill.hidden = true; rail.appendChild(pill);
     var follow = function (t) {
       var name = '', n = 0;
+      // The page above the reader grows or shrinks: hold on to the part they are in
+      var here = eras.concat($$('.hx-ask, .hx-duel')).filter(function (e) { return e.getBoundingClientRect().top < topGap + 80; }).pop(), was = here && here.getBoundingClientRect().top;
       $$('button', th).forEach(function (b) { var on = b.dataset.t === t; b.setAttribute('aria-pressed', on); if (on) name = b.textContent; });
       eras.forEach(function (e) {
         var cards = 0, rows = 0;
         $$('.hx-cards > li', e).forEach(function (li) { var ok = !t || li.dataset.t === t; li.hidden = !ok; if (ok) { cards++; li.classList.add('in'); } });
         $$('.lw-timeline > li', e).forEach(function (li) { var ok = !t || li.dataset.t === t; li.hidden = !ok; if (ok) rows++; });
         $('[data-hx-n]', e).textContent = rows; n += rows;
-        $('[data-hx-none]', e).hidden = !!cards;
-        var all = $('[data-hx-all]', e); all.hidden = !rows; if (!cards && rows) all.open = true;
+        $('[data-hx-none]', e).hidden = !!cards || !rows; $('[data-hx-gone]', e).hidden = !!rows; var tip = $('.hx-m-h small', e); if (tip) tip.hidden = !cards;
+        // A short list opens by itself where the stop has no card, and closes again with the next choice
+        var all = $('[data-hx-all]', e); all.hidden = !rows;
+        if (!cards && rows && rows <= 6) { if (!all.open) { all.open = true; all.dataset.auto = ''; } } else if ('auto' in all.dataset) { all.open = false; delete all.dataset.auto; }
       });
+      if (here) requestAnimationFrame(function () { requestAnimationFrame(function () { var d = here.getBoundingClientRect().top - was; if (Math.abs(d) > 4) scrollBy({ top: d, behavior: 'instant' }); }); });
       pill.hidden = !t; pill.textContent = t ? name + ' ✕' : ''; pill.setAttribute('aria-label', name + ': ' + th.dataset.tOff);
       live.textContent = t ? fill(th.dataset.tLive, { t: name, n: n }) : th.dataset.tOff;
     };
     th.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) follow(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.t); });
-    pill.addEventListener('click', function () { follow(''); $('button', th).focus({ preventScroll: true }); });
+    pill.addEventListener('click', function () { follow(''); (cur >= 0 ? links[cur] : $('button', th)).focus({ preventScroll: true }); });
   }
 
   // ---------- the year you were born ----------
@@ -215,10 +220,11 @@
       slide.style.setProperty('--v', clamp((y - slide.min) / (slide.max - slide.min), 0, 1));
       var a = $('a', go), e = eras.filter(function (x) { return y >= +x.dataset.from; }).pop() || eras[0];
       a.textContent = fill(T.tGo, { y: y }) + ' ↓'; a.href = '#' + e.id; a.dataset.y = y;
-      clearTimeout(say); say = setTimeout(function () { sum.textContent = fill(T.tSum, { y: y, n: n, m: rights.length }) + ' ' + fill(T.tLaws, { n: laws.filter(function (l) { return l <= y; }).length, m: laws.length }); }, sum.textContent ? 250 : 0);
+      clearTimeout(say); say = setTimeout(function () { sum.textContent = fill(!n ? T.tNone : n === 1 ? T.tSingle : n === rights.length ? T.tEvery : T.tSum, { y: y, n: n, m: rights.length }) + ' ' + fill(T.tLaws, { n: laws.filter(function (l) { return l <= y; }).length, m: laws.length }); }, sum.textContent ? 250 : 0);
     };
     slide.addEventListener('input', function () { num.value = slide.value; birth(+slide.value); });
-    num.addEventListener('input', function () { var y = +num.value; if (y >= 1900 && y <= max) { slide.value = y; birth(y); } });
+    num.addEventListener('input', function () { if (num.value.length > 4) num.value = num.value.slice(0, 4); var y = +num.value; if (y >= 1900 && y <= max) { slide.value = y; birth(y); } });
+    num.addEventListener('click', function () { num.select(); });   // typing a year replaces the one that stands there
     num.addEventListener('change', function () { var y = clamp(+num.value || 1985, 1900, max); num.value = slide.value = y; num.value = y; birth(y); });
     go.addEventListener('click', function (e) {   // to that very year inside its era, with the year on the counter
       var a = e.target.closest('a'); if (!a) return; e.preventDefault();
@@ -278,6 +284,7 @@
     var show = function (i, focus) {
       at = i; over = false; next.hidden = true;
       rounds.forEach(function (r, k) { r.hidden = k !== i; $('.hx-ans', r).hidden = true; $('.hx-ans', r).open = false; $$('.hx-pick', r).forEach(function (b) { b.disabled = false; b.classList.remove('is-right', 'is-wrong'); $('[data-year]', b).hidden = true; }); });
+      $('.hx-ans', rounds[i]).before(bar);   // the verdict stands right under the pictures, the explanation after it
       says.textContent = fill(D.tCount, { n: i + 1, m: rounds.length });
       if (focus) $('.hx-pick', rounds[i]).focus({ preventScroll: true });
     };
@@ -288,7 +295,7 @@
         $$('.hx-pick', r).forEach(function (x) { x.disabled = true; $('[data-year]', x).hidden = false; x.classList.add(x.dataset.first === '1' ? 'is-right' : 'is-wrong'); });
         var ans = $('.hx-ans', r); ans.hidden = false; ans.open = true;
         says.textContent = ok ? D.tRight : D.tWrong;
-        next.textContent = at === rounds.length - 1 ? D.tEnd : D.tNext; next.hidden = false; next.focus({ preventScroll: true }); return;
+        next.textContent = at === rounds.length - 1 ? D.tEnd : D.tNext; next.hidden = false; next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth' }); return;
       }
       if (!e.target.closest('[data-hx-dnext]')) return;
       if (over) { hits = 0; show(0, true); return; }

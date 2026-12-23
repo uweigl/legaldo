@@ -202,9 +202,9 @@ const DUELS = [
     { law: 'ley-248-12-proteccion-animal', year: 1946, es: 'Se castiga maltratar a los animales', en: 'Cruelty to animals is punished', de: 'Tierquälerei wird bestraft' }],
   [{ law: 'ley-1306-bis-divorcio', year: 1937, es: 'La ley de divorcio', en: 'The divorce law', de: 'Das Scheidungsgesetz' },
     { law: 'ley-16-92-codigo-de-trabajo', year: 1951, es: 'El primer Código de Trabajo', en: 'The first Labour Code', de: 'Das erste Arbeitsgesetzbuch' }],
-  [{ law: 'ley-139-97-dias-feriados', year: 1997, es: 'Los feriados que se corren para el lunes', en: 'Holidays moved to Monday', de: 'Feiertage, die auf Montag rücken' },
-    { law: 'ley-65-00-derecho-de-autor', year: 1986, es: 'Una oficina para los derechos de los autores', en: 'An office for authors’ rights', de: 'Ein Amt für Urheberrechte' }],
-  [{ law: 'ley-189-01-bienes-en-el-matrimonio', year: 2001, n: 1, es: 'Esposa y esposo administran juntos los bienes', en: 'Wife and husband manage property together', de: 'Ehefrau und Ehemann verwalten gemeinsam' },
+  [{ law: 'ley-65-00-derecho-de-autor', year: 1986, es: 'Una oficina para los derechos de los autores', en: 'An office for authors’ rights', de: 'Ein Amt für Urheberrechte' },
+    { law: 'ley-139-97-dias-feriados', year: 1997, es: 'Los feriados que se corren para el lunes', en: 'Holidays moved to Monday', de: 'Feiertage, die auf Montag rücken' }],
+  [{ law: 'ley-189-01-bienes-en-el-matrimonio', year: 2001, es: 'Esposa y esposo administran juntos los bienes', en: 'Wife and husband manage property together', de: 'Ehefrau und Ehemann verwalten gemeinsam' },
     { law: 'ley-153-98-telecomunicaciones', year: 1998, es: 'Las telefónicas compiten y nace el INDOTEL', en: 'Phone companies compete and INDOTEL is born', de: 'Telefonfirmen im Wettbewerb, INDOTEL entsteht' }],
   [{ law: 'ley-158-01-turismo', year: 1975, es: 'El polo turístico de Puerto Plata', en: 'The Puerto Plata tourism zone', de: 'Das Tourismusgebiet Puerto Plata' },
     { law: 'ley-6132-expresion-del-pensamiento', year: 1962, es: 'La ley de prensa', en: 'The press law', de: 'Das Pressegesetz' }],
@@ -216,7 +216,9 @@ const ASK = [
   { law: 'ley-20-23-regimen-electoral', tab: { es: 'Votar', en: 'Voting', de: 'Wählen' },
     q: { es: '¿Puede votar una mujer?', en: 'Can a woman vote?', de: 'Darf eine Frau wählen?' },
     a: [
-      { year: 1934, law: 'constitucion-dominicana', mark: { es: 'De ensayo', en: 'Only as a trial', de: 'Nur zur Probe' }, es: 'Más de 96,000 mujeres votan en un ensayo organizado por ellas mismas. Esos votos no cuentan.', en: 'More than 96,000 women vote in a trial organised by women themselves. Those votes do not count.', de: 'Über 96.000 Frauen stimmen bei einer Probewahl ab, die Frauen selbst organisieren. Diese Stimmen zählen nicht.' },
+      // The trial vote: the Constitution's page; who organised it and Decree 456: Acento, "El voto femenino dominicano en el mapa
+      // sufragista de América Latina" and "Fémina, la revista que sembró el voto de la mujer dominicana" (read December 2026)
+      { year: 1934, law: 'constitucion-dominicana', mark: { es: 'De ensayo', en: 'Only as a trial', de: 'Nur zur Probe' }, es: 'Más de 96,000 mujeres votan en un ensayo. Lo organiza la Acción Feminista Dominicana, con un decreto de Trujillo. Esos votos no cuentan.', en: 'More than 96,000 women vote in a trial run. Acción Feminista Dominicana, a women’s movement, organises it under a decree by Trujillo. Those votes do not count.', de: 'Über 96.000 Frauen stimmen bei einer Probewahl ab. Die Frauenbewegung Acción Feminista Dominicana organisiert sie, gestützt auf ein Dekret Trujillos. Diese Stimmen zählen nicht.' },
       { year: 1942, law: 'constitucion-dominicana', mark: { es: 'Sí', en: 'Yes', de: 'Ja' }, es: 'La Constitución le da el voto. La primera vez es el 16 de mayo, con Trujillo en el poder.', en: 'The Constitution gives her the vote. The first time is 16 May, with Trujillo in power.', de: 'Die Verfassung gibt ihr das Wahlrecht. Das erste Mal ist am 16. Mai, mit Trujillo an der Macht.' },
     ] },
   { law: 'ley-387-casas-de-empeno', tab: { es: 'Empeñar', en: 'Pawning', de: 'Verpfänden' },
