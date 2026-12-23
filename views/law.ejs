@@ -111,8 +111,10 @@
     <ul class="plain"><% more.forEach((l) => { %><li><a href="/leyes/<%= l.id %>"><strong><%= label(l, L) %></strong><% if (l.kind === 'ley') { %>: <%= L(l.short) %><% } %></a></li><% }) %></ul>
   </section><% } %>
 </article>
-<% if (lawServices[0]) { const s1 = lawServices[0]; %><div class="s2-sticky lw-sticky" data-s2-sticky hidden>
-  <p class="s2-sticky-what"><small><%= L(s1.name) %></small><b><%= price(s1.price || s1.pct) %></b></p>
+<% if (lawServices[0]) { const s1 = lawServices[0], p1 = s1.pct, rd = (n) => 'RD$' + n.toLocaleString('en-US');
+   // A percentage is said short here, so the amount to start is never cut off on a phone
+   const bar = !p1 ? price(s1.price) : p1.n + '%' + (!p1.min ? '' : p1.recovery ? ' · ' + tr(rd(p1.min) + ' para empezar', rd(p1.min) + ' to start', rd(p1.min) + ' zum Start') : ' · ' + tr('desde ' + rd(Math.ceil(p1.min / 2)) + ' para empezar', 'from ' + rd(Math.ceil(p1.min / 2)) + ' to start', 'ab ' + rd(Math.ceil(p1.min / 2)) + ' zum Start')); %><div class="s2-sticky lw-sticky" data-s2-sticky hidden>
+  <p class="s2-sticky-what"><small><%= L(s1.name) %></small><b><%= bar %></b></p>
   <a class="btn" href="/empezar?servicio=<%= s1.id %>"><%= tr('Empezar', 'Start', 'Beginnen') %> →</a>
 </div><% } %>
 <%- include('partials/bottom') %>

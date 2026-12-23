@@ -11,7 +11,7 @@ const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0
 const STOP = new Set(('de la el del los las que en y the of me mi mis se un una unos unas por con sin no si lo le les su sus es al para como my a an ' +
   'to in for is i and or o u e ni ya pero mas muy este esta esto ese esa eso yo usted ustedes tu te nos ser estar fue era hay tengo tiene tienen ' +
   'puedo puede pueden debo debe deben hacer que cual cuales cuando donde quien what which when where who can do does how much many have has are ' +
-  'be it on at with was will would if your you this that there they them about from am while after before get got still cuanto cuantos cuanta cuantas quiero necesito saber tener tengo hago pasa paso ley law leyes laws dominicana dominicano republica rd').split(' '));
+  'be it on at with was will would if your you this that there they them about from am while after before get got still cuanto cuantos cuanta cuantas quiero quiere quieren fue fueron vino vinieron venieron necesito saber tener tengo hago pasa paso ley law leyes laws dominicana dominicano republica rd').split(' '));
 // A word's key: accent-blind, a plural s dropped, the first six letters (numbers whole)
 const stem = (w) => (/\d/.test(w) ? w : (w.length > 4 && w.endsWith('s') ? w.slice(0, -1) : w).slice(0, 6));
 const WORD = /[\p{L}\p{N}]+(?:-\d+)*/gu;
@@ -27,8 +27,19 @@ const SAME = {
   carro: ['vehiculo', 'vehicle'], car: ['vehiculo', 'carro'], motor: ['motocicleta', 'motorcycle'], licenc: ['license'], licens: ['licencia'],
   multa: ['fine'], fine: ['multa'], impues: ['tax'], tax: ['impuesto'], salari: ['wage', 'salary'], sueldo: ['salario', 'wage'], wage: ['salario'],
   vacati: ['vacaciones'], vacaci: ['vacation'], extra: ['extraordinaria', 'overtime'], usura: ['interes', 'intereses'], usurer: ['interes'], overti: ['extraordinaria'], regali: ['christmas', 'salario'], doble: ['regalia'], empres: ['company', 'sociedad'], compan: ['empresa', 'sociedad'],
+  casero: ['propietario', 'inquilino', 'alquiler'], casera: ['propietario', 'inquilino', 'alquiler'], sacar: ['desalojo'], sacarm: ['desalojo'], sacan: ['desalojo'],
+  chocar: ['accidente', 'transito'], choque: ['accidente', 'transito'], choco: ['accidente', 'transito'], robaro: ['robo'], quitar: ['embargo', 'hipoteca'], murio: ['herencia', 'sucesion', 'muerte'], fallec: ['herencia', 'sucesion', 'muerte'],
   visa: ['residencia'], reside: ['residence', 'residencia'], pasapo: ['passport'], passpo: ['pasaporte'], cedula: ['identity'], golpe: ['violencia'], abuse: ['violencia', 'abuso'],
 };
+
+// The law people mean by a plain question ("cuántos días de vacaciones") is the one for everyone, not the special one for
+// soldiers, public employees or the elderly that uses the same words more often; naming the special case lifts this.
+const LEAD = [
+  [/\b(vacacion\w*|despid\w*|despedi\w*|bota\w*|boten|cesantia|preaviso|prestaciones|horas? extras?|doble sueldo|regalia|fired|dismiss\w*|vacation|severance|overtime)\b/, 'ley-16-92-codigo-de-trabajo', /\b(public[oa]s?|estado|gobierno|militar\w*|policia\w*|guardias?|vih|sida|hiv|aids|discapaci\w*|disab\w*|zonas? francas?|public|government|army|police)\b/],
+  [/\b(pension(es)? alimen\w*|manutencion|child support)\b/, 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', /\b(ancian\w*|mayor(es)?|envejec\w*|viej\w*|elderly|mis padres|my parents)\b/],
+  [/\bmultas?\b.*\btransito\b|\bcho(c\w+|que\w*)\b|\btraffic (fines?|tickets?)\b/, 'ley-63-17-movilidad-y-transito', /\b(discapaci\w*|disab\w*)\b/],
+  [/\b(caser[oa]s?|inquilin\w*|alquil\w*|desaloj\w*|landlord|tenants?|evict\w*)\b/, 'ley-85-25-alquileres', null],
+];
 
 // What a passage is, how much a word found in it counts, and how it is named on a result
 const KINDS = {
@@ -206,7 +217,8 @@ function search(q, opts = {}) {
       if (pairs) x.score *= 1 + 0.8 * pairs;
     });
   }
-  const byLaw = new Map();
+  const byLaw = new Map(), plainQ = fold(q);
+  const lead = LEAD.find(([re, , not]) => re.test(plainQ) && !(not && not.test(plainQ)));
   pass.forEach((x) => {
     const P = ix.passages[x.i];
     const cover = groups(x.terms);
@@ -223,6 +235,7 @@ function search(q, opts = {}) {
     let score = [...L.best.values()].reduce((a, v) => a + v, 0) + (top[0] ? top[0].score * 0.6 : 0) + top.slice(1, 4).reduce((a, x) => a + x.score * 0.1, 0);
     if (p.law && L.law.id === p.law.id) score += 1000;
     if (L.law.status && L.law.status.code === 'derogada') score *= 0.7;
+    if (lead && L.law.id === lead[1]) score *= 2.5;
     return { law: L.law, score, hits, top };
   });
   // Laws missing one word only come after those with all, and only when they are close
@@ -310,17 +323,19 @@ function results(q, { lang = 'es', topic = '', L, limit = 24 } = {}) {
     }
     return { law: x.law, short: marks(L(x.law.short), r.terms), summary: marks(L(x.law.summary), r.terms), snippets: shown };
   });
-  // The short answer: the line that holds every word, from what a law gives or asks or what people ask
+  // The short answer: the line that holds every word, from what the first law gives or asks or what people ask. With a
+  // word the library does not know, the rest of the question is not the question: no short answer rather than a wrong one
   let answer = null;
   const first = r.rows[0];
-  if (first && r.want >= 2) {
+  if (first && r.want >= 2 && !r.missing.length) {
     let best = null;
-    r.rows.slice(0, 3).forEach((row, n) => row.top.forEach((z) => {
+    const suffered = /^\W*(me|nos|mi|my|i was|i got)\b/.test(fold(q));   // "me botaron": not the line that tells an employer what to do
+    first.top.forEach((z) => {
+      if (suffered && r.ix.passages[z.i].kind === 'duty') return;
       if (!['right', 'duty', 'faq'].includes(r.ix.passages[z.i].kind) || z.groups < Math.min(r.want, 3)) return;
-      const v = z.score * (n ? 0.85 : 1);   // the first law's line wins a near tie
-      if (!best || v > best.v) best = { v, z, law: row.law };
-    }));
-    if (best) answer = { law: best.law, ...show(r.ix.passages[best.z.i], r.terms, L, 400) };
+      if (!best || z.score > best.score) best = z;
+    });
+    if (best) answer = { law: first.law, ...show(r.ix.passages[best.i], r.terms, L, 400) };
   }
   // "art 85": the article itself, in the law asked for or the first found
   let jump = null;
