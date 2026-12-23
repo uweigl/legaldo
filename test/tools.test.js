@@ -8,8 +8,8 @@ test('christmas salary: a full year is one month of salary', () => {
 });
 test('christmas salary: pro rata for part of the year, by the dates', () => {
   const r = T.christmas({ salario: '30000', inicio: '01/04/2026' }, 2026);
-  assert.equal(r.months, 9.04);
-  assert.equal(r.amount, 22600);
+  assert.equal(r.months, 9);
+  assert.equal(r.amount, 22500); // nine whole months, not 275/365 of a year
   assert.equal(T.christmas({ salario: '24000', fin: '2026-06-30' }, 2026).left, true);
   assert.equal(T.christmas({ salario: '24000', fin: '2025-06-30' }, 2026).amount, 0);
   assert.equal(T.christmasErrors({ salario: 'abc' })[0].field, 'salario');
@@ -39,6 +39,9 @@ test('vacation and notice follow arts. 76, 177 and 180', () => {
 test('deadlines: labour periods start the day after the contract ends', () => {
   const r = T.deadlineFor('despido', '2026-11-01', '2026-12-15');
   assert.equal(r.end, '2027-01-02'); assert.equal(r.left, 18);
+  // art. 704: overtime is counted from the end of the contract too; a month without the day ends on its last one
+  assert.equal(T.deadlineFor('horas-extra', '2026-11-01', '2026-12-15').end, '2026-12-02');
+  assert.equal(T.deadlineFor('despido', '2026-12-30', '2026-12-31').end, '2027-02-28');
   assert.ok(T.deadlineFor('accidente', '2026-01-01', '2026-12-15').left < 0);
 });
 test('heirs: children share equally; a will frees 1/2, 1/3 or 1/4', () => {
@@ -51,7 +54,7 @@ test('overtime: 35% more from 44 to 68 hours a week, double beyond (arts. 147 an
   const r = T.overtime({ salario: '30000', horas: '72', semanas: '4' });
   assert.equal(r.hourly, 157.36);
   assert.equal(r.at35, 24); assert.equal(r.at100, 4);
-  assert.equal(r.week, Math.round((24 * (30000 / 23.83 / 8) * 1.35 + 4 * (30000 / 23.83 / 8) * 2) * 100) / 100);
+  assert.equal(r.pay35, 5098.62); assert.equal(r.pay100, 1258.92); assert.equal(r.week, Math.round((r.pay35 + r.pay100) * 100) / 100); // the lines shown add up
   assert.equal(r.total, Math.round(r.week * 4 * 100) / 100);
   assert.equal(T.overtime({ salario: '30000', horas: '40' }).week, 0);
   assert.equal(T.overtimeErrors({ salario: '30000', horas: '200' })[0].field, 'horas');
@@ -86,4 +89,52 @@ test('tool pages: related services exist, answers are complete in both languages
   const abroad = T.questionPages().filter((x) => /desde-el-exterior\/[^/]+\/[^/]+$/.test(x.path));
   assert.ok(abroad.filter((x) => x.index).every((x) => T.ABROAD_INDEXED.includes(x.path.split('/').pop())));
   for (const id of Object.keys(T.SEO_TITLES)) assert.ok(T.seoTitle(id, 2026).es.length <= 60, id);
+});
+
+const days = (inicio, fin, more) => T.severance({ salario: '23830', inicio, fin, causa: 'desahucio', ...more }).items.slice(0, 3).map((i) => i.days);
+test('time worked: the first and the last day count, so January to December is a full year', () => {
+  assert.deepEqual(T.timeWorked('2023-01-01', '2025-12-31'), { months: 36, years: 3, rest: 0, days: 0 });
+  assert.deepEqual(T.timeWorked('2026-01-31', '2026-02-28'), { months: 1, years: 0, rest: 1, days: 0 });
+  assert.equal(T.timeWorked('2020-02-29', '2025-02-28').years, 5);
+  assert.equal(T.timeWorked('2020-02-29', '2025-02-27').years, 4);
+});
+test('severance at the edges of arts. 76, 80 and 180', () => {
+  assert.deepEqual(days('2026-01-01', '2026-03-30'), [0, 0, 0]);
+  assert.deepEqual(days('2026-01-01', '2026-03-31'), [7, 6, 0]); // exactly 3 months: "no menor de tres"
+  assert.deepEqual(days('2026-01-01', '2026-05-31'), [7, 6, 0]); // vacation needs MORE than 5 months
+  assert.deepEqual(days('2026-01-01', '2026-06-01'), [7, 6, 6]);
+  assert.deepEqual(days('2026-01-01', '2026-06-30'), [7, 13, 6]); // exactly 6 months
+  assert.deepEqual(days('2026-01-01', '2026-07-01'), [14, 13, 7]);
+  assert.deepEqual(days('2025-01-01', '2025-12-31'), [14, 21, 0]); // exactly a year: notice is 28 only "después de un año"
+  assert.deepEqual(days('2025-01-01', '2026-01-01'), [28, 21, 0]);
+  assert.deepEqual(days('2023-01-01', '2025-03-31'), [28, 42, 0]); // a part year must be MORE than three months
+  assert.deepEqual(days('2023-01-01', '2025-04-01'), [28, 48, 0]);
+  assert.deepEqual(days('2020-01-01', '2024-12-31'), [28, 115, 0]); // five years: 23 days for each
+  assert.equal(days('1985-06-01', '2026-06-30')[1], 6 * 15 + 35 * 23); // years before 29 May 1992 at 15 days
+});
+test('severance: notice given, last full vacation, short jobs and the totals add up', () => {
+  assert.deepEqual(days('2023-01-10', '2026-03-10', { aviso: 'si', vacaciones: 'si' }), [0, 63, 14]);
+  assert.equal(days('2020-01-01', '2026-06-30', { vacaciones: 'si' })[2], 18 + 6);
+  // hired and gone in the same year: 22/31 + 2 + 15/30 months
+  const r = T.severance({ salario: '30000', inicio: '2026-03-10', fin: '2026-06-15', causa: 'renuncia' });
+  assert.equal(r.items[3].amount, 8024.19);
+  assert.equal(r.noticeValue, 8812.42);
+  const f = T.severance({ salario: '30000', inicio: '2023-01-01', fin: '2025-12-31', causa: 'despido' });
+  assert.equal(f.items[3].amount, 30000); // never more than a month's salary
+  assert.equal(f.indemnity, 35249.69 + 79311.79);
+  assert.equal(f.payBy, '2026-01-10');
+});
+test('christmas salary: five minimum wages is the legal cap, shown only when it can matter', () => {
+  assert.deepEqual(T.christmas({ salario: '200000' }, 2026).caps.map((c) => c.cap), [149940, 137448, 92106, 84966]);
+  assert.equal(T.christmas({ salario: '60000' }, 2026).caps, null);
+});
+test('bonus: three exact years give 60 days; a part year is proportional (art. 223)', () => {
+  assert.equal(T.bonusCap({ salario: '23830', inicio: '2023-01-01', cierre: '2025-12-31' }).days, 60);
+  const p = T.bonusCap({ salario: '23830', inicio: '2025-07-01', cierre: '2025-12-31' });
+  assert.equal(p.worked, 6); assert.equal(p.cap, 45000); assert.equal(p.share, 22500);
+  assert.equal(T.bonusErrors({ salario: '30000', inicio: '2026-02-01', cierre: '2025-12-31' })[0].field, 'cierre');
+});
+test('vacation: the part year after the last full one is shown apart; each wrong field is named', () => {
+  assert.equal(T.vacationNotice({ salario: '30000', inicio: '2024-01-01', fin: '2026-08-15' }).extraDays, 8);
+  assert.deepEqual(T.vacationErrors({ salario: 'x', inicio: '', fin: 'z' }).map((e) => e.field), ['salario', 'inicio', 'fin']);
 });
