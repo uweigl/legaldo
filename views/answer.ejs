@@ -11,7 +11,7 @@
   <p class="hint an-by"><%= tr('Lo dice la', 'From the', 'Grundlage:') %> <a href="/leyes/<%= law.id %>"><%= isLaw ? name + ' (' + L(law.short) + ')' : name %></a>. <%= tr('Revisada contra su fuente oficial el', 'Checked against its official source on', 'Mit der amtlichen Quelle abgeglichen am') %> <time datetime="<%= law.checked %>"><%= day %></time>.</p>
 
   <aside class="lw-next" data-s2-cta>
-    <p class="lw-next-q"><strong><%= tr('¿Le está pasando?', 'Is this happening to you?', 'Sind Sie davon betroffen?') %></strong> <%= top1 ? tr('Un abogado de Juris puede encargarse:', 'A Juris lawyer can handle it:', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen:') : tr('Cuéntenos su caso; enviarlo no tiene costo.', 'Tell us about your case; sending it is free.', 'Schildern Sie uns Ihren Fall; das Senden ist kostenlos.') %></p>
+    <p class="lw-next-q"><strong><%= top1 ? tr('¿Le está pasando?', 'Is this happening to you?', 'Sind Sie davon betroffen?') : tr('¿Tiene un caso sobre esto?', 'Do you have a case about this?', 'Haben Sie einen Fall dazu?') %></strong> <%= top1 ? tr('Un abogado de Juris puede encargarse:', 'A Juris lawyer can handle it:', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen:') : tr('Cuéntenos su caso; enviarlo no tiene costo.', 'Tell us about your case; sending it is free.', 'Schildern Sie uns Ihren Fall; das Senden ist kostenlos.') %></p>
     <% if (top1) { %><p class="lw-next-svc"><a href="/servicios/<%= top1.id %>"><%= L(top1.name) %></a> · <span class="price-inline"><%= price(top1.price || top1.pct) %></span><% if (top1.per) { %> <small><%= L(top1.per) %></small><% } %></p><% } %>
     <p class="actions"><a class="btn" href="/empezar?servicio=<%= top1 ? top1.id : 'otro' %>"><%= top1 ? tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') : tr('Contar mi caso', 'Tell us my case', 'Meinen Fall schildern') %></a> <a class="lw-next-all" href="/consulta"><%= tr('O agende una consulta', 'Or book a consultation', 'Oder eine Beratung buchen') %></a></p>
   </aside>
@@ -19,7 +19,7 @@
   <% if (arts.length) { %><section class="an-law" id="ley">
     <h2><%= tr('Lo que dice la ley, palabra por palabra', 'What the law says, word for word', 'Was das Gesetz sagt, Wort für Wort') %></h2>
     <% if (lang !== 'es') { %><p class="hint"><%= tr('', 'The official text exists only in Spanish.', 'Den amtlichen Text gibt es nur auf Spanisch.') %></p><% } %>
-    <% arts.forEach((a) => { %><blockquote lang="es" cite="<%= law.fulltext.url %>"><p><%= a.t %><%= a.cut ? ' […]' : '' %></p></blockquote><p class="an-ref"><a href="/leyes/<%= law.id %>/texto#art-<%= a.n %>"><%= tr('Artículo ' + a.n + ' en el texto completo', 'Article ' + a.n + ' in the full text', 'Artikel ' + a.n + ' im vollständigen Text') %></a></p><% }) %>
+    <% arts.forEach((a) => { %><blockquote lang="es" cite="<%= law.fulltext.url %>"><% a.paras.forEach((x) => { %><p><%= x %></p><% }) %></blockquote><% if (a.gist) { %><p class="an-gist"><strong><%= tr('En palabras sencillas:', 'In plain words:', 'Einfach gesagt:') %></strong> <%= L(a.gist) %></p><% } %><p class="an-ref"><a href="/leyes/<%= law.id %>/texto#art-<%= a.n %>"><%= tr('Artículo ' + a.n + ' en el texto completo', 'Article ' + a.n + ' in the full text', 'Artikel ' + a.n + ' im vollständigen Text') %></a></p><% }) %>
   </section><% } %>
 
   <% if (part) { %><section class="an-more"><h2><%= L(part.h) %></h2><% paras(part.p).forEach((x) => { %><p><%= x %></p><% }) %>

@@ -16,33 +16,37 @@ const num = (n) => 'RD$' + Number(n).toLocaleString('en-US', Number.isInteger(n)
 // What a short question leaves out ("¿Cuánto tiempo tengo para reclamar?") is said by its law's name
 const isShort = (it) => it.q.es.length < 46;
 const full = (it, L) => (isShort(it) ? `${L(it.q)} (${laws().label(it.law, L)}${it.law.kind === 'ley' ? ', ' + L(it.law.short) : ''})` : L(it.q));
-const svcOf = (law) => (law.services || []).map((id) => services.byId[id]).filter(Boolean).slice(0, 2);
+const svcOf = (it) => A.serviceIds(it).map((id) => services.byId[id]).filter(Boolean).slice(0, 1);
 const first = (s, n = 155) => { const t = String(s || '').replace(/\s+/g, ' '); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
 
-// The deadlines people ask about: each one is a question of the library, found by its law and its words
-const DEADLINES = [
-  ['ley-16-92-codigo-de-trabajo', /reclamar mis prestaciones/], ['ley-137-11-tribunal-constitucional', /interponer un amparo/], ['codigo-de-procedimiento-civil', /apelar una sentencia civil/],
-  ['ley-2-23-casacion', /recurrir en casaci/], ['ley-13-07-tribunal-contencioso', /Tribunal Superior Administrativo/], ['ley-4-23-actos-del-estado-civil', /declarar a un reci/],
-  ['ley-63-17-movilidad-y-transito', /pagar una multa/], ['ley-200-04-acceso-a-la-informacion', /responder una solicitud/], ['ley-107-13-derechos-ante-la-administracion', /responder mi solicitud/],
-  ['ley-397-19-riesgos-laborales-idoppril', /accidente de trabajo/], ['ley-172-13-proteccion-de-datos', /dura una deuda/], ['ley-85-25-alquileres', /desalojarme/],
+// Deadlines and figures of the laws (config/cifras.js), each with the question it stands for
+const rowsOf = (rows) => rows.map((x) => ({ ...x, it: A.list.find((y) => y.law.id === x.law && x.re.test(y.q.es)) })).filter((x) => x.it);
+const deadlines = () => rowsOf(C.PLAZOS);
+const legal = () => rowsOf(C.LEY);
+// A way in for whoever just looks around: one question of each part of life
+const START = [
+  ['ley-16-92-codigo-de-trabajo', /estoy embarazada/], ['ley-85-25-alquileres', /meses de dep/], ['ley-108-05-registro-inmobiliario', /carta de venta/], ['ley-136-03-codigo-de-ninos-ninas-y-adolescentes', /viajar con un solo padre/],
+  ['codigo-civil', /escrito a mano/], ['ley-63-17-movilidad-y-transito', /pagar una multa/], ['ley-172-13-proteccion-de-datos', /saco mi nombre/], ['ley-590-16-policia', /detener sin orden/],
 ];
-const deadlines = () => DEADLINES.map(([id, re]) => A.list.find((x) => x.law.id === id && re.test(x.q.es))).filter(Boolean);
+const starters = () => START.map(([id, re]) => A.list.find((x) => x.law.id === id && re.test(x.q.es))).filter(Boolean);
 
 r.get('/respuestas', (req, res) => {
   const { tr } = res.locals;
   const calc = T.questionPages().filter((x) => x.index);
+  const q = String(req.query.q || '').slice(0, 80).trim();
   res.render('answers', {
     title: tr('Preguntas legales dominicanas, respondidas', 'Dominican legal questions, answered', 'Rechtsfragen zur Dominikanischen Republik, beantwortet'),
     description: tr(`${A.list.length} preguntas de la gente sobre trabajo, alquiler, tierra, familia, tránsito y más, respondidas en palabras sencillas con la ley y su fuente oficial.`,
       `${A.list.length} questions people ask about work, renting, land, family, traffic and more, answered in plain words with the law and its official source.`,
       `${A.list.length} Fragen zu Arbeit, Miete, Grundstücken, Familie, Verkehr und mehr, einfach beantwortet, mit dem Gesetz und seiner amtlichen Quelle.`),
+    noindex: Boolean(q), q, found: q ? A.search(q) : null, starters: starters(),
     groups: A.groups(), total: A.list.length, label: laws().label, tools: T.catalog.map((t) => ({ t, qs: calc.filter((x) => x.tool === t.id) })).filter((x) => x.qs.length),
   });
 });
 
 function page(it) {
   const text = laws().fullText(it.law);
-  return { it, law: it.law, part: A.partOf(it), arts: A.articles(it, text), more: A.others(it), svc: svcOf(it.law), hasText: Boolean(text), label: laws().label };
+  return { it, law: it.law, part: A.partOf(it), arts: A.articles(it, text), more: A.others(it), svc: svcOf(it), hasText: Boolean(text), label: laws().label };
 }
 r.get(/^\/respuestas\/([a-z0-9-]+)\.md$/, (req, res) => {
   const it = A.bySlug[req.params[0]];
@@ -54,7 +58,10 @@ r.get(/^\/respuestas\/([a-z0-9-]+)\.md$/, (req, res) => {
     `- ${en ? 'Law' : 'Ley'}: ${it.law.official} (${BASE_URL}/leyes/${it.law.id}${hl})`,
     `- ${en ? 'Checked against its sources on' : 'Revisada contra sus fuentes el'}: ${it.law.checked}`,
     `- ${en ? 'Cite as' : 'Para citarla'}: ${firm.name}, "${L(it.q)}", ${url}`, ''];
-  for (const a of p.arts) out.push(`## ${en ? `Article ${a.n}, official text (Spanish)` : `Artículo ${a.n}, texto oficial`}`, '', `> ${a.t}${a.cut ? ' […]' : ''}`, '');
+  for (const a of p.arts) {
+    out.push(`## ${en ? `Article ${a.n}, official text (Spanish)` : `Artículo ${a.n}, texto oficial`}`, '', a.paras.map((x) => `> ${x}`).join('\n>\n'), '');
+    if (a.gist) out.push(`${en ? 'In plain words' : 'En palabras sencillas'}: ${L(a.gist)}`, '');
+  }
   if (p.part) out.push(`## ${L(p.part.h)}`, '', L(p.part.p), '');
   out.push(`## ${en ? 'Sources' : 'Fuentes'}`, '', ...it.law.sources.map((s) => `- ${s.name}: ${s.url}`), '');
   if (p.svc.length) out.push(`## ${en ? 'Help with your own case' : 'Ayuda con su caso'}`, '', ...p.svc.map((s) => `- ${L(s.name)}: ${BASE_URL}/servicios/${s.id}${hl}`), '');
@@ -92,7 +99,7 @@ r.get('/cifras', (req, res) => {
   res.render('figures', {
     title: tr('Cifras oficiales dominicanas de 2026: salario mínimo, tasas e impuestos', 'Official Dominican figures for 2026: minimum wage, fees and taxes', 'Amtliche dominikanische Zahlen 2026: Mindestlohn, Gebühren und Steuern'),
     description: tr('Cuánto es el salario mínimo, cuánto cuesta un acta, una marca o el Registro Mercantil, y en qué plazo se reclama. Cada cifra con su fuente y su fecha.', 'The minimum wage, what a certificate, a trademark or the Mercantile Registry costs, and how long you have to claim. Every figure with its source and date.', 'Mindestlohn, Kosten für Urkunden, Marken und Handelsregister und Fristen für Ansprüche. Jede Zahl mit Quelle und Datum.'),
-    wage: C.WAGE, groups: C.GROUPS, amount: (it) => G.lines({ items: [it] }, res.locals.L)[0], num, deadlines: deadlines(), label: laws().label,
+    wage: C.WAGE, groups: C.GROUPS, amount: (it) => G.lines({ items: [it] }, res.locals.L)[0], num, deadlines: deadlines(), legal: legal(), label: laws().label,
   });
 });
 
@@ -103,9 +110,11 @@ r.get('/cifras.md', (req, res) => {
   const out = [en ? '# Official Dominican figures' : '# Cifras oficiales dominicanas', '', `${BASE_URL}/cifras${en ? '?hl=en' : ''}`, '', `## ${L(C.WAGE.title)}`, '',
     ...C.WAGE.rows.map((x) => `- ${L(x.what)}: ${num(x.dop)} ${L(x.per)}, ${en ? 'since' : 'desde'} ${x.since} (${x.src.t}: ${x.src.u}; ${checked(C.WAGE.checked)})`), '', L(C.WAGE.note), ''];
   for (const g of C.GROUPS) out.push(`## ${L(g.title)}`, '', ...g.rows.map((x) => { const y = G.lines({ items: [x.it] }, L)[0]; return `- ${y.what}${y.when ? ` (${y.when})` : ''}: ${y.amount} (${y.by}; ${y.src.t}: ${y.src.u}; ${checked(x.checked)})`; }), '');
-  out.push(`## ${en ? 'Deadlines' : 'Plazos'}`, '', ...deadlines().flatMap((x) => [`### ${L(x.q)}`, '', L(x.a), '', `${laws().label(x.law, L)} · ${BASE_URL}/respuestas/${x.slug}${en ? '?hl=en' : ''}`, '']));
+  const table = (title, rows) => out.push(`## ${title}`, '', ...rows.map((x) => `- ${L(x.what)}: ${L(x.short)}${x.note ? ` (${L(x.note)})` : ''}. ${laws().label(x.it.law, L)}, ${checked(x.it.law.checked)}: ${BASE_URL}/respuestas/${x.it.slug}${en ? '?hl=en' : ''}`), '');
+  table(en ? 'Deadlines' : 'Plazos', deadlines());
+  table(en ? 'What the law sets' : 'Lo que fija la ley', legal());
   res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang }).send(out.join('\n'));
 });
 
 const paths = () => ['/respuestas', '/cifras', ...A.list.map((x) => ({ path: `/respuestas/${x.slug}`, lastmod: x.law.checked }))];
-module.exports = { router: r, paths, full, deadlines };
+module.exports = { router: r, paths, full, deadlines, legal };
