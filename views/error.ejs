@@ -1,13 +1,36 @@
 <%- include('partials/top') %>
-<% const home = user ? (user.role === 'admin' ? '/admin' : '/portal') : '/'; %>
+<%
+  // No dead ends: every error says what happened, what became of the person's own things, and where to go now.
+  // errorHelp (server.js → src/lost.js) knows the page the form was on, whether the address can be opened again, and the pages whose name is close to it.
+  const lawyer = !!user && user.role === 'admin', client = !!user && !lawyer;
+  const home = lawyer ? '/admin' : client ? '/portal' : '/';
+  const homeName = lawyer ? tr('Ir al Despacho', 'Go to the firm office', 'Zur Kanzlei') : client ? tr('Ir a mi Oficina Digital', 'Go to my Digital Office', 'Zu meinem Digitalen Büro') : tr('Ir al inicio', 'Go to the home page', 'Zur Startseite');
+  const lost = code === 404 || code === 410, ours = code >= 500, office = client && /^\/(portal|cuenta)(\/|$)/.test(path);
+  const help = errorHelp(code), close = help.close, noUpload = !!locals.noUpload;
+  const go = lawyer
+    ? [['/admin/casos', '🗂️', tr('Casos', 'Cases', 'Fälle')], ['/admin/mensajes', '💬', tr('Mensajes', 'Messages', 'Nachrichten')], ['/admin/clientes', '👥', tr('Clientes', 'Clients', 'Mandanten')], ['/admin/agenda', '🗓️', tr('Agenda', 'Calendar', 'Kalender')]]
+    : client
+    ? [['/portal', '🗂️', tr('Mis casos', 'My cases', 'Meine Fälle')], ['/portal/documentos', '📁', tr('Mis documentos', 'My documents', 'Meine Dokumente')], ['/portal/pagos', '💳', tr('Mis pagos', 'My payments', 'Meine Zahlungen')], ['/servicios', '⚖️', tr('Servicios y precios', 'Services and prices', 'Leistungen und Preise')]]
+    : [['/servicios', '⚖️', tr('Servicios y precios', 'Services and prices', 'Leistungen und Preise')], ['/leyes', '📚', tr('Leyes explicadas', 'Laws explained', 'Gesetze erklärt')], ['/herramientas', '🧮', tr('Calculadoras gratis', 'Free calculators', 'Kostenlose Rechner')], ['/ingresar', '👤', tr('Ingresar a mi oficina', 'Sign in to my office', 'In meinem Büro anmelden')]];
+%>
 <section class="wrap narrow section center err-page">
-  <span class="bird-3d" data-bird-3d><img class="guide-solo" src="/img/mascota-<%= code === 404 ? 'lupa' : 'ups' %>.svg" alt="" width="200" height="200"></span>
-  <% if (code === 404) { %>
+  <span class="bird-3d" data-bird-3d><img class="guide-solo" src="/img/mascota-<%= lost ? 'lupa' : 'ups' %>.svg" alt="" width="200" height="200"></span>
+  <% if (code === 410) { %>
+    <h1><%= tr('Esta página ya no existe', 'This page no longer exists', 'Diese Seite gibt es nicht mehr') %></h1>
+    <p><%= tr('La retiramos del sitio. Nada de lo suyo se perdió.', 'We took it off the site. Nothing of yours was lost.', 'Wir haben sie von der Website genommen. Von Ihren Daten ist nichts verloren gegangen.') %></p>
+  <% } else if (code === 404) { %>
     <h1><%= tr('No encontramos esa página', 'We could not find that page', 'Diese Seite haben wir nicht gefunden') %></h1>
     <p><%= tr('Puede que el enlace esté incompleto o que la página ya no exista. Nada de lo suyo se perdió.', 'The link may be incomplete or the page may no longer exist. Nothing of yours was lost.', 'Vielleicht ist der Link unvollständig oder die Seite existiert nicht mehr. Von Ihren Daten ist nichts verloren gegangen.') %></p>
+    <% if (office) { %><p class="err-note"><%= tr('Entró como', 'You are signed in as', 'Sie sind angemeldet als') %> <strong><%= user.email %></strong>. <%= tr('Si el enlace le llegó a otro correo, salga y entre con ese.', 'If the link came to another email address, sign out and sign in with that one.', 'Kam der Link an eine andere E-Mail-Adresse, melden Sie sich ab und mit dieser wieder an.') %></p><% } %>
+  <% } else if (code === 403 && noUpload) { %>
+    <h1><%= tr('Este caso es solo para ver', 'You can only view this case', 'Diesen Fall können Sie nur ansehen') %></h1>
+    <p><%= tr('Su archivo no se guardó. Pida a quien le compartió el caso que le permita subir documentos.', 'Your file was not saved. Ask the person who shared the case to let you upload documents.', 'Ihre Datei wurde nicht gespeichert. Bitten Sie die Person, die den Fall mit Ihnen geteilt hat, das Hochladen zu erlauben.') %></p>
   <% } else if (code === 403) { %>
     <h1><%= tr('La página estuvo abierta demasiado tiempo', 'The page was open for too long', 'Die Seite war zu lange geöffnet') %></h1>
     <p><%= tr('Por seguridad no enviamos lo que escribió. Toque «Volver a la página» e intente de nuevo: si era un mensaje, lo que escribió le espera en la casilla.', 'For your security we did not send what you wrote. Tap “Back to the page” and try again: if it was a message, what you wrote is waiting in the box.', 'Zu Ihrer Sicherheit haben wir Ihre Eingabe nicht gesendet. Tippen Sie auf „Zurück zur Seite“ und versuchen Sie es noch einmal: War es eine Nachricht, wartet Ihr Text im Feld.') %></p>
+  <% } else if (code === 429) { %>
+    <h1><%= tr('Demasiados intentos seguidos', 'Too many tries in a row', 'Zu viele Versuche hintereinander') %></h1>
+    <p><%= tr('Por seguridad hacemos una pausa. Espere unos minutos e intente de nuevo.', 'For your security we pause here. Wait a few minutes and try again.', 'Zu Ihrer Sicherheit machen wir eine Pause. Warten Sie ein paar Minuten und versuchen Sie es noch einmal.') %></p>
   <% } else if (code >= 400 && code < 500) { %>
     <h1><%= tr('No pudimos leer lo que llegó', 'We could not read what arrived', 'Wir konnten die Anfrage nicht lesen') %></h1>
     <p><%= code === 413 ? tr('Es demasiado largo para enviarlo así. Acórtelo o envíelo como documento.', 'It is too long to send this way. Shorten it or send it as a document.', 'Der Text ist dafür zu lang. Kürzen Sie ihn oder senden Sie ihn als Dokument.') : tr('El enlace o el formulario llegó incompleto. Vuelva a la página e intente de nuevo.', 'The link or form arrived incomplete. Go back to the page and try again.', 'Der Link oder das Formular kam unvollständig an. Gehen Sie zurück und versuchen Sie es noch einmal.') %></p>
@@ -15,13 +38,27 @@
     <h1><%= tr('Algo falló de nuestro lado', 'Something went wrong on our side', 'Bei uns ist etwas schiefgelaufen') %></h1>
     <p><%= tr('No fue nada que usted hiciera. Intente de nuevo en unos minutos.', 'It was nothing you did. Please try again in a few minutes.', 'Das lag nicht an Ihnen. Bitte versuchen Sie es in ein paar Minuten noch einmal.') %> <%= has.phone ? tr('Si continúa, escríbanos por WhatsApp.', 'If it continues, message us on WhatsApp.', 'Wenn es weiter auftritt, schreiben Sie uns per WhatsApp.') : tr('Si continúa, avísenos desde la página de contacto.', 'If it continues, tell us from the contact page.', 'Wenn es weiter auftritt, melden Sie es uns über die Kontaktseite.') %></p>
   <% } %>
+  <% if (lost && close.length) { %>
+  <h2 class="err-h"><%= tr('¿Buscaba esto?', 'Were you looking for this?', 'Haben Sie das gesucht?') %></h2>
+  <ul class="err-close"><% close.forEach((x) => { %><li><a href="<%= x.url %>"><small><%= L(x.kind) %></small><strong><%= L(x.name) %></strong></a></li><% }) %></ul>
+  <% } %>
+  <% if (lost && !lawyer) { %>
+  <%# Without scripts the words go to a page that searches on the server; with them, to the quick search of the whole site (public/js/app.js) %>
+  <form class="lw-search err-search" method="get" action="<%= office ? '/portal/buscar' : '/leyes' %>" role="search"<%- office ? '' : ' data-find-form' %>>
+    <label class="sr-only" for="err-q"><%= office ? tr('Buscar en mi oficina', 'Search my office', 'In meinem Büro suchen') : tr('Buscar en el sitio', 'Search the site', 'Auf der Website suchen') %></label>
+    <input id="err-q" type="search" name="q" maxlength="80" enterkeyhint="search" placeholder="<%= office ? tr('Un nombre o una palabra', 'A name or a word', 'Ein Name oder Wort') : tr('Escriba lo que busca', 'Type what you are looking for', 'Was suchen Sie?') %>">
+    <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
+  </form>
+  <% } %>
+  <% if (lost) { %>
+  <ul class="err-go"><% go.forEach(([href, icon, name]) => { %><li><a href="<%= href %>"><b aria-hidden="true"><%= icon %></b><%= name %></a></li><% }) %></ul>
+  <% } else { %>
   <p class="actions center">
-    <% if (code === 403) { %><a class="btn" href="<%= locals.back || (user ? (user.role === 'admin' ? '/admin' : '/portal') : '/') %>"><%= tr('Volver a la página', 'Back to the page', 'Zurück zur Seite') %></a><% } %>
-    <a class="btn<%= code === 403 ? ' btn-ghost' : '' %>" href="<%= home %>"><%= user ? (user.role === 'admin' ? tr('Ir al Despacho', 'Go to the firm office', 'Zur Kanzlei') : tr('Ir a mi Oficina Digital', 'Go to my Digital Office', 'Zu meinem Digitalen Büro')) : tr('Ir al inicio', 'Go to the home page', 'Zur Startseite') %></a>
-    <% if (!user || user.role !== 'admin') { %><a class="btn btn-ghost" href="/servicios"<% if (code === 404) { %> data-open-find<% } %>><%= code === 404 ? tr('Buscar en el sitio', 'Search the site', 'Auf der Website suchen') : tr('Ver servicios', 'See services', 'Leistungen ansehen') %></a>
-<% } %>
+    <% if (help.retry) { %><a class="btn" href="<%= help.retry %>"><%= tr('Intentar de nuevo', 'Try again', 'Erneut versuchen') %></a><% } else if (help.back || code === 403) { %><a class="btn" href="<%= help.back || home %>"><%= tr('Volver a la página', 'Back to the page', 'Zurück zur Seite') %></a><% } %>
+    <a class="btn<%= help.retry || help.back || code === 403 ? ' btn-ghost' : '' %>" href="<%= home %>"><%= homeName %></a>
   </p>
-  <% if (!user || user.role !== 'admin') { %><p class="c6-err-alt"><a href="/contacto"><%= tr('Contacto', 'Contact', 'Kontakt') %></a></p><% } %>
+  <% } %>
+  <p class="c6-err-alt"><% if (lost) { %><a href="<%= home %>"><%= homeName %></a><% } %><% if (!lawyer) { %><a href="/contacto"><%= tr('Contacto', 'Contact', 'Kontakt') %></a><% } %></p>
   <p class="hint err-code"><%= tr('Código de referencia', 'Reference code', 'Referenzcode') %>: <%= code %></p>
 </section>
 <%- include('partials/bottom') %>

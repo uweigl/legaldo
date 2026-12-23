@@ -8,15 +8,35 @@
   <meta name="theme-color" content="#002d62">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/offline.js" defer></script>
 </head>
 <body>
+<!-- Shown by the service worker (public/sw.js) in place of the page asked for, at that page's own address: opening the
+     same address again is "try again". public/js/offline.js shows one language and goes back by itself. -->
 <main id="contenido" class="wrap section offline-page">
-  <img src="/img/mascota-cara.svg" alt="" width="96" height="96">
-  <h1>Sin conexión</h1>
-  <p>Su teléfono o computadora no tiene internet en este momento. Sus casos y documentos están a salvo en su Oficina Digital: vuelva a intentarlo cuando tenga conexión.</p>
-  <p lang="en"><strong>No connection.</strong> Your cases and documents are safe in your Digital Office. Try again when you are back online.</p>
-  <p lang="de"><strong>Keine Verbindung.</strong> Ihre Fälle und Dokumente sind in Ihrem Digitalen Büro sicher. Versuchen Sie es erneut, sobald Sie wieder online sind.</p>
-  <p><a class="btn" href="/portal">Intentar de nuevo · Try again · Erneut versuchen</a></p>
+  <img src="/img/mascota-ups.svg" alt="" width="160" height="160">
+  <div data-l="es" lang="es">
+    <h1><span data-net>Sin conexión</span><span data-site hidden>Juris no responde</span></h1>
+    <p data-net>Su teléfono o computadora no tiene internet en este momento.</p>
+    <p data-site hidden>No pudimos llegar al sitio. Puede ser su conexión o algo de nuestro lado.</p>
+    <p>Sus casos y documentos están a salvo. <span data-auto hidden>Esta página se abre sola cuando vuelva la conexión.</span></p>
+    <p><a class="btn" href="">Intentar de nuevo</a></p>
+  </div>
+  <div data-l="en" lang="en">
+    <h2><span data-net>No connection</span><span data-site hidden>Juris is not responding</span></h2>
+    <p data-net>Your phone or computer has no internet right now.</p>
+    <p data-site hidden>We could not reach the site. It may be your connection or something on our side.</p>
+    <p>Your cases and documents are safe. <span data-auto hidden>This page opens by itself when the connection is back.</span></p>
+    <p><a class="btn" href="">Try again</a></p>
+  </div>
+  <div data-l="de" lang="de">
+    <h2><span data-net>Keine Verbindung</span><span data-site hidden>Juris antwortet nicht</span></h2>
+    <p data-net>Ihr Handy oder Computer hat gerade kein Internet.</p>
+    <p data-site hidden>Wir konnten die Website nicht erreichen. Es kann an Ihrer Verbindung oder an uns liegen.</p>
+    <p>Ihre Fälle und Dokumente sind sicher. <span data-auto hidden>Diese Seite öffnet sich von selbst, sobald die Verbindung wieder da ist.</span></p>
+    <p><a class="btn" href="">Erneut versuchen</a></p>
+  </div>
+  <p class="offline-langs" hidden><button type="button" class="link" data-to="es" lang="es">Español</button> <button type="button" class="link" data-to="en" lang="en">English</button> <button type="button" class="link" data-to="de" lang="de">Deutsch</button></p>
 </main>
 </body>
 </html>
