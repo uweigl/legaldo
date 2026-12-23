@@ -15,6 +15,8 @@ const defs = fs
   .filter((f) => f.endsWith('.js') && !f.startsWith('_'))
   .sort()
   .flatMap((f) => require(path.join(DIR, f)));
+const avisos = require(path.join(DIR, '_avisos.js'));
+for (const d of defs) if (avisos[d.id]) d.aviso = avisos[d.id];
 const byId = Object.assign(Object.create(null), Object.fromEntries(defs.map((d) => [d.id, d])));   // no prototype: ids come from the address
 
 const fieldsOf = (def) => def.sections.flatMap((s) => s.fields);
@@ -56,8 +58,24 @@ const CURRENCIES = {
   USD: { symbol: 'US$', words: 'dólares estadounidenses' },
 };
 
+// Before "cuotas" or "semanas": "una cuota", "veintiuna cuotas", "doscientas cuotas".
+const feminine = (words) => words.replace(/ientos\b/g, 'ientas').replace(/quinientos\b/g, 'quinientas').replace(/veintiún$/, 'veintiuna').replace(/\bun$/, 'una');
+// Standing alone, not before a noun: "el día uno", "el día veintiuno".
+const alone = (words) => words.replace(/veintiún$/, 'veintiuno').replace(/\bun$/, 'uno');
+
+// An amount as people type it: "25,000.00", "RD$25,000", "25000", and the European "25.000,00". NaN when it is not one.
+// public/js/app.js (parseMoney) reads it the same way.
+function parseMoney(s) {
+  let v = String(s).replace(/^\s*(RD|US)?\$/i, '').replace(/\s/g, '');
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(v)) v = v.replace(/\./g, '').replace(',', '.');
+  else if (/^\d+,\d{1,2}$/.test(v)) v = v.replace(',', '.');
+  else v = v.replace(/,/g, '');
+  return /^\d+(\.\d*)?$/.test(v) ? Number(v) : NaN;
+}
+
 function moneyText(amount, currency) {
   const c = CURRENCIES[currency] || CURRENCIES.DOP;
+  amount = Math.round(amount * 100) / 100;
   const whole = Math.floor(amount);
   const cents = Math.round((amount - whole) * 100);
   const figure = c.symbol + require('./i18n').numberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
@@ -72,13 +90,14 @@ function dateText(ymd) {
 }
 
 // ---------- validation ----------
+const NOT_ZERO = new Set(['dia_pago', 'meses', 'anos', 'cuotas', 'dias', 'validez', 'ejemplares']);
 const LIMITS = { text: 300, textarea: 3000 };
 
 function validate(def, body) {
   const values = {};
   const errors = [];
   for (const f of fieldsOf(def)) {
-    let v = String(body[f.name] ?? '').trim();
+    let v = String(body[f.name] ?? '').replace(/\r\n?/g, '\n').trim();
     const missing = () => errors.push({ es: `Complete: ${f.label.es}.`, en: `Fill in: ${f.label.en}.`, de: `Bitte ausfüllen: ${f.label.de || f.label.en}.` });
     const invalid = () => errors.push({ es: `Valor no válido: ${f.label.es}.`, en: `Invalid value: ${f.label.en}.`, de: `Ungültiger Wert: ${f.label.de || f.label.en}.` });
     if (!v) {
@@ -89,11 +108,12 @@ function validate(def, body) {
     if (f.type === 'date') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v))) invalid();
     } else if (f.type === 'money') {
-      const n = Number(v.replace(/[,\s]/g, ''));
+      const n = parseMoney(v);
       if (!Number.isFinite(n) || n <= 0 || n > 999999999) invalid();
       else v = String(Math.round(n * 100) / 100);
     } else if (f.type === 'number') {
-      if (!/^\d{1,6}$/.test(v)) invalid();
+      // Nothing lasts "zero months", and no rent is due on the 45th
+      if (!/^\d{1,6}$/.test(v) || (Number(v) < 1 && NOT_ZERO.has(f.name)) || (f.name === 'dia_pago' && Number(v) > 31)) invalid();
     } else if (f.type === 'select') {
       if (!f.options.some((o) => o.value === v)) invalid();
     } else {
@@ -102,6 +122,21 @@ function validate(def, body) {
     values[f.name] = v;
   }
   return { values, errors };
+}
+
+// Answers that are fine one by one and cannot be true together. Each problem is shown at the second field.
+const ORDER = [['inicio', 'fin'], ['desde', 'hasta'], ['inicio', 'entrega'], ['ingreso', 'salida'], ['fecha_contrato', 'vencimiento'], ['fecha_contrato', 'nueva'], ['primera', 'vencimiento']];
+function crossCheck(def, values) {
+  const by = Object.fromEntries(fieldsOf(def).map((f) => [f.name, f]));
+  const errors = [];
+  for (const [a, z] of ORDER) {
+    if (!by[a] || !by[z] || by[a].type !== 'date' || by[z].type !== 'date' || !values[a] || !values[z] || values[z] >= values[a]) continue;
+    errors.push({ field: z, es: `${by[z].label.es}: es anterior a «${by[a].label.es}».`, en: `${by[z].label.en}: it is earlier than “${by[a].label.en}”.`, de: `${by[z].label.de || by[z].label.en}: liegt vor „${by[a].label.de || by[a].label.en}“.` });
+  }
+  // Ley 85-25, artículo 13: the deposit on a home is at most two months' rent
+  if (def.id === 'alquiler-vivienda' && Number(values.deposito) > Number(values.renta) * 2 + 0.001)
+    errors.push({ field: 'deposito', es: 'Depósito: en una vivienda la ley permite como máximo dos meses de alquiler (Ley 85-25, artículo 13).', en: 'Deposit: for a home the law allows at most two months’ rent (Law 85-25, article 13).', de: 'Kaution: Bei einer Wohnung erlaubt das Gesetz höchstens zwei Monatsmieten (Gesetz 85-25, Artikel 13).' });
+  return errors;
 }
 
 // ---------- rendering ----------
@@ -114,20 +149,47 @@ function printable(f, v, values) {
   return v;
 }
 
-function fill(text, def, values) {
+const ONE = { meses: 'mes', días: 'día', años: 'año', cuotas: 'cuota', semanas: 'semana', horas: 'hora', ejemplares: 'ejemplar', contados: 'contado', mensuales: 'mensual', laborables: 'laborable' };
+const PLACE = /\{\{(\w+)(\|upper)?\}\}((?: (?:meses|días|años|cuotas|semanas|horas|ejemplares)(?: (?:contados|mensuales|laborables))?(?![\p{L}]))?)/gu;
+// An abbreviation keeps its full stop before a comma: "Beta, S. R. L., con domicilio…"
+const abbreviated = (v) => /(^|[\s.])\p{L}{1,3}\.$/u.test(v);
+
+// The words around a blank and the words typed in it, made to read as one sentence: no "Santiago..", no
+// "Apartamento 3-B El inmueble se destinará…", no "2 % %"; and typed text never turns into a clause heading.
+function fit(f, out, before, after) {
+  if (f.type !== 'text' && f.type !== 'textarea') return out;
+  out = out.replace(/^#+[ \t]+/gm, '');
+  if (/^\s?%/.test(after)) out = out.replace(/\s*%$/, '');
+  if (/^\./.test(after)) return out.replace(/\s*\.$/, '');
+  if (/^[,;:)»]/.test(after)) return abbreviated(out) ? out : out.replace(/\s*\.$/, '');
+  if (f.type !== 'textarea') return out;
+  const inline = /\S[ \t]*$/.test(before), ends = /[.!?:;…»)]$/.test(out);
+  if (/^ \p{Lu}/u.test(after)) return out.includes('\n') ? out + '\n\n' : /[.!?…]$/.test(out) ? out : out + '.';
+  if (inline && !ends && !out.includes('\n') && /^(\n|$)/.test(after)) return out + '.';
+  return out;
+}
+
+// opts.mark(name, text): wraps each filled blank (the live sample on the form)
+function fill(text, def, values, { mark = (k, t) => t } = {}) {
   const fields = Object.fromEntries(fieldsOf(def).map((f) => [f.name, f]));
-  return text
-    .replace(/\{\{#if (\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (m, k, inner) => (values[k] ? inner : ''))
-    .replace(/\{\{(\w+)(\|upper)?\}\}/g, (m, k, upper) => {
-      if (!fields[k]) return m;
-      const out = printable(fields[k], values[k], values);
-      return upper ? out.toUpperCase() : out;
-    });
+  const kept = text.replace(/\{\{#if (\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (m, k, inner) => (values[k] ? inner : ''));
+  return kept.replace(PLACE, (m, k, upper, unit, at) => {
+    const f = fields[k];
+    if (!f) return m;
+    const v = values[k];
+    if (f.type === 'number' && /^\d+$/.test(v)) {
+      const n = Number(v), w = numberToWords(n);
+      const words = !unit ? alone(w) : /cuotas|semanas|horas/.test(unit) ? feminine(w) : w;
+      return mark(k, `${words} (${n})`) + (n === 1 ? unit.replace(/\p{L}+/gu, (x) => ONE[x] || x) : unit);
+    }
+    const out = fit(f, printable(f, v, values), kept.slice(0, at), unit + kept.slice(at + m.length));
+    return mark(k, upper ? out.toLocaleUpperCase('es') : out, upper) + unit;
+  });
 }
 
 // Body syntax: blank line = new paragraph, "# " = document title, "## " = clause heading.
-function renderHtml(def, values, body = def.body) {
-  const blocks = fill(body, def, values)
+function renderHtml(def, values, body = def.body, opts) {
+  const blocks = fill(body, def, values, opts)
     .split(/\n\s*\n/)
     .map((b) => b.trim())
     .filter(Boolean)
@@ -136,8 +198,11 @@ function renderHtml(def, values, body = def.body) {
       if (b.startsWith('# ')) return `<h1>${esc(b.slice(2))}</h1>`;
       return `<p>${esc(b).replace(/\n/g, '<br>')}</p>`;
     });
+  const mark = (opts && opts.mark) || ((k, t) => t);
+  // Under each line: who signs, in what capacity and, when the form asked for it, the number of their document
+  const idOf = (field) => { const k = field.replace(/_nombre$/, '_doc'); return k !== field && values[k] ? `<div class="sig-id">Documento núm. ${esc(mark(k, values[k]))}</div>` : ''; };
   const sigs = (def.signatures || [])
-    .map(([field, role]) => `<div class="sig"><div class="sig-line"></div><div>${esc(values[field] || '')}</div><div class="sig-role">${esc(role)}</div></div>`)
+    .map(([field, role]) => `<div class="sig"><div class="sig-line"></div><div>${esc(mark(field, values[field] || ''))}</div><div class="sig-role">${esc(role)}</div>${idOf(field)}</div>`)
     .join('');
   return blocks.join('\n') + (sigs ? `\n<div class="sigs">${sigs}</div>` : '');
 }
@@ -160,16 +225,6 @@ function unknownPlaceholders(def, body) {
   const names = new Set(fieldsOf(def).map((f) => f.name));
   const found = [...body.matchAll(/\{\{(?:#if )?(\w+)(?:\|upper)?\}\}/g)].map((m) => m[1]);
   return [...new Set(found.filter((n) => !names.has(n)))];
-}
-
-// A standalone file Word opens directly.
-function wordFile(title, html) {
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
-body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;margin:2.5cm}
-h1{font-size:14pt;text-align:center;text-transform:uppercase}h2{font-size:12pt;margin-top:14pt}p{text-align:justify}
-.sigs{margin-top:48pt}.sig{display:inline-block;width:45%;margin:24pt 2% 0;text-align:center;vertical-align:top}
-.sig-line{border-top:1px solid #000;margin-bottom:4pt}.sig-role{font-weight:bold}
-</style></head><body>${html}</body></html>`;
 }
 
 // ---------- state (publication and text overrides) ----------
@@ -206,7 +261,8 @@ module.exports = {
   renderHtml,
   sampleValues,
   unknownPlaceholders,
-  wordFile,
+  crossCheck,
+  parseMoney,
   getTemplate,
   listTemplates,
   anyPublished,

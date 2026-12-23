@@ -2271,7 +2271,15 @@ try {
     setTop(); addEventListener('resize', setTop);
 
     // Money: currency in front, thousands separators, and the figure as it will be printed
-    var parseMoney = function (s) { var n = Number(String(s).replace(/[,\s]/g, '')); return isFinite(n) && n > 0 && n <= 999999999 && /\d/.test(s) ? n : null; };
+    // (read the same way as parseMoney in src/templates.js: "25,000.00", "RD$25,000", "25.000,00")
+    var parseMoney = function (s) {
+      var v = String(s).replace(/^\s*(RD|US)?\$/i, '').replace(/\s/g, '');
+      if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(v)) v = v.replace(/\./g, '').replace(',', '.');
+      else if (/^\d+,\d{1,2}$/.test(v)) v = v.replace(',', '.');
+      else v = v.replace(/,/g, '');
+      var n = /^\d+(\.\d*)?$/.test(v) ? Number(v) : NaN;
+      return n > 0 && n <= 999999999 ? n : null;
+    };
     var fmt = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     var symbol = function (w) { var c = form.querySelector('[name="' + w.dataset.ux7Currency + '"]'); return c && c.value === 'USD' ? 'US$' : 'RD$'; };
     var readbacks = [];
@@ -2316,6 +2324,44 @@ try {
     form.querySelectorAll('.field[data-ux7-type="number"] input').forEach(function (f) {
       f.addEventListener('input', function () { var v = f.value.replace(/\D/g, ''); if (v !== f.value) f.value = v; });
     });
+
+    // The sample above the form fills in with the answers as they are typed; all of it on this device
+    (function () {
+      var box = document.querySelector('[data-ux7-sample]'), look = form.querySelector('[data-ux7-look]');
+      if (!box) return;
+      var spots = [].slice.call(box.querySelectorAll('[data-v]'));
+      spots.forEach(function (x) { x._blank = x.textContent; });
+      var text = function (f) {
+        var type = wrapOf(f).dataset.ux7Type, v = f.value.trim();
+        if (!v) return '';
+        if (type === 'money') { var n = parseMoney(v); return n == null ? '' : symbol(wrapOf(f)) + fmt(n); }
+        if (type === 'date') { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); return m ? new Intl.DateTimeFormat('es-DO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))) : ''; }
+        if (type === 'select') { var o = f.options[f.selectedIndex]; return o ? o.dataset.t || o.textContent : ''; }
+        return v;
+      };
+      var paint = function () {
+        var now = {}; fields.forEach(function (f) { now[f.name] = text(f); });
+        spots.forEach(function (x) {
+          var v = now[x.dataset.v];
+          // A blank still shows what goes there; sample amounts and dates give way to the name of the detail
+          var f = form.elements[x.dataset.v], label = f && f.type !== 'select-one' && !v ? wrapOf(f).querySelector('label') : null;
+          // "Santiago." before the sentence's own full stop keeps one
+          var next = x.nextSibling && x.nextSibling.nodeType === 3 ? x.nextSibling.data : '';
+          if (v && /^\./.test(next)) v = v.replace(/\.$/, '');
+          x.textContent = v ? (x.hasAttribute('data-up') ? v.toLocaleUpperCase('es') : v) : /^\[/.test(x._blank) || !label ? x._blank : '[' + label.firstChild.textContent.trim() + ']';
+          x.classList.toggle('is-blank', !v);
+        });
+      };
+      var later;
+      form.addEventListener('input', function () { clearTimeout(later); later = setTimeout(paint, 150); });
+      form.addEventListener('change', paint);
+      readbacks.push(paint); paint();
+      box.querySelector('[data-ux7-live-note]').hidden = false;
+      if (look) {
+        look.hidden = false;
+        look.querySelector('button').addEventListener('click', function () { paint(); box.open = true; var s = box.querySelector('summary'); s.focus({ preventScroll: true }); box.scrollIntoView({ block: 'start' }); });
+      }
+    })();
 
     // Draft: answers are kept on this device until the document is created
     var note = form.querySelector('[data-ux7-draft]'), saved = el('p', 'ux7-saved');

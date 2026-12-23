@@ -5,7 +5,7 @@
 // scripts/split-css.js keeps its rules), else in OFFICE.
 const PUBLIC = {
   html: { 'h-guide': ['guide-live'], 'h-hx': ['hx'] },
-  body: { 'h-tabbar': ['tabbar'], 'h-patria': ['patria'], 'h-hx': ['hx'] },
+  body: { 'h-tabbar': ['tabbar'], 'h-patria': ['patria'], 'h-doc': ['ux7-doc'], 'h-hx': ['hx'] },
   main: {},
 };
 const OFFICE = {

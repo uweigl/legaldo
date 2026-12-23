@@ -747,8 +747,9 @@ test('template library: approval gate, generation, ownership, editing, review re
 
   // Word download, edit, isolation
   const word = await c.get(`${docUrl}/word`);
-  assert.match(word.headers.get('content-type'), /msword/);
-  assert.match(await word.text(), /BETA SRL/);
+  assert.match(word.headers.get('content-type'), /wordprocessingml/);
+  assert.match(word.headers.get('content-disposition'), /\.docx/);
+  assert.match(await word.text(), /BETA SRL/); // stored, not compressed: the text can be read in the file
   await c.post(`${docUrl}/editar`, { ...answers, b_nombre: 'Gamma SAS' });
   assert.match(await (await c.get(docUrl)).text(), /GAMMA SAS/);
   const other = browser();
@@ -763,10 +764,21 @@ test('template library: approval gate, generation, ownership, editing, review re
   assert.equal((await c.get(docUrl)).status, 200);
 
   // Review request opens a case with the document attached
-  const review = await c.post(`${docUrl}/revision`);
+  assert.match(await (await c.get(docUrl)).text(), /15,000/); // the published price, before sending
+  const review = await c.post(`${docUrl}/revision`, { duda: 'La duración me preocupa' });
   const caseUrl = review.headers.get('location');
   assert.match(caseUrl, /^\/portal\/casos\/\d+$/);
-  assert.match(await (await c.get(caseUrl)).text(), /Gamma SAS\.doc/);
+  html = await (await c.get(caseUrl)).text();
+  assert.match(html, /Gamma SAS\.docx/);
+  assert.match(html, /La duración me preocupa/);
+  // Sent again: the same case, never a second one; a changed document goes there as a new file
+  assert.equal((await c.post(`${docUrl}/revision`)).headers.get('location'), caseUrl);
+  assert.ok((await (await c.get(docUrl)).text()).includes(`href="${caseUrl}"`));
+  await law.post('/admin/plantillas/nda-mutuo', { body: original, action: 'publish' });
+  await c.post(`${docUrl}/editar`, { ...answers, b_nombre: 'Delta SAS' });
+  assert.equal((await c.post(`${docUrl}/revision`)).headers.get('location'), caseUrl);
+  assert.match(await (await c.get(caseUrl)).text(), /Delta SAS\.docx/);
+  await law.post('/admin/plantillas/nda-mutuo', { body: original, action: 'unpublish' });
 
   await c.post(`${docUrl}/eliminar`);
   assert.equal((await c.get(docUrl)).status, 404);
@@ -777,6 +789,40 @@ test('template library: approval gate, generation, ownership, editing, review re
   assert.equal((await c.get('/plantillas/pagare-cuotas')).status, 200);
   await law.post('/admin/plantillas', { action: 'unpublish', ids: 'factura' });
   assert.equal((await c.get('/plantillas/factura')).status, 404);
+});
+
+test('template library: what people type reads well, impossible answers are refused, every law cited is in force', () => {
+  const t = require('../src/templates');
+  const sample = (id, v) => { const d = t.getTemplate(id); return t.renderHtml(d, { ...t.sampleValues(d), ...v }); };
+  // Full stops and headings
+  assert.match(sample('alquiler-vivienda', { inmueble: 'Apartamento 3-B' }), /inmueble: Apartamento 3-B\. El inmueble/);
+  assert.match(sample('alquiler-vivienda', { inmueble: 'Apartamento 3-B.' }), /inmueble: Apartamento 3-B\. El inmueble/);
+  assert.match(sample('alquiler-comercial', { a_nombre: 'Beta S.R.L.' }), /BETA S\.R\.L\., titular/);
+  assert.doesNotMatch(sample('contrato-obra', { obra: 'Casa.\n\n# Otro título' }), /<h1>Otro/);
+  assert.match(sample('pagare-cuotas', { interes: '2 %' }), /interés de 2 % mensual/);
+  // Numbers agree with their noun
+  assert.match(sample('pagare-cuotas', { cuotas: '21' }), /veintiuna \(21\) cuotas/);
+  assert.match(sample('alquiler-vivienda', { meses: '1', dia_pago: '1' }), /un \(1\) mes a partir[\s\S]*día uno \(1\)/);
+  // Amounts as people write them
+  for (const [typed, n] of [['25,000.00', 25000], ['RD$25,000', 25000], ['25.000,50', 25000.5], ['25.000', 25000], ['1500.5', 1500.5]]) assert.equal(t.parseMoney(typed), n, typed);
+  assert.ok(Number.isNaN(t.parseMoney('mil pesos')));
+  assert.match(t.moneyText(9.999), /diez pesos dominicanos con 00\/100/);
+  // Dates in order, a home's deposit within the law
+  const lease = t.getTemplate('alquiler-vivienda');
+  assert.equal(t.crossCheck(lease, { renta: '10000', deposito: '20000' }).length, 0);
+  assert.equal(t.crossCheck(lease, { renta: '10000', deposito: '30000' })[0].field, 'deposito');
+  assert.equal(t.crossCheck(t.getTemplate('subalquiler'), { inicio: '2026-02-01', fin: '2026-01-01' })[0].field, 'fin');
+  // Signatures carry the document number
+  assert.match(sample('alquiler-comercial', { a_doc: '001-1' }), /sig-id">Documento núm\. 001-1</);
+  // Laws
+  const { laws, byId } = require('../config/leyes');
+  const gone = laws.filter((l) => l.status.code === 'derogada').map((l) => (/^ley-(\d+)-?(\d\d)?-/.exec(l.id) || []).slice(1).filter(Boolean).join('-')).filter(Boolean);
+  assert.ok(gone.includes('4314'));
+  for (const d of t.defs) {
+    for (const [, n] of d.body.matchAll(/Ley núm\. ([\d-]+)/g)) assert.ok(!gone.includes(n), `${d.id} cites the repealed Law ${n}`);
+    if (d.aviso) assert.ok(byId[d.aviso.law] && byId[d.aviso.law].status.code !== 'derogada', d.id);
+  }
+  for (const id of Object.keys(require('../templates/_avisos'))) assert.ok(t.getTemplate(id).aviso, id);
 });
 
 test('free tools: calculations and pages', async () => {

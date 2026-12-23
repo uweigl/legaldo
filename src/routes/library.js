@@ -7,6 +7,8 @@ const express = require('express');
 const sec = require('../security');
 const tpl = require('../templates');
 const cases = require('../cases');
+const word = require('../docx');
+const services = require('../../config/services');
 const { get, all, run, now, UPLOAD_DIR } = require('../db');
 
 const MAX_DOCS_PER_USER = 200;
@@ -70,6 +72,7 @@ function validateFields(t, body) {
     values[f.name] = r.values[f.name];
     for (const e of r.errors) errors.push({ ...e, field: f.name });
   }
+  for (const e of tpl.crossCheck(t, values)) if (!errors.some((x) => x.field === e.field)) errors.push(e);
   return { values, errors };
 }
 
@@ -97,7 +100,11 @@ function searchTitle(t, L, lang) {
   return `Modelo de ${/^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name}`;
 }
 // The sample's own heading is the document title, not the page's: shown as a styled paragraph so the page keeps one h1.
-const sampleHtml = (t) => tpl.renderHtml(t, tpl.sampleValues(t)).replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/g, '<p class="paper-title"$1>$2</p>');
+// Each blank is marked (private-use characters, so escaping leaves them alone) and becomes a span the script fills in.
+const mark = (k, text, upper) => `\ue000${k}${upper ? '|' : ''}\ue001${text}\ue002`;
+const sampleHtml = (t) => tpl.renderHtml(t, tpl.sampleValues(t), t.body, { mark })
+  .replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/g, '<p class="paper-title"$1>$2</p>')
+  .replace(/\ue000(\w+)(\|?)\ue001([\s\S]*?)\ue002/g, (m, k, up, text) => `<span class="ux7-v" data-v="${k}"${up ? ' data-up' : ''}>${text}</span>`);
 
 const formView = (req, res, status, t, values, errors, doc = null) =>
   res.status(status).render('library/template', {
@@ -145,14 +152,22 @@ function ownDoc(req, res, next) {
 const docs = express.Router();
 docs.use(sec.requireAuth);
 
-docs.get('/:id', ownDoc, (req, res) => res.render('library/document', { title: req.doc.title, d: req.doc, t: req.tpl }));
+// The published review: what it costs is shown before anything is sent
+const REVIEW = 'contrato';
+// The case this document was sent to, while the client can still add to it
+const reviewCase = (d, user) => (d.review_case_id && get("SELECT id, ref, status FROM cases WHERE id = ? AND user_id = ? AND status NOT IN ('closed', 'completed')", d.review_case_id, user.id)) || null;
+
+docs.get('/:id', ownDoc, (req, res) => {
+  const d = req.doc, sent = reviewCase(d, req.user);
+  res.render('library/document', { title: d.title, d, t: req.tpl, sent, changed: Boolean(sent && d.updated_at > d.review_at), reviewPrice: services.allById[REVIEW].price.dop });
+});
 
 // All of the user's documents, newest first.
 docs.get('/', (req, res) => res.redirect(isAdmin(req) ? '/plantillas' : '/portal#documentos'));
 
+const fileName = (d) => `${d.title.replace(/[^\p{L}\p{N} ·_-]/gu, '').trim() || 'documento'}.docx`;
 docs.get('/:id/word', ownDoc, (req, res) => {
-  const name = req.doc.title.replace(/[^\p{L}\p{N} ·_-]/gu, '').trim() || 'documento';
-  res.attachment(`${name}.doc`).type('application/msword').send(tpl.wordFile(req.doc.title, req.doc.html));
+  res.attachment(fileName(req.doc)).type(word.MIME).send(word.docx(req.doc.title, req.doc.html));
 });
 
 docs.get('/:id/editar', ownDoc, (req, res) => {
@@ -176,22 +191,26 @@ docs.post('/:id/eliminar', ownDoc, (req, res) => {
   res.redirect(isAdmin(req) ? '/plantillas' : '/portal#documentos');
 });
 
-// Hand the document to the lawyer: opens a case with the document attached.
+// Hand the document to the lawyer: opens a case with the document attached. Sent again after a change, the new
+// version goes into that same case, so one document never opens two.
 docs.post('/:id/revision', ownDoc, (req, res) => {
   if (isAdmin(req)) return res.redirect(`/documentos/${req.doc.id}`);
-  const d = req.doc;
-  const caseId = cases.createCase(req.user, 'contrato', `Solicito la revisión por un abogado del documento que generé con una plantilla: "${d.title}".`);
+  const d = req.doc, sent = reviewCase(d, req.user);
+  if (sent && d.updated_at <= d.review_at) return res.redirect(`/portal/casos/${sent.id}`);
+  const doubt = String(req.body.duda || '').replace(/\r\n?/g, '\n').trim().slice(0, 1000);
+  const caseId = sent ? sent.id : cases.createCase(req.user, REVIEW, `Solicito la revisión por un abogado del documento que generé con una plantilla: "${d.title}".${doubt ? `\n\nLo que quiero que miren: ${doubt}` : ''}`);
   const stored = crypto.randomBytes(16).toString('hex');
   const file = path.join(UPLOAD_DIR, stored);
-  fs.writeFileSync(file, tpl.wordFile(d.title, d.html));
-  const original = `${d.title.replace(/[^\p{L}\p{N} ·_-]/gu, '').trim() || 'documento'}.doc`;
+  fs.writeFileSync(file, word.docx(d.title, d.html));
   cases.addDocument(
     cases.loadCase(caseId),
     req.user,
     // addDocument expects the latin1-decoded name multer produces.
-    { originalname: Buffer.from(original, 'utf8').toString('latin1'), filename: stored, path: file, mimetype: 'application/msword', size: fs.statSync(file).size }
+    { originalname: Buffer.from(fileName(d), 'utf8').toString('latin1'), filename: stored, path: file, mimetype: word.MIME, size: fs.statSync(file).size }
   );
-  res.flash('ok', 'Enviamos su documento a un abogado de Juris. Aquí ve el precio publicado de la revisión y le respondemos en este caso.', 'We sent your document to a Juris lawyer. Here you see the published price of the review, and we reply on this case.', 'Wir haben Ihr Dokument an das Juris-Anwaltsteam gesendet. Hier sehen Sie den veröffentlichten Preis der Prüfung, und wir antworten in diesem Fall.');
+  run('UPDATE generated_docs SET review_case_id = ?, review_at = ? WHERE id = ?', caseId, now(), d.id);
+  if (sent) res.flash('ok', 'La versión nueva quedó en su caso.', 'The new version is in your case.', 'Die neue Fassung liegt jetzt in Ihrem Fall.');
+  else res.flash('ok', 'Enviamos su documento a un abogado de Juris. Aquí ve el precio publicado de la revisión y le respondemos en este caso.', 'We sent your document to a Juris lawyer. Here you see the published price of the review, and we reply on this case.', 'Wir haben Ihr Dokument an das Juris-Anwaltsteam gesendet. Hier sehen Sie den veröffentlichten Preis der Prüfung, und wir antworten in diesem Fall.');
   res.redirect(`/portal/casos/${caseId}`);
 });
 
