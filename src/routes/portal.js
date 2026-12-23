@@ -124,7 +124,7 @@ r.get('/casos/:id', ownCase, (req, res) => {
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
 r.post('/casos/:id/datos', ownCase, (req, res) => {
   const key = String(req.body.key || '');
-  const out = require('../leo-file').saveAnswer(req.case, key, req.body.value, services.allById[req.case.service_id], req.body.force === '1');
+  const out = require('../leo-file').saveAnswer(req.case, key, String(req.body.value || ''), services.allById[req.case.service_id], req.body.force === '1');
   if (out.retry && out.hint) {
     // Ask once more, with an example, keeping what they wrote; a second "save" files it as written.
     res.flash('error', out.hint.es, out.hint.en, out.hint.de);
@@ -261,6 +261,20 @@ r.get('/documentos', (req, res) => {
 // Mis pagos: every fee of every case, what is confirmed, what is being checked and what is due now,
 // plus the consultations. Amounts come from pay.plan (the same as the case page), never recomputed here.
 // Buscar en mi oficina (src/office-search.js): the client's own cases, messages and documents.
+// What Leo says to "¿Cómo va mi caso?" in the chat: each open case with its next step, the same one its page shows.
+r.get('/leo.json', (req, res) => {
+  const { L } = res.locals, tr = res.locals.tr;
+  const mine = all(`SELECT * FROM cases c WHERE ${require('../companies').seeSql(req.user.id)} AND status != 'closed' ORDER BY status = 'completed', updated_at DESC, id DESC LIMIT 3`);
+  const live = mine.filter((c) => c.status !== 'completed');
+  const open = (live.length ? live : mine.slice(0, 1)).map((row) => {
+    const c = cases.loadCase(row.id), n = nextStep(c, checklistFor(c)), sv = services.allById[c.service_id];
+    return { id: c.id, ref: c.ref, service: sv ? L(sv.name) : '', wait: !n || Boolean(n.wait),
+      title: n ? L(n.title) : tr('Su caso está terminado', 'Your case is finished', 'Ihr Fall ist abgeschlossen'), text: n ? L(n.text) : '',
+      href: (n && n.href) || `/portal/casos/${c.id}`, cta: n && n.cta ? L(n.cta) : tr('Ver mi caso', 'See my case', 'Meinen Fall ansehen') };
+  });
+  res.set('Cache-Control', 'no-store').json({ cases: open });
+});
+
 r.get('/buscar', (req, res) => {
   const os = require('../office-search');
   const q = String(req.query.q || '').slice(0, 80);

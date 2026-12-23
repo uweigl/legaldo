@@ -110,3 +110,57 @@ test('a phone or a court date in a story is not a request to call us', async () 
   for (const [l, q] of [['es', 'quiero una cita'], ['es', 'cita'], ['en', 'whats your phone number'], ['en', 'i want to book a call']])
     assert.ok((await first(l, q)).links.includes('/consulta'), q);
 });
+
+test('every option can be tapped all the way: area, situation, its service, his questions, the way to a lawyer', async () => {
+  const O = require('../public/js/leo-options');
+  for (const [i, l] of ['es', 'en', 'de'].entries()) {
+    const c = open(l), label = (o) => o.map((x) => x.textContent);
+    assert.deepEqual(label(c.options()).slice(0, O.AREAS.length), O.AREAS.map((a) => a.t[i]), l);
+    for (const a of O.AREAS) for (const s of a.in) {
+      if (l !== 'es' && s !== a.in[0]) continue;
+      const k = open(l);
+      await k.tap(a.t[i]);
+      let r = await k.tap(s.t[i]);
+      assert.equal(r.svc, s.sv, s.t[i]);
+      assert.deepEqual(r.state.brief, [s.t[i]], 'the lawyer reads what they tapped');
+      let n = 0;
+      while (r.state.pending) {
+        const p = r.state.pending; assert.ok(++n <= 4, s.t[i]);
+        r = await k.tap(label(k.options())[0]);
+        assert.notDeepEqual(r.state.pending, p, s.t[i] + ': ' + p.q);
+        assert.equal(r.svc, s.sv, s.t[i] + ' keeps its service');
+      }
+      assert.ok(label(k.options()).length >= 3, s.t[i]);
+      assert.equal(k.send().url, '/empezar?servicio=' + s.sv + '#description');
+    }
+  }
+});
+
+test('a tapped estimate, "not that service", a question in between, and a new matter', async () => {
+  const c = open('es');
+  await c.tap('Trabajo'); await c.tap('Me despidieron');
+  await c.tap('Hace 1 mes'); await c.tap('2 años');
+  const r = await c.tap('Unos RD$30,000');
+  assert.match(r.text, /estimado de sus prestaciones/);
+  assert.ok(r.state.turns.some((t) => (t.links || []).some((x) => /salario=30000/.test(x.u))));
+  let n = await c.tap('No es ese servicio');
+  assert.match(n.text, /¿Es alguno de estos\?/);
+  const other = c.options()[0].textContent;
+  n = await c.tap(other);
+  assert.notEqual(n.svc, 'prestaciones-reclamo'); assert.ok(n.svc);
+  await c.tap(c.options().map((x) => x.textContent).includes('Es otra cosa') ? 'Es otra cosa' : 'No es ese servicio');
+  const d = open('es');
+  await d.say('me botaron del trabajo');
+  assert.ok(d.options().some((x) => x.textContent === 'Ayer'));
+  const held = d.state().pending;
+  await d.say('¿cuánto cuesta?');
+  assert.deepEqual(d.state().pending, held);
+  assert.ok(d.options().some((x) => x.textContent === 'Ayer'), 'the answers to his question come back with it');
+  // on a service's page the first options are about that service
+  const s = open('es', '/servicios/divorcio');
+  assert.equal(s.options()[0].textContent, '¿Cuánto cuesta?');
+  assert.ok((await s.tap('¿Qué documentos necesito?')).text);
+  assert.equal(s.state().asked.lastSvc, 'divorcio');
+  // the state of a case is behind the sign-in
+  assert.ok((await open('es').say('¿cómo va mi caso?')).links.includes('/ingresar'));
+});

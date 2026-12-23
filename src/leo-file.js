@@ -100,7 +100,7 @@ function prepare(c, service, checklist) {
   const facts = FACTS(topic).map((key) => {
     const told = as.known.indexOf(key) >= 0;
     const value = answers[key] ? b(answers[key], answers[key]) : told ? fromStory(key, as.values) : null;
-    return { key, label: LABEL[key], q: (QUESTIONS[topic] || {})[key] || LABEL[key], done: Boolean(answers[key] || told), value, from: answers[key] ? 'answer' : told ? 'story' : null };
+    return { key, options: require('../public/js/leo-options').facts(topic, key), label: LABEL[key], q: (QUESTIONS[topic] || {})[key] || LABEL[key], done: Boolean(answers[key] || told), value, from: answers[key] ? 'answer' : told ? 'story' : null };
   });
   // A way to reach the client is part of the file too.
   const contact = { key: 'telefono', label: b('Teléfono de contacto', 'Contact phone', 'Telefon für Rückfragen'), done: Boolean(c.client_phone), value: c.client_phone ? b(c.client_phone, c.client_phone) : null };

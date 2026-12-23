@@ -15,6 +15,7 @@ class El {
   setAttribute() {}
   addEventListener(t, f) { (this.on[t] = this.on[t] || []).push(f); }
   querySelector(s) { return (this.find && this.find[s]) || null; }
+  get lastElementChild() { return this.kids.at(-1) || null; }
   querySelectorAll() { return []; }
   closest(s) { return (this.near && this.near[s]) || null; }
   focus() {}
@@ -55,7 +56,7 @@ module.exports = function chats(base, answers = new Map()) {
     ctx.window = ctx;
     ctx.ldIndex = () => fetchJson('/buscar.json').then((r) => r.json());
     vm.createContext(ctx);
-    ['leo-mind.js', 'leo-find.js', ...(lang === 'de' ? ['leo-de.js'] : []), 'leo.js', 'leo-talk.js'].forEach((f) => script(f).runInContext(ctx));
+    ['leo-mind.js', 'leo-find.js', ...(lang === 'de' ? ['leo-de.js'] : []), 'leo.js', 'leo-options.js', 'leo-talk.js'].forEach((f) => script(f).runInContext(ctx));
 
     // the finder's index takes a while to build and is the same in every conversation of a language
     const F = ctx.LeoFind;
@@ -76,6 +77,13 @@ module.exports = function chats(base, answers = new Map()) {
         const turns = state().turns, at = turns.map((t) => t.who === 'me' && t.text === text).lastIndexOf(true), out = turns.slice(at + 1);
         const links = out.flatMap((t) => (t.links || []).flatMap((l) => (l.go ? [l.u, '/empezar?servicio=' + l.go] : [l.u])));
         return { text: out.map((t) => t.text).join('\n'), links, services: [...new Set(links.map((l) => (/^\/servicios\/([a-z0-9-]+)$/.exec(l) || [])[1]).filter(Boolean))], send: out.some((t) => t.send) };
+      },
+      // The options under his latest message, and a tap on one of them
+      options: () => { const last = log.kids.filter((k) => k.kids).at(-1), ul = last && last.kids.find((k) => k.className === 'chat-opts'); return ul ? ul.kids.map((li) => li.kids[0]) : []; },
+      async tap(label) {
+        const b = this.options().find((x) => x.textContent === label); if (!b) throw new Error('no option: ' + label + ' in ' + this.options().map((x) => x.textContent).join(' | '));
+        const from = log.kids.length; b.fire('click'); await settle();
+        return { text: log.kids.slice(from).filter((k) => /chat-leo/.test(k.className) && !/typing/.test(k.className)).flatMap((k) => k.kids.filter((x) => x.tag === 'p').map((x) => x.textContent)).join('\n'), svc: (state().asked || {}).lastSvc, state: state() };
       },
       // "Pasárselo a un abogado": where it goes and what the intake receives
       send() {

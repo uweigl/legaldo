@@ -26,10 +26,17 @@
       <% if (urgent.slot != null) { %><%- dropzone(base0 + '/documentos', urgent.slot, true) %><% } %>
       <p><% if (urgent.slot == null) { %><a class="btn btn-xl" href="<%= urgent.href %>"><%= L(urgent.cta) %> →</a><% } %><% if (urgent.alt) { %> <a class="next-alt" href="<%= urgent.alt.href %>"><%= L(urgent.alt.cta) %></a><% } %></p>
     <% } else if (st.kind === 'ask') { %>
+      <% if (!locals.askAgain && st.fact.options.length) { /* the same ready answers Leo offers in his chat (public/js/leo-options.js), each one a button that saves it */ %>
+      <form method="post" action="<%= base0 %>/datos" class="leo-taps" aria-labelledby="dato-q">
+        <%- csrfField %><input type="hidden" name="key" value="<%= st.fact.key %>">
+        <p id="dato-q"><%= L(st.fact.q) %></p>
+        <ul class="chat-opts"><% st.fact.options.concat(st.fact.options.some((o) => o[0] === 'No lo sé') ? [] : [['No lo sé', 'I do not know', 'Ich weiß es nicht']]).forEach((o) => { %><li><button type="submit" class="chat-opt" name="value" value="<%= lang === 'es' ? o[0] : o[1] %>"><%= tr(o[0], o[1], o[2]) %></button></li><% }) %></ul>
+      </form>
+      <% } %>
       <form method="post" action="<%= base0 %>/datos" class="leo-ask">
         <% const again = locals.askAgain && askAgain.key === st.fact.key ? askAgain : null; %>
         <%- csrfField %><input type="hidden" name="key" value="<%= st.fact.key %>"><% if (again) { %><input type="hidden" name="force" value="1"><% } %>
-        <label for="dato-now"><%= L(st.fact.q) %></label>
+        <label for="dato-now"><%= !again && st.fact.options.length ? tr('O escríbalo con sus palabras', 'Or write it in your own words', 'Oder schreiben Sie es mit eigenen Worten') : L(st.fact.q) %></label>
         <div class="leo-ask-row"><input id="dato-now" name="value" maxlength="400" required autocomplete="off" value="<%= again ? again.value : '' %>" <%= again ? 'autofocus' : '' %>><button class="btn" type="submit"><%= again ? tr('Guardar así', 'Save as it is', 'So speichern') : tr('Guardar', 'Save', 'Speichern') %></button></div>
         <p class="hint"><%= again ? tr('Puede ajustarlo o guardarlo tal como está; su abogado lo lee igual.', 'You can adjust it or save it as it is; your lawyer reads it either way.', 'Sie können es anpassen oder so speichern, wie es ist; Ihre Anwältin oder Ihr Anwalt liest es in jedem Fall.') : tr('Con sus palabras. Si no lo sabe, escriba «no sé».', 'In your own words. If you do not know, write “I do not know”.', 'Mit Ihren eigenen Worten. Wenn Sie es nicht wissen, schreiben Sie „weiß ich nicht“.') %></p>
       </form>

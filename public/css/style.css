@@ -3011,7 +3011,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .lia-talk .lia-panel { width: min(25rem, calc(100vw - 1.5rem)); max-height: min(78vh, 40rem); }
 .chat { display: grid; gap: 0.6rem; margin-bottom: 0.8rem; }
 .chat-log { list-style: none; margin: 0; padding: 0 0.15rem 0 0; display: grid; gap: 0.45rem; max-height: min(42vh, 20rem); overflow-y: auto; overscroll-behavior: contain; }
-.chat-log li { max-width: 88%; padding: 0.55rem 0.8rem; border-radius: 16px; font-size: 0.98rem; line-height: 1.4; }
+.chat-log > li { max-width: 88%; padding: 0.55rem 0.8rem; border-radius: 16px; font-size: 0.98rem; line-height: 1.4; }
 .chat-log li p { margin: 0; }
 .chat-leo { background: var(--sand); border: 1px solid var(--line); border-bottom-left-radius: 5px; justify-self: start; }
 .chat-me { background: var(--teal); color: #fff; border-bottom-right-radius: 5px; justify-self: end; }
@@ -3021,10 +3021,15 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .chat-go { background: var(--teal); color: #fff; border-color: var(--teal); }
 .chat-go:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chat-send { margin-top: 0.5rem; }
-.chat-chips { margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.chat-chips button { font: inherit; font-size: 0.88rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: 0.25rem 0.75rem; cursor: pointer; color: var(--ink); min-height: 0; }
-.chat-chips button:hover { border-color: var(--teal); }
-.chat-started .chat-chips { display: none; }
+.chat-opts { list-style: none; margin: .6rem 0 .1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chat-log .chat-opts li { max-width: 100%; padding: 0; flex: 1 1 auto; }
+.chat-log > li > p { white-space: pre-line; }
+.chat-opt { font: inherit; font-size: .95rem; font-weight: 600; line-height: 1.25; text-align: left; display: flex; align-items: center; width: 100%; min-height: 44px; padding: .45rem .85rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--teal); border-radius: 14px; cursor: pointer; text-decoration: none; overflow-wrap: anywhere; }
+.chat-opt:focus-visible, .chat-opt:active { background: var(--teal); color: #fff; }
+@media (hover: hover) { .chat-opt:hover { background: var(--teal); color: #fff; } }
+.chat-opt-soft { border: 1.5px dashed var(--line); font-weight: 500; }
+.chat-log > li:not(:last-child) .chat-opts { display: none; }
+.chat-log > li:has(.chat-opts):last-child { max-width: 100%; }
 .chat-form { display: flex; gap: 0.4rem; }
 .chat-form input { flex: 1; min-width: 0; min-height: 44px; border-radius: 999px; padding-inline: 1rem; }
 .chat-form .btn { border-radius: 50%; width: 44px; height: 44px; padding: 0; flex: none; }
@@ -3042,7 +3047,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 @keyframes chat-in { from { opacity: 0; transform: scale(0.85) translateY(6px); } }
 @media print { .leo-talk-btn { display: none; } }
 .chat-log .chat-me p { color: #fff; }
-.chat-log li:not(:last-child) .chat-send { display: none; }
+.chat-log > li:not(:last-child) .chat-send { display: none; }
 
 /* ---- Rendering fixes from the screen audit ---- */
 /* Text that sat flush against the card grid above it (service pages) */
@@ -3153,7 +3158,9 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .leo-now-tag { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .leo-now h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
 .leo-now > p:last-child, .leo-now .leo-ask { margin-bottom: 0; }
-.leo-now .leo-ask label { font-family: var(--serif); font-size: 1.15rem; }
+.leo-now .leo-ask label, .leo-taps > p { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0 0 .4rem; }
+.leo-taps { margin: 0 0 .9rem; }
+.leo-taps + .leo-ask label { font-family: inherit; font-size: 1rem; }
 .leo-skip { margin-top: 0.8rem; }
 .leo-skip summary { cursor: pointer; color: var(--muted); text-decoration: underline; width: max-content; max-width: 100%; }
 .leo-skip form { margin-top: 0.6rem; }
@@ -5958,7 +5965,7 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 .foot-slim { padding-block: 1rem; } .foot-slim .fineprint { margin-block: 0; }
 /* Touch screens: Leo's suggestion chips and "Respóndale a Leo" are full-size taps */
 @media (pointer: coarse) {
-  .chat-chips button, .leo-talk-btn { min-height: 44px; }
+  .leo-talk-btn { min-height: 44px; }
 }
 /* The intake picker's card is narrow: a long percentage price wraps instead of being cut */
 .svc-card.pk-card em { white-space: normal; }
@@ -5972,8 +5979,9 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   body:has(.tabbar) .lia-talk .lia-panel { max-height: calc(100dvh - 11rem); }
   .lia-talk .chat { display: flex; flex-direction: column; gap: .5rem; max-height: calc(100dvh - 10.5rem); }
   body:has(.tabbar) .lia-talk .chat { max-height: calc(100dvh - 15rem); }
-  .lia-talk .chat-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; scrollbar-width: none; }
-  .lia-talk .chat-chips button { flex: none; white-space: nowrap; }
+  .lia-talk .chat.chat-started { max-height: calc(100dvh - 8.6rem); }
+  body:has(.tabbar) .lia-talk .chat.chat-started { max-height: calc(100dvh - 13.1rem); }
+  .lia-talk .chat-started ~ .lia-steps { display: none; }   /* once they talk, the room is for the conversation */
   .lia-talk .chat > * { flex: none; }
   .lia-talk .chat-log { flex: 1 1 auto; min-height: 5rem; max-height: none; }
   .lia-talk .chat-face { position: static; margin: 0; padding: .25rem .5rem; }

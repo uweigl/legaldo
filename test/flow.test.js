@@ -3367,3 +3367,28 @@ test('Despacho: the way back to the plan survives a form; clients come by pages 
   assert.equal(cards(await (await law.get('/admin/clientes?q=zz44@lista.test')).text()), 1);
   run(`DELETE FROM users WHERE email LIKE 'zz%@lista.test'`);
 });
+
+test('Leo tells a client where their case stands, only to them, and his question can be answered with a tap', async () => {
+  const b = browser();
+  assert.equal((await b.get('/portal/leo.json')).status, 302, 'a visitor signs in first');
+  assert.doesNotMatch(await (await b.get('/')).text(), /data-client="1"/);
+  await b.post('/empezar', { ...account('leo-tap@test.local'), service: 'prestaciones-reclamo', description: 'Me despidieron de la empresa y quiero reclamar.' });
+  const res = await b.get('/portal/leo.json'), j = await res.json();
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  assert.equal(j.cases.length, 1);
+  assert.ok(j.cases[0].title && j.cases[0].cta && j.cases[0].href.startsWith('/'));
+  assert.doesNotMatch(JSON.stringify(j), /quiero reclamar/, 'never what they wrote');
+  const url = `/portal/casos/${j.cases[0].id}`;
+  // taps wait for the price to be accepted when there is one
+  run('UPDATE cases SET quote_accepted_at = ? WHERE id = ?', new Date().toISOString(), j.cases[0].id);
+  let page = await (await b.get(url)).text();
+  assert.match(page, /data-client="1"/);
+  assert.match(page, /<button type="submit" class="chat-opt" name="value" value="Hace 1 mes">/);
+  await b.post(url + '/datos', { key: 'fecha', value: 'Hace 1 mes' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM case_facts WHERE case_id = ? AND key = ?', j.cases[0].id, 'fecha').n, 1);
+  page = await (await b.get(url)).text();
+  assert.match(page, /name="value" value="2 años"/);
+  const other = browser();
+  await other.post('/empezar', intake('leo-otro@test.local'));
+  assert.ok((await (await other.get('/portal/leo.json')).json()).cases.every((c) => c.id !== j.cases[0].id));
+});

@@ -11,8 +11,8 @@
  */
 (function () {
   'use strict';
-  var box = document.querySelector('[data-leo-chat]'), Mind = window.LeoMind;
-  if (!box || !Mind) return;
+  var box = document.querySelector('[data-leo-chat]'), Mind = window.LeoMind, Opt = window.LeoOptions;
+  if (!box || !Mind || !Opt) return;
   var panel = box.closest('details'), log = box.querySelector('[data-chat-log]'), form = box.querySelector('form'), input = form.querySelector('input:not([type=hidden])');
   var D = box.dataset, en = document.documentElement.lang !== 'es';
   var LG = document.documentElement.lang;
@@ -41,7 +41,7 @@
   var given = (saved && saved.given) || [], pending = (saved && saved.pending) || null, brief = (saved && saved.brief) || [];
   // sync: the firm's copy of this chat (token, the last lawyer line seen, when the person last wrote)
   var sync = (saved && saved.sync) || { t: '', after: 0, act: 0 };
-  var keep = function () { try { sessionStorage.setItem('ld-leo-chat', JSON.stringify({ turns: turns.slice(-30), story: story, asked: asked, given: given, pending: pending, brief: brief, sync: sync })); } catch (e) { /* private mode */ } };
+  var keep = function () { try { sessionStorage.setItem('ld-leo-chat', JSON.stringify({ turns: turns.filter(function (t) { return !t.priv; }).slice(-30), story: story, asked: asked, given: given, pending: pending, brief: brief, sync: sync })); } catch (e) { /* private mode */ } };
 
   // The firm's written answers, fetched once and only when someone asks a question
   var docs = null;
@@ -54,6 +54,40 @@
   };
   var QUESTION = /[?¿]|^(como|que|cual|cuales|cuanto|cuanta|cuantos|cuando|donde|quien|puedo|puede|pueden|es|son|hay|tienen|aceptan|atienden|trabajan|how|what|which|when|where|who|can|do|does|is|are|will)\b/;
 
+  // ---- What can be tapped instead of typed (leo-options.js). Only the latest message shows its options (style.css). ----
+  // An option: { t: its label, a: what it does, v: with what }, or a link { t, u }.
+  var L3 = function (x) { return T(x[0], x[1], x[2]); };
+  var options = function (list) {
+    var ul = el('ul', 'chat-opts');
+    list.forEach(function (o) {
+      var li = el('li'), b = el(o.u ? 'a' : 'button', 'chat-opt' + (o.soft ? ' chat-opt-soft' : ''), o.t);
+      if (o.u) b.href = o.u; else { b.type = 'button'; b.addEventListener('click', function () { tap(o); }); }
+      li.append(b); ul.append(li);
+    });
+    return ul;
+  };
+  var OTHER = { t: T('Es otra cosa', 'Something else', 'Etwas anderes'), a: 'areas', soft: 1 };
+  var TYPE = { t: T('Lo escribo yo', 'I will type it', 'Ich schreibe es selbst'), a: 'type', soft: 1 };
+  var areaOpts = function () { return Opt.AREAS.map(function (a) { return { t: L3(a.t), a: 'area', v: a.id }; }).concat([{ t: T('No sé cómo explicarlo', 'I do not know how to put it', 'Ich weiß nicht, wie ich es sagen soll'), a: 'unsure', soft: 1 }]); };
+  var ASPECT = { t: {} }; Opt.ASPECTS.forEach(function (x) { ASPECT.t[x[0]] = L3(x[1]); });
+  // What people ask next about a service: the four things not asked yet
+  var aspectOpts = function (id) {
+    var seen = asked['a_' + id] || [];
+    return Opt.ASPECTS.filter(function (x) { return seen.indexOf(x[0]) < 0; }).slice(0, 4).map(function (x) { return { t: ASPECT.t[x[0]], a: 'aspect', v: x[0] }; });
+  };
+  // The options under his latest message: an answer to what he just asked; else more about the service; else the areas
+  var optsNow = function () {
+    if (pending) {
+      var f = Opt.facts(pending.topic, pending.fact).map(function (x) { return { t: L3(x), a: 'fact', v: LG === 'es' ? x[0] : x[1] }; });
+      if (!f.some(function (o) { return o.v === T(Opt.UNSURE[0], Opt.UNSURE[1]); })) f.push({ t: L3(Opt.UNSURE), a: 'fact', v: T(Opt.UNSURE[0], Opt.UNSURE[1]) });
+      return f.concat([TYPE], asked.lastSvc ? [{ t: T('No es ese servicio', 'Not that service', 'Nicht diese Leistung'), a: 'not', soft: 1 }] : []);
+    }
+    if (asked.want) return areaOpts();
+    var id = asked.lastSvc || pageSvc;
+    return id ? aspectOpts(id).concat([{ t: T('No es ese servicio', 'Not that service', 'Nicht diese Leistung'), a: 'not', soft: 1 }, OTHER]) : areaOpts();
+  };
+
+  var toLast = function () { var li = log.lastElementChild; if (li) log.scrollTop = li.offsetHeight > log.clientHeight ? li.offsetTop - log.offsetTop : log.scrollHeight; };
   var draw = function (t, fresh) {
     var li = el('li', 'chat-' + t.who + (fresh ? ' chat-new' : ''));
     if (t.who === 'lawyer') li.append(el('p', 'chat-name', (t.name || T('Un abogado', 'A lawyer', 'Das Anwaltsteam')) + ' · Juris'));
@@ -63,7 +97,10 @@
     if (top && !links.some(function (l) { return /^\/empezar/.test(l.u); })) links.splice(1, 0, { u: '/empezar?servicio=' + encodeURIComponent(top), t: T('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen'), cls: 'chat-go' });
     links.forEach(function (l) { var a = el('a', 'chat-link' + (l.cls ? ' ' + l.cls : '')); a.href = l.u; a.append(el('strong', '', l.t)); if (l.s) a.append(el('small', '', l.s)); li.append(a); });
     if (t.send) { var b = el('button', 'btn btn-small chat-send', D.send); b.type = 'button'; b.dataset.chatSend = '1'; li.append(b); }
-    log.append(li); if (fresh) log.scrollTop = log.scrollHeight;
+    if (t.opts && t.opts.length) li.append(options(t.opts));
+    log.append(li);
+    // a long answer is shown from its first line, not from its last option
+    if (fresh) toLast();
   };
   var push = function (t) { turns.push(t); keep(); draw(t, true); share(t); };
 
@@ -86,7 +123,7 @@
   };
   var share = function (t) {
     if (t.who !== 'me' && t.who !== 'leo') return;
-    var text = asText(t); if (!text) return;
+    var text = t.priv ? T('(Le mostré el estado de sus casos.)', '(I showed the state of their cases.)', '(Ich habe den Stand der Fälle gezeigt.)') : asText(t); if (!text) return;
     queue.push({ who: t.who, text: text });
     if (t.who === 'me') { sync.act = Date.now(); keep(); }
     clearTimeout(flushT); flushT = setTimeout(flush, t.who === 'me' ? 300 : 900);
@@ -147,7 +184,7 @@
     }
     // He answers in short messages, one after another, as a person would; his face changes as the first one arrives
     dots(true);
-    parts.forEach(function (t, i) { setTimeout(function () { dots(false); t.who = 'leo'; push(t); if (i === 0) { snd('pop'); mood(expr || 'listening'); } if (i < parts.length - 1) dots(true); }, 450 + i * 900); });
+    parts.forEach(function (t, i) { setTimeout(function () { dots(false); t.who = 'leo'; if (i === parts.length - 1 && !t.opts) t.opts = optsNow(); push(t); if (i === 0) { snd('pop'); mood(expr || 'listening'); } if (i < parts.length - 1) dots(true); }, 450 + i * 900); });
   };
 
   // ---- What he can answer without knowing the case ----
@@ -169,7 +206,7 @@
     [/^((hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hello|hi|hey|good (morning|afternoon|evening|day)|leo|como (esta|estas|le va|te va)( usted)?|que tal|how are you( doing)?)\b\W*)+$/, 'joy', function () { return [{ text: T('¡Hola! Cuénteme con sus palabras qué le pasa y le digo por dónde empezar.', 'Hello! Tell me in your own words what is going on and I will tell you where to start.', 'Hallo! Erzählen Sie mir in Ihren eigenen Worten, worum es geht, und ich sage Ihnen, wo Sie anfangen.') }]; }],
     [/\b(quien eres|que eres|con quien (hablo|estoy hablando)|who am i (talking|speaking) (to|with)|eres (un |una )?(robot|bot|abogad[oa]|persona|humano|real|ia|inteligencia artificial|maquina|chatgpt)|who are you|are you (a |an )?(robot|bot|lawyer|human|person|real|ai|chatgpt))\b/, 'shy', function () { return [{ text: T('Soy Leo, el búho de Juris. No soy abogado ni una persona, y tampoco una inteligencia artificial que inventa respuestas: respondo con lo que la firma tiene escrito, y lo que no sé se lo digo. Le ayudo a encontrar el servicio que necesita y a contarle su caso al abogado, que es quien le responde.', 'I am Leo, the Juris owl. I am not a lawyer or a person, nor an AI that makes answers up: I answer from what the firm has written, and when I do not know, I say so. I help you find the service you need and tell your case to the lawyer, who is the one who answers you.', 'Ich bin Leo, die Eule von Juris. Ich bin kein Anwalt und kein Mensch, und auch keine künstliche Intelligenz, die Antworten erfindet: Ich antworte mit dem, was die Kanzlei geschrieben hat, und was ich nicht weiß, sage ich Ihnen. Ich helfe Ihnen, die passende Leistung zu finden und Ihren Fall dem Juris-Anwaltsteam zu schildern, das Ihnen dann antwortet.') }]; }],
     [/\b(cuanto cuesta|cuanto cobran|precio|precios|tarifa|honorarios|how much|price|prices|cost|fees?)\b/, 'bright', function () { return [{ text: T('Cada servicio tiene su precio publicado, fijo o en porcentaje. Dígame qué necesita y le enseño el suyo.', 'Every service has its price published, fixed or as a percentage. Tell me what you need and I will show you yours.', 'Jede Leistung hat ihren veröffentlichten Preis, fest oder als Prozentsatz. Sagen Sie mir, was Sie brauchen, und ich zeige Ihnen Ihren.'), links: [{ u: '/servicios', t: T('Ver todos los servicios y precios', 'See all services and prices', 'Alle Leistungen und Preise ansehen') }] }]; }],
-    [CONTACT, 'determined', function () { return [{ text: T('Claro. Puede agendar una consulta con el abogado, o enviarle su caso por escrito ahora mismo.', 'Of course. You can book a consultation with the lawyer, or send your case in writing right now.', 'Gern. Sie können eine Beratung mit einem Anwalt oder einer Anwältin von Juris vereinbaren oder Ihren Fall gleich jetzt schriftlich senden.'), links: [{ u: D.consult, t: T('Agendar una consulta', 'Book a consultation', 'Beratung vereinbaren') }, { u: '/empezar', t: T('Enviar mi caso por escrito', 'Send my case in writing', 'Meinen Fall schriftlich senden') }] }]; }],
+    [CONTACT, 'determined', function () { return [{ text: T('Claro. Puede agendar una consulta con el abogado, o enviarle su caso por escrito ahora mismo.', 'Of course. You can book a consultation with the lawyer, or send your case in writing right now.', 'Gern. Sie können eine Beratung mit einem Anwalt oder einer Anwältin von Juris vereinbaren oder Ihren Fall gleich jetzt schriftlich senden.'), links: [{ u: D.consult, t: T('Agendar una consulta', 'Book a consultation', 'Beratung vereinbaren') }, { u: '/empezar', t: T('Enviar mi caso por escrito', 'Send my case in writing', 'Meinen Fall schriftlich senden') }], opts: [] }]; }],
     [/\b(horario|a que hora (abren|cierran|atienden)|(estan|esta|estara|siguen) abiert[oa]s?|abren (hoy|ahora|manana|los|el|en)|cuando abren|hours|are you open|is (it|the office) open|open (today|now|on (sunday|saturday|weekends?))|when do you open)\b|^(abren|abierto|open)\W*$/, 'joy', function () { return [{ text: D.office }]; }],
     [/\b(lo voy a pensar|voy a pensarlo|lo pienso|lo pensare|dejame pensarlo|dejeme pensarlo|despues (le|les|te) escribo|luego (vuelvo|le escribo)|i will think about it|i'll think about it|let me think)\b/, 'tender', function () { return [{ text: T('Claro, piénselo con calma: no hay prisa ni compromiso. La oficina digital está abierta las 24 horas, todos los días; cuando quiera, aquí estoy.', 'Of course, take your time: there is no rush and no commitment. The digital office is open 24 hours a day, every day; whenever you like, I am here.', 'Natürlich, überlegen Sie in Ruhe: Es gibt keine Eile und keine Verpflichtung. Das Digitale Büro ist rund um die Uhr geöffnet, jeden Tag; wann immer Sie möchten, bin ich hier.') }]; }],
     [/\b((eso )?no es (lo que|eso lo que) (pregunte|quise decir|quiero|necesito)|no me (entendiste|entendio|entiende)|me entendiste mal|that'?s not what i (asked|meant)|you (did not|didn'?t) understand)\b/, 'sorry', function () { return [{ text: T('Perdone, le entendí mal. Dígamelo con otras palabras, o cuénteme su caso y se lo paso al abogado, que sí puede responderle.', 'Sorry, I misunderstood. Tell me in other words, or tell me your case and I will pass it to the lawyer, who can answer you.', 'Entschuldigung, da habe ich Sie falsch verstanden. Sagen Sie es mir mit anderen Worten, oder erzählen Sie mir Ihren Fall, und ich gebe ihn an das Juris-Anwaltsteam weiter, das Ihnen antworten kann.'), links: [{ u: '/empezar', t: T('Enviar mi caso', 'Send my case', 'Meinen Fall senden') }] }]; }],
@@ -281,6 +318,7 @@
             if (sh.length && sh[0].near >= FIND_NEAR) sh.filter(function (h) { return h.sc >= sh[0].sc * 0.8; }).forEach(function (h) { if (out.length < 2) add(h.id); });
           }
       }
+      if (asked.no) out = out.filter(function (it) { return asked.no.indexOf(it.u.split('#').pop()) < 0; });
       return out.slice(0, 2).map(card);
     }).catch(function () { return []; });
   };
@@ -339,7 +377,7 @@
     return whichService(text, fallback === undefined ? true : fallback).then(function (id) {
       if (!id) return false;
       return factsFor(id).then(function (d) {
-        asked.lastSvc = d.id; asked.lastAsks = aspects.indexOf('steps') >= 0 ? ['steps'] : aspects.slice(); keep();
+        asked.lastSvc = d.id; asked['a_' + d.id] = (asked['a_' + d.id] || []).concat(aspects); asked.lastAsks = aspects.indexOf('steps') >= 0 ? ['steps'] : aspects.slice(); keep();
         var parts = [], go = { u: '/empezar?servicio=' + encodeURIComponent(d.id), t: T('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') }, see = { u: d.u, t: T('Ver «' + d.n + '»', 'See “' + d.n + '”', '„' + d.n + '“ ansehen') };
         if (aspects.indexOf('steps') >= 0) {
           parts.push({ text: T('Así va «' + d.n + '», paso a paso:', 'This is how “' + d.n + '” goes, step by step:', 'So läuft „' + d.n + '“ ab, Schritt für Schritt:'), list: d.steps });
@@ -350,7 +388,7 @@
           aspects.forEach(function (a) { if (d.facts[a]) parts.push({ text: d.facts[a] }); });
           if (aspects.indexOf('abroad') >= 0) parts[parts.length - 1].links = [d.abroad || { u: '/herramientas/desde-el-exterior', t: T('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?', 'Kann ich das vom Ausland aus erledigen?') }];
           // the invitation to ask more is said once per service; after that the links ride on the answer
-          if (!asked['more_' + d.id]) { asked['more_' + d.id] = 1; parts.push({ text: T('¿Quiere saber algo más de este servicio? Pregúnteme por los pasos, los documentos, el tiempo o cómo se paga.', 'Anything else about this service? Ask me about the steps, the documents, the time or how to pay.', 'Möchten Sie noch etwas zu dieser Leistung wissen? Fragen Sie mich nach den Schritten, den Dokumenten, der Dauer oder der Bezahlung.'), links: [see, go] }); }
+          if (!asked['more_' + d.id]) { asked['more_' + d.id] = 1; parts.push({ text: T('¿Quiere saber algo más, o empezamos?', 'Anything else you want to know, or shall we start?', 'Möchten Sie noch etwas wissen, oder fangen wir an?'), links: [see, go] }); }
           else { var last = parts[parts.length - 1]; last.links = (last.links || []).concat([see, go]); }
         }
         leoSays(parts, aspects.indexOf('guarantee') >= 0 ? 'steady' : 'bright');
@@ -479,7 +517,7 @@
       // on the Spanish or English site, he offers the German one once
       if (LG !== 'de' && !asked.langde) {
         asked.langde = 1; keep();
-        return leoSays([{ text: 'Sie schreiben auf Deutsch. Die ganze Website, und ich, können auf Deutsch weitermachen:', links: [{ u: location.pathname + '?hl=de', t: 'Auf Deutsch weiter' }] }], 'bright');
+        return leoSays([{ text: 'Sie schreiben auf Deutsch. Die ganze Website, und ich, können auf Deutsch weitermachen:', links: [{ u: location.pathname + '?hl=de', t: 'Auf Deutsch weiter' }], opts: [{ t: T('Seguir en español', 'Go on in English'), a: 'again', v: heard }] }], 'bright');
       }
       text = DE.gloss(text);
     }
@@ -497,8 +535,9 @@
     // Someone writing in English on the Spanish page: he offers the English site once
     if (!en && !asked.lang && !(DE && DE.isGerman(heard)) && (p.match(ENGLISH) || []).length >= 2 && !/[ñáéíóú¿¡]/i.test(orig)) {
       asked.lang = 1; keep();
-      return leoSays([{ text: 'It looks like you write in English. The whole site, and I, can switch to English:', links: [{ u: location.pathname + '?hl=en', t: 'Switch to English' }] }], 'bright');
+      return leoSays([{ text: 'It looks like you write in English. The whole site, and I, can switch to English:', links: [{ u: location.pathname + '?hl=en', t: 'Switch to English' }], opts: [{ t: 'Continue in Spanish', a: 'again', v: heard }] }], 'bright');
     }
+    if (!answer.inner && CASE_Q.test(p.replace(/^[¿¡\s]+/, ''))) return myCases();
     if (!answer.inner && START_GO.test(p.replace(/^[¿¡\s]+/, ''))) {
       var goId = asked.lastSvc || pageSvc;
       if (goId) return factsFor(goId).then(function (d) {
@@ -639,7 +678,7 @@
     (NEED_LAWYER.test(p) || resume ? Promise.resolve([]) : services(text, doYou ? Mind.understand(text).topic : null, !doYou, 'finder')).then(function (found) {
       if (found.length) asked.lastSvc = found[0].u.split('/').pop();
       if (doYou) return leoSays([{ text: found.length ? T('Sí: tomamos todos los casos. Estos son los servicios que más se parecen, con su precio:', 'Yes: we take every case. These are the closest services, with their price:', 'Ja: Wir übernehmen jeden Fall. Diese Leistungen kommen am nächsten, mit Preis:') : T('Sí: tomamos todos los casos. Cuénteme qué necesita y le digo qué servicio encaja, con su precio.', 'Yes: we take every case. Tell me what you need and I will tell you which service fits, with its price.', 'Ja: Wir übernehmen jeden Fall. Sagen Sie mir, was Sie brauchen, und ich sage Ihnen, welche Leistung passt, mit Preis.'), links: found }], 'determined');
-      if (found.length) return leoSays([{ text: T('Esto es lo que más se parece a lo que pregunta:', 'This is the closest to what you ask:', 'Dies kommt Ihrer Frage am nächsten:'), links: found }, { text: T('Pregúnteme por su precio, sus pasos o sus documentos.', 'Ask me about its price, steps or documents.', 'Fragen Sie mich nach dem Preis, den Schritten oder den Dokumenten.') }], 'bright');
+      if (found.length) return leoSays([{ text: T('Esto es lo que más se parece a lo que pregunta:', 'This is the closest to what you ask:', 'Dies kommt Ihrer Frage am nächsten:'), links: found }, { text: T('¿Qué quiere saber?', 'What would you like to know?', 'Was möchten Sie wissen?') }], 'bright');
       if (define) return leoSays([{ text: T('Esa no la tengo escrita. Puede buscarla en el glosario, o preguntársela al abogado en una consulta.', 'I do not have that one written down. You can look it up in the glossary, or ask the lawyer in a consultation.', 'Das habe ich nicht schriftlich. Sie können es im Glossar nachschlagen oder in einer Beratung das Juris-Anwaltsteam fragen.'), links: [{ u: '/glosario', t: T('Abrir el glosario', 'Open the glossary', 'Glossar öffnen') }] }], 'confused');
       // He says plainly that he does not know, rather than guess
       leoSays([{ text: T('Esa pregunta no la tengo escrita, y prefiero no adivinar. Puede buscar en las preguntas frecuentes y las guías, o hacérsela a un abogado de Juris: él o ella sí puede responderle.', 'I do not have that question written down, and I would rather not guess. You can look in the FAQ and the guides, or ask the lawyer: they can answer you.', 'Diese Frage habe ich nicht schriftlich, und ich rate lieber nicht. Sie können in den häufigen Fragen und den Leitfäden suchen, oder einen Anwalt oder eine Anwältin von Juris fragen: Dort bekommen Sie eine Antwort.'),
@@ -649,7 +688,22 @@
 
   // Nothing in the message says what it is about: one short question instead of a guess
   var KIND_Q = T('¿Es de trabajo, familia, casa, dinero, migración u otra cosa? Dígamelo en una frase.', 'Is it about work, family, a home, money, immigration or something else? Tell me in one sentence.', 'Geht es um Arbeit, Familie, ein Haus, Geld, Aufenthalt oder etwas anderes? Sagen Sie es mir in einem Satz.');
+  // The kind of matter: the one of the situation they tapped, else the one their words name
+  var matter = function (all) {
+    var u = Mind.understand(all, given);
+    if (asked.tp === undefined || asked.tp === u.topic) return u;
+    var k = asked.tp ? Mind.understandAs(all, asked.tp, given) : { known: [], missing: [] };
+    u.topic = asked.tp || null; u.known = k.known; u.missing = k.missing; u.complete = k.known.length > 0 && !k.missing.length;
+    return u;
+  };
+  var byIds = function (ids) {
+    return index().then(function (items) { return ids.map(function (id) { return items.filter(function (x) { return x.u === '/servicios#' + id; })[0]; }).filter(Boolean).map(card); }).catch(function () { return []; });
+  };
+  var tapped = false;
   var tell = function (text) {
+    // They typed something of another kind: what they tapped before no longer decides
+    if (!tapped && !pending && asked.pick) { var nt = Mind.understand(text).topic; if (nt && nt !== asked.tp) { delete asked.pick; delete asked.tp; delete asked.svc; story = []; given = []; } }
+    if (!tapped) asked.typed = 1;
     // What he asked last is what a short reply answers: "no", "8 años", "de palabra"
     if (pending) {
       // He reads the reply: a figure or a date was asked and none came, he asks once more with an example.
@@ -668,17 +722,18 @@
       pending = null;
     } else brief.push(heard || text);
     story.push(text); keep();
-    var all = story.join('. '), feel = Mind.analyze(text), u = Mind.understand(all, given), parts = [];
+    var all = story.join('. '), feel = Mind.analyze(text), u = matter(all), parts = [], pick = asked.pick, wasTap = tapped;
     if (window.Leo && window.Leo.hear) window.Leo.hear(text);
     // 1. the person first: what they feel, and safety
     if (u.topic === 'violencia' && !asked.safety) { asked.safety = 1; parts.push({ text: T('Si está en peligro ahora, llame al 911.', 'If you are in danger right now, call 911.', 'Wenn Sie jetzt in Gefahr sind, rufen Sie die 911 an.') }); }
     if (feel.top && !asked['f_' + feel.top] && say(feel.top)) { asked['f_' + feel.top] = 1; parts.push({ text: say(feel.top) }); }
     if (u.deadline && !asked.deadline) { asked.deadline = 1; parts.push({ text: say('deadline') }); }
     // 2. what fits, with its price a tap away
-    var unclear = u.topic && story.length > 1 ? '' : vague(all);
-    (unclear ? Promise.resolve([]) : services(all, u.topic)).then(function (found) {
-      if (found.length) asked.lastSvc = found[0].u.split('/').pop();
-      if (found.length && asked.svc !== (u.topic || found[0].u)) { asked.svc = u.topic || found[0].u; parts.push({ text: T('Por lo que me cuenta, esto es lo que más se parece:', 'From what you tell me, this is the closest:', 'Nach dem, was Sie erzählen, kommt dies am nächsten:'), links: found }); }
+    var unclear = pick || (u.topic && story.length > 1) ? '' : vague(all);
+    (pick ? byIds([pick]) : unclear ? Promise.resolve([]) : services(all, u.topic)).then(function (found) {
+      // a tapped answer adds a fact; it does not change the service he already found
+      if (found.length && !(wasTap && asked.lastSvc)) asked.lastSvc = found[0].u.split('/').pop();
+      if (found.length && asked.svc !== (pick || u.topic || found[0].u)) { asked.svc = pick || u.topic || found[0].u; parts.push({ text: pick ? T('Para eso tenemos este servicio:', 'We have this service for that:', 'Dafür haben wir diese Leistung:') : T('Por lo que me cuenta, esto es lo que más se parece:', 'From what you tell me, this is the closest:', 'Nach dem, was Sie erzählen, kommt dies am nächsten:'), links: found }); }
       // 3. the next thing a lawyer would ask, or the offer to pass it on
       var q = null; if (unclear) u.missing = [];
       var count = Object.keys(asked).filter(function (k) { return /^q_/.test(k); }).length;
@@ -688,9 +743,10 @@
       if (calc && !asked.calc) { asked.calc = 1; parts.push({ text: T('Con esos datos ya puedo enseñarle un estimado de sus prestaciones. Es un cálculo orientativo, no una promesa.', 'With those details I can already show you an estimate of your severance. It is a guide, not a promise.', 'Mit diesen Angaben kann ich Ihnen schon eine Schätzung Ihrer Abfindungsansprüche (prestaciones) zeigen. Es ist eine Orientierung, kein Versprechen.'), links: [{ u: calc, t: T('Ver mi estimado', 'See my estimate', 'Meine Schätzung ansehen'), s: T('Calculadora de prestaciones, con sus datos →', 'Severance calculator, with your details →', 'Abfindungsrechner, mit Ihren Angaben →') }] }); }
       if (q) parts.push({ text: q });
       else if (unclear === 'nothing' && !asked.kind) { asked.kind = 1; parts.push({ text: KIND_Q }); }
-      else if (!unclear && (u.topic || all.length > 60)) {
+      else if (!unclear && (u.topic || pick || all.length > 60)) {
         // Say back what he understood, so the person can correct him before it reaches a lawyer
-        var sum = Mind.describe(u, LG);
+        var said = brief.map(function (b) { return b.split(' — ').pop(); });   // what they tapped, in their own words; else what he read in the story
+        var sum = pick && said.join('').length < 220 ? said.join(' · ') : Mind.describe(u, LG);
         if (sum && asked.sum !== sum) { asked.sum = sum; parts.push({ text: T('Esto entendí: ', 'This is what I understood: ', 'Das habe ich verstanden: ') + sum + T('. Si algo no es así, corríjame.', '. If anything is off, correct me.', '. Wenn etwas nicht stimmt, korrigieren Sie mich.') }); }
         var done = u.complete && !asked.complete; if (done) asked.complete = 1;
         parts.push({ text: done ? say('complete') : u.complete ? T('Anotado. Cuando quiera, se lo paso al abogado.', 'Noted. Whenever you like, I will pass it to the lawyer.', 'Notiert. Wann immer Sie möchten, gebe ich es an das Juris-Anwaltsteam weiter.') : T('Con esto un abogado ya puede orientarle. ¿Se lo paso tal como lo escribió? Usted lo revisa antes de enviarlo.', 'With this a lawyer can already guide you. Shall I pass it on just as you wrote it? You review it before sending.', 'Damit kann ein Anwalt oder eine Anwältin von Juris Sie schon beraten. Soll ich es so weitergeben, wie Sie es geschrieben haben? Sie prüfen es vor dem Senden.'), send: true });
@@ -705,10 +761,80 @@
     });
   };
 
+  // ---- A tap ----
+  // Someone with cases asks about their own: read from the firm's server, shown here, never copied into the chat's record
+  var CASE_Q = /\b(como (va|van|anda|esta|sigue)|estado|novedad\w*|avance\w*|en que (va|esta|quedo)|how is|how are|status|progress|any news|update)\b.*\b(mi|mis|my|del|the) (caso|casos|proceso|expediente|tramite|case|cases|file)\b|^(que me falta|que tengo que hacer ahora|what (am i missing|is missing|do i (need|have) to do( now| next)?))\b/;
+  var myCases = function () {
+    if (!D.client) return leoSays([{ text: T('Eso está en su Oficina Digital: entre con su correo y ahí ve cada paso de su caso.', 'That is in your Digital Office: sign in with your email and you see every step of your case there.', 'Das steht in Ihrem Digitalen Büro: Melden Sie sich mit Ihrer E-Mail an, dort sehen Sie jeden Schritt Ihres Falls.'), links: [{ u: '/ingresar', t: T('Entrar a mi Oficina Digital', 'Sign in to my Digital Office', 'In mein Digitales Büro') }] }], 'determined');
+    return getJSON('/portal/leo.json').then(function (j) {
+      if (!j.cases.length) return leoSays([{ text: T('Todavía no tiene un caso abierto. ¿De qué se trata lo que necesita?', 'You do not have an open case yet. What do you need help with?', 'Sie haben noch keinen offenen Fall. Worum geht es?'), opts: areaOpts() }], 'listening');
+      var parts = j.cases.map(function (c) { return { priv: 1, text: c.ref + ' · ' + c.service + '\n' + c.title + (c.text ? '. ' + c.text : ''), links: [{ u: c.href, t: c.cta }], opts: [] }; });
+      parts[parts.length - 1].opts = clientOpts(j.cases[0]).slice(1);
+      leoSays(parts, j.cases.some(function (c) { return !c.wait; }) ? 'determined' : 'bright');
+    }).catch(function () { leoSays([{ text: T('Ahora no pude abrir sus casos. Los ve en su Oficina Digital:', 'I could not open your cases just now. You can see them in your Digital Office:', 'Ich konnte Ihre Fälle gerade nicht öffnen. Sie sehen sie in Ihrem Digitalen Büro:'), links: [{ u: '/portal', t: T('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') }] }], 'confused'); });
+  };
+  var clientOpts = function (c) {
+    return [{ t: T('¿Cómo va mi caso?', 'How is my case going?', 'Wie steht mein Fall?'), a: 'mine' },
+      { t: T('Escribir a mi abogado', 'Write to my lawyer', 'Dem Anwaltsteam schreiben'), u: c ? '/portal/casos/' + c.id + '#mensajes' : '/portal/mi-abogado' },
+      { t: T('Mis pagos', 'My payments', 'Meine Zahlungen'), u: '/portal/pagos' },
+      { t: T('Necesito otra cosa', 'I need something else', 'Ich brauche etwas anderes'), a: 'areas' }];
+  };
+  // A new matter: what was said about the one before does not follow, unless they wrote it themselves
+  var fresh = function () {
+    if (!asked.typed) brief = [];
+    story = []; given = []; pending = null; resume = null;
+    Object.keys(asked).forEach(function (k) { if (/^q_/.test(k) || /^(svc|sum|complete|calc|kind|want|pick|tp|lastSvc|lastAsks)$/.test(k)) delete asked[k]; });
+  };
+  // "No es ese servicio": the closest others for what they told him, then the rest of that area
+  var others = function () {
+    var id = asked.lastSvc || pageSvc, all = asked.pick ? '' : story[0] || '',   // the first thing they said names the matter; the facts after it do not
+      area = id && Opt.areaOf(id);
+    asked.no = (asked.no || []).concat(id ? [id] : []); pending = null; delete asked.pick; delete asked.lastSvc; delete asked.svc; keep();
+    return index().then(function (items) {
+      var svc = items.filter(function (it) { return /^\/servicios#/.test(it.u); }), ids = [];
+      if (all && window.LeoFind) {
+        finder = finder || window.LeoFind.build(svc, svc.reduce(function (m, it) { m[it.u.replace('/servicios#', '')] = it.p || []; return m; }, {}));
+        ids = finder.search(Mind.norm(all), 8).map(function (h) { return h.id; });
+      }
+      if (area) area.in.forEach(function (s) { ids.push(s.sv); });
+      ids = ids.filter(function (x, i) { return asked.no.indexOf(x) < 0 && ids.indexOf(x) === i; }).slice(0, 5);
+      var list = ids.map(function (x) { var it = svc.filter(function (y) { return y.u === '/servicios#' + x; })[0]; return it && { t: it.show || it.t, a: 'svc', v: x }; }).filter(Boolean);
+      leoSays([{ text: list.length ? T('Entendido, ese no es. ¿Es alguno de estos?', 'Understood, not that one. Is it one of these?', 'Verstanden, diese nicht. Ist es eine davon?') : T('Entendido. ¿De qué se trata?', 'Understood. What is it about?', 'Verstanden. Worum geht es?'), opts: list.length ? list.concat([OTHER, TYPE]) : areaOpts() }], 'focused');
+    });
+  };
+  var tap = function (o) {
+    if (o.a === 'type') { input.focus(); return; }
+    box.classList.add('chat-started');
+    if (o.a !== 'again') push({ who: 'me', text: o.t });
+    heard = o.t; mood('thinking', 1200);
+    if (o.a === 'areas') { pending = null; delete asked.want; keep(); return leoSays([{ text: T('¿De qué se trata?', 'What is it about?', 'Worum geht es?'), opts: areaOpts() }], 'listening'); }
+    if (o.a === 'unsure') return leoSays([{ text: T('No hace falta explicarlo bien. Escríbame una frase, como se lo diría a un vecino: «me quieren sacar del apartamento». O hable con un abogado de Juris y él o ella lo ordena con usted.', 'You do not need to put it well. Write me one sentence, as you would tell a neighbour: “they want me out of my apartment”. Or talk to a Juris lawyer, who will sort it out with you.', 'Sie müssen es nicht gut erklären. Schreiben Sie mir einen Satz, wie Sie es einem Nachbarn sagen würden: „Ich soll aus meiner Wohnung raus“. Oder sprechen Sie mit einem Anwalt oder einer Anwältin von Juris, das Weitere klären Sie dann gemeinsam.'), links: [{ u: D.consult, t: T('Agendar una consulta', 'Book a consultation', 'Beratung vereinbaren') }, { u: '/empezar', t: T('Contar mi caso por escrito', 'Tell my case in writing', 'Meinen Fall schriftlich schildern') }], opts: [TYPE, OTHER] }], 'tender');
+    if (o.a === 'area') {
+      var ar = Opt.AREAS.filter(function (x) { return x.id === o.v; })[0]; pending = null;
+      return leoSays([{ text: T('¿Qué le pasa? Toque lo que más se parece.', 'What is going on? Tap the closest one.', 'Was ist los? Tippen Sie auf das, was am ehesten passt.'), opts: ar.in.map(function (s) { return { t: L3(s.t), a: 'sit', v: s.sv }; }).concat([TYPE, OTHER]) }], 'listening');
+    }
+    if (o.a === 'sit') {
+      var s = Opt.areaOf(o.v).in.filter(function (x) { return x.sv === o.v; })[0]; fresh();
+      asked.pick = s.sv; asked.tp = s.tp; given = (s.knows || []).slice();
+      if (asked.no) asked.no = asked.no.filter(function (x) { return x !== s.sv; });
+      return told(T(s.t[0], s.t[1]));
+    }
+    if (o.a === 'svc') { asked.pick = o.v; if (asked.tp === undefined) { var in_ = Opt.areaOf(o.v); if (in_) asked.tp = in_.in.filter(function (x) { return x.sv === o.v; })[0].tp; } return told(o.t); }
+    if (o.a === 'fact') return told(o.v);
+    if (o.a === 'aspect') { if (pending) { resume = pending; pending = null; } return svcAnswer(o.t, [o.v], 'last').then(function (ok) { if (!ok) tell(o.t); }); }
+    if (o.a === 'not') return others();
+    if (o.a === 'mine') return myCases();
+    if (o.a === 'again') { heard = o.v; return answer(o.v); }
+  };
+  var told = function (text) { tapped = true; try { tell(text); } finally { tapped = false; } };
+
   // ---- Wiring ----
+  // The first options: a client's own case, else the page's service, else the areas
+  var helloOpts = function () { return D.client ? clientOpts() : pageSvc ? aspectOpts(pageSvc).concat([OTHER]) : areaOpts(); };
   if (!turns.length) turns.push({ who: 'leo', text: D.hello });
+  if (turns.length === 1) turns[0].opts = helloOpts();
   turns.forEach(function (t) { draw(t, false); });
-  requestAnimationFrame(function () { log.scrollTop = log.scrollHeight; });   // once, after the page's own layout
+  requestAnimationFrame(toLast);   // once, after the page's own layout
   // perf: on the Spanish and English sites the German reader loads only when someone starts writing, so a
   // German message still gets the offer to switch (it is there long before the first message is sent)
   var deMeta = !DE && document.querySelector('meta[name="leo-de"]');
@@ -724,23 +850,23 @@
   });
   input.addEventListener('input', function () { if (input.value.trim() && moodNow !== 'listening' && Date.now() - moodAt > 2500) mood('listening', 4000); });
   box.addEventListener('click', function (e) {
-    var chip = e.target.closest('[data-chat-chip]');
-    if (chip) { input.value = chip.textContent; form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); return; }
     if (e.target.closest('[data-chat-send]')) {
       // Everything they told him goes to the intake form, where they review it and choose to send
       try { localStorage.setItem('ld-draft-intake', JSON.stringify({ v: brief.join('\n'), t: Date.now() })); } catch (err) { /* private mode */ }
       // the service he found goes along; the form lets the person change it
       location.href = '/empezar' + (asked.lastSvc ? '?servicio=' + encodeURIComponent(asked.lastSvc) : '') + '#description';
     }
-    if (e.target.closest('[data-chat-clear]')) { turns = [{ who: 'leo', text: D.hello }]; story = []; asked = {}; given = []; pending = null; brief = []; sync = { t: '', after: 0, act: 0 }; queue = []; clearTimeout(pollT); pollT = null; keep(); log.textContent = ''; draw(turns[0], false); box.classList.remove('chat-started'); input.focus(); }
+    if (e.target.closest('[data-chat-clear]')) { turns = [{ who: 'leo', text: D.hello }]; story = []; asked = {}; turns[0].opts = helloOpts(); given = []; pending = null; brief = []; sync = { t: '', after: 0, act: 0 }; queue = []; clearTimeout(pollT); pollT = null; keep(); log.textContent = ''; draw(turns[0], false); box.classList.remove('chat-started'); input.focus(); }
   });
   if (turns.length > 1) box.classList.add('chat-started');
   if (sync.t) watch();
 
   // Any "talk to me" button, anywhere on the page, opens the conversation
-  var open = function () { if (panel) panel.open = true; setTimeout(function () { input.focus(); log.scrollTop = log.scrollHeight; }, 60); mood(turns.length > 1 ? 'listening' : 'joy', 5000); };
+  // On a phone the keyboard would cover what can be tapped, so there the box waits for a touch
+  var fine = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var open = function () { if (panel) panel.open = true; setTimeout(function () { if (fine) input.focus(); toLast(); }, 60); mood(turns.length > 1 ? 'listening' : 'joy', 5000); };
   document.addEventListener('click', function (e) { if (e.target.closest('[data-leo-talk]')) { e.preventDefault(); setTimeout(open, 0); } });   // after the page's own outside-click handler
-  if (panel) panel.addEventListener('toggle', function () { if (panel.open) { panel.classList.remove('lia-news'); setTimeout(function () { input.focus({ preventScroll: true }); }, 60); if (!moodNow) mood(turns.length > 1 ? 'listening' : 'joy', 5000); } });
+  if (panel) panel.addEventListener('toggle', function () { if (panel.open) { panel.classList.remove('lia-news'); setTimeout(function () { if (fine) input.focus({ preventScroll: true }); toLast(); }, 60); if (!moodNow) mood(turns.length > 1 ? 'listening' : 'joy', 5000); } });
   // Once the page is being read, his button folds to his face so it does not sit on the content
   if (panel) {
     var mini = function () { panel.classList.toggle('is-mini', window.scrollY > 260); };
