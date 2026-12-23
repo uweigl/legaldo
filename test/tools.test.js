@@ -25,7 +25,7 @@ test('property costs: 3% on the higher of price and DGII appraisal', () => {
 test('from abroad: every task points to real services; objecting countries need legalization', () => {
   const services = require('../config/services');
   T.ABROAD_TASKS.forEach((t) => t.services.forEach((id) => assert.ok(services.byId[id], id)));
-  assert.deepEqual(T.ABROAD_COUNTRIES.filter((c) => c.way === 'legalize').map((c) => c.id), ['de', 'at', 'be', 'nl']);
+  assert.deepEqual(T.ABROAD_COUNTRIES.filter((c) => c.way === 'legalize').map((c) => c.id), ['de', 'at', 'be']);
 });
 
 test('vacation and notice follow arts. 76, 177 and 180', () => {

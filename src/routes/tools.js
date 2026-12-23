@@ -9,6 +9,7 @@ const linkName = require('../guide-links');
 const glossary = require('../../config/glossary');
 const sec = require('../security');
 const T = require('../tools');
+const { PLACE_OF } = require('../../config/public-offices');
 const ai = require('../ai-review');
 
 const r = express.Router();
@@ -131,10 +132,12 @@ r.get('/herramientas/costos-compra-inmueble/:precio', (req, res, next) => {
   render(res, 'costos-compra-inmueble', 'tools/property', { title: qp.title, question: qp, description: { es: `Para una casa o apartamento de RD$${fmtN(n)}, el impuesto de transferencia (3%) es RD$${fmtN(r0.tax)}, si la tasación de la DGII no es mayor. Vea el desglose completo.`, en: `For a RD$${fmtN(n)} home, the 3% transfer tax is RD$${fmtN(r0.tax)}, unless the DGII appraisal is higher. See the full breakdown.`, de: `Bei einem Haus oder einer Wohnung für RD$${fmtN(n)} beträgt die Grunderwerbsteuer (3 %) RD$${fmtN(r0.tax)}, sofern die Schätzung der DGII nicht höher ist. Sehen Sie die ganze Aufstellung.` },
     q: { precio: String(n) }, errors: [], rate: T.TRANSFER_RATE, result: r0 });
 });
+// Our pages for people living in that country: they carry the address and fees of the JCE's office there.
+const placesFor = (country) => (PLACE_OF[country] || []).map((slug) => require('../../config/places').find((p) => p.slug === slug)).filter(Boolean);
 r.get('/herramientas/desde-el-exterior/:tramite/:pais', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const task = T.ABROAD_TASKS.find((t) => t.id === req.params.tramite), country = T.ABROAD_COUNTRIES.find((c) => c.id === req.params.pais);
-  render(res, 'desde-el-exterior', 'tools/abroad', { title: qp.title, question: qp, noindex: !qp.index, tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country,
+  render(res, 'desde-el-exterior', 'tools/abroad', { title: qp.title, question: qp, noindex: !qp.index, tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country, livingThere: placesFor(country.id),
     description: { es: `${task.name.es} viviendo en ${country.name.es}: cómo firmar el poder, ${country.way === 'legalize' ? 'legalizarlo en el consulado' : 'apostillarlo'} y qué hacemos por usted en la República Dominicana.`, en: `${task.name.en} while living in ${country.name.en}: how to sign the power of attorney, ${country.way === 'legalize' ? 'have it legalized at the consulate' : 'get it apostilled'}, and what we do for you in the DR.`, de: `${task.name.de || task.name.en}, mit Wohnsitz im Ausland (${country.name.de || country.name.en}): wie Sie die Vollmacht unterschreiben, ${country.way === 'legalize' ? 'beim Konsulat legalisieren lassen' : 'apostillieren lassen'} und was wir in der Dominikanischen Republik für Sie erledigen.` } });
 });
 r.get('/herramientas/desde-el-exterior/:tramite', (req, res, next) => {

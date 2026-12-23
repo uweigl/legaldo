@@ -1,0 +1,37 @@
+<%# The public offices for this place (config/public-offices.js), read from official lists. Never an office of Juris. %>
+<% if (locals.local) { const nm = L(place.name); const lst = (items) => items.forEach((o) => { %>
+      <li><strong><%= L(o.label) %></strong><%= o.address %><% if (o.where) { %> (<%= L(o.where) %>)<% } %></li>
+<% }); %>
+<section class="wrap narrow section-tight" id="oficinas">
+  <% if (local.abroad) { %>
+  <h2><%= place.slug === 'exterior' ? tr('Oficinas dominicanas en el exterior', 'Dominican offices abroad', 'Dominikanische Stellen im Ausland') : tr('La oficina dominicana que le queda cerca', 'The Dominican office near you', 'Die dominikanische Stelle in Ihrer Nähe') %></h2>
+  <p><%= tr('La Junta Central Electoral (JCE), el registro civil dominicano, atiende fuera del país. Esto puede hacerlo usted mismo, sin abogado:', 'The Junta Central Electoral (JCE), the Dominican civil registry, has offices abroad. You can do this yourself, without a lawyer:', 'Die Junta Central Electoral (JCE), das dominikanische Personenstandsregister, hat Stellen im Ausland. Das können Sie selbst erledigen, ohne Anwalt:') %></p>
+  <dl class="t8-facts">
+    <% local.fees.forEach((f) => { %><div><dt><%= L(f.name) %></dt><dd><%= f.amount %></dd></div><% }) %>
+  </dl>
+  <p class="hint"><%= tr('Tasas de la JCE en sus oficinas del exterior, tabla de 2025. El número es el mismo en dólares, euros o francos suizos.', 'JCE fees at its offices abroad, 2025 table. The number is the same in dollars, euros or Swiss francs.', 'Gebühren der JCE in ihren Auslandsstellen, Tabelle von 2025. Die Zahl ist in Dollar, Euro und Schweizer Franken gleich.') %></p>
+  <div class="c6-offices"><div>
+    <% if (local.offices.length) { %><ul><% lst(local.offices); %></ul><% } %>
+    <p><%= L(local.note) %></p>
+  </div></div>
+  <% if (local.more.length) { %>
+  <details class="c6-fold"<%= local.offices.length ? '' : ' open' %>><summary><%= local.offices.length ? tr('Otras oficinas en España', 'Other offices in Spain', 'Weitere Stellen in Spanien') : tr('Ver las direcciones', 'See the addresses', 'Adressen ansehen') %></summary>
+    <div class="c6-offices"><div><ul><% lst(local.more); %></ul></div></div>
+  </details>
+  <% } %>
+  <p><%= tr('Para vender, heredar o divorciarse sin viajar hace falta un poder. Vea cómo se firma y se valida según su caso:', 'To sell, inherit or divorce without travelling you need a power of attorney. See how to sign and validate it for your case:', 'Um ohne Reise zu verkaufen, zu erben oder sich scheiden zu lassen, brauchen Sie eine Vollmacht. So unterschreiben Sie sie und machen sie gültig:') %> <a href="/herramientas/desde-el-exterior<%= local.country ? '/vender/' + local.country : '' %>"><%= tr('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?', 'Geht das vom Ausland aus?') %></a></p>
+  <% } else { %>
+  <h2><%= tr(`Oficinas y tribunales: ${nm}`, `Public offices and courts: ${nm}`, `Behörden und Gerichte: ${nm}`) %></h2>
+  <p><%= tr('Son oficinas del Estado, no de Juris. Aquí es donde se mueven los papeles de su zona.', 'These are government offices, not Juris offices. This is where paperwork for your area is handled.', 'Das sind staatliche Stellen, keine Büros von Juris. Hier werden die Papiere Ihrer Gegend bearbeitet.') %></p>
+  <div class="c6-offices">
+    <% local.blocks.forEach((bl) => { %><div>
+      <h3><%= L(bl.title) %></h3>
+      <% if (bl.offices) { %><ul><% lst(bl.offices); %></ul><% } %>
+      <% if (bl.note) { %><p><%= L(bl.note) %></p><% } %>
+    </div><% }) %>
+  </div>
+  <details class="c6-fold"><summary><%= tr('¿A cuál oficina va mi asunto?', 'Which office handles my matter?', 'Welche Stelle ist für mein Anliegen zuständig?') %></summary><%- include('office-rules') %></details>
+  <% } %>
+  <p class="hint"><%= tr('Direcciones consultadas el', 'Addresses checked on', 'Adressen geprüft am') %> <%= i18n.dateFormat(tr('es-DO', 'en-US', 'de-DE'), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(local.checked + 'T12:00:00Z')) %>. <%= tr('Pueden cambiar: confirme antes de ir. Fuentes:', 'They may change: confirm before you go. Sources:', 'Sie können sich ändern: Fragen Sie vor dem Besuch nach. Quellen:') %> <% local.sources.forEach((s, i) => { %><%= i ? ' · ' : '' %><a href="<%= s.url %>" rel="noopener noreferrer" target="_blank"><%= L(s.name) %></a><% }) %></p>
+</section>
+<% } %>
