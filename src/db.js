@@ -206,6 +206,9 @@ function addColumn(table, column, type) {
 }
 addColumn('cases', 'quote_accepted_ip', 'TEXT');
 addColumn('login_codes', 'link_hash', 'TEXT');
+// The case a generated document was sent to for a lawyer's review, and when
+addColumn('generated_docs', 'review_case_id', 'INTEGER REFERENCES cases(id) ON DELETE SET NULL');
+addColumn('generated_docs', 'review_at', 'TEXT');
 // Biblioteca Juris: a lawyer's check of a law's OCR text (Despacho → Textos de leyes). `text` is the corrected text
 // (null keeps the file's), `checked_by` set means it was compared with the source and is shown on the site.
 db.exec(`CREATE TABLE IF NOT EXISTS law_text_reviews (

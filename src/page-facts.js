@@ -4,8 +4,7 @@
 // class from here instead of html/body/main:has(…). A new one goes in PUBLIC when public pages use it (then
 // scripts/split-css.js keeps its rules), else in OFFICE.
 const PUBLIC = {
-  html: { 'h-guide': ['guide-live'], 'h-hx': ['hx'], 'h-papers': ['sl-page'] },
-  body: { 'h-tabbar': ['tabbar'], 'h-patria': ['patria'], 'h-hx': ['hx'] },
+  html: { 'h-guide': ['guide-live'], 'h-hx': ['hx'], 'h-papers': ['sl-page'], 'h-tabbar': ['tabbar'], 'h-patria': ['patria'], 'h-doc': ['ux7-doc'] },
   main: {},
 };
 const OFFICE = {

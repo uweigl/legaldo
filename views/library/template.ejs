@@ -30,12 +30,14 @@
   </ul>
   <% if (!t.published) { %><p class="flash flash-warn"><%= tr('Borrador sin publicar: solo usted, como abogado, puede verlo y probarlo.', 'Unpublished draft: only you, as the lawyer, can see and try it.', 'Unveröffentlichter Entwurf: Nur Sie als Anwalt oder Anwältin können ihn sehen und testen.') %></p><% } %>
   <% if (t.notary) { %><p class="hint"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario.', 'This kind of document usually needs the signatures to be legalized by a notary.', 'Bei dieser Art von Dokument müssen die Unterschriften meist von einem Notar beglaubigt werden.') %></p><% } %>
+  <% if (t && t.aviso) { %><div class="ux7-law"><p><strong><%= tr('Lo que pide la ley', 'What the law asks', 'Was das Gesetz verlangt') %>:</strong> <%= L(t.aviso.text) %></p><p><a href="/leyes/<%= t.aviso.law %>/texto#art-<%= t.aviso.art %>"><%= tr('Leer el artículo ' + t.aviso.art, 'Read article ' + t.aviso.art + ' (in Spanish)', 'Artikel ' + t.aviso.art + ' lesen (auf Spanisch)') %></a> · <a href="/leyes/<%= t.aviso.law %>"><%= tr('La ley explicada', 'The law explained', 'Das Gesetz erklärt') %></a></p></div><% } %>
   <% if (lang !== 'es') { %><p class="hint"><%= tr('', 'The document is generated in Spanish. Write names and descriptions as they should appear in the Spanish text.', 'Das Dokument wird auf Spanisch erstellt. Schreiben Sie Namen und Beschreibungen so, wie sie im spanischen Text erscheinen sollen.') %></p><% } %>
 
   <% if (sample) { %>
-  <details class="ux7-sample">
-    <summary><%= tr('Ver cómo queda el documento (ejemplo)', 'See what the document looks like (sample)', 'Ansehen, wie das Dokument aussieht (Beispiel)') %></summary>
-    <p class="hint"><%= tr('Lo que está entre [corchetes] se reemplaza con sus respuestas. Los montos y fechas son de ejemplo.', 'Whatever is in [brackets] is replaced with your answers. Amounts and dates are examples.', 'Was in [eckigen Klammern] steht, wird durch Ihre Antworten ersetzt. Beträge und Daten sind Beispiele.') %></p>
+  <details class="ux7-sample" id="vista" data-ux7-sample>
+    <summary><%= tr('Ver cómo queda el documento', 'See what the document looks like', 'Ansehen, wie das Dokument aussieht') %></summary>
+    <noscript><p class="hint"><%= tr('Lo que está entre [corchetes] se reemplaza con sus respuestas. Los montos y fechas son de ejemplo.', 'Whatever is in [brackets] is replaced with your answers. Amounts and dates are examples.', 'Was in [eckigen Klammern] steht, wird durch Ihre Antworten ersetzt. Beträge und Daten sind Beispiele.') %></p></noscript>
+    <p class="hint" data-ux7-live-note hidden><%= tr('Se va llenando con lo que usted escribe, y nada sale de este dispositivo. Lo que está sombreado falta por completar; lo opcional que deje vacío no aparecerá.', 'It fills in as you type, and nothing leaves this device. What is shaded is still missing; optional details you leave empty will not appear.', 'Es füllt sich, während Sie schreiben, und nichts verlässt dieses Gerät. Schattiertes fehlt noch; leer gelassene optionale Angaben erscheinen nicht.') %></p>
     <article class="paper ux7-paper-sample" lang="es"><%- sample %></article>
   </details>
   <% } %>
@@ -72,7 +74,7 @@
               <textarea id="<%= id %>" name="<%= f.name %>" rows="3" maxlength="3000" <%= f.required ? 'required' : '' %><%- aria %>><%= v %></textarea>
             <% } else if (f.type === 'select') { %>
               <select id="<%= id %>" name="<%= f.name %>"<%- aria %>>
-                <% f.options.forEach((o) => { %><option value="<%= o.value %>" <%= v === o.value ? 'selected' : '' %>><%= L(o.label) %></option><% }) %>
+                <% f.options.forEach((o) => { %><option value="<%= o.value %>" data-t="<%= o.text || '' %>" <%= v === o.value ? 'selected' : '' %>><%= L(o.label) %></option><% }) %>
               </select>
             <% } else { %>
               <input id="<%= id %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %><%- aria %><% if (ex) { %> placeholder="<%= tr('Ej.: ', 'E.g. ', 'z. B.: ') + ex %>"<% } %>
@@ -85,6 +87,7 @@
       </fieldset>
     <% }) %>
     <p class="hint"><%= tr('Es un modelo general y no sustituye la asesoría de un abogado para su caso. Podrá revisarlo y editarlo antes de usarlo.', 'This is a general form and does not replace a lawyer’s advice for your case. You can review and edit it before using it.', 'Dies ist ein allgemeines Muster und ersetzt nicht die anwaltliche Beratung zu Ihrem Fall. Sie können es vor der Verwendung prüfen und bearbeiten.') %></p>
+    <% if (sample) { %><p data-ux7-look hidden><button class="btn btn-ghost" type="button"><%= tr('Ver cómo va quedando', 'See how it is coming along', 'Ansehen, wie es wird') %></button></p><% } %>
     <% if (user) { %>
       <div><button class="btn btn-xl btn-block" type="submit"><%= doc ? '💾 ' + tr('Guardar cambios', 'Save changes', 'Änderungen speichern') : '✨ ' + tr('Crear documento', 'Create document', 'Dokument erstellen') %></button></div>
     <% } else { %>

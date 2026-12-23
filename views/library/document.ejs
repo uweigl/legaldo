@@ -8,10 +8,12 @@
         <button class="btn" type="button" data-print><%= tr('Imprimir o guardar PDF', 'Print or save PDF', 'Drucken oder als PDF speichern') %></button>
         <a class="btn btn-ghost" href="/documentos/<%= d.id %>/word"><%= tr('Descargar en Word', 'Download in Word', 'Als Word herunterladen') %></a>
         <% if (t && (t.published || user.role === 'admin')) { %><a class="btn btn-ghost" href="/documentos/<%= d.id %>/editar"><%= tr('Editar respuestas', 'Edit answers', 'Antworten bearbeiten') %></a><% } %>
+        <% if (user.role !== 'admin') { %><a class="btn btn-ghost ux7-to-review" href="#revision"><%= tr('Que lo revise un abogado', 'Have a lawyer review it', 'Anwaltlich prüfen lassen') %></a><% } %>
       </p>
     </div>
     <p class="hint ux7-doc-meta"><%= tr('Guardado en su cuenta', 'Saved in your account', 'In Ihrem Konto gespeichert') %> · <%= tr('Actualizado', 'Updated', 'Aktualisiert') %> <%= fmtDate(d.updated_at) %><% if (user.role !== 'admin') { %> · <%= tr('Lo encuentra siempre en', 'You will always find it under', 'Sie finden es jederzeit unter') %> <a href="/portal#documentos"><%= tr('Mi Oficina Digital › Mis documentos', 'My Digital Office › My documents', 'Mein Digitales Büro › Meine Dokumente') %></a><% } %></p>
     <p class="hint ux7-print-tip"><%= tr('Para guardarlo como PDF: pulse «Imprimir o guardar PDF» y elija «Guardar como PDF» como impresora. Desactive «Encabezados y pies de página» para que no salga la dirección web.', 'To save it as a PDF: press “Print or save PDF” and choose “Save as PDF” as the printer. Turn off “Headers and footers” so the web address is not printed.', 'So speichern Sie es als PDF: Klicken Sie auf „Drucken oder als PDF speichern“ und wählen Sie „Als PDF speichern“ als Drucker. Schalten Sie „Kopf- und Fußzeilen“ aus, damit die Webadresse nicht mitgedruckt wird.') %></p>
+    <% if (t && t.aviso) { %><div class="ux7-law"><p><strong><%= tr('Lo que pide la ley', 'What the law asks', 'Was das Gesetz verlangt') %>:</strong> <%= L(t.aviso.text) %></p><p><a href="/leyes/<%= t.aviso.law %>/texto#art-<%= t.aviso.art %>"><%= tr('Leer el artículo ' + t.aviso.art, 'Read article ' + t.aviso.art + ' (in Spanish)', 'Artikel ' + t.aviso.art + ' lesen (auf Spanisch)') %></a> · <a href="/leyes/<%= t.aviso.law %>"><%= tr('La ley explicada', 'The law explained', 'Das Gesetz erklärt') %></a></p></div><% } %>
     <% if (t && t.notary) { %><p class="flash flash-warn"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario para surtir todos sus efectos.', 'This kind of document usually needs the signatures to be legalized by a notary to be fully effective.', 'Bei dieser Art von Dokument müssen die Unterschriften meist von einem Notar beglaubigt werden, damit es voll wirksam ist.') %></p><% } %>
   </div>
 
@@ -19,11 +21,25 @@
     <article class="paper ux7-doc" lang="es" data-ux7-doc><%- d.html %></article>
     <aside class="col-side no-print">
       <% if (user.role !== 'admin') { %>
-      <section class="panel panel-accent">
+      <section class="panel panel-accent" id="revision">
+      <% if (sent) { %>
+        <h2><%= tr('Enviado a un abogado de Juris', 'Sent to a Juris lawyer', 'An das Juris-Anwaltsteam gesendet') %></h2>
+        <p><%= tr('Lo envió el ' + fmtDate(d.review_at) + '. La respuesta le llega en el caso ' + sent.ref + '.', 'You sent it on ' + fmtDate(d.review_at) + '. The reply comes to you in case ' + sent.ref + '.', 'Sie haben es am ' + fmtDate(d.review_at) + ' gesendet. Die Antwort erhalten Sie im Fall ' + sent.ref + '.') %></p>
+        <% if (changed) { %>
+        <p><strong><%= tr('Usted lo cambió después de enviarlo.', 'You changed it after sending it.', 'Sie haben es nach dem Senden geändert.') %></strong></p>
+        <form method="post" action="/documentos/<%= d.id %>/revision"><%- csrfField %><button class="btn" type="submit"><%= tr('Enviar la versión nueva a ese caso', 'Send the new version to that case', 'Neue Fassung an diesen Fall senden') %></button></form>
+        <% } %>
+        <p><a class="btn<%= changed ? ' btn-ghost' : '' %>" href="/portal/casos/<%= sent.id %>"><%= tr('Abrir el caso', 'Open the case', 'Fall öffnen') %></a></p>
+      <% } else { %>
         <h2><%= tr('¿Quiere que un abogado lo revise?', 'Want a lawyer to review it?', 'Möchten Sie es von einem Anwalt oder einer Anwältin prüfen lassen?') %></h2>
-        <p><%= tr('Le enviamos este documento a un abogado, que le dirá si se ajusta a su caso y qué cambiar.', 'We send this document to a lawyer, who will tell you whether it fits your case and what to change.', 'Wir senden dieses Dokument an das Juris-Anwaltsteam, das Ihnen sagt, ob es zu Ihrem Fall passt und was zu ändern ist.') %></p>
-        <form method="post" action="/documentos/<%= d.id %>/revision"><%- csrfField %><button class="btn" type="submit" data-confirm="<%= tr('Se abrirá un caso y un abogado de Juris recibirá este documento. ¿Enviarlo?', 'A case will be opened and a Juris lawyer will receive this document. Send it?', 'Es wird ein Fall eröffnet, und ein Anwalt oder eine Anwältin von Juris erhält dieses Dokument. Senden?') %>"><%= tr('Pedir revisión', 'Request review', 'Prüfung anfragen') %></button></form>
-        <p class="hint"><%= tr('Verá el precio publicado de la revisión antes de pagar nada.', 'You see the published price of the review before paying anything.', 'Sie sehen den veröffentlichten Preis der Prüfung, bevor Sie etwas bezahlen.') %></p>
+        <p><%= tr('Un abogado de Juris lee este documento, le dice si se ajusta a su caso y qué cambiar.', 'A Juris lawyer reads this document and tells you whether it fits your case and what to change.', 'Ein Anwalt oder eine Anwältin von Juris liest dieses Dokument und sagt Ihnen, ob es zu Ihrem Fall passt und was zu ändern ist.') %></p>
+        <p class="ux7-price"><strong><%= money(reviewPrice, 'DOP') %></strong> <span><%= tr('precio fijo de «Redacción o revisión de contrato»', 'fixed price of “Contract drafting or review”', 'Festpreis für „Erstellung oder Prüfung von Verträgen“') %></span></p>
+        <form method="post" action="/documentos/<%= d.id %>/revision" class="form"><%- csrfField %>
+          <div class="field"><label for="duda"><%= tr('¿Algo que le preocupe?', 'Anything that worries you?', 'Gibt es etwas, das Ihnen Sorgen macht?') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
+          <textarea id="duda" name="duda" rows="2" maxlength="1000"></textarea></div>
+          <button class="btn" type="submit"><%= tr('Pedir revisión', 'Request review', 'Prüfung anfragen') %></button></form>
+        <p class="hint"><%= tr('Enviarlo es gratis y sin compromiso: se abre un caso con el documento y usted decide allí si acepta el precio.', 'Sending it is free and without obligation: a case opens with the document, and there you decide whether to accept the price.', 'Das Senden ist kostenlos und unverbindlich: Es wird ein Fall mit dem Dokument eröffnet, und dort entscheiden Sie, ob Sie den Preis annehmen.') %></p>
+      <% } %>
       </section>
       <% } %>
       <section class="panel">
