@@ -1,5 +1,4 @@
 {
- "Fffc9rffuXmz": "Grundlegend überarbeitet durch das Gesetz 31-11 (verkündet am 8. Februar 2011, Gaceta Oficial (Amtsblatt) Nr. 10605). Davor änderten die Gesetze 178-09, 73-10 und 287-10 die Fristen, in denen sich ältere Gesellschaften anpassen mussten. 2026 wird über einen Entwurf für eine weitere Reform beraten. Solange er nicht verabschiedet ist, gilt der heutige Text.",
  "uuBnI6muA8vG": "Dieses Gesetz sagt, wie man in der Dominikanischen Republik eine Firma gründet: welche Gesellschaftsformen es gibt, wie viel Geld man einbringen muss, wer das Sagen hat und was mit den Schulden passiert. Wenn Sie einen colmado (kleiner Lebensmittelladen), einen Hof mit Verkauf oder einen Schönheitssalon haben und ihn über eine Firma führen möchten, betrifft Sie dieses Gesetz.",
  "3qvIXgopNu_J": "Sie können allein eine EIRL (Einpersonengesellschaft mit beschränkter Haftung) haben. Ihr Vermögen bleibt von dem der Firma getrennt.",
  "ZhSJwpDPZsnG": "Für die Gründung einer SRL (Gesellschaft mit beschränkter Haftung) brauchen Sie keinen Notar: Es genügt ein von den Gesellschaftern unterschriebenes Dokument in zwei Originalen.",
@@ -8,13 +7,11 @@
  "vhDYiIfWpSUe": "Tragen Sie die Firma innerhalb eines Monats nach der Unterschrift unter den Gründungsvertrag oder nach der Versammlung ins Registro Mercantil (Handelsregister) ein.",
  "CWDiKeEV04Rf": "Wenn Sie im Namen der Firma unterschreiben, bevor sie eingetragen ist, haften Sie mit Ihrem eigenen Vermögen.",
  "vD2kxeCVXfF9": "Setzen Sie „S.R.L.“ oder „E.I.R.L.“ neben den Namen. Sonst haften die Gesellschafter mit ihrem eigenen Vermögen.",
- "F_UyjFDEAz7W": "Eine SRL braucht mindestens hunderttausend Pesos Kapital, bei der Gründung vollständig eingezahlt.",
  "xR_t1frJFFtv": "Zahlen Sie das Geld für die Anteile innerhalb von acht Tagen auf ein Konto auf den Namen der Firma ein. Bis zur Eintragung kann es nicht abgehoben werden.",
  "adBcdE39amKX": "Jeden Vertrag zwischen der Firma und einem Geschäftsführer oder Gesellschafter müssen die Gesellschafter vorher genehmigen.",
  "XYeeOemNo-Ix": "Wozu eine Firma, statt alles auf meinen eigenen Namen zu machen?",
  "sCG5x0F7KBZn": "Wenn Sie auf eigenen Namen verkaufen, liegen Ihre Geschäftsschulden und Ihr persönlicher Besitz in einem Korb. Bei einer Gesellschaft mit beschränkter Haftung (SRL) haften die Gesellschafter nach dem Gesetz nicht persönlich für die Schulden der Firma: Sie riskieren nur das, was sie eingebracht haben (Artikel 89). Bei der Einpersonengesellschaft (EIRL) ist es ähnlich: Die Firma haftet mit ihrem eigenen Vermögen und der Inhaber nicht, sofern er das zugesagte Kapital eingezahlt hat (Artikel 462).\n\nAber Achtung: Dieser Schutz ist kein Schild für Tricks. Wenn jemand die Firma benutzt, um zu täuschen oder das Gesetz zu brechen, kann ein Gericht „den Schleier lüften“ und schauen, wer dahintersteckt (Artikel 12).",
  "KtJmzpjt9gsL": "Die gebräuchlichsten Firmenformen",
- "wJfqB2ggDhjC": "Das Gesetz kennt mehrere Formen (Artikel 3). Bei kleinen Geschäften sieht man vor allem diese:\n\nDie SRL: 2 bis 50 Gesellschafter (Artikel 93). Das Mindestkapital beträgt hunderttausend Pesos, aufgeteilt in Anteile von mindestens hundert Pesos (Artikel 91), und muss bei der Gründung vollständig eingezahlt werden (Artikel 92).\n\nDie EIRL: für eine einzige natürliche Person, der alles gehört. Eine Firma kann nicht Inhaberin einer EIRL sein (Artikel 450).\n\nDie SAS (vereinfachte Aktiengesellschaft): zwei oder mehr Personen, mit einem genehmigten Kapital von mindestens drei Millionen Pesos (Artikel 369-1 und 369-6).\n\nDie SA (Aktiengesellschaft): verlangt ein genehmigtes Mindestkapital von dreißig Millionen Pesos (Artikel 160). Sie ist für große Geschäfte gedacht.",
  "OweDl-X7gqMF": "Wie entsteht die Firma und wann muss sie eingetragen werden?",
  "n2wG3dpTqCch": "SRL, SAS und SA kann man mit einem von den Gesellschaftern unterschriebenen Dokument in zwei Originalen gründen, ohne notarielle Urkunde (Artikel 13). Die EIRL gründet man mit einer notariellen Urkunde oder einem vom Notar beglaubigten Dokument (Artikel 452).\n\nDann kommt der entscheidende Schritt: Sie beantragen die Eintragung im Registro Mercantil bei der Cámara de Comercio y Producción (Handelskammer) an Ihrem Sitz, innerhalb des Monats nach der Unterschrift oder der Versammlung (Artikel 15 und 16). Die Firma hat ein eigenes Leben, das Gesetz nennt es „Rechtspersönlichkeit“, sobald sie in diesem Register eingetragen ist (Artikel 5).\n\nWenn Sie im Namen der Firma Verträge unterschreiben, bevor es sie gibt, haften Sie mit Ihrem eigenen Vermögen, es sei denn, die Firma übernimmt diese Verpflichtungen später (Artikel 6).",
  "c1Lh9cTYekeh": "Der Name: Vergessen Sie das „SRL“ nicht",
@@ -40,11 +37,9 @@
  "z4yC182fiGf7": "Die Gesellschaft hat Rechtspersönlichkeit, sobald sie im Registro Mercantil eingetragen ist.",
  "znlCBz8s8UPP": "Die Eintragung im Registro Mercantil wird innerhalb des Monats nach dem Gründungsvertrag oder der Versammlung beantragt.",
  "yeiiRHRtpmen": "Bei der SRL haften die Gesellschafter nicht persönlich für die Schulden der Gesellschaft. Ihr Risiko beschränkt sich auf ihre Einlagen.",
- "AS8FULNAzHux": "Mindestkapital der SRL: RD$100,000, in Anteilen von mindestens RD$100.",
  "4V8kFHcQD5NX": "Eine SRL darf nicht mehr als 50 Gesellschafter haben.",
  "68TBa0PTF-uz": "Die EIRL gehört einer natürlichen Person und hat ein eigenes Vermögen, getrennt von dem des Inhabers.",
  "ZYx8Un_TnPBM": "Wie viel Geld brauche ich, um in der Dominikanischen Republik eine SRL zu gründen?",
- "icjZd-xpSnz9": "Das Gesetz verlangt ein Mindestkapital von hunderttausend Pesos, in Anteilen von jeweils mindestens hundert Pesos, das bei der Gründung vollständig eingezahlt werden muss (Artikel 91 und 92). Dazu kommen die Kosten für die Eintragung und die Formalitäten.",
  "7W3IFmRx5ky2": "Was ist der Unterschied zwischen einer SRL und einer EIRL?",
  "46fjZSOMKtBK": "Die SRL braucht mindestens zwei und höchstens 50 Gesellschafter. Die EIRL gehört einer einzigen natürlichen Person. Bei beiden werden die Schulden des Geschäfts in der Regel nicht aus dem Privatvermögen des Inhabers oder der Gesellschafter eingetrieben.",
  "NtMhPrtjykXS": "Kann ich mit meiner Ehefrau oder meinem Ehemann eine Gesellschaft gründen?",
@@ -52,6 +47,5 @@
  "gZjY5-GSdw2L": "Was passiert, wenn ich die Firma nicht bei der Handelskammer eintragen lasse?",
  "BWifRM7Ad_12": "Die Firma hat keine eigene Rechtspersönlichkeit, bis sie im Registro Mercantil eingetragen ist (Artikel 5), und wer vorher für sie Verpflichtungen unterschreibt, haftet mit seinem eigenen Vermögen (Artikel 6). Das Gesetz 3-02 über das Registro Mercantil sieht außerdem Geldbußen vor, wenn man sich nicht rechtzeitig einträgt.",
  "m14J2muP7B-s": "Was ist eine SAS und für wen ist sie gedacht?",
- "3XsHHRgCegkQ": "Sie ist eine vereinfachte Aktiengesellschaft aus zwei oder mehr Personen. Die Gesellschafter haften nur bis zur Höhe ihrer Einlagen, und in der Satzung lässt sich die Führung ziemlich frei regeln. Sie verlangt ein genehmigtes Kapital von mindestens drei Millionen Pesos, von dem mindestens 10 % gezeichnet und eingezahlt sind (Artikel 369-6).",
- "GM9CvsSASd-J": "konsolidierter Text mit den Änderungen durch das Gesetz 31-11"
+ "3XsHHRgCegkQ": "Sie ist eine vereinfachte Aktiengesellschaft aus zwei oder mehr Personen. Die Gesellschafter haften nur bis zur Höhe ihrer Einlagen, und in der Satzung lässt sich die Führung ziemlich frei regeln. Sie verlangt ein genehmigtes Kapital von mindestens drei Millionen Pesos, von dem mindestens 10 % gezeichnet und eingezahlt sind (Artikel 369-6)."
 }
