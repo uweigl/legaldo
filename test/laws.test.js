@@ -161,7 +161,7 @@ test('the library is easy to find: header, tab bar, home band with the law of th
   const wl = lawOfWeek();
   assert.ok(wl && wl.rights.length && wl.status.code !== 'derogada');
   const home = await (await get('/')).text();
-  assert.match(home, /href="\/leyes"[^>]*>Biblioteca</, 'the header links the library');
+  assert.match(home, /href="\/leyes"[^>]*><span class="nav-i".*?<\/span>Biblioteca</, 'the header links the library');
   assert.ok(home.includes('id="biblioteca"') && home.includes('href="/leyes/' + wl.id + '"') && home.includes('Ley de la semana'));
   assert.match(home, /class="tabbar[\s\S]*href="\/leyes"/, 'the phone tab bar has the library');
   assert.ok((await (await get('/leyes')).text()).includes('href="/leyes/' + wl.id + '"'));

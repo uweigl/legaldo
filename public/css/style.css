@@ -4161,24 +4161,6 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .lawyer-line-seal { flex: none; font-size: 1.15rem; line-height: 1.3; }
 .case-lawyer { margin: .2rem 0 1rem; font-size: .93rem; color: var(--muted); }
 .case-lawyer strong { color: var(--ink); }
-/* Header links stay on one line ("Servicios y precios" broke in two): below 1121px they fold into the Menu button,
-   and above it the spacing is a little tighter */
-@media (min-width: 1121px) {
-  .nav a, .nav .btn, .nav button { white-space: nowrap; }
-  .nav { gap: 0.95rem; font-size: 0.93rem; }
-  .bar { gap: 0.7rem; }
-  .nav .btn { padding-inline: 0.9rem; }
-}
-/* Just above the fold point the German links are the longest: tighten them and show only the flag in the language button */
-@media (min-width: 1121px) and (max-width: 1240px) {
-  .nav { gap: 0.7rem; font-size: 0.9rem; }
-  .lm-btn .lm-code, .lm-btn .lm-chev { display: none; }
-}
-/* Below 1121px the search button sits beside Menu at the right edge: its tooltip opens leftwards so it stays on screen */
-@media (max-width: 1120px) {
-  .find-btn::after { left: auto; right: -0.4rem; translate: 0 -6px; transform-origin: 90% 0; }
-  .find-btn:hover::after, .find-btn:focus-visible::after { translate: 0 0; }
-}
 /* "How it works": each step is a real card with room around its text (the tilt effect made a padding-less box look like one) */
 .steps > li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.25rem 1.3rem; box-shadow: var(--depth-1, 0 2px 5px rgba(0, 0, 0, 0.06)); transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .steps > li:hover { transform: translateY(-3px); box-shadow: var(--depth-2, 0 10px 24px rgba(0, 45, 98, 0.14)); }
@@ -4438,7 +4420,7 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 .cat-meta .cat-gov { display: block; }
 
 /* ---------- Language menu (views/partials/lang-menu.ejs) ---------- */
-.lang-menu { position: relative; order: 10; margin-left: 1rem; }
+.lang-menu { position: relative; }
 .lang-menu > summary { list-style: none; }
 .lang-menu > summary::-webkit-details-marker { display: none; }
 .lm-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .3rem .65rem .3rem .35rem; border-radius: 999px; border: 1.5px solid rgba(0, 45, 98, .22); background: linear-gradient(180deg, #fff, #f7f5f1); color: var(--teal); font-weight: 700; font-size: .85rem; letter-spacing: .06em; cursor: pointer; box-shadow: var(--depth-1); transition: transform .2s var(--spring, ease), box-shadow .2s, border-color .2s; user-select: none; }
@@ -4472,28 +4454,9 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 }
 @keyframes lm-in { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes lm-item { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@media (max-width: 1120px) {
-  .lang-menu { order: 0; margin-left: 0; margin-right: .5rem; }
-}
-@media (max-width: 500px) {
-  .lm-btn { padding-right: .5rem; gap: .25rem; }
-  .lm-code { display: none; }
-  .lang-menu { margin-right: .35rem; }
-  .find-btn { margin-right: .35rem; }
-}
 @media (max-width: 560px) {
-  .lm-panel { position: fixed; left: .75rem; right: .75rem; top: 72px; width: auto; transform-origin: calc(100% - 5rem) 0; }
+  .lm-panel { position: fixed; left: .75rem; right: .75rem; top: calc(var(--hdr-h, 60px) + 8px); width: auto; transform-origin: calc(100% - 5rem) 0; }
   .lm-panel::before { display: none; }
-}
-@media (max-width: 500px) {
-  .lm-btn { padding: 0; width: 44px; height: 44px; justify-content: center; }
-  .lm-btn .lm-chev { display: none; }
-  .lm-btn .lm-flag { width: 30px; height: 30px; }
-  .nav-toggle { padding-inline: .7rem; }
-}
-@media (max-width: 500px) {
-  .bar { gap: .45rem; }
-  .find-btn, .lang-menu { margin-right: 0; }
 }
 
 /* German: long compound words hyphenate, and break anywhere as a last resort, so nothing runs past a 320px screen. */
@@ -5241,30 +5204,8 @@ html.is-app .pd-appcard { display: none; }
 /* Signed in: the client's initials on the office button (desktop) and beside "Menú" (narrow screens) */
 .me-seal { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; margin-right: 0.45rem; font-family: var(--serif); font-size: 0.82rem; letter-spacing: 0.02em; line-height: 1; color: var(--brass-l, #f3c96a); border: 2px solid transparent; background: radial-gradient(circle at 34% 28%, #2c5288 0%, var(--leather, #0b2a55) 55%, var(--leather-d, #071d3d) 100%) padding-box, var(--brass-grad, linear-gradient(135deg, #f3c96a, #b08d57)) border-box; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); vertical-align: middle; flex: none; }
 .nav-office { display: inline-flex; align-items: center; }
-.me-seal-link { display: none; position: relative; text-decoration: none; min-width: 44px; min-height: 44px; place-items: center; }
-.me-seal-link .me-seal { width: 2.4rem; height: 2.4rem; margin: 0; font-size: 0.95rem; }
-.me-seal-link[aria-current] .me-seal { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--coral); }
 .me-dot { position: absolute; top: 4px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); border: 2px solid var(--paper); }
-@media (max-width: 1120px) { .me-seal-link { display: inline-grid; } }
 .nav-office .dot-inline { margin-left: 0.4rem; }
-@media (max-width: 380px) {
-  .site-header .bar:has(.me-seal-link, .me-dd) { gap: 0.3rem; }
-  .site-header .bar:has(.me-seal-link, .me-dd) .nav-toggle { padding: 0.35rem 0.55rem; }
-  .me-seal-link { min-width: 40px; }
-  .me-seal-link .me-seal { width: 2.1rem; height: 2.1rem; font-size: 0.85rem; }
-}
-.nav-toggle-ico { display: none; }
-@media (max-width: 380px) {
-  .site-header .bar:has(.me-seal-link, .me-dd) .nav-toggle-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .site-header .bar:has(.me-seal-link, .me-dd) .nav-toggle-ico { display: inline; font-size: 1.2rem; line-height: 1; }
-  .site-header .bar:has(.me-seal-link, .me-dd) .nav-toggle { min-width: 44px; min-height: 44px; }
-}
-@media (max-width: 340px) {
-  .site-header .bar:has(.me-seal-link, .me-dd) { gap: 3px; }
-  .site-header .bar:has(.me-seal-link, .me-dd) .find-btn, .site-header .bar:has(.me-seal-link, .me-dd) .lang-menu > summary, .site-header .bar:has(.me-seal-link, .me-dd) .nav-toggle { min-width: 40px; width: 40px; height: 40px; min-height: 40px; padding: 0; }
-  .site-header .bar:has(.me-seal-link, .me-dd) .me-seal-link { min-width: 38px; }
-  .site-header .bar:has(.me-seal-link, .me-dd) .me-seal-link .me-seal { width: 2rem; height: 2rem; }
-}
 .site-header .brand-mark { flex: none; }
 /* Document scanner (public/js/scan.js): a full-screen camera on phones */
 .scan-entry { margin: 0.6rem 0 0; display: grid; gap: 0.25rem; justify-items: start; }
@@ -5651,24 +5592,6 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .cpick-opt[aria-selected='true']::after { content: '✓'; margin-left: auto; padding-left: 0.5rem; }
 .cpick-empty { margin: 0; padding: 0.8rem 0.9rem 1rem; color: var(--muted); }
 
-/* Narrow header (under 360px: small phones, or a phone with its page zoom or display size turned up). The
-   "Menú" word steps aside for ☰, and with the client's initials in the bar (or under 300px) so does the
-   wordmark, leaving the shield (both keep their names for screen readers),
-   and the gaps tighten, so the bar fits without sideways scrolling. */
-@media (max-width: 359px) {
-  .site-header .bar { gap: 0.3rem; }
-  .site-header .brand { flex: 0 1 auto; min-width: 0; }
-  .site-header .bar:has(.me-seal-link, .me-dd) .brand { gap: 0; }
-  .site-header .bar:has(.me-seal-link, .me-dd) .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .site-header .nav-toggle-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .site-header .nav-toggle-ico { display: inline; font-size: 1.2rem; line-height: 1; }
-  .site-header .nav-toggle { min-width: 44px; min-height: 44px; padding: 0.3rem 0.5rem; }
-  .site-header .find-btn, .site-header .lang-menu { margin-right: 0; }
-}
-@media (max-width: 299px) {
-  .site-header .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-
 /* Under 360px a word too long for its line (German compounds, emails, case references) may break instead of
    pushing the page sideways; the bottom tab bar's labels get a little smaller so they stay whole; flex and grid children may shrink below their
    longest word. */
@@ -5904,14 +5827,12 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 @media (prefers-reduced-motion: no-preference) { .dd.open > .dd-panel { animation: lm-in .2s var(--spring, ease) both; } }
 
 /* The account menu: the lawyer's initials, beside the language button at every width */
-.me-dd { order: 11; }
 .me-dd-btn { position: relative; min-height: 44px; padding: .15rem .45rem .15rem .2rem; border-radius: 999px; border: 1.5px solid transparent; }
 .me-dd-btn .me-seal { margin: 0; width: 2.3rem; height: 2.3rem; font-size: .9rem; }
 .me-dd-btn:hover, .me-dd.open > .me-dd-btn { border-color: rgba(0, 45, 98, .22); background: #fff; }
 .me-dd-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .me-dd-btn.is-current .me-seal { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--coral); }
 .me-dd .dd-panel { right: 0; width: min(17.5rem, calc(100vw - 1.5rem)); }
-.lang-menu + .me-dd { margin-left: .4rem; }
 
 @media (min-width: 1121px) {
   .nav-admin { margin-inline: 1.5rem auto; gap: .2rem; font-size: .95rem; }
@@ -5935,18 +5856,12 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   .nav-admin .dd-label { margin: 1.1rem 0 .2rem; }
   .nav.nav-admin .dd-item { display: flex; padding: .7rem 0; border-radius: 0; border-bottom: 1px solid var(--line); white-space: normal; }
   .nav-admin .dd-item[aria-current] { background: none; color: var(--ink); box-shadow: inset 3px 0 0 var(--coral); padding-left: .6rem; }
-  .lang-menu + .me-dd { margin-left: 0; margin-right: .5rem; }
-  .me-dd { order: 0; }
 }
 @media (max-width: 560px) {
-  .me-dd .dd-panel { position: fixed; left: .75rem; right: .75rem; top: 72px; width: auto; }
+  .me-dd .dd-panel { position: fixed; left: .75rem; right: .75rem; top: calc(var(--hdr-h, 60px) + 8px); width: auto; }
   .me-dd-btn { padding: 0; min-width: 44px; justify-content: center; }
   .me-dd-btn .dd-chev { display: none; }
 }
-@media (max-width: 500px) { .lang-menu + .me-dd { margin-right: 0; } }
-@media (max-width: 340px) { .me-dd-btn { min-width: 38px; } .me-dd-btn .me-seal { width: 2rem; height: 2rem; font-size: .82rem; } }
-/* With the links folded into "Menú", the language, account and menu buttons sit together at the right */
-@media (max-width: 1120px) { .site-header .bar:has(.me-dd) > .brand { margin-right: auto; } }
 /* Before hiring, the first upload waits behind one line in "Ahora, solo esto" */
 .leo-pre-docs > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: .4rem; color: var(--teal); }
 .leo-pre-docs[open] > summary { margin-bottom: .3rem; }
@@ -6077,7 +5992,6 @@ main:has(.pd), main:has(.case-office), main:has(.lp-hero), main:has(.pa) { --pap
 .read-prog { height: 2px; bottom: -2px; opacity: 0.5; }
 .site-header .find-btn, .site-header .lm-btn, .site-header .nav-toggle { border-color: transparent; background: transparent; box-shadow: none; }
 .site-header .find-btn:hover, .site-header .lm-btn:hover, .site-header .nav-toggle:hover { background: rgba(0, 45, 98, 0.06); transform: none; box-shadow: none; }
-@media (max-width: 899px) { .site-header .find-btn[href="/servicios"] { display: none; } .site-header .bar > .lang-menu { margin-left: auto; } }
 /* The lock on the logo stands for the old "this area is secure" strip */
 .brand { position: relative; }
 .brand-lock { position: absolute; left: 22px; top: 20px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 1.5px var(--calm-bg), 0 2px 4px rgba(0, 0, 0, 0.18); font-size: 9px; line-height: 1; }
@@ -6257,14 +6171,6 @@ textarea.is-enough:focus, input.is-enough:focus { box-shadow: 0 1px 2px rgba(37,
    gap between the search button, the links and the language button, and links a touch larger and firmer */
 .find-ico { display: inline-grid; place-items: center; color: var(--teal); }
 .find-ico svg { display: block; }
-@media (min-width: 1121px) {
-  .site-header .bar:not(:has(.nav-admin)) { gap: 1.5rem; }
-  .site-header .bar:not(:has(.nav-admin)) .find-btn { margin-right: 0; }
-  .site-header .bar:not(:has(.nav-admin)) .lang-menu { margin-left: 0; }
-  .nav:not(.nav-admin) { gap: 1.5rem; font-size: 1rem; }
-  .nav:not(.nav-admin) a:not(.btn) { font-weight: 500; letter-spacing: 0.005em; color: #1f2a3a; padding-block: 0.45rem; }
-  .nav:not(.nav-admin) a:not(.btn):hover { color: var(--teal); }
-}
 /* Libre Caslon is wider than the old serif: long German words in card titles break instead of pushing the page sideways. */
 .pu-card { min-width: 0; } .pu-card strong { overflow-wrap: anywhere; hyphens: auto; }
 /* Oficina Digital line icons (src/icons.js): one calm set in place of emojis. */
@@ -6694,9 +6600,6 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .snd-waves, .snd-off { transition: opacity 0.18s ease; }
 html:not(.js) .snd-btn { visibility: hidden; }
 @media (scripting: none) { .snd-btn { display: none; } }
-@media (min-width: 1121px) { .site-header .bar .snd-btn { margin-inline: -0.9rem; } }
-@media (min-width: 1121px) { html[lang='de'] .site-header .bar:has(.me-dd):not(:has(.nav-admin)) { gap: 1.1rem; } html[lang='de'] .bar:has(.me-dd) .nav:not(.nav-admin) { gap: 1rem; } html[lang='de'] .site-header .bar:has(.me-dd) .snd-btn { margin-inline: -0.6rem; } }
-@media (max-width: 899px) { .site-header .bar > .snd-btn { margin-left: auto; } .site-header .bar > .snd-btn ~ .lang-menu, .site-header .bar > .snd-btn ~ .me-dd { margin-left: 0; } }
 /* The motion of a moment on its result message: a wax seal pressed with a soft ring of light, or a sheet that slides in
    and is ticked. Transform and opacity only; without motion the finished mark is simply there */
 .mo { position: relative; flex: none; width: 60px; height: 60px; margin-left: auto; }
@@ -6715,3 +6618,100 @@ html:not(.js) .snd-btn { visibility: hidden; }
 /* On a phone it takes Leo's place, so the words keep their room */
 @media (max-width: 899px) { .mo { order: -1; margin: 0 0.2rem 0 0; width: 48px; height: 48px; } .mo-tick { width: 24px; height: 24px; } .flash-toast:has(.mo) img { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mo-press, .mo-ring, .mo-sheet, .mo-tick, .mo-tick > span { animation: none; } .snd-waves, .snd-off { transition: none; } }
+
+/* ---------- The top bar (views/partials/top.ejs), one layout for everybody ----------
+   Shield · links · tools (search, sound, language) · office and start, or the person's initials. 60px high on phones and
+   tablets, 68px on wide screens. Every button is at least 44px; the current page is a soft blue pill. Below 1121px the
+   links fold into Menú: a sheet on a phone, a card on a tablet, over a dimmed page. */
+.site-header .bar { min-height: 60px; gap: .5rem; justify-content: flex-start; }
+.site-header .brand { flex: 0 1 auto; min-width: 0; margin-right: auto; border-radius: 10px; }
+.site-header .brand:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.bar-tools { display: flex; align-items: center; gap: .1rem; flex: none; }
+.site-header .find-btn, .site-header .snd-btn { width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; }
+.site-header .lang-menu { margin: 0; padding: 0; }
+.site-header .lm-btn { margin: 0; min-height: 44px; padding: 0 .55rem 0 .45rem; gap: .35rem; }
+.site-header .lm-btn .lm-flag { width: 24px; height: 24px; }
+.site-header .me-dd { margin-left: .15rem; }
+.site-header .btn-small, .site-header .nav-start { display: inline-flex; align-items: center; justify-content: center; }
+.site-header .btn-small { min-height: 42px; margin: 0 0 0 .5rem; padding-block: .3rem; white-space: nowrap; }
+.site-header a.btn.nav-office[aria-current], .site-header a.btn.nav-office[aria-current]:hover { background: var(--teal-soft); color: var(--teal); text-shadow: none; box-shadow: none; border-color: transparent; }
+.site-header .nav-office[aria-current] .dot-count { background: var(--coral); color: #fff; }
+.hdr-in { color: #1f2a3a; font-size: .97rem; font-weight: 600; text-decoration: none; white-space: nowrap; padding: .5rem .6rem; border-radius: 999px; }
+.hdr-in:hover { background: rgba(0, 45, 98, .06); color: var(--teal); }
+.hdr-in[aria-current] { background: var(--teal-soft); color: var(--teal); }
+.hdr-in:focus-visible, .site-header .nav > a:focus-visible, .nav-snd:focus-visible, .site-header .nav-toggle:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+.nav-i { display: none; }
+.nav-snd { display: none; }
+
+/* Menú: three lines that become a cross */
+.nav-toggle-ico { position: relative; width: 20px; height: 14px; flex: none; }
+.nav-toggle-ico i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease, opacity .15s ease; }
+.nav-toggle-ico i:nth-child(1) { top: 0; } .nav-toggle-ico i:nth-child(2) { top: 6px; } .nav-toggle-ico i:nth-child(3) { top: 12px; }
+.nav-toggle[aria-expanded='true'] .nav-toggle-ico i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded='true'] .nav-toggle-ico i:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded='true'] .nav-toggle-ico i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+@media (min-width: 1121px) {
+  .site-header .bar { min-height: 68px; }
+  .site-header .brand { flex: none; margin-right: 0; }
+  html[lang='de'] .site-header .bar:has(.btn-small) .brand-desc { display: none; }   /* its links are the longest */
+  .bar-tools:has(.me-dd) .lm-code, .bar-tools:has(.me-dd) .lm-chev { display: none; }
+  .site-header .nav { flex: 1; margin: 0 .25rem 0 .75rem; gap: 0; font-size: .97rem; }
+  .site-header .nav > a:not(.btn), .nav-admin .dd-more > .dd-btn { padding: .5rem .65rem; border: 0; border-radius: 999px; font-weight: 500; color: #1f2a3a; white-space: nowrap; transition: background .15s, color .15s; }
+  .site-header .nav > a:not(.btn):hover, .nav-admin .dd-more > .dd-btn:hover, .nav-admin .dd-more.open > .dd-btn { background: rgba(0, 45, 98, .06); color: var(--teal); }
+  .site-header .nav > a[aria-current], .nav-admin .dd-more > .dd-btn.is-current { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
+  .site-header .nav > .nav-fold { display: none; }
+}
+@media (min-width: 1121px) and (max-width: 1240px) {
+  .site-header .brand-desc, .site-header .lm-chev { display: none; }
+  .site-header .nav, .hdr-in { font-size: .93rem; }
+  .site-header .nav > a:not(.btn), .nav-admin .dd-more > .dd-btn { padding-inline: .55rem; }
+}
+@media (max-width: 1120px) {
+  .site-header .nav-toggle { order: 3; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; flex: none; min-width: 44px; min-height: 44px; margin: 0; padding: 0 .85rem; border: 0; border-radius: 999px; background: rgba(0, 45, 98, .06); color: var(--teal); }
+  .site-header .nav-toggle:hover, .site-header .nav-toggle[aria-expanded='true'] { background: var(--teal-soft); }
+  .hdr-in { display: none; }
+  html:not(.js) .site-header { position: static; }
+  html:not(.js) .site-header .nav { order: 4; flex: 0 0 100%; }   /* without scripts the links stand open under the bar */
+  .js .site-header .nav.open { left: auto; right: max(1.25rem, calc((100% - 1120px) / 2)); top: calc(100% + 8px); width: min(24rem, calc(100% - 2.5rem)); max-height: calc(100vh - var(--hdr-h, 60px) - 24px); max-height: calc(100dvh - var(--hdr-h, 60px) - 24px); overflow-y: auto; overscroll-behavior: contain; padding: .6rem; border: 1px solid rgba(0, 45, 98, .12); border-radius: 18px; background: #fff; box-shadow: 0 24px 60px -18px rgba(0, 25, 60, .45); z-index: 2; }
+  .site-header .nav > a:not(.btn), .nav.nav-admin .dd-item { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 50px; padding: .35rem .75rem; border: 0; border-radius: 12px; font-size: 1.02rem; font-weight: 500; color: #1f2a3a; white-space: normal; }
+  .nav.nav-admin .dd-item { min-height: 46px; font-size: .97rem; }
+  .site-header .nav > a:not(.btn):hover, .nav.nav-admin .dd-item:hover { background: rgba(0, 45, 98, .05); }
+  .site-header .nav > a:not(.btn)[aria-current], .nav.nav-admin .dd-item[aria-current] { background: var(--teal-soft); color: var(--teal); font-weight: 600; box-shadow: none; padding-left: .75rem; }
+  .nav-i { flex: none; display: inline-grid; place-items: center; width: 1.6rem; color: var(--teal); }
+  .site-header .nav .nav-start { min-height: 50px; margin: .6rem 0 .1rem; }
+  /* The page behind steps back while the menu is open; a tap on it closes the menu (app.js) */
+  .site-header:has(.nav.open)::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: rgba(12, 24, 44, .38); z-index: 1; }
+}
+@media (min-width: 760px) { .site-header .nav > .nav-start { display: none; } }   /* the bar itself has it there */
+@media (max-width: 1120px) and (prefers-reduced-motion: no-preference) {
+  .js .site-header .nav.open { animation: nav-in .2s ease-out both; }
+  .site-header:has(.nav.open)::after { animation: nav-dim .2s ease-out both; }
+}
+@keyframes nav-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes nav-dim { from { opacity: 0; } }
+@media (max-width: 759px) {
+  .site-header .btn-small, .site-header .snd-btn { display: none; }
+  .js .site-header .nav.open { left: .75rem; right: .75rem; width: auto; max-height: calc(100dvh - var(--hdr-h, 60px) - 92px); }
+  .js .nav-snd { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 50px; margin-top: .3rem; padding: .35rem .75rem; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; font-size: 1.02rem; font-weight: 500; color: #1f2a3a; text-align: left; cursor: pointer; }
+  .nav-sw { margin-left: auto; flex: none; position: relative; width: 44px; height: 26px; border-radius: 26px; background: #a9b2bf; transition: background .18s; }
+  .nav-sw::after { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .18s; }
+  .nav-snd[aria-checked='true'] .nav-sw { background: var(--teal); }
+  .nav-snd[aria-checked='true'] .nav-sw::after { transform: translateX(18px); }
+}
+@media (max-width: 500px) {
+  .site-header .bar { gap: .3rem; }
+  .site-header .lm-code, .site-header .lm-chev { display: none; }
+  .site-header .lm-btn { width: 44px; padding: 0; justify-content: center; }
+  .site-header .lm-btn .lm-flag { width: 28px; height: 28px; }
+}
+/* Small phones, or a phone with its zoom or display size turned up: the word Menú, then the wordmark, step aside
+   (both keep their names for screen readers) */
+@media (max-width: 379px) {
+  .site-header .nav-toggle { padding: 0; }
+  .site-header .nav-toggle-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 299px) {
+  .site-header .brand { gap: 0; }
+  .site-header .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
