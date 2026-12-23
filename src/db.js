@@ -561,6 +561,11 @@ addColumn('users', 'away_until', 'TEXT');
 addColumn('users', 'terms_pending', 'INTEGER NOT NULL DEFAULT 0');
 addColumn('users', 'invited_by', 'INTEGER REFERENCES users(id)');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
 
+// The Despacho asks for each case's last message, document and event; without these, every case reads the whole tables.
+db.exec('CREATE INDEX IF NOT EXISTS messages_case ON messages(case_id, id)');
+db.exec('CREATE INDEX IF NOT EXISTS documents_case ON documents(case_id, id)');
+db.exec('CREATE INDEX IF NOT EXISTS case_events_case ON case_events(case_id, id)');
+
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);
 const run = (sql, ...p) => {
