@@ -1926,6 +1926,9 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .t8-cal-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.7rem; }
 .t8-cal-list li { display: grid; grid-template-columns: 11rem 1fr; gap: 0.4rem 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; break-inside: avoid; }
 .t8-cal-when { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.08rem; color: var(--teal); }
+.t8-cal-when small { display: block; font-family: var(--sans); font-weight: 500; font-size: 0.85rem; color: var(--muted); }
+.t8-cal-when time::first-letter { text-transform: uppercase; }
+.t8-cal-when time { display: inline-block; }
 .t8-cal-what { min-width: 0; }
 .t8-cal-what p { margin: 0 0 0.35rem; }
 .t8-cal-who { color: var(--muted); font-size: 0.9rem; }
