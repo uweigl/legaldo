@@ -5,6 +5,7 @@ const crypto = require('node:crypto');
 const multer = require('multer');
 const firm = require('../config/firm');
 const services = require('../config/services');
+const ADDED = require('../config/docs-added');
 const { get, all, run, now, UPLOAD_DIR } = require('./db');
 const { notify } = require('./notify');
 
@@ -104,11 +105,17 @@ function changeService(c, serviceId) {
 
 // The documents the client must deliver: the service's list, then what the lawyer asked for on this case.
 // Each item: i (the upload slot), n (its place in the list, from 1), label ({es,en,de}), files (the client's).
+// A document added to a service's list later (config/docs-added.js) is not asked for on a case opened before.
 const EXTRA_SLOT = 1000;
+function docsFor(service, createdAt) {
+  if (!service || !service.docs) return [];
+  const cut = ADDED.filter((x) => String(createdAt || '9') < x.since && x.had[service.id] != null).map((x) => x.had[service.id]);
+  return cut.length ? service.docs.slice(0, Math.min(...cut)) : service.docs;
+}
 function checklist(c) {
   const service = services.allById[c.service_id];
   const mine = (c.documents || []).filter((d) => d.uploader_role !== 'admin');
-  const items = (service ? service.docs : []).map((label, i) => ({ i, label }))
+  const items = docsFor(service, c.created_at).map((label, i) => ({ i, label }))
     .concat((c.docRequests || []).map((x) => ({ i: EXTRA_SLOT + x.id, label: { es: x.label, en: x.label, de: x.label }, extra: x.id })));
   return items.map((x, k) => ({ ...x, n: k + 1, files: mine.filter((d) => d.label === `req:${x.i}`) }));
 }
@@ -260,4 +267,4 @@ function threadJson(req, res) {
   res.set('Cache-Control', 'no-store').json({ messages, seen: rc && { id: rc.id, seen: rc.seen, when: rc.at ? res.locals.fmtDateTime(rc.at) : '' }, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s, (c.events.find((e) => e.kind === 'status' || e.kind === 'note') || {}).id].join('|') });
 }
 
-module.exports = { changeService, checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail, lawyerEmail, settleRequest };
+module.exports = { changeService, docsFor, checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail, lawyerEmail, settleRequest };

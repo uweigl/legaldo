@@ -59,3 +59,19 @@ test('family and estate services say what to bring, and nothing the law forbids'
   assert.match(services.byId['regimen-matrimonial'].summary.es, /antes de casarse.*ya no se cambia/);
   assert.match(services.byId.emancipacion.summary.es, /prohíbe antes de los 18/);
 });
+
+test('every real estate service says which papers it needs, one to five, in three languages', () => {
+  for (const s of require('../config/services').list.filter((x) => x.area === 'inmobiliario')) {
+    assert.ok(s.docs.length >= 1 && s.docs.length <= 5, `${s.id}: ${s.docs.length} documents`);
+    for (const d of s.docs) assert.ok(d.es && d.en && d.de, `${s.id}: a document without its three languages`);
+    assert.equal(new Set(s.docs.map((d) => d.es)).size, s.docs.length, `${s.id}: the same paper twice`);
+  }
+});
+
+test('a case opened before a service asked for more documents keeps the list it had', () => {
+  const { docsFor } = require('../src/cases'), [last] = require('../config/docs-added');
+  for (const [id, n] of Object.entries(last.had)) assert.ok(services.byId[id] && services.byId[id].docs.length > n, id);
+  const s = services.byId[Object.keys(last.had)[0]];
+  assert.equal(docsFor(s, '2026-12-01T10:00:00.000Z').length, last.had[s.id]);
+  assert.equal(docsFor(s, last.since + 'T10:00:00.000Z').length, s.docs.length);
+});

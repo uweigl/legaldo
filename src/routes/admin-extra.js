@@ -123,7 +123,7 @@ function loadCases() {
     const s = services.allById[c.service_id];
     c.service = s || null;
     c.area = s ? s.area : '';
-    c.docs_missing = Math.max(0, (s && s.docs ? s.docs.length : 0) + (c.extra_n || 0) - c.req_done);
+    c.docs_missing = Math.max(0, cases.docsFor(s, c.created_at).length + (c.extra_n || 0) - c.req_done);
     // When the case became ready for the firm's work: paid, and the last listed document in.
     c.ready_at = [c.paid_at, c.last_req_at].filter(Boolean).sort().pop() || c.quote_accepted_at || c.created_at;
     // The last word is the client's and nobody marked it "No necesita respuesta": the same rule as Mensajes (src/inbox.js).
