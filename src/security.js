@@ -76,14 +76,15 @@ function ensureCsrf(req, res) {
 }
 
 function csrfValid(req) {
-  const sent = String((req.body && req.body._csrf) || '');
-  const expected = String(req.cookies.csrf || '');
-  return sent.length === expected.length && expected.length > 0 && crypto.timingSafeEqual(Buffer.from(sent), Buffer.from(expected));
+  // Compared as bytes: a letter with an accent is one character but two bytes, and timingSafeEqual throws on unequal lengths
+  const sent = Buffer.from(String((req.body && req.body._csrf) || ''));
+  const expected = Buffer.from(String(req.cookies.csrf || ''));
+  return expected.length > 0 && sent.length === expected.length && crypto.timingSafeEqual(sent, expected);
 }
 
 // Multipart bodies are parsed inside the upload routes, which call csrfValid
 // themselves once multer has run. Only those routes are exempt here.
-const UPLOAD_ROUTE = /^\/(portal\/consultas\/\d+\/pago|(portal|admin)\/casos\/\d+\/(documentos|pago|nota-de-voz)|portal\/compartidos\/\d+\/documentos|admin\/facturas\/\d+)$/;
+const UPLOAD_ROUTE = /^\/(portal\/consultas\/\d+\/pago|(portal|admin)\/casos\/\d+\/(documentos|nota-de-voz)|portal\/casos\/\d+\/pago|portal\/compartidos\/\d+\/documentos|admin\/facturas\/\d+)$/;
 
 // The page the form was on (same site only), so "Reload this page" opens a page, not the form's address.
 function backTo(req) {
@@ -149,6 +150,16 @@ setInterval(() => {
   for (const [k, b] of buckets) if (b.reset < t) buckets.delete(k);
 }, 60_000).unref();
 
+// The visitor's address (rate limits, the record of a signature, a hire or a sign-in). On Fly.io the last address in
+// X-Forwarded-For is the app's own, so everybody would share one; Fly's proxy names the visitor in Fly-Client-IP on
+// every request, whatever the visitor sent. Only on Fly (FLY_APP_NAME is set there): anywhere else a visitor could
+// write that header, and then, or without a valid one, the address stays the one Express works out.
+function clientAddress(req, res, next) {
+  const ip = process.env.FLY_APP_NAME ? String(req.get('fly-client-ip') || '').trim() : '';
+  if (ip && require('node:net').isIP(ip)) Object.defineProperty(req, 'ip', { value: ip, configurable: true, enumerable: true });
+  next();
+}
+
 function securityHeaders(req, res, next) {
   res.set({
     'Content-Security-Policy':
@@ -165,6 +176,7 @@ function securityHeaders(req, res, next) {
 }
 
 module.exports = {
+  clientAddress,
   PROD,
   hashPassword,
   verifyPassword,

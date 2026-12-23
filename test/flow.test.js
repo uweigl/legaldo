@@ -2924,11 +2924,13 @@ test('a client changes their sign-in email by a link sent to the new address; th
   assert.equal(mail.to, 'newmail@test.local');
   assert.equal(get('SELECT email FROM users WHERE id = ?', u.id).email, 'oldmail@test.local');   // not until confirmed
   const link = /\/cuenta\/correo\/[0-9a-f]{64}/.exec(mail.text)[0];
-  await c.get(link);
+  await c.get(link);   // a mail scanner opens it too: nothing changes until the page sends itself
+  assert.equal(get('SELECT email FROM users WHERE id = ?', u.id).email, 'oldmail@test.local');
+  await c.post(link);
   assert.equal(get('SELECT email FROM users WHERE id = ?', u.id).email, 'newmail@test.local');
   assert.ok(outbox.slice(sent).some((m) => m.key === 'email_changed' && m.to === 'oldmail@test.local'));
   // The link works once
-  await c.get(link);
+  await c.post(link);
   assert.equal(get('SELECT email FROM users WHERE id = ?', u.id).email, 'newmail@test.local');
 });
 
@@ -3032,7 +3034,8 @@ test('a lawyer opens an account for a client who called; the client accepts the 
   assert.ok(!outbox.slice(sent).some((m) => m.key === 'case_received'));   // one email, not two
   // The link signs in, and the office waits for the terms.
   const c = browser();
-  res = await c.get(new URL(mail.url).pathname);
+  assert.equal((await c.get(new URL(mail.url).pathname)).status, 200);
+  res = await c.post(new URL(mail.url).pathname);
   assert.equal(res.headers.get('location'), '/bienvenida');
   assert.equal((await c.get('/portal')).headers.get('location'), '/bienvenida');
   assert.equal((await c.get(new URL(mail.url).pathname)).headers.get('location'), '/ingresar');   // used once

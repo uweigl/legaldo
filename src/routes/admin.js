@@ -262,7 +262,7 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   }
   // A new quote always needs fresh acceptance from the client.
   run(
-    `UPDATE cases SET quote_amount = ?, quote_currency = ?, quote_note = ?, quote_accepted_at = NULL, quote_accepted_ip = NULL, payment_status = 'none', pay_split = 0, balance_status = 'none',
+    `UPDATE cases SET quote_amount = ?, quote_currency = ?, quote_note = ?, quote_accepted_at = NULL, quote_accepted_ip = NULL, payment_status = 'none', pay_split = 0, balance_status = 'none', consult_credit = NULL, consult_credit_id = NULL,
             status = CASE WHEN status IN ('received','reviewing') THEN 'quoted' ELSE status END,
             unread_client = unread_client + 1 WHERE id = ?`,
     amount,
@@ -270,6 +270,8 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
     note,
     c.id
   );
+  // The consultation taken off the old fee is free again: hiring at the new fee takes it off anew, in that currency.
+  run('UPDATE consultations SET credited_case_id = NULL WHERE credited_case_id = ?', c.id);
   cases.addEvent(c.id, 'quote');
   notify(c.client_email, 'quote_ready', { ref: c.ref, caseId: c.id });
   const shown = fmtMoney(amount, currency);
@@ -284,6 +286,13 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
     return res.redirect(back(req, '#honorarios'));
   }
   const pp = pay.plan(c);
+  // The form says which payment it confirms. Sent twice (an old tab, two lawyers), the second would otherwise land on
+  // the half that is still to come. A page from before this field counts as the first payment, until the balance is due.
+  const part = ['first', 'balance'].includes(req.body.part) ? req.body.part : pp.phase === 'balance' ? 'balance' : 'first';
+  if (part !== (pp.phase === 'first' ? 'first' : 'balance') || pp.phase === 'done') {
+    res.flash('ok', 'Ese pago ya estaba confirmado. No se cambió nada.', 'That payment was already confirmed. Nothing was changed.');
+    return res.redirect(req.body.back === 'cobros' ? '/admin/cobros' : back(req, '#honorarios'));
+  }
   if (pp.phase === 'balance' || (pp.phase === 'between' && !pp.advance)) {
     // The second half (or the rest of a recovery share): confirmed when it arrives, whether or not the case is already marked finished
     run(`UPDATE cases SET balance_status = 'paid', unread_client = unread_client + 1 WHERE id = ?`, c.id);
@@ -634,7 +643,9 @@ r.get('/consultas/:id/comprobante', (req, res) => {
   if (!k || !k.receipt_stored) return res.status(404).render('error', { title: '404', code: 404 });
   const path = require('node:path');
   const file = path.join(require('../db').UPLOAD_DIR, path.basename(k.receipt_stored));
-  if (/^image\/|^application\/pdf$/.test(k.receipt_mime || '')) { res.type(k.receipt_mime); res.set('Content-Disposition', 'inline'); return res.sendFile(file); }
+  // Shown by the file's name, never by the type the sender claimed (an "image" can be an SVG page with a form in it)
+  const type = require('./portal').VIEWABLE[path.extname(k.receipt_name || '').toLowerCase()];
+  if (type) { res.type(type); res.set('Content-Disposition', 'inline'); return res.sendFile(file); }
   res.download(file, k.receipt_name || 'comprobante');
 });
 

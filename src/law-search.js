@@ -45,8 +45,10 @@ const KINDS = {
 };
 
 let IX = null;
-// Built on the first search (about a second with every full text) and again when a lawyer releases a text
-function build() {
+// Read in short steps, one law at a time: `warm()` runs them after the server starts with room for visitors in between
+// (all at once takes over two seconds in which nobody is served); a search that comes first runs them to the end. Read
+// again when a lawyer releases a text.
+function* steps() {
   const laws = require('./routes/laws');
   const passages = [];
   const add = (law, kind, v, extra) => {
@@ -72,18 +74,41 @@ function build() {
     (l.quiz || []).forEach((x) => add(l, 'quiz', { es: x.q.es + ' ' + x.a.es, en: x.q.en + ' ' + x.a.en }, { q: x.q, a: x.a }));
     const text = laws.fullText(l);
     if (text) text.blocks.forEach((b) => { if (!b.head && b.t.length > 30) add(l, 'text', b.t, { at: b.id }); });
+    yield;
   }
   // Postings and the words people may mean
   const post = new Map(), vocab = new Map();
-  passages.forEach((p, i) => p.tf.forEach((n, s) => { if (!post.has(s)) post.set(s, []); post.get(s).push(i); }));
-  passages.forEach((p) => { if (p.kind !== 'text') (fold([p.t.es, p.t.en].join(' ')).match(/\p{L}{4,}/gu) || []).forEach((w) => vocab.set(w, (vocab.get(w) || 0) + 1)); });
+  for (let i = 0; i < passages.length; i++) {
+    const p = passages[i];
+    p.tf.forEach((n, s) => { if (!post.has(s)) post.set(s, []); post.get(s).push(i); });
+    if (p.kind !== 'text') (fold([p.t.es, p.t.en].join(' ')).match(/\p{L}{4,}/gu) || []).forEach((w) => vocab.set(w, (vocab.get(w) || 0) + 1));
+    if (i % 250 === 249) yield;
+  }
   const stems = [...post.keys()].sort();
   const avg = passages.reduce((a, p) => a + p.len, 0) / passages.length;
-  IX = { passages, post, stems, vocab, avg, N: passages.length };
-  return IX;
+  return { passages, post, stems, vocab, avg, N: passages.length };
 }
-const index = () => IX || build();
-const reset = () => { IX = null; };
+let reading = null;   // the steps warm() is running
+function index() {
+  if (IX) return IX;
+  const it = reading || steps();
+  reading = null;
+  let r;
+  do r = it.next(); while (!r.done);
+  return (IX = r.value);
+}
+function warm() {
+  if (IX || reading) return;
+  const it = reading = steps();
+  const go = () => {
+    if (reading !== it) return;   // a search finished it, or a text changed
+    let r;
+    try { r = it.next(); } catch (e) { reading = null; console.error('law-search', e.message); return; }
+    if (r.done) { IX = r.value; reading = null; } else setTimeout(go, 5).unref();
+  };
+  setTimeout(go, 3000).unref();
+}
+const reset = () => { IX = null; reading = null; };
 
 // Damerau–Levenshtein, stopping early past the limit
 function near(a, b, max) {
@@ -354,4 +379,4 @@ function completions(lang) {
   return list;
 }
 
-module.exports = { search, results, completions, reset, fold, stem, marks };
+module.exports = { warm, search, results, completions, reset, fold, stem, marks };

@@ -111,6 +111,7 @@
           <% if (pp.phase !== 'done' && c.quote_accepted_at && !(pp.advance && pp.phase === 'between')) { const amt = pp.phase === 'first' ? pp.first : pp.balance; %>
             <form method="post" action="<%= base %>/pago" data-confirm="<%= tr('¿Confirmar que recibió ' + money(amt, c.quote_currency) + ' de ' + c.client_name + '? Se le avisa por correo.', 'Confirm you received ' + money(amt, c.quote_currency) + ' from ' + c.client_name + '? They are notified by email.') %>">
               <%- csrfField %>
+              <input type="hidden" name="part" value="<%= pp.phase === 'first' ? 'first' : 'balance' %>">
               <button class="btn <%= pp.phase === 'between' ? 'btn-ghost' : 'btn-xl' %>" type="submit">✅ <%= pp.phase === 'first' ? (pp.split ? tr('Confirmar pago inicial recibido', 'Confirm starting payment received') : pp.advance ? tr('Confirmar anticipo recibido', 'Confirm advance received') : tr('Confirmar pago recibido', 'Confirm payment received')) : tr('Confirmar saldo recibido', 'Confirm balance received') %> · <%= money(amt, c.quote_currency) %></button>
             </form>
           <% } %>

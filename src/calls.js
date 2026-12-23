@@ -38,7 +38,13 @@ function iceServers(user) {
 
 const newToken = () => crypto.randomBytes(18).toString('base64url');
 const byToken = (token) => get('SELECT * FROM call_rooms WHERE token = ?', String(token || '').slice(0, 64));
-const canJoin = (room, user) => !!(room && user && (user.role === 'admin' || user.id === room.client_id));
+// The client's side of a room: the person whose consultation or account it is or, on a case, whoever may open that case
+// now (src/companies.js): the whole team on a company case, and nobody who has left it.
+function isClientOf(room, userId) {
+  if (room.case_id && !room.consultation_id) return require('./companies').canUse(get('SELECT user_id, company_id FROM cases WHERE id = ?', room.case_id), userId);
+  return userId === room.client_id;
+}
+const canJoin = (room, user) => !!(room && user && (user.role === 'admin' || isClientOf(room, user.id)));
 const isActive = (room) => !!room && !room.ended_at && Date.now() - Date.parse(room.created_at) < 24 * 3600e3;
 
 // The consultation's room: one per consultation, made the first time someone opens it.
@@ -81,7 +87,7 @@ function talked(room, secs) {
 // A case call the client should see right now: started by the lawyer in the last few hours and not ended.
 function liveFor(userId) {
   return get(`SELECT r.*, c.ref FROM call_rooms r LEFT JOIN cases c ON c.id = r.case_id
-    WHERE r.client_id = ? AND r.consultation_id IS NULL AND r.ended_at IS NULL AND r.created_at > ? ORDER BY r.id DESC LIMIT 1`,
+    WHERE ((r.case_id IS NULL AND r.client_id = ?) OR ${require('./companies').seeSql(userId)}) AND r.consultation_id IS NULL AND r.ended_at IS NULL AND r.created_at > ? ORDER BY r.id DESC LIMIT 1`,
     userId, new Date(Date.now() - ACTIVE_HOURS * 3600e3).toISOString()) || null;
 }
 
@@ -113,9 +119,9 @@ function signal(room, user, kind, body) {
 // that just arrived does not replay an earlier call's setup.
 function signalsFor(room, user, after) {
   if (after < 0) return { signals: [], last: (get('SELECT MAX(id) AS id FROM call_signals WHERE room_id = ?', room.id).id || 0) };
-  const rows = all('SELECT id, from_id, kind, body FROM call_signals WHERE room_id = ? AND id > ? ORDER BY id LIMIT 200', room.id, after);
+  const rows = all('SELECT s.id, s.from_id, s.kind, s.body, u.role FROM call_signals s JOIN users u ON u.id = s.from_id WHERE s.room_id = ? AND s.id > ? ORDER BY s.id LIMIT 200', room.id, after);
   const last = rows.length ? rows[rows.length - 1].id : after;
-  return { signals: rows.filter((x) => x.from_id !== user.id).map((x) => ({ id: x.id, kind: x.kind, body: x.body })), last };
+  return { signals: rows.filter((x) => x.from_id !== user.id && (user.role === 'admin' || x.role === 'admin')).map((x) => ({ id: x.id, kind: x.kind, body: x.body })), last };
 }
 
 function end(room) {
