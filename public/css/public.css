@@ -3675,8 +3675,10 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 @keyframes pj-niebla { from { transform: translateX(-12%); } to { transform: translateX(16%); } }
 @keyframes pj-cocuyo { 0%, 100% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 24% { opacity: 0.15; } 38% { opacity: 1; transform: translate(26px, -16px); } 52% { opacity: 0; transform: translate(44px, -8px); } }
 @media (max-width: 700px) {
-  .paisaje { height: max(192px, 51.923vw); }
-  .pj-box { width: max(100%, 370px); aspect-ratio: 104 / 54; }
+  .paisaje { height: 51.923vw; }
+  .pj-box { width: 100%; aspect-ratio: 104 / 54; }
+  .paisaje + .site-footer .peek { right: 34vw; }
+  /* Leo looks out between the two houses */
   .pj-box .pj-off { left: 26%; top: 34%; width: 74%; height: 60%; }
   .pj-garzas { width: 17%; min-width: 0; top: 12%; }
   .pj-cocuyo { width: 10px; height: 10px; }

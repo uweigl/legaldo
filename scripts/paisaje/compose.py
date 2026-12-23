@@ -10,7 +10,7 @@ L={p:load(p) for p in ('data','sky','sl','sr','sd','mo','lamp')}
 A=np.clip(L['data'][...,3:],0,1); h,w=A.shape[:2]; un=np.where(A>1e-3,1/np.maximum(A,1e-3),0)
 D=10**(L['data'][...,:1]*un); Z=L['data'][...,1:2]*un/.001-20; M=np.clip(L['data'][...,2:3]*un,0,1)
 # geometry of the view, for the sky
-CAM={'d':((1.9,40,.35),31),'m':((-.5,40,1.0),37.5)}[c]; t=np.array(CAM[0],float); f=t/np.linalg.norm(t); rt=np.cross(f,[0,0,1]); rt/=np.linalg.norm(rt); up=np.cross(rt,f); s=36/CAM[1]
+CAM={'d':((1.9,40,.35),31),'m':((-.5,40,.7),37.5)}[c]; t=np.array(CAM[0],float); f=t/np.linalg.norm(t); rt=np.cross(f,[0,0,1]); rt/=np.linalg.norm(rt); up=np.cross(rt,f); s=36/CAM[1]
 xx,yy=np.meshgrid((np.arange(w)+.5)/w-.5,(.5-(np.arange(h)+.5)/h)*h/w); R=f+rt*(xx*s)[...,None]+up*(yy*s)[...,None]; R/=np.linalg.norm(R,axis=2,keepdims=True); el=np.degrees(np.arcsin(R[...,2])); az=np.degrees(np.arctan2(R[...,0],R[...,1]))
 rng=np.random.default_rng(3)
 def vnoise(x,y,sd):
@@ -29,12 +29,12 @@ def aces(x): x=x*.62; return np.clip((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0,1)
 def enc(x): x=np.clip(x,0,1); return np.where(x<=.0031308,x*12.92,1.055*x**(1/2.4)-.055)
 INK=np.array([0,0x14,0x2e])/255
 H4={
- 'alba': dict(sky=[(-2,'#ffd9b0'),(1,'#ffcf9f'),(4,'#f9c9b4'),(8,'#d9cfe0'),(14,'#e8e4ee')],cloud='#ff9f7c',cloudk=.5,amb=('#9fb2d8',.75),s=('sl','#ffb37a',1.0),fog=('#f3c9b0','#c6c0da'),fk=4200,mist=.95,front=('#ffc9b0',.16),lamp=.25,sun=(-19.5,2.0,'#fff1cf','#ffb469'),exp=1.0,sea='#ffcaa4'),
+ 'alba': dict(sky=[(-2,'#ffd9b0'),(1,'#ffcf9f'),(4,'#f9c9b4'),(8,'#d9cfe0'),(14,'#e8e4ee')],cloud='#ff9f7c',cloudk=.5,amb=('#9fb2d8',.75),s=('sl','#ffb37a',1.0),fog=('#f3c9b0','#c6c0da'),fk=4200,mist=.95,front=('#ffc9b0',.16),lamp=.25,sun=(-16.6,2.0,'#fff1cf','#ffb469'),exp=1.0,sea='#ffcaa4'),
  'dia': dict(sky=[(-2,'#dcebf4'),(1,'#d3e7f4'),(5,'#a9d0ec'),(10,'#8fc0e6'),(15,'#a9cfec')],cloud='#ffffff',cloudk=.95,amb=('#bcd6f2',.95),s=('sd','#fff0d8',.95),fog=('#b9d6ea','#8db9dc'),fk=5600,mist=.28,lamp=0,sun=None,exp=1.0,sea='#8fd6e2'),
  'tarde': dict(sky=[(-2,'#ffc27a'),(1,'#ffb26b'),(4,'#f79a72'),(8,'#c98aa0'),(14,'#cfb2c8')],cloud='#ff7f55',cloudk=.75,amb=('#8f86bd',.6),s=('sr','#ff9a4d',1.05),fog=('#f6a877','#b48bab'),fk=4200,mist=.55,front=('#ff9f7a',.10),lamp=.7,sun=(-17.5,1.6,'#fff0c0','#ff9a4a'),exp=1.0,sea='#ffb27c'),
- 'noche': dict(sky=[(-2,'#48629a'),(1,'#435c95'),(5,'#33508c'),(10,'#2b4680'),(15,'#4a62a0')],cloud='#8fa4d2',cloudk=.4,amb=('#5474bd',.36),s=('mo','#a9c0f0',.10),fog=('#46609a','#34508c'),fk=4200,mist=.5,lamp=2.1,sun=(-17.5,6.2,'#fdfbf0','#7f9ad8'),exp=1.0,sea='#5a78b8'),
+ 'noche': dict(sky=[(-2,'#48629a'),(1,'#435c95'),(5,'#33508c'),(10,'#2b4680'),(15,'#4a62a0')],cloud='#8fa4d2',cloudk=.4,amb=('#5474bd',.36),s=('mo','#a9c0f0',.10),fog=('#46609a','#34508c'),fk=4200,mist=.5,lamp=2.1,sun=(-17.5,5.1,'#fdfbf0','#7f9ad8'),exp=1.0,sea='#5a78b8'),
 }
-near=(1-sm(26,34,D))*(A>0)
+near=(1-sm(*((26,34) if c=='d' else (22,25)),D))*(A>0)
 outs=[]
 for n,k in H4.items():
     sky=grad(k['sky']); cc=lin(k['cloud']); sky=sky*(1-cloud*k['cloudk']*.75)+cc*cloud*k['cloudk']*.75; glow=np.zeros((h,w,1))

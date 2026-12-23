@@ -17,7 +17,7 @@ reset(5)
 N3=lambda x,y,z=0: noise.noise(Vector((x,y,z)))
 fbm=lambda x,y,s,o=5: noise.fractal(Vector((x,y,s)),1,2.1,o)
 ss=lambda t: 0 if t<=0 else 1 if t>=1 else t*t*(3-2*t)
-SEA=-11.5; CZ=4.6; PH='m' in ONLY; OX,OY=(4,17) if PH else (0,0); EYE=CZ+1.0 if PH else CZ; BK=2.12 if PH else 1.62
+SEA=-11.5; CZ=4.6; PH='m' in ONLY; OX,OY=(4,17) if PH else (0,0); EYE=CZ+1.0 if PH else CZ; BK=2.5 if PH else 1.62
 def coast(y): return -13-.10*max(0,60-y)+ (.045*(y-60) if y>60 else 0)+ min(40,y*.05)*N3(y*.012,3.3)*1.5
 def hz(x,y):
     d=x-coast(y); far=ss((y-75)/160)
@@ -146,7 +146,7 @@ def bank():
     mesh('orilla',v,f,plain('orilla','#1a2412',1))
 bank()
 if not PH: clone(P[0],(-7.45,16,CZ-1.95),.355,1.2,0).rotation_euler=(0,math.radians(-9),1.2); clone(P[1],(-6.2,17,CZ-2.1),.245,3,0).rotation_euler=(0,math.radians(9),3)
-else: clone(P[0],(OX-8.3,OY+17,EYE-2.9),.42,1.2,0).rotation_euler=(0,math.radians(8),1.2)
+else: clone(P[0],(OX-8.3,OY+17,EYE-3.2),.42,1.2,0).rotation_euler=(0,math.radians(8),1.2)
 near=set(D.objects)-pre
 for mt in D.materials:
     if 'corrugated' in mt.name and mt.use_nodes:
@@ -164,7 +164,7 @@ bulbs=[]
 for x,y,zz,e in ((12.4,43.8,2.55,60),(24.6,51.2,2.55,55),(-1.3,53.6,2.5,55),(15,43.9,2.5,30)):
     l=D.lights.new('b','POINT'); l.energy=e; l.shadow_soft_size=.06; bulbs.append(obj('b',l,loc=(x,y,z(x,y)+zz)))
 l=D.lights.new('b','POINT'); l.energy=130; l.shadow_soft_size=.12; bulbs.append(obj('b',l,loc=(18.4,40.5,z(18.9,41)+5.6)))
-CAM={'d':((0,0,CZ),(1.9,40,CZ+.35),2560,720,31),'m':((OX,OY,EYE),(OX-.5,OY+40,EYE+1.0),1040,540,37.5)}
+CAM={'d':((0,0,CZ),(1.9,40,CZ+.35),2560,720,31),'m':((OX,OY,EYE),(OX-.5,OY+40,EYE+.7),1040,540,37.5)}
 om=NT('dato'); g=om.t.nodes.new('ShaderNodeNewGeometry'); cd=om.t.nodes.new('ShaderNodeCameraData'); oi=om.t.nodes.new('ShaderNodeObjectInfo'); sp=om.t.nodes.new('ShaderNodeSeparateXYZ'); om.l(g.outputs['Position'],sp.inputs[0])
 def mth(op,a,b): 
     q=om.n('ShaderNodeMath',operation=op); 
