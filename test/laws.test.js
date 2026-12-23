@@ -319,6 +319,7 @@ test('the visual history: eras touch and follow each other, every reference is a
     const pos = html.indexOf(`id="${e.id}"`); assert.ok(pos > at, e.id + ' in order'); at = pos;
     for (const f of [e.img, e.img + '-m']) assert.ok(fs.existsSync(path.join(__dirname, '../public/img/historia', f + '.webp')), f);
     assert.equal(e.moments.filter((m) => m.big).length, 1, e.id + ' leads with one moment');
+    const pics = e.moments.filter((m) => m.pic).map((m) => m.pic); for (const x of pics) assert.ok(fs.existsSync(path.join(__dirname, '../public/img/leyes', x + '.webp')) && !e.moments.some((m) => m.law === x), x);
     for (const m of e.moments) assert.ok(m.year >= e.from && m.year <= (e.to || 9999) && lineOf(leyes, m), `${e.id}: ${m.law} ${m.year}`);
   });
   for (const m of [...BIRTH, ...DUELS.flat()]) assert.ok(lineOf(leyes, m) && m.es && m.en && m.de, `${m.law} ${m.year}`);

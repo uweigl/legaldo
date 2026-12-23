@@ -66,7 +66,7 @@
         <h3 class="hx-m-h"><%= span(e) %><% if (i === 0) { %> <small><%= tr('Toque un momento para abrirlo', 'Tap a moment to open it', 'Tippen Sie einen Moment an, um ihn zu öffnen') %></small><% } %></h3>
         <ul class="hx-cards"><% rest.forEach((m, j) => { %>
           <li class="<%= m.big ? 'hx-lead-card' : j > k - half ? 'hx-half' : '' %>" data-t="<%= m.t %>"><details class="hx-card" data-y="<%= m.year %>">
-            <summary><img src="/img/leyes/<%= m.law %>.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="hx-c-in"><span class="hx-c-y"><%= m.year %></span><span class="hx-c-t"><%= L(m) %></span></span></summary>
+            <summary><img src="/img/leyes/<%= m.pic || m.law %>.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="hx-c-in"><span class="hx-c-y"><%= m.year %></span><span class="hx-c-t"><%= L(m) %></span></span></summary>
             <div class="hx-c-body"><p<%- lineLang(m.h) %>><%= L(m.h) %></p><p><a class="hx-c-a" href="/leyes/<%= m.law %>"><%= nameOf(m.l) %> →</a></p></div>
           </details></li><% }) %>
         </ul>

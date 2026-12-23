@@ -5,29 +5,32 @@
 //   from, to   first and last year of the era (to: null = today); the eras touch, so every history line falls in one
 //   img        public/img/historia/<img>.webp (1600 × 900) and <img>-m.webp (736 × 900, the phone crop)
 //   moments    { law, year, n?, big?, es, en, de }: n picks the line when a law has several in that year (0 = the first);
+//              pic: another picture of public/img/leyes when the law's own already stands in that era;
 //              the title is ours, the text that opens is the law file's own line
 const ERAS = [
   {
     id: 'republica', from: 1844, to: 1883, img: '1844', tone: 'night',
     name: { es: 'Nace la República', en: 'A Republic is born', de: 'Eine Republik entsteht' },
     text: {
-      es: 'San Cristóbal, 6 de noviembre. El país tiene ocho meses de vida y ya escribe sus propias reglas. Una de ellas parte la historia en dos: la esclavitud queda abolida para siempre.',
-      en: 'San Cristóbal, 6 November. The country is eight months old and already writes its own rules. One of them splits history in two: slavery is abolished forever.',
-      de: 'San Cristóbal, 6. November. Das Land ist acht Monate alt und schreibt schon seine eigenen Regeln. Eine davon teilt die Geschichte in zwei: Die Sklaverei wird für immer abgeschafft.',
+      es: 'San Cristóbal, 6 de noviembre. El país tiene ocho meses de vida y ya escribe sus propias reglas. Una de ellas parte la historia en dos: la esclavitud queda abolida para siempre. En 1861 vuelve a mandar España, y recuperar la patria cuesta una guerra.',
+      en: 'San Cristóbal, 6 November. The country is eight months old and already writes its own rules. One of them splits history in two: slavery is abolished forever. In 1861 Spain rules again, and winning the homeland back takes a war.',
+      de: 'San Cristóbal, 6. November. Das Land ist acht Monate alt und schreibt schon seine eigenen Regeln. Eine davon teilt die Geschichte in zwei: Die Sklaverei wird für immer abgeschafft. 1861 herrscht wieder Spanien, und die Heimat zurückzugewinnen kostet einen Krieg.',
     },
     moments: [
       { law: 'constitucion-dominicana', year: 1844, n: 1, big: true, es: 'Nadie vuelve a ser esclavo', en: 'No one is a slave again', de: 'Niemand ist mehr Sklave' },
       { law: 'constitucion-dominicana', year: 1844, n: 0, es: 'La primera Constitución', en: 'The first Constitution', de: 'Die erste Verfassung' },
       { law: 'ley-544-14-derecho-internacional-privado', year: 1845, es: 'Un código que habla francés', en: 'A code that speaks French', de: 'Ein Gesetzbuch auf Französisch' },
+      { law: 'constitucion-dominicana', year: 1861, pic: 'historia', es: 'La República se apaga', en: 'The Republic goes dark', de: 'Die Republik erlischt' },
+      { law: 'constitucion-dominicana', year: 1865, pic: 'ley-139-13-fuerzas-armadas', es: 'La patria, de vuelta', en: 'The homeland, won back', de: 'Die Heimat, zurückgewonnen' },
     ],
   },
   {
     id: 'codigos', from: 1884, to: 1929, img: '1884', tone: 'night',
     name: { es: 'Los grandes códigos', en: 'The great codes', de: 'Die großen Gesetzbücher' },
     text: {
-      es: 'En un mismo año el país estrena los códigos con los que van a vivir los bisabuelos: el civil, el de los pleitos, el de los delitos. En 1920 le toca a la tierra: el Estado empieza a garantizar su título.',
-      en: 'In a single year the country gets the codes that great-grandparents will live by: the civil code, the one for lawsuits, the one for crimes. In 1920 it is the land’s turn: the State starts to guarantee its title.',
-      de: 'In einem einzigen Jahr erhält das Land die Gesetzbücher, mit denen die Urgroßeltern leben werden: für das Zivilrecht, für die Prozesse, für die Straftaten. 1920 ist der Boden an der Reihe: Der Staat beginnt, seinen Titel zu garantieren.',
+      es: 'En un mismo año el país estrena los códigos con los que van a vivir los bisabuelos: el civil, el de los pleitos, el de los delitos. En 1920, con militares de Estados Unidos en el poder, le toca a la tierra: el Estado empieza a garantizar su título.',
+      en: 'In a single year the country gets the codes that great-grandparents will live by: the civil code, the one for lawsuits, the one for crimes. In 1920, with the United States military in power, it is the land’s turn: the State starts to guarantee its title.',
+      de: 'In einem einzigen Jahr erhält das Land die Gesetzbücher, mit denen die Urgroßeltern leben werden: für das Zivilrecht, für die Prozesse, für die Straftaten. 1920, unter der Militärregierung der Vereinigten Staaten, ist der Boden an der Reihe: Der Staat beginnt, seinen Titel zu garantieren.',
     },
     moments: [
       { law: 'codigo-civil', year: 1884, big: true, es: 'El código que todavía lo acompaña', en: 'The code that is still with you', de: 'Das Gesetzbuch, das Sie bis heute begleitet' },
@@ -35,6 +38,7 @@ const ERAS = [
       { law: 'ley-3143-trabajo-realizado-y-no-pagado', year: 1919, es: 'Cobrar y no hacer el trabajo', en: 'Taking the money, not doing the job', de: 'Geld nehmen und nicht arbeiten' },
       { law: 'ley-108-05-registro-inmobiliario', year: 1920, es: 'La tierra recibe un título', en: 'The land gets a title', de: 'Der Boden bekommt einen Titel' },
       { law: 'ley-122-05-asociaciones-sin-fines-de-lucro', year: 1920, es: 'Unirse para ayudar', en: 'Joining together to help', de: 'Gemeinsam helfen' },
+      { law: 'constitucion-dominicana', year: 1924, pic: 'ley-15-19-regimen-electoral', es: 'Ocho años después, urnas propias', en: 'Eight years on, ballots of our own', de: 'Acht Jahre später, eigene Wahlurnen' },
       { law: 'ley-82-25-bien-de-familia', year: 1928, es: 'Un candado para el techo', en: 'A padlock on the family roof', de: 'Ein Schloss für das Familiendach' },
     ],
   },
@@ -42,9 +46,9 @@ const ERAS = [
     id: 'ciudad-trujillo', from: 1930, to: 1961, img: '1930', tone: 'night',
     name: { es: 'Las leyes de Ciudad Trujillo', en: 'The laws of Ciudad Trujillo', de: 'Die Gesetze von Ciudad Trujillo' },
     text: {
-      es: 'La capital lleva el nombre de un hombre, y hasta la fecha de las leyes se cuenta por su era. En esos papeles una mujer desconocida necesita un hombre que responda por ella para empeñar algo, y el hijo de afuera hereda la mitad.',
-      en: 'The capital bears one man’s name, and even the date on the laws is counted by his era. In those papers a woman nobody knows needs a man to answer for her at the pawnshop, and a child born outside marriage inherits half.',
-      de: 'Die Hauptstadt trägt den Namen eines Mannes, und selbst das Datum der Gesetze zählt nach seiner Ära. In diesen Papieren braucht eine unbekannte Frau im Pfandhaus einen Mann, der für sie bürgt, und das außereheliche Kind erbt die Hälfte.',
+      es: 'La capital lleva el nombre de un hombre, y hasta la fecha de las leyes se cuenta por su era. En esos papeles una mujer desconocida necesita un hombre que responda por ella para empeñar algo, y el hijo de afuera hereda la mitad. La mujer vota por primera vez, pero dentro de una dictadura.',
+      en: 'The capital bears one man’s name, and even the date on the laws is counted by his era. In those papers a woman nobody knows needs a man to answer for her at the pawnshop, and a child born outside marriage inherits half. Women vote for the first time, but inside a dictatorship.',
+      de: 'Die Hauptstadt trägt den Namen eines Mannes, und selbst das Datum der Gesetze zählt nach seiner Ära. In diesen Papieren braucht eine unbekannte Frau im Pfandhaus einen Mann, der für sie bürgt, und das außereheliche Kind erbt die Hälfte. Frauen wählen zum ersten Mal, aber in einer Diktatur.',
     },
     // The closing date of Law 4314 as its own text prints it (config/leyes/texto/ley-4314-depositos-de-alquiler.txt)
     stamp: { text: 'en Ciudad Trujillo […] años 112 de la Independencia, 93 de la Restauración y 26 de la Era de Trujillo', law: 'ley-4314-depositos-de-alquiler', year: 1955 },
@@ -52,6 +56,7 @@ const ERAS = [
       { law: 'ley-985-filiacion', year: 1945, big: true, es: 'Dos hijos, dos medidas', en: 'Two children, two measures', de: 'Zwei Kinder, zwei Maße' },
       { law: 'ley-387-casas-de-empeno', year: 1932, es: 'La mujer que debía llegar con un hombre', en: 'The woman who had to bring a man', de: 'Die Frau, die einen Mann mitbringen musste' },
       { law: 'ley-1306-bis-divorcio', year: 1937, es: 'La ley de divorcio que aún rige', en: 'The divorce law still in force', de: 'Das Scheidungsgesetz, das noch gilt' },
+      { law: 'constitucion-dominicana', year: 1942, pic: 'ley-20-23-regimen-electoral', es: 'La mujer vota', en: 'Women vote', de: 'Frauen wählen' },
       { law: 'ley-659-actos-del-estado-civil', year: 1944, es: 'Nacer, casarse y morir en un libro', en: 'Birth, marriage and death in a book', de: 'Geburt, Ehe und Tod in einem Buch' },
       { law: 'ley-16-92-codigo-de-trabajo', year: 1951, es: 'El primer Código de Trabajo', en: 'The first Labour Code', de: 'Das erste Arbeitsgesetzbuch' },
       { law: 'ley-4314-depositos-de-alquiler', year: 1955, es: '¿Dónde está mi depósito?', en: 'Where is my deposit?', de: 'Wo ist meine Kaution?' },
@@ -72,6 +77,7 @@ const ERAS = [
       { law: 'ley-6132-expresion-del-pensamiento', year: 1962, es: 'Publicar sin pedir permiso', en: 'Publishing without asking permission', de: 'Veröffentlichen ohne Erlaubnis' },
       { law: 'ley-160-21-vivienda', year: 1962, es: 'Casas para familias de pocos recursos', en: 'Homes for families with little', de: 'Häuser für Familien mit wenig Geld' },
       { law: 'ley-5852-dominio-de-aguas', year: 1962, es: '¿De quién es el agua del río?', en: 'Whose is the river’s water?', de: 'Wem gehört das Wasser des Flusses?' },
+      { law: 'constitucion-dominicana', year: 1963, pic: 'ley-6186-fomento-agricola', es: 'La Constitución que duró cinco meses', en: 'The Constitution that lasted five months', de: 'Die Verfassung, die fünf Monate hielt' },
       { law: 'ley-127-64-cooperativas', year: 1964, es: 'Juntar los ahorros', en: 'Pooling savings', de: 'Gemeinsam sparen' },
       { law: 'ley-63-17-movilidad-y-transito', year: 1967, es: 'Medio siglo de tránsito', en: 'Half a century of traffic', de: 'Ein halbes Jahrhundert Verkehr' },
       { law: 'ley-125-01-electricidad', year: 1970, es: 'Se va la luz', en: 'The lights go out', de: 'Das Licht geht aus' },
@@ -92,6 +98,7 @@ const ERAS = [
       { law: 'ley-379-81-pensiones-del-estado', year: 1981, es: 'Retirarse con pensión', en: 'Retiring with a pension', de: 'In Rente gehen' },
       { law: 'ley-6-86-fondo-trabajadores-de-la-construccion', year: 1986, es: 'El 1 % del que construye', en: 'The builders’ 1%', de: 'Das 1 % der Bauleute' },
       { law: 'ley-8-92-cedula', year: 1992, es: 'Dos papeles se hacen uno', en: 'Two cards become one', de: 'Aus zwei Karten wird eine' },
+      { law: 'constitucion-dominicana', year: 1994, pic: 'ley-821-organizacion-judicial', es: 'Los jueces ya no los escoge el Senado', en: 'The Senate no longer picks the judges', de: 'Der Senat wählt die Richter nicht mehr' },
       { law: 'ley-24-97-violencia-intrafamiliar', year: 1997, es: 'La violencia en la casa es delito', en: 'Violence at home is a crime', de: 'Gewalt zu Hause ist eine Straftat' },
       { law: 'ley-66-97-educacion', year: 1997, es: 'Escuela para todo el que vive aquí', en: 'School for everyone who lives here', de: 'Schule für alle, die hier leben' },
       { law: 'ley-16-92-codigo-de-trabajo', year: 1997, es: 'Catorce días para descansar', en: 'Fourteen days to rest', de: 'Vierzehn Tage Urlaub' },
@@ -114,6 +121,7 @@ const ERAS = [
       { law: 'ley-88-03-casas-de-acogida', year: 2003, es: 'Una puerta segura', en: 'A safe door', de: 'Eine sichere Tür' },
       { law: 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', year: 2003, es: 'Un código para la niñez', en: 'A code for childhood', de: 'Ein Gesetzbuch für Kinder' },
       { law: 'ley-277-04-defensa-publica', year: 2004, es: 'Un defensor sin pagar', en: 'A defender at no cost', de: 'Verteidigung ohne Kosten' },
+      { law: 'constitucion-dominicana', year: 2004, pic: 'ley-208-71-pasaportes', es: 'Votar lejos de casa', en: 'Voting far from home', de: 'Wählen fern der Heimat' },
       { law: 'ley-358-05-proteccion-al-consumidor', year: 2005, es: 'El que compra puede reclamar', en: 'Buyers can complain', de: 'Wer kauft, kann sich beschweren' },
       { law: 'ley-218-07-declaracion-tardia', year: 2007, es: 'Existir en un papel', en: 'Existing on paper', de: 'Auf dem Papier existieren' },
       { law: 'ley-53-07-alta-tecnologia', year: 2007, es: 'Delitos por el celular', en: 'Crimes by phone', de: 'Straftaten per Handy' },
@@ -177,7 +185,7 @@ const THREADS = [
 // "El año en que usted nació": rights people take for granted, and the year each entered the law (law + year name the
 // history line it comes from).
 const BIRTH = [
-  { law: 'ley-5038-condominios', year: 1958, es: 'Ser dueño de un apartamento', en: 'Owning a flat', de: 'Eine Wohnung besitzen' },
+  { law: 'constitucion-dominicana', year: 1942, es: 'Que la mujer pueda votar', en: 'Women being able to vote', de: 'Dass Frauen wählen dürfen' },
   { law: 'ley-8-92-cedula', year: 1992, es: 'Una sola cédula, también para votar', en: 'One ID card, also for voting', de: 'Ein Ausweis, auch zum Wählen' },
   { law: 'ley-24-97-violencia-intrafamiliar', year: 1997, es: 'Una orden de protección contra la violencia en la casa', en: 'A protection order against violence at home', de: 'Schutzanordnung gegen Gewalt zu Hause' },
   { law: 'ley-87-01-seguridad-social', year: 2001, es: 'El seguro de salud para la familia', en: 'Family health insurance', de: 'Krankenversicherung für die Familie' },
@@ -205,6 +213,12 @@ const DUELS = [
 // "La misma pregunta, otro año": one everyday question whose answer changed. Each answer holds from its year until the next;
 // it says only what the page of the law it names explains (`law` there is where the reader can check it).
 const ASK = [
+  { law: 'ley-20-23-regimen-electoral', tab: { es: 'Votar', en: 'Voting', de: 'Wählen' },
+    q: { es: '¿Puede votar una mujer?', en: 'Can a woman vote?', de: 'Darf eine Frau wählen?' },
+    a: [
+      { year: 1934, law: 'constitucion-dominicana', mark: { es: 'De ensayo', en: 'Only as a trial', de: 'Nur zur Probe' }, es: 'Más de 96,000 mujeres votan en un ensayo organizado por ellas mismas. Esos votos no cuentan.', en: 'More than 96,000 women vote in a trial organised by women themselves. Those votes do not count.', de: 'Über 96.000 Frauen stimmen bei einer Probewahl ab, die Frauen selbst organisieren. Diese Stimmen zählen nicht.' },
+      { year: 1942, law: 'constitucion-dominicana', mark: { es: 'Sí', en: 'Yes', de: 'Ja' }, es: 'La Constitución le da el voto. La primera vez es el 16 de mayo, con Trujillo en el poder.', en: 'The Constitution gives her the vote. The first time is 16 May, with Trujillo in power.', de: 'Die Verfassung gibt ihr das Wahlrecht. Das erste Mal ist am 16. Mai, mit Trujillo an der Macht.' },
+    ] },
   { law: 'ley-387-casas-de-empeno', tab: { es: 'Empeñar', en: 'Pawning', de: 'Verpfänden' },
     q: { es: '¿Puede una mujer desconocida empeñar algo ella sola?', en: 'Can a woman nobody knows pawn something on her own?', de: 'Darf eine unbekannte Frau allein etwas verpfänden?' },
     a: [
