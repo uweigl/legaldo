@@ -30,13 +30,23 @@ r.post('/recuperar', (req, res) => {
 });
 
 // ---------- an account a lawyer opened (src/invites.js) ----------
+// The links in emails open a page that sends itself: a mail scanner that only opens the link changes nothing.
+const linkPage = (req, res, action, words) => {
+  res.set('Referrer-Policy', 'no-referrer').set('Cache-Control', 'no-store');
+  res.render('login-link', { title: words.title, action, token: '', noindex: true, words });
+};
+const oldInvite = (res) => {
+  res.flash('error', 'Ese enlace ya se usó o venció. Ingrese con un código a su correo, o pídale a Juris otro enlace.', 'That link was already used or has expired. Sign in with a code sent to your email, or ask Juris for a new link.', 'Dieser Link wurde schon verwendet oder ist abgelaufen. Melden Sie sich mit einem Code per E-Mail an, oder bitten Sie Juris um einen neuen Link.');
+  res.redirect('/ingresar');
+};
 r.get('/bienvenida/:token', (req, res) => {
-  res.set('Referrer-Policy', 'no-referrer');
+  if (!require('../invites').valid(req.params.token)) return oldInvite(res);
+  const { tr } = res.locals;
+  linkPage(req, res, '/bienvenida/' + req.params.token, { title: tr('Le damos la bienvenida', 'Welcome', 'Willkommen'), h1: tr('Abriendo su Oficina Digital…', 'Opening your Digital Office…', 'Ihr Digitales Büro wird geöffnet…'), go: tr('Entrar', 'Continue', 'Weiter') });
+});
+r.post('/bienvenida/:token', (req, res) => {
   const u = require('../invites').use(req.params.token);
-  if (!u) {
-    res.flash('error', 'Ese enlace ya se usó o venció. Ingrese con un código a su correo, o pídale a Juris otro enlace.', 'That link was already used or has expired. Sign in with a code sent to your email, or ask Juris for a new link.', 'Dieser Link wurde schon verwendet oder ist abgelaufen. Melden Sie sich mit einem Code per E-Mail an, oder bitten Sie Juris um einen neuen Link.');
-    return res.redirect('/ingresar');
-  }
+  if (!u) return oldInvite(res);
   sec.destroySession(req, res);
   sec.createSession(res, u.id);
   res.redirect('/bienvenida');
@@ -124,6 +134,11 @@ r.post('/cuenta/correo', sec.requireAuth, (req, res) => {
 });
 
 r.get('/cuenta/correo/:token', (req, res) => {
+  const { tr } = res.locals;
+  if (!/^[a-f0-9]{64}$/.test(req.params.token)) return res.status(404).render('error', { title: '404', code: 404 });
+  linkPage(req, res, '/cuenta/correo/' + req.params.token, { title: tr('Cambiar mi correo', 'Change my email', 'E-Mail-Adresse ändern'), h1: tr('Confirmando su correo nuevo…', 'Confirming your new email…', 'Ihre neue E-Mail-Adresse wird bestätigt…'), go: tr('Confirmar el cambio', 'Confirm the change', 'Änderung bestätigen') });
+});
+r.post('/cuenta/correo/:token', (req, res) => {
   const row = get('SELECT * FROM email_changes WHERE token_hash = ? AND expires_at > ?', sha256(String(req.params.token)), now());
   const to = req.user ? '/cuenta#correo' : '/ingresar';
   if (!row) { res.flash('error', 'Este enlace ya no sirve: venció o ya se usó. Puede pedir el cambio otra vez en Mi cuenta.', 'This link no longer works: it expired or was already used. You can ask for the change again in My account.', 'Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Sie können die Änderung unter Mein Konto erneut anfordern.'); return res.redirect(to); }
@@ -131,6 +146,9 @@ r.get('/cuenta/correo/:token', (req, res) => {
   const u = get(`SELECT id, email FROM users WHERE id = ? AND closed_at IS NULL`, row.user_id);
   if (!u || get('SELECT 1 FROM users WHERE email = ? AND id <> ?', row.new_email, row.user_id)) { res.flash('error', 'No pudimos cambiar el correo: ese correo ya tiene una cuenta.', 'We could not change the email: that address already has an account.', 'Wir konnten die E-Mail-Adresse nicht ändern: Diese Adresse hat bereits ein Konto.'); return res.redirect(to); }
   run('UPDATE users SET email = ? WHERE id = ?', row.new_email, u.id);
+  // A reset link or code sent to the old address must not open the account any more
+  run('DELETE FROM password_resets WHERE user_id = ?', u.id);
+  run('DELETE FROM login_codes WHERE user_id = ?', u.id);
   notify(u.email, 'email_changed', { lang: get('SELECT lang FROM users WHERE id = ?', u.id).lang });
   res.flash('ok', 'Listo: desde ahora entra con ' + row.new_email + '.', 'Done: from now on you sign in with ' + row.new_email + '.', 'Erledigt: Ab jetzt melden Sie sich mit ' + row.new_email + ' an.');
   res.redirect(to);

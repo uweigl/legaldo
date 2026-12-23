@@ -24,6 +24,10 @@ function send(u) {
   notify(u.email, 'account_invite', { path: '/bienvenida/' + token, lang: u.lang });
 }
 
+// Does the link still work? Looking does not use it up: mail scanners open every link before the person does.
+const valid = (token) => /^[a-f0-9]{64}$/.test(String(token || ''))
+  && Boolean(get(`SELECT 1 AS x FROM invites i JOIN users u ON u.id = i.user_id WHERE i.token_hash = ? AND i.expires_at > ? AND u.terms_pending = 1 AND u.closed_at IS NULL`, sha256(token), now()));
+
 // The account the link opens, once.
 function use(token) {
   if (!/^[a-f0-9]{64}$/.test(String(token || ''))) return null;
@@ -33,4 +37,4 @@ function use(token) {
   return get('SELECT id, role FROM users WHERE id = ? AND terms_pending = 1 AND closed_at IS NULL', row.user_id);
 }
 
-module.exports = { create, send, use, DAYS };
+module.exports = { create, send, valid, use, DAYS };
