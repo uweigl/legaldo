@@ -5806,6 +5806,7 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 /* Varios trámites a la vez */
 .ms-events, .ms-list { list-style: none; padding: 0; margin: 0.6rem 0; }
 .ms-events li { margin-bottom: 0.7rem; }
+@media (min-width: 760px) { .ms-events { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; } .ms-events li { margin: 0; } .ms-event { height: 100%; } }
 .ms-event { display: block; text-decoration: none; color: inherit; }
 .ms-event strong { display: block; font-size: 1.05rem; }
 .ms-event small { display: block; color: var(--muted, #5a6170); margin-top: 0.2rem; overflow-wrap: anywhere; }
@@ -5815,19 +5816,56 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .ms-item input { margin-top: 0.3rem; flex: none; width: 1.15rem; height: 1.15rem; }
 .ms-item span { min-width: 0; overflow-wrap: anywhere; }
 .ms-item strong, .ms-item em { display: block; }
+.ms-total small { display: block; font-weight: 400; color: var(--muted, #5a6170); }
+.ms-item em, .ms-item small { font-weight: 400; }
 .ms-item em { font-style: normal; color: var(--muted, #5a6170); font-size: 0.9rem; }
+.ms-item small { display: block; font-size: 0.88rem; line-height: 1.45; color: var(--muted, #5a6170); }
+.ms-item .ms-note { margin-top: 0.25rem; padding-left: 0.6rem; border-left: 3px solid var(--teal); color: var(--ink); }
 .ms-more { font-size: 0.85rem; }
+.ms-papers { margin: 0.6rem 0 0; }
 .ms-total { font-weight: 600; margin: 0.6rem 0 0.2rem; }
 .ms-link { margin: 0.4rem 0 0.8rem; font-weight: 600; }
 
-/* Lista para reunir sus papeles (/servicios/:id/lista) */
+/* Lista para reunir sus papeles (/servicios/:id/lista, /empezar/varios/lista) */
 .sl-list { list-style: none; padding: 0; margin: 1rem 0; }
-.sl-list li { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.55rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.sl-box { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; border: 2px solid var(--ink); border-radius: 3px; }
-.sl-url { font-size: 0.9rem; overflow-wrap: anywhere; color: var(--muted, #555); }
+.sl-list li { border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.sl-list label { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.65rem 0; margin: 0; font-weight: 400; cursor: pointer; }
+.sl-list label span { min-width: 0; }
+.sl-list .sl-box { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.15rem 0 0; }
+.sl-group { margin-top: 1.6rem; }
+.sl-group h2, .sl-gov h2 { font-size: 1.15rem; margin: 0 0 0.2rem; }
+.sl-group .sl-list { margin: 0.3rem 0; }
+.sl-fee { margin: 0; font-size: 0.92rem; color: var(--muted, #555); }
+.sl-gov { margin: 1.2rem 0; font-size: 0.92rem; }
+.sl-gov ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+.sl-url { overflow-wrap: anywhere; }
+.sl-page .print-only { display: none; }
 .sl-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0; }
 .sl-actions .btn { max-width: 100%; }
-@media print { .sl-list li { break-inside: avoid; } }
+@media print {
+  @page papeles { margin: 14mm 16mm; }
+  html:has(.sl-page) { page: papeles; }
+  .sl-page { padding: 0; font-size: 11pt; color: #000; }
+  .sl-page .sl-letter { display: flex; gap: 3mm; align-items: center; padding-bottom: 3mm; margin-bottom: 5mm; border-bottom: 1pt solid #002d62; }
+  .sl-letter p { margin: 0; line-height: 1.25; }
+  .sl-page h1 { font-size: 20pt; margin: 0 0 2mm; }
+  .sl-page .eyebrow { margin: 0 0 1mm; color: #333; }
+  .sl-page .hint, .sl-fee { color: #333; font-size: 9.5pt; }
+  .sl-page p { margin-block: 0 2.5mm; }
+  .sl-group { margin-top: 4mm; break-inside: avoid; }
+  .sl-group h2, .sl-gov h2 { font-size: 12.5pt; break-after: avoid; }
+  .sl-fee, .sl-group > .hint { break-after: avoid; }
+  .sl-list { margin: 2mm 0; }
+  .sl-list li, .sl-gov li { break-inside: avoid; border-color: #bbb; }
+  .sl-list label { padding: 1.6mm 0; }
+  .sl-list .sl-box { appearance: none; width: 4mm; height: 4mm; border: 1pt solid #000; border-radius: 0.5mm; background: #fff; box-shadow: none; transform: none; }
+  .sl-list .sl-box:checked::after { border-color: #000; border-width: 0 1.5pt 1.5pt 0; animation: none; }
+  .sl-gov { font-size: 9.5pt; margin: 4mm 0; }
+  .sl-page .sl-notes { display: block; break-inside: avoid; margin-top: 5mm; }
+  .sl-notes p { margin: 0; } .sl-notes i { display: block; height: 7mm; border-bottom: 0.5pt solid #999; }
+  .sl-page .sl-foot { display: flex; gap: 5mm; align-items: center; margin-top: 7mm; font-size: 9.5pt; break-inside: avoid; }
+  .sl-foot p { margin: 0; } .sl-foot img { width: 22mm; height: 22mm; flex: none; }
+}
 /* Service page: the fee notes sit right under the price, the estimate note right under the time */
 .s2-facts .s2-note, .s2-facts .s2-est { flex-basis: 100%; margin: -0.2rem 0 0.1rem; }
 .s2-facts .s2-halves { margin-top: -0.3rem; }

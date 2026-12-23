@@ -170,23 +170,54 @@ r.get('/servicios/:id', (req, res, next) => {
   });
 });
 
-// "Lista para reunir sus papeles": the service's document list on one printable page, with WhatsApp and
-// email shares, so a visitor (or a relative in RD) can gather the papers before starting. Out of search.
+// "Lista para reunir sus papeles": the document list of one service (/servicios/:id/lista) or of several ticked
+// together (/empezar/varios/lista?evento=…&servicios=…), on one printable page with WhatsApp and email shares, so a
+// visitor (or a relative in RD) can gather the papers before starting. Out of search. Nothing is stored here: the
+// ticks stay in the visitor's browser.
+async function paperList(req, res, { items, ev, path, start, back }) {
+  const { L, tr } = res.locals;
+  const { BASE_URL } = require('../notify');
+  const hl = (p) => BASE_URL + p + (req.lang === 'es' ? '' : (p.includes('?') ? '&' : '?') + 'hl=' + req.lang);
+  const url = hl(path);
+  const head = tr('Lista para reunir sus papeles', 'Checklist to gather your papers', 'Liste zum Sammeln Ihrer Unterlagen');
+  const name = ev ? L(ev.name) : L(items[0].name);
+  // A paper that several services ask for is listed once, first.
+  const count = {};
+  for (const s of items) for (const d of new Set(s.docs.map((x) => x.es))) count[d] = (count[d] || 0) + 1;
+  const shared = [];
+  for (const s of items) for (const d of s.docs) if (count[d.es] > 1 && !shared.some((x) => x.es === d.es)) shared.push(d);
+  const groups = items.map((s) => ({ s, docs: s.docs.filter((d) => count[d.es] === 1), also: s.docs.some((d) => count[d.es] > 1) }));
+  const box = (d) => '☐ ' + L(d);
+  const text = [`${head}: ${name} (Juris)`,
+    ...(ev ? [...(shared.length ? ['', tr('Para varios trámites', 'For several matters', 'Für mehrere Anliegen') + ':', ...shared.map(box)] : []),
+      ...groups.filter((g) => g.docs.length).flatMap((g) => ['', L(g.s.name) + ':', ...g.docs.map(box)])] : items[0].docs.map(box)),
+    '', url].join('\n');
+  let qr = null;
+  try { qr = 'data:image/svg+xml,' + encodeURIComponent(await require('qrcode').toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' })); } catch { /* the address is printed anyway */ }
+  res.render('service-list', {
+    title: `${head}: ${name}`,
+    noindex: true,
+    head, name, url, qr, ev, shared, groups, start, back,
+    listKey: ev ? 'varios-' + ev.id : items[0].id,
+    govLines: ev ? [] : govFees.lines(govFees.get(items[0].id), L),
+    govNone: items.every((s) => (govFees.get(s.id) || {}).none),
+    wa: 'https://wa.me/?text=' + encodeURIComponent(text),
+    mail: 'mailto:?subject=' + encodeURIComponent(`${head}: ${name}`) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n')),
+  });
+}
 r.get('/servicios/:id/lista', (req, res, next) => {
   const s = services.byId[req.params.id];
   if (!s || s.id === 'otro' || !s.area || !s.docs.length) return next();
-  const { L, tr } = res.locals;
-  const { BASE_URL } = require('../notify');
-  const url = `${BASE_URL}/servicios/${s.id}`;
-  const head = tr('Lista para reunir sus papeles', 'Checklist to gather your papers', 'Liste zum Sammeln Ihrer Unterlagen');
-  const text = [`${head}: ${L(s.name)} (Juris)`, ...s.docs.map((d) => '☐ ' + L(d)), '', url].join('\n');
-  res.render('service-list', {
-    title: `${head}: ${L(s.name)}`,
-    noindex: true,
-    service: s, head, url,
-    wa: 'https://wa.me/?text=' + encodeURIComponent(text),
-    mail: 'mailto:?subject=' + encodeURIComponent(`${head}: ${L(s.name)}`) + '&body=' + encodeURIComponent(text),
-  });
+  paperList(req, res, { items: [s], path: `/servicios/${s.id}`, start: `/empezar?servicio=${s.id}`, back: `/servicios/${s.id}` }).catch(next);
+});
+r.get('/empezar/varios/lista', (req, res, next) => {
+  const ev = require('../../config/life-events').find((e) => e.id === req.query.evento);
+  if (!ev) return res.redirect('/empezar/varios');
+  const raw = [].concat(req.query.servicios || []).map(String);
+  const picked = ev.services.filter((id) => raw.includes(id));   // none ticked: the whole list
+  const q = `evento=${ev.id}` + picked.map((id) => '&servicios=' + id).join('');
+  paperList(req, res, { items: (picked.length ? picked : ev.services).map((id) => services.byId[id]), ev,
+    path: '/empezar/varios/lista?' + q, start: '/empezar/varios?' + q, back: '/empezar/varios?' + q }).catch(next);
 });
 
 module.exports = r;

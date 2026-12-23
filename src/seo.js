@@ -216,6 +216,11 @@ const DESCRIPTIONS = {
     'Describe your situation online and get the price before you hire. A Dominican lawyer reviews your case and you follow each step in your Digital Office.',
     'Schildern Sie Ihre Situation online und erhalten Sie den Preis vor der Beauftragung. Ein dominikanischer Anwalt prüft Ihren Fall, Sie verfolgen jeden Schritt.'
   ),
+  '/empezar/varios': b(
+    'Mudarse al país, comprar o vender una propiedad, abrir una empresa, una herencia: marque los trámites que necesita y envíelos juntos, cada uno a su precio publicado.',
+    'Moving to the country, buying or selling property, starting a company, an inheritance: tick the matters you need and send them together, each at its published price.',
+    'Umzug ins Land, Immobilienkauf oder -verkauf, Firmengründung, Erbschaft: Kreuzen Sie an, was Sie brauchen, und senden Sie alles zusammen, jedes zum veröffentlichten Preis.'
+  ),
   '/registro': b(
     'Cree su cuenta para empezar un caso, agendar una consulta, firmar documentos y seguir cada paso en su Oficina Digital privada. Solo toma un par de minutos.',
     'Create your account to start a case, book a consultation, sign documents and follow every step in your private Digital Office. It takes a couple of minutes.',
@@ -247,6 +252,7 @@ const CONTENT_QUERY = {
 };
 // Parameters that change nothing a search engine cares about: dropped from the canonical, page stays indexable.
 const NEUTRAL = /^(hl|utm_\w+|fbclid|gclid|msclkid|ref)$/;
+CONTENT_QUERY['/empezar/varios'] = { evento: (v) => require('../config/life-events').some((e) => e.id === v) };
 const NEUTRAL_AT = { '/empezar': ['servicio'] };
 // Any other parameter means a search or a result (a tool that was filled in, a fingerprint check): noindex.
 
