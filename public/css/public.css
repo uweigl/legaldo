@@ -5449,3 +5449,50 @@ svg.ico-gap { margin-inline-end: 0.35em; }
 .lwv-transcript .lwv-gives-title, .lwv-transcript .lwv-asks-title { font-weight: 700; margin-bottom: 0.2rem; }
 .lwv-social { color: var(--muted); }
 /* Despacho: Videos de leyes */
+/* Sounds on or off, in the header of every page (public/js/sound.js). The waves mean on, the cross off */
+.snd-btn { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--teal); cursor: pointer; }
+.snd-btn:hover { background: rgba(0, 45, 98, 0.06); }
+.snd-btn[aria-checked='true'] .snd-off, .snd-btn[aria-checked='false'] .snd-waves { opacity: 0; }
+.snd-btn[aria-checked='false'] { color: #5b6470; }
+.snd-waves, .snd-off { transition: opacity 0.18s ease; }
+html:not(.js) .snd-btn { visibility: hidden; }
+@media (scripting: none) {
+  .snd-btn { display: none; }
+}
+@media (min-width: 1121px) {
+  .site-header .bar .snd-btn { margin-inline: -0.9rem; }
+}
+@media (min-width: 1121px) {
+  html[lang='de'] .site-header .bar:has(.me-dd):not(:has(.nav-admin)) { gap: 1.1rem; }
+  html[lang='de'] .bar:has(.me-dd) .nav:not(.nav-admin) { gap: 1rem; }
+  html[lang='de'] .site-header .bar:has(.me-dd) .snd-btn { margin-inline: -0.6rem; }
+}
+@media (max-width: 899px) {
+  .site-header .bar > .snd-btn { margin-left: auto; }
+  .site-header .bar > .snd-btn ~ .lang-menu, .site-header .bar > .snd-btn ~ .me-dd { margin-left: 0; }
+}
+/* The motion of a moment on its result message: a wax seal pressed with a soft ring of light, or a sheet that slides in
+   and is ticked. Transform and opacity only; without motion the finished mark is simply there */
+.mo { position: relative; flex: none; width: 60px; height: 60px; margin-left: auto; }
+.mo svg { display: block; width: 100%; height: 100%; }
+.mo-press { transform: rotate(-8deg); animation: mo-press 0.52s backwards; }
+@keyframes mo-press { 0% { opacity: 0; transform: translateY(-10px) scale(1.7) rotate(-16deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } 35% { opacity: 1; transform: scale(0.93) rotate(-8deg); animation-timing-function: ease-out; } 65% { transform: scale(1.03) rotate(-8deg); } }
+.mo-ring { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 3px rgba(224, 176, 80, 0.75), 0 0 16px 5px rgba(243, 201, 106, 0.55); opacity: 0; animation: mo-ring 0.42s ease-out 0.18s backwards; }
+@keyframes mo-ring { from { opacity: 1; transform: scale(0.9); } to { opacity: 0; transform: scale(1.4); } }
+.mo-sheet { animation: mo-sheet 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+@keyframes mo-sheet { from { opacity: 0; transform: translate(26px, -12px) rotate(9deg); } }
+/* The tick draws itself from left to right: a window opens while what is in it stays still */
+.mo-tick { position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px; overflow: hidden; animation: mo-win 0.26s ease-out 0.3s backwards; }
+.mo-tick > span { display: block; animation: mo-still 0.26s ease-out 0.3s backwards; }
+@keyframes mo-win { from { transform: translateX(-100%); } }
+@keyframes mo-still { from { transform: translateX(100%); } }
+/* On a phone it takes Leo's place, so the words keep their room */
+@media (max-width: 899px) {
+  .mo { order: -1; margin: 0 0.2rem 0 0; width: 48px; height: 48px; }
+  .mo-tick { width: 24px; height: 24px; }
+  .flash-toast:has(.mo) img { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-press, .mo-ring, .mo-sheet, .mo-tick, .mo-tick > span { animation: none; }
+  .snd-waves, .snd-off { transition: none; }
+}
