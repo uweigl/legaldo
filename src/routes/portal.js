@@ -785,7 +785,9 @@ r.get('/archivos/:id', (req, res) => {
 
 // ---------- consultations ----------
 r.get('/consulta', (req, res) => {
-  res.locals.prefill = { topic: String(req.query.tema || '').slice(0, 1000), mode: MODES[req.query.modo] ? req.query.modo : 'video' };
+  res.locals.prefill = { topic: String(req.query.tema || '').slice(0, 1000), mode: MODES[req.query.modo] ? req.query.modo : 'video', slot: String(req.query.hora || '').slice(0, 40) };
+  // The time picked before signing in may have gone meanwhile: say so instead of losing it silently
+  if (res.locals.prefill.slot && !require('../slots').isOpenSlot(res.locals.prefill.slot)) res.locals.slotGone = true;
   const myCases = all('SELECT id, ref, service_id FROM cases WHERE user_id = ? ORDER BY id DESC', req.user.id);
   res.render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation', 'Beratung buchen'), days: listSlots(), myCases, services });
 });

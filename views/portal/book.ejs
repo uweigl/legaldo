@@ -3,6 +3,8 @@
    const fromQuery = /[?&](modo|tema)=/.test(locals.url || '');
    const preMode = rs && !fromQuery ? rs.mode : (locals.prefill ? prefill.mode : 'video');
    const preTopic = rs && !fromQuery ? rs.topic : (locals.prefill ? prefill.topic : '');
+   // The time already picked: kept after an error, and carried in ?hora= through the sign-in
+   const preSlot = locals.form ? form.slot : locals.prefill ? prefill.slot : '';
    const drHour = (iso) => (new Date(iso).getUTCHours() + firm.utcOffsetHours + 24) % 24;
    const fmtDayLong = (ymd) => new Intl.DateTimeFormat(i18n.locale(lang), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ymd + 'T12:00:00Z')); %>
 <section class="wrap narrow section ux4-book">
@@ -14,7 +16,8 @@
 
   <%- include('../partials/guide', { pose: 'guia', say: tr('Elija el día y la hora que le convengan y cuénteme el tema. El abogado confirma y le llega el enlace a su Oficina Digital.', 'Pick the day and time that suit you and tell me the topic. The lawyer confirms and the link arrives in your Digital Office.', 'Wählen Sie den Tag und die Uhrzeit, die Ihnen passen, und nennen Sie mir das Thema. Das Juris-Anwaltsteam bestätigt, und der Link erscheint in Ihrem Digitalen Büro.'), live: true, lines: {slot: ['ok', tr('Anotado: {x}, hora de Santo Domingo. Ahora dígame cómo prefiere la consulta y el tema.', 'Noted: {x}, Santo Domingo time. Now tell me how you want to meet and the topic.', 'Notiert: {x}, Uhrzeit Santo Domingo. Sagen Sie mir jetzt, wie Sie sprechen möchten und worum es geht.')], writing: ['firma', tr('Le leo… con una o dos frases basta.', 'I am reading… one or two sentences are enough.', 'Ich lese mit… ein oder zwei Sätze genügen.')], written: ['fiesta', tr('¡Listo! Toque «Reservar y pasar al pago».', 'Done! Tap “Hold the time and pay”.', 'Fertig! Tippen Sie auf „Termin halten und bezahlen“.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.', 'Es fehlt noch etwas. Ich bringe Sie zu dem Feld, das noch auszufüllen ist.')], sending: ['docs', tr('Guardando su horario…', 'Holding your time…', 'Ihr Termin wird gehalten…')]} }) %>
   <%- include('../partials/errors', { errors: locals.errors || [] }) %>
-  <% if (guest && locals.existing) { %><div class="ux1-note"><p class="ux1-links"><a class="btn btn-small" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %>&next=<%= encodeURIComponent('/portal/consulta?modo=' + preMode + '&tema=' + encodeURIComponent(preTopic)) %>"><%= tr('Ingresar con ese correo', 'Sign in with that email', 'Mit dieser E-Mail-Adresse anmelden') %></a></p></div><% } %>
+  <% if (guest && locals.existing) { %><div class="ux1-note"><p class="ux1-links"><a class="btn btn-small" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %>&next=<%= encodeURIComponent('/portal/consulta?modo=' + preMode + '&tema=' + encodeURIComponent(preTopic) + (form.slot ? '&hora=' + encodeURIComponent(form.slot) : '')) %>"><%= tr('Ingresar con ese correo', 'Sign in with that email', 'Mit dieser E-Mail-Adresse anmelden') %></a></p></div><% } %>
+  <% if (locals.slotGone) { %><div class="ux1-note" role="status"><p><%= tr('La hora que había elegido ya no está libre. Elija otra, por favor.', 'The time you had chosen is no longer free. Please choose another.', 'Die gewählte Uhrzeit ist nicht mehr frei. Bitte wählen Sie eine andere.') %></p></div><% } %>
   <% if (rs) { %>
     <div class="panel ux4-resched" role="status">
       <h2><%= tr('Su consulta actual', 'Your current consultation', 'Ihr aktueller Beratungstermin') %></h2>
@@ -58,7 +61,7 @@
           <div class="slot-grid">
             <% list.forEach((s) => { %>
               <label class="slot">
-                <input type="radio" name="slot" value="<%= s %>" required<%= locals.form && form.slot === s ? ' checked' : '' %> data-slot-label="<%= fmtDayLong(d.date) %>, <%= fmtTime(s) %>">
+                <input type="radio" name="slot" value="<%= s %>" required<%= s === preSlot ? ' checked' : '' %> data-slot-label="<%= fmtDayLong(d.date) %>, <%= fmtTime(s) %>">
                 <span><%= fmtTime(s) %> <small class="ux4-mine" data-iso="<%= s %>"></small></span>
               </label>
             <% }) %>
