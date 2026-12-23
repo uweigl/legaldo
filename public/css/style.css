@@ -6629,6 +6629,7 @@ body.h-hx .site-header { background: #fffdf9; }
 .hx-hero > * { grid-area: 1 / 1; min-width: 0; min-height: 0; }
 .hx-hero-in { position: relative; align-self: end; width: 100%; max-width: 74rem; margin-inline: auto; padding: 1.2rem clamp(1.1rem, 4vw, 3rem) clamp(1.6rem, 5vh, 3.4rem); }
 .hx-hero h1 { color: #fffaf0; font-size: clamp(2.35rem, 7.4vw, 5.6rem); line-height: 1.02; max-width: 13ch; margin: 0 0 0.35em; text-shadow: 0 2px 26px rgba(0, 0, 0, 0.5); }
+html[lang=de] .hx-hero h1 { font-size: clamp(1.6rem, 6.2vw, 4.8rem); max-width: 16ch; }   /* "dominikanischen" in one piece */
 .hx-lead { font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 33rem !important; margin: 0 0 1.3rem; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.65); }
 .hx-crumb { margin: 0 0 0.8rem; font-weight: 600; }
 .hx-crumb a, .hx-alt { color: #fff3d6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7); }
@@ -6748,11 +6749,11 @@ html:not(.js) .hx-odo, html:not(.js) .hx-fill, html:not(.js) .hx-thumb { display
 .hx-all[open] > summary::before { content: "−"; }
 .hx-n { opacity: 0.85; font-weight: 400; }
 .hx-all .lw-timeline { margin: 0.6rem 0 0 0.5rem; }
-.hx-all .lw-timeline .lw-year { color: var(--hx-gold); }
+.hx-all .lw-timeline .lw-year { color: var(--hx-gold); background: rgba(240, 198, 90, 0.16); }
 .hx-all .lw-timeline p { color: inherit; }
 .hx-all .lw-timeline a { color: #ffe2a0; }
 .hx-day .hx-all .lw-timeline a { color: #1d4a8a; }
-.hx-day .hx-all .lw-timeline .lw-year { color: #96091c; }
+.hx-day .hx-all .lw-timeline .lw-year { color: #96091c; background: #fffaf0; }
 .hx-found > p { background: rgba(240, 198, 90, 0.22); box-shadow: 0 0 0 0.5rem rgba(240, 198, 90, 0.22); border-radius: 3px; }
 
 /* which came first? */
@@ -6775,6 +6776,8 @@ button.hx-pick:not(:disabled):hover { transform: translateY(-4px); }
 .is-game .hx-ans > summary { display: none; }
 .hx-ans p { margin: 0 0 0.6rem; color: var(--hx-ink); max-width: 50rem; }
 .hx-d-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; min-height: 4rem; margin-top: 1rem; }
+.hx-d-bar .btn { scroll-margin-bottom: 6rem; }
+.hx-ans p a { white-space: nowrap; }
 .hx-d-bar p { margin: 0; font-size: 1.2rem; font-weight: 700; }
 
 .hx-end { padding: clamp(3.4rem, 9vw, 7rem) 0; background: #101d33; }
@@ -6798,13 +6801,14 @@ button.hx-pick:not(:disabled):hover { transform: translateY(-4px); }
   html.js .hx-track a b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   html.js .hx-track a::before { content: ""; position: absolute; bottom: 0.72rem; width: 0.55rem; height: 0.55rem; margin: 0 0 -0.18rem -0.1rem; border-radius: 50%; background: #d9c9ae; }
   html:not(.js) .hx-track a { font-size: 0.72rem; }
-  .hx-pill { font-size: 0.85rem; padding-inline: 0.65rem; }
+  .hx-pill { position: absolute; top: calc(100% + 0.5rem); right: 0.8rem; min-height: 2.75rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }   /* under the rail, so the road keeps its width */
   /* the picture fills the top of the screen and sinks into the dark, so the subject stays clear of the words */
   .hx-pic { background: #17110c; }
   .hx-pic img { height: 74%; }
   .hx-pic::after { background: linear-gradient(180deg, rgba(23, 17, 12, 0.22), rgba(23, 17, 12, 0) 20%, rgba(23, 17, 12, 0) 40%, rgba(23, 17, 12, 0.78) 60%, #17110c 73%); }
   .hx-big { font-size: clamp(5.2rem, 34vw, 12rem); }
   .hx-hero h1 { font-size: clamp(2.2rem, 11.5vw, 4rem); }
+  html[lang=de] .hx-hero h1 { font-size: clamp(1.6rem, 9.6vw, 4rem); }
   .hx-hero { min-height: max(30rem, calc(100svh - var(--hx-top) - 3.1rem)); }
   .hx-hero-in { padding-top: 3rem; background: linear-gradient(180deg, rgba(23, 17, 12, 0), rgba(23, 17, 12, 0.3) 6rem, rgba(23, 17, 12, 0.66) 13rem, #17110c 82%); padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
   .hx-scene h2 { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
@@ -6875,7 +6879,7 @@ button.hx-pick:not(:disabled):hover { transform: translateY(-4px); }
 .is-live .hx-q-m { display: inline-block; padding: 0.15em 0.45em; border: 3px solid #96091c; border-radius: 8px; color: #96091c; font-size: clamp(1.8rem, 4.4vw, 2.9rem); transform: rotate(-2deg); transform-origin: 0 50%; }
 .is-live .hx-q li + li .hx-q-m { border-color: #0b6a3b; color: #0b6a3b; }
 .is-live .hx-q li p { margin-top: 0.9rem; font-size: 1.12rem; line-height: 1.55; }
-.hx-q-dial { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.3rem 1.2rem; margin: 0 0 1.4rem; }
+.hx-q-dial { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.6rem 1.2rem; margin: 0 0 1.4rem; }
 .hx-q-now { min-width: 4.1ch; font-family: var(--serif); font-weight: 700; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
 .hx-q-line { position: relative; height: 2.8rem; }
 .hx .hx-ask .hx-q-line input[type=range], .hx .hx-ask .hx-q-line input[type=range]:focus { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
@@ -6889,7 +6893,7 @@ button.hx-pick:not(:disabled):hover { transform: translateY(-4px); }
 .hx .hx-ask :focus-visible { outline-color: #ce1126; } .hx .hx-tabs button:focus-visible { outline-color: var(--hx-gold); }
 @media (prefers-reduced-motion: no-preference) { .is-live .hx-q-m { animation: hx-stamp 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2); } .is-live .hx-q li p { animation: hx-open 0.4s ease-out; } }
 @keyframes hx-stamp { from { opacity: 0; transform: rotate(5deg) scale(1.7); } }
-@media (max-width: 760px) { .hx-q { grid-template-columns: minmax(0, 1fr); } .hx-q > img { height: auto; min-height: 0; aspect-ratio: 16 / 10; } .is-live .hx-q ol { min-height: 13rem; } .is-live .hx-q > img { order: 2; } .is-live .hx-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .hx-ask .hx-sub { margin-bottom: 1.2rem; } }
+@media (max-width: 760px) { .hx-q { grid-template-columns: minmax(0, 1fr); } .hx-q > img { height: auto; min-height: 0; aspect-ratio: 16 / 10; } .is-live .hx-q ol { min-height: 13rem; } .is-live .hx-q > img { order: 2; } .hx-ask .hx-sub { margin-bottom: 1.2rem; } }
 @media (prefers-reduced-motion: reduce) {
   .hx-on .hx-pic img { transform: none; will-change: auto; }
   .hx-reel, .hx-card > summary img, .hx-wait.in, button.hx-pick { transition: none; }

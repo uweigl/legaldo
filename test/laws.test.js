@@ -324,6 +324,10 @@ test('the visual history: eras touch and follow each other, every reference is a
   });
   for (const m of [...BIRTH, ...DUELS.flat()]) assert.ok(lineOf(leyes, m) && m.es && m.en && m.de, `${m.law} ${m.year}`);
   for (const d of DUELS) assert.ok(d.length === 2 && d[0].year !== d[1].year);
+  const older = DUELS.map((d) => (d[0].year < d[1].year ? 'l' : 'r')).join(''); assert.ok(/l.*l/.test(older) && /r.*r/.test(older), 'the older law is not always on the same side: ' + older);
+  // every stop can say that a topic has no card, and that it has nothing at all; the birth year speaks of none, one, some and all
+  assert.equal((html.match(/data-hx-none hidden/g) || []).length, ERAS.length); assert.equal((html.match(/data-hx-gone hidden/g) || []).length, ERAS.length);
+  for (const k of ['none', 'single', 'every', 'sum']) assert.match(html, new RegExp(`data-t-${k}="En \\{y\\}, `));
   const total = leyes.laws.reduce((n, l) => n + (l.history || []).length, 0);
   assert.equal((html.match(/class="lw-year"/g) || []).length, total, 'every history line is in the page');
   const threads = new Set(THREADS.map((t) => t.id));
