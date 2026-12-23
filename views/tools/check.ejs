@@ -32,9 +32,10 @@
     <%- include('_share', { shareNote: tr('El enlace incluye sus respuestas. Nosotros no las guardamos.', 'The link includes your answers. We do not store them.', 'Der Link enthält Ihre Antworten. Wir speichern sie nicht.') }) %>
   </div>
   <% } %>
+  <% if (locals.incomplete) { %><div class="flash flash-error" role="alert"><p><%= tr('Faltan preguntas por responder. Complete las que están sin marcar para ver su resultado.', 'Some questions are not answered. Complete the unmarked ones to see your result.', 'Einige Fragen sind noch offen. Beantworten Sie die nicht markierten, um Ihr Ergebnis zu sehen.') %></p></div><% } %>
   <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar mis respuestas', 'Change my answers', 'Meine Antworten ändern') %></summary><% } %>
   <p class="no-print"><%= L(intro) %> <%= tr('Si no está seguro de algo, marque «No sé».', 'If you are unsure about something, choose “Not sure”.', 'Wenn Sie sich bei etwas nicht sicher sind, wählen Sie „Weiß nicht“.') %></p>
-  <form method="get" action="<%= path %>#resultado" class="form no-print" data-t8-check<% if (!result) { %> data-c5-steps data-c5-of="<%= tr('Pregunta {n} de {m}', 'Question {n} of {m}', 'Frage {n} von {m}') %>" data-c5-back="<%= tr('Anterior', 'Back', 'Zurück') %>" data-c5-next="<%= tr('Siguiente', 'Next', 'Weiter') %>"<% } %>>
+  <form method="get" action="<%= path %>#resultado" class="form no-print" data-t8-check<% if (!result && !locals.incomplete) { %> data-c5-steps data-c5-of="<%= tr('Pregunta {n} de {m}', 'Question {n} of {m}', 'Frage {n} von {m}') %>" data-c5-back="<%= tr('Anterior', 'Back', 'Zurück') %>" data-c5-next="<%= tr('Siguiente', 'Next', 'Weiter') %>"<% } %>>
     <p class="t8-progress" data-t8-progress data-of="<%= tr('de', 'of', 'von') %>" data-label="<%= tr('respondidas', 'answered', 'beantwortet') %>" aria-live="polite" hidden></p>
     <% questions.forEach((x, i) => { %>
       <fieldset <%- x.onlyIf ? 'data-only-if="' + x.onlyIf + '"' : '' %>><legend><%= L(x.text) %></legend>

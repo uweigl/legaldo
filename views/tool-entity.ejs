@@ -1,9 +1,9 @@
 <%- include('partials/top') %>
 <% const opt = (name, value, es, en, de) => `<label class="check"><input type="radio" name="${name}" value="${value}" required ${q[name] === value ? 'checked' : ''}> <span>${tr(es, en, de)}</span></label>`; %>
 <section class="wrap narrow section t8-tool">
-  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools', 'Werkzeuge') %></a></p>
-  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool', 'Kostenloses Werkzeug') %></p>
-  <h1><%= tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?', 'Welche Unternehmensform passt zu mir?') %></h1>
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool', 'Kostenloses Tool') %></p>
+  <h1><%= tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?', 'Welche Gesellschaftsform passt zu mir?') %></h1>
   <p class="lead"><%= tr('Cinco preguntas para orientarle entre las estructuras más usadas en la República Dominicana.', 'Five questions to point you to the most common structures in the Dominican Republic.', 'Fünf Fragen, die Sie zu den gängigsten Rechtsformen in der Dominikanischen Republik führen.') %></p>
 
   <% if (result) { %>
@@ -11,7 +11,7 @@
     const why = {
       asfl: tr('Porque indicó que no busca obtener ganancias.', 'Because you said it is not for profit.', 'Weil Sie angegeben haben, dass keine Gewinnerzielung beabsichtigt ist.'),
       sucursal: tr('Porque ya tiene una empresa en otro país que operará aquí.', 'Because you already have a company abroad that will operate here.', 'Weil Sie bereits ein Unternehmen im Ausland haben, das hier tätig werden soll.'),
-      sas: tr('Porque planea recibir inversionistas o emitir acciones.', 'Because you plan to take on investors or issue shares.', 'Weil Sie Investoren aufnehmen oder Anteile ausgeben möchten.'),
+      sas: tr('Porque planea recibir inversionistas o emitir acciones.', 'Because you plan to take on investors or issue shares.', 'Weil Sie Investoren aufnehmen oder Anteile ausgeben möchten.') + (q.socios === 'uno' ? ' ' + tr('Ojo: la SAS necesita al menos dos accionistas (Ley 479-08, art. 369-1). Si por ahora estará solo, puede empezar con una EIRL, que es de un único dueño.', 'Note: an SAS needs at least two shareholders (Law 479-08, art. 369-1). If you will be alone for now, you can start with an EIRL, which has a single owner.', 'Achtung: Eine SAS braucht mindestens zwei Aktionäre (Gesetz 479-08, Art. 369-1). Wenn Sie vorerst allein sind, können Sie mit einer EIRL beginnen, die einen einzigen Inhaber hat.') : ''),
       srl: tr('Porque serán dos o más dueños y no planean recibir inversionistas por ahora.', 'Because there will be two or more owners and no investors are planned for now.', 'Weil es zwei oder mehr Inhaber geben wird und vorerst keine Investoren geplant sind.'),
       eirl: tr('Porque será el único dueño y quiere separar su patrimonio personal del negocio.', 'Because you will be the only owner and want to keep your personal assets separate from the business.', 'Weil Sie der einzige Inhaber sein werden und Ihr Privatvermögen vom Unternehmen trennen möchten.'),
       'persona-fisica': tr('Porque será el único dueño y prefiere lo más simple. Tenga presente que así usted responde con sus bienes personales.', 'Because you will be the only owner and prefer the simplest option. Bear in mind that this way you are personally liable.', 'Weil Sie der einzige Inhaber sein werden und die einfachste Lösung bevorzugen. Bedenken Sie, dass Sie so mit Ihrem Privatvermögen haften.'),
@@ -48,5 +48,6 @@
   </form>
   <% if (result) { %></details><% } %>
   <p class="hint"><%= tr('No guardamos sus respuestas. La recomendación se limita a las estructuras más usadas; hay otras opciones para casos especiales.', 'We do not store your answers. The recommendation covers only the most common structures; there are other options for special cases.', 'Wir speichern Ihre Antworten nicht. Die Empfehlung beschränkt sich auf die gängigsten Rechtsformen; für besondere Fälle gibt es weitere Möglichkeiten.') %></p>
+  <%- include('tools/_questions') %>
 </section>
 <%- include('partials/bottom') %>

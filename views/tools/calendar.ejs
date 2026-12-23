@@ -5,6 +5,17 @@
   <h1><%= L(tool.name) %></h1>
   <p class="lead"><%= tr('Las fechas que un negocio en la República Dominicana debe recordar: impuestos, seguridad social, trabajo y registros.', 'The dates a business in the Dominican Republic has to remember: taxes, social security, labour and registries.', 'Die Termine, die ein Unternehmen in der Dominikanischen Republik im Blick haben muss: Steuern, Sozialversicherung, Arbeit und Register.') %></p>
   <p class="t8-note"><%= tr('No todas las obligaciones aplican a todos los negocios: por ejemplo, las de empleados solo si tiene personal. Las fechas son las habituales y pueden cambiar; confirme siempre en el calendario oficial de cada institución.', 'Not every obligation applies to every business: for example, the staff ones only if you have employees. These are the usual dates and may change; always confirm in each agency’s official calendar.', 'Nicht jede Pflicht gilt für jedes Unternehmen: die Personalpflichten zum Beispiel nur, wenn Sie Mitarbeitende haben. Dies sind die üblichen Termine; sie können sich ändern. Prüfen Sie immer den offiziellen Kalender der jeweiligen Behörde.') %></p>
+  <% const dayName = (iso) => new Intl.DateTimeFormat(tr('es-DO', 'en-US', 'de-DE'), { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso + 'T00:00:00Z')); %>
+  <section aria-labelledby="cal-next">
+  <h2 id="cal-next"><%= tr('Las próximas fechas', 'The next dates', 'Die nächsten Termine') %></h2>
+  <ul class="t8-cal-list t8-cal-next">
+    <% coming.forEach((i) => { %><li>
+      <p class="t8-cal-when"><time datetime="<%= i.date %>"><%= dayName(i.date) %></time><small><%= i.left === 0 ? tr('hoy', 'today', 'heute') : i.left === 1 ? tr('mañana', 'tomorrow', 'morgen') : tr('en ' + i.left + ' días', 'in ' + i.left + ' days', 'in ' + i.left + ' Tagen') %></small></p>
+      <div class="t8-cal-what"><p><%= L(i.text) %><% if (i.due.afterYear) { %> <strong><%= tr('Si su año fiscal cierra el 31 de diciembre.', 'If your fiscal year ends on 31 December.', 'Wenn Ihr Geschäftsjahr am 31. Dezember endet.') %></strong><% } %></p>
+        <% if (i.moved) { %><p class="t8-cal-who"><%= tr('Pasa a este día porque la fecha habitual cae en día no laborable.', 'Moved to this day because the usual date is not a working day.', 'Auf diesen Tag verschoben, weil der übliche Termin auf einen arbeitsfreien Tag fällt.') %></p><% } %></div>
+    </li><% }) %>
+  </ul>
+  </section>
   <nav class="filters no-print" data-c5-tabs aria-label="<%= tr('Ir a', 'Jump to', 'Springen zu') %>">
     <% calendar.forEach((g, n) => { %><a href="#cal-<%= n %>"><%= L(g.title) %></a><% }) %><a href="#cal-siglas"><%= tr('Qué significan las siglas', 'What the acronyms mean', 'Was die Abkürzungen bedeuten') %></a>
   </nav>

@@ -57,3 +57,15 @@ test('old query links move to the page for that answer; minor country pages stay
   assert.match(sitemap, /\/herramientas\/horas-extra</);
   assert.doesNotMatch(sitemap, /desde-el-exterior\/vender\/de</);
 });
+
+test('tools say what is wrong or missing instead of showing nothing', async () => {
+  const page = async (p) => (await get(p)).text();
+  assert.match(await page('/herramientas/plazos-para-reclamar?caso=despido&fecha=99/99/2026'), /No pudimos leer la fecha/);
+  assert.match(await page('/herramientas/plazos-para-reclamar?caso=despido&fecha=2999-01-01'), /aún no ha llegado/);
+  assert.match(await page('/herramientas/quien-hereda?hijos=0&casado=no&testamento=no'), /href="#padres"/);
+  assert.match(await page('/herramientas/quien-hereda?hijos=0&casado=no&testamento=si&padres=uno&hermanos=si'), /se reparten 3\/4/);
+  assert.match(await page('/herramientas/salud-empresa?registro=si'), /Faltan preguntas por responder/);
+  assert.match(await page('/herramientas/tipo-de-empresa?fin=si&extranjera=no&socios=uno&inversion=si&responsabilidad=si'), /al menos dos accionistas/);
+  assert.match(await page('/herramientas/desde-el-exterior/testamento'), /Nadie puede hacer testamento por usted/);
+  assert.match(await page('/herramientas/cartas?tipo=prestaciones&nombre=Ana&cedula=1&empresa=X&puesto=Y&fin=2026-12-01&ciudad=Z'), /1 de diciembre de 2026/);
+});

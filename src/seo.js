@@ -92,9 +92,9 @@ const DESCRIPTIONS = {
     'Prüfen Sie Ihren dominikanischen Arbeitsvertrag: Gehalt, Arbeitszeit, Vertragsart, Sozialversicherung, Verzichtsklauseln. Acht Fragen, kostenlos.'
   ),
   '/herramientas/cartas': b(
-    'Modelos gratis de carta de renuncia, carta de cobro de alquiler y carta para reclamar el salario de Navidad en República Dominicana. Llene sus datos e imprima.',
-    'Free Dominican letter models: resignation, rent demand and Christmas salary claim. Fill in your details and print.',
-    'Kostenlose dominikanische Briefvorlagen: Kündigung, Mietmahnung und Forderung des Weihnachtsgehalts. Daten eintragen und drucken.'
+    'Modelos gratis de carta de renuncia, para reclamar prestaciones o el salario de Navidad y para cobrar un alquiler en República Dominicana. Llene e imprima.',
+    'Free Dominican letter models: resignation, severance claim, rent demand and Christmas salary claim. Fill in your details and print.',
+    'Kostenlose dominikanische Briefvorlagen: Kündigung, Abfindung, Mietmahnung und Weihnachtsgehalt. Daten eintragen und drucken.'
   ),
   '/herramientas/vacaciones-preaviso': b(
     'Calcule cuántos días de vacaciones le tocan y el preaviso que debe dar o recibir en República Dominicana, con su valor en pesos. Gratis.',
