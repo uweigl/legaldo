@@ -13,12 +13,18 @@
     <p class="lw-jump-t"><%- M(J.segs) %></p>
     <p><a class="btn btn-small lw-nav" href="<%= J.url %>"><%= tr('Leer el artículo ' + J.n, 'Read article ' + J.n, 'Artikel ' + J.n + ' lesen') %> →</a><% if (lang !== 'es') { %> <small class="muted"><%= tr('', '(official text, in Spanish)', '(amtlicher Text, auf Spanisch)') %></small><% } %></p>
   </aside><% } %>
-  <% if (found.answer) { const A = found.answer; %><aside class="lw-answer" aria-label="<%= tr('Respuesta rápida', 'Quick answer', 'Kurze Antwort') %>">
-    <p class="lw-answer-k"><span class="lw-spark" aria-hidden="true"></span><%= tr('Respuesta rápida', 'Quick answer', 'Kurze Antwort') %> · <%= A.label %></p>
+  <% if (found.answer) { const A = found.answer;
+     // a line that holds the visitor's words answers them; one chosen for the situation is what the law says about it
+     const says = A.direct ? tr('Respuesta rápida', 'Quick answer', 'Kurze Antwort') : tr('Lo que dice la ley', 'What the law says', 'Was das Gesetz sagt'); %><aside class="lw-answer" aria-label="<%= says %>">
+    <p class="lw-answer-k"><span class="lw-spark" aria-hidden="true"></span><%= says %> · <%= A.label %></p>
     <% if (A.head) { %><p class="lw-answer-h"><%- M(A.head) %></p><% } %>
     <p class="lw-answer-t"><%- M(A.segs) %></p>
-    <p class="lw-answer-from"><a class="lw-nav" href="<%= A.url %>"><%= label(A.law, L) %><%= A.law.kind === 'ley' ? ' · ' + L(A.law.short) : '' %> →</a></p>
+    <p class="lw-answer-from"><a class="lw-nav" href="<%= A.url %>"><%= label(A.law, L) %><%= A.law.kind === 'ley' ? ' · ' + L(A.law.short) : '' %> →</a><% if (A.page) { %> <a class="lw-nav" href="<%= A.page %>"><%= tr('La respuesta con su artículo', 'The answer with its article', 'Die Antwort mit ihrem Artikel') %> →</a><% } %></p>
   </aside><% } %>
+  <% if (found.asked.length) { %><nav class="lw-asked" aria-labelledby="lw-asked-h">
+    <p class="lw-asked-h" id="lw-asked-h"><%= tr('Preguntas respondidas', 'Questions answered', 'Beantwortete Fragen') %></p>
+    <ul><% found.asked.forEach((x) => { %><li><a class="lw-nav" href="<%= x.url %>"><%- M(x.q) %> <small><%= label(x.law, L) %></small></a></li><% }) %></ul>
+  </nav><% } %>
   <%# A search is often a situation, not a law: the services for those words and a lawyer are one tap away,
       before the list of laws so nobody has to scroll past them all %>
   <div class="lw-case<%= found.total ? '' : ' lw-case-none' %>"><p><strong><%= found.total ? tr('¿Tiene un caso?', 'Do you have a case?', 'Haben Sie einen Fall?') : tr('¿Es un problema que tiene ahora?', 'Is it a problem you have now?', 'Ist es ein Problem, das Sie gerade haben?') %></strong> <%= tr('Un abogado de Juris puede encargarse, con precio publicado.', 'A Juris lawyer can handle it, at a published price.', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen, zum veröffentlichten Preis.') %></p>

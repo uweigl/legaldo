@@ -4,16 +4,27 @@
 // the passages that answer, marks the words, and links each passage to its place on the law page (a text fragment,
 // so the browser scrolls to the line and marks it). Words match by their first six letters (a trailing s dropped), the
 // word being typed matches as a beginning, a slip of a letter or two is corrected from the library's own words, German
-// is read through Leo's glossary, "16-92" or "1692" finds the law and "art 85" its article. All on our server.
+// matches the pages' German and, through Leo's glossary, the English, "16-92" or "1692" finds the law and "art 85" its article. All on our server.
 const leyes = require('../config/leyes');
+const answers = require('./answers');
+const SITUATIONS = require('./law-situations').LIST;
 
-const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const fold = (s) => String(s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const STOP = new Set(('de la el del los las que en y the of me mi mis se un una unos unas por con sin no si lo le les su sus es al para como my a an ' +
   'to in for is i and or o u e ni ya pero mas muy este esta esto ese esa eso yo usted ustedes tu te nos ser estar fue era hay tengo tiene tienen ' +
   'puedo puede pueden debo debe deben hacer que cual cuales cuando donde quien what which when where who can do does how much many have has are ' +
-  'be it on at with was will would if your you this that there they them about from am while after before get got still cuanto cuantos cuanta cuantas quiero quiere quieren fue fueron vino vinieron venieron necesito saber tener tengo hago pasa paso ley law leyes laws dominicana dominicano republica rd').split(' '));
+  'be it on at with was will would if your you this that there they them about from am while after before get got still cuanto cuantos cuanta cuantas quiero quiere quieren irme irse fue fueron vino vinieron venieron necesito saber tener tengo hago pasa paso ley law leyes laws dominicana dominicano republica rd ' +
+  'dominican republic alguien someone somebody dan dar dado han won don isn doesn didn ve ll ' +
+  // German, as folded: function words only, none that is a word of weight in Spanish or English
+  'der das dem den des ein eine einen einem einer eines und oder aber ich mich mir du dich dir er sie es wir uns ihr ihnen man mein meine meinen meinem meiner sein seine ' +
+  'ihre ihren ihrem kein keine keinen keiner nicht nichts ist sind bin war waren wird wurde wurden werden worden kann konnen konnte darf durfen muss mussen soll sollen mochte ' +
+  'habe haben hat hatte bekomme bekommen auf aus bei beim fur mit nach ohne uber um unter vom von vor wegen wenn weil dass zu zum zur zuruck als auch noch nur schon sehr ' +
+  'viel viele wie wieviel wann wer wem wen wo woher warum welche welcher welches jemand gibt gesetz gesetze dominikanische dominikanischen dominikanischer dominikanisches republik').split(' '));
 // A word's key: accent-blind, a plural s dropped, the first six letters (numbers whole)
 const stem = (w) => (/\d/.test(w) ? w : (w.length > 4 && w.endsWith('s') ? w.slice(0, -1) : w).slice(0, 6));
+// German long words begin alike (Grundsteuer, Grundstück; Handelsregister, Handelsschiedsverfahren), so they also have a key
+// of nine letters, which a search uses when the pages have it
+const long = (w) => (w.length >= 10 ? '=' + w.slice(0, 9) : null);
 const WORD = /[\p{L}\p{N}]+(?:-\d+)*/gu;
 
 // Everyday words and the library's own (by key): they help a search, never required
@@ -29,17 +40,9 @@ const SAME = {
   vacati: ['vacaciones'], vacaci: ['vacation'], extra: ['extraordinaria', 'overtime'], usura: ['interes', 'intereses'], usurer: ['interes'], overti: ['extraordinaria'], regali: ['christmas', 'salario'], doble: ['regalia'], empres: ['company', 'sociedad'], compan: ['empresa', 'sociedad'],
   casero: ['propietario', 'inquilino', 'alquiler'], casera: ['propietario', 'inquilino', 'alquiler'], sacar: ['desalojo'], sacarm: ['desalojo'], sacan: ['desalojo'],
   chocar: ['accidente', 'transito'], choque: ['accidente', 'transito'], choco: ['accidente', 'transito'], robaro: ['robo'], quitar: ['embargo', 'hipoteca'], murio: ['herencia', 'sucesion', 'muerte'], fallec: ['herencia', 'sucesion', 'muerte'],
+  weed: ['marihuana', 'marijuana'], overst: ['residencia', 'residence'], condo: ['condominium', 'condominio'], prenad: ['embarazada', 'embarazo'], stole: ['theft', 'robo'], colmad: ['negocio', 'comercio'], prenup: ['matrimonio', 'bienes'], luz: ['electricidad'], strom: ['electricidad'],
   visa: ['residencia'], reside: ['residence', 'residencia'], pasapo: ['passport'], passpo: ['pasaporte'], cedula: ['identity'], golpe: ['violencia'], abuse: ['violencia', 'abuso'],
 };
-
-// The law people mean by a plain question ("cuántos días de vacaciones") is the one for everyone, not the special one for
-// soldiers, public employees or the elderly that uses the same words more often; naming the special case lifts this.
-const LEAD = [
-  [/\b(vacacion\w*|despid\w*|despedi\w*|bota\w*|boten|cesantia|preaviso|prestaciones|horas? extras?|doble sueldo|regalia|fired|dismiss\w*|vacation|severance|overtime)\b/, 'ley-16-92-codigo-de-trabajo', /\b(public[oa]s?|estado|gobierno|militar\w*|policia\w*|guardias?|vih|sida|hiv|aids|discapaci\w*|disab\w*|zonas? francas?|public|government|army|police)\b/],
-  [/\b(pension(es)? alimen\w*|manutencion|child support)\b/, 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', /\b(ancian\w*|mayor(es)?|envejec\w*|viej\w*|elderly|mis padres|my parents)\b/],
-  [/\bmultas?\b.*\btransito\b|\bcho(c\w+|que\w*)\b|\btraffic (fines?|tickets?)\b/, 'ley-63-17-movilidad-y-transito', /\b(discapaci\w*|disab\w*)\b/],
-  [/\b(caser[oa]s?|inquilin\w*|alquil\w*|desaloj\w*|landlord|tenants?|evict\w*)\b/, 'ley-85-25-alquileres', null],
-];
 
 // What a passage is, how much a word found in it counts, and how it is named on a result
 const KINDS = {
@@ -69,30 +72,32 @@ function* steps() {
     if (!toks.length) return;
     const tf = new Map();
     toks.forEach((w) => { if (!STOP.has(w)) { const s = stem(w); tf.set(s, (tf.get(s) || 0) + 1); } });
+    if (t.de) (fold(t.de).match(WORD) || []).forEach((w) => { const s = long(w); if (s) tf.set(s, (tf.get(s) || 0) + 1); });
     passages.push({ law, kind, t, tf, len: toks.length, ...extra });
   };
+  const join = (...v) => v.filter(Boolean).join('. ');
   for (const l of leyes.laws) {
     add(l, 'name', { es: [l.number, l.number && 'ley ' + l.number, l.short.es, l.official].filter(Boolean).join(' '), en: l.short.en, de: l.short.de });
     add(l, 'summary', l.summary);
     add(l, 'topic', leyes.TOPICS[l.topic]);
     (l.rights || []).forEach((x) => add(l, 'right', x));
     (l.duties || []).forEach((x) => add(l, 'duty', x));
-    (l.faq || []).forEach((f) => add(l, 'faq', { es: f.q.es + ' ' + f.a.es, en: f.q.en + ' ' + f.a.en }, { q: f.q, a: f.a }));
-    (l.parts || []).forEach((p, i) => add(l, 'part', { es: p.h.es + '. ' + p.p.es, en: p.h.en + '. ' + p.p.en }, { h: p.h, p: p.p, at: 'p' + (i + 1) }));
+    (l.faq || []).forEach((f, i) => add(l, 'faq', { es: f.q.es + ' ' + f.a.es, en: f.q.en + ' ' + f.a.en, de: join(f.q.de, f.a.de) }, { q: f.q, a: f.a, i }));
+    (l.parts || []).forEach((p, i) => add(l, 'part', { es: p.h.es + '. ' + p.p.es, en: p.h.en + '. ' + p.p.en, de: join(p.h.de, p.p.de) }, { h: p.h, p: p.p, at: 'p' + (i + 1) }));
     if (l.story) add(l, 'story', l.story);
     (l.articles || []).forEach((a) => add(l, 'article', a, { n: a.n }));
     (l.history || []).forEach((h) => add(l, 'history', h, { year: h.year }));
-    (l.quiz || []).forEach((x) => add(l, 'quiz', { es: x.q.es + ' ' + x.a.es, en: x.q.en + ' ' + x.a.en }, { q: x.q, a: x.a }));
+    (l.quiz || []).forEach((x) => add(l, 'quiz', { es: x.q.es + ' ' + x.a.es, en: x.q.en + ' ' + x.a.en, de: join(x.q.de, x.a.de) }, { q: x.q, a: x.a }));
     const text = laws.fullText(l);
     if (text) text.blocks.forEach((b) => { if (!b.head && b.t.length > 30) add(l, 'text', b.t, { at: b.id }); });
     yield;
   }
   // Postings and the words people may mean
-  const post = new Map(), vocab = new Map();
+  const post = new Map(), vocab = { es: new Map(), en: new Map(), de: new Map() };
   for (let i = 0; i < passages.length; i++) {
     const p = passages[i];
     p.tf.forEach((n, s) => { if (!post.has(s)) post.set(s, []); post.get(s).push(i); });
-    if (p.kind !== 'text') (fold([p.t.es, p.t.en].join(' ')).match(/\p{L}{4,}/gu) || []).forEach((w) => vocab.set(w, (vocab.get(w) || 0) + 1));
+    if (p.kind !== 'text') Object.keys(vocab).forEach((k) => (fold(p.t[k]).match(/\p{L}{4,}/gu) || []).forEach((w) => vocab[k].set(w, (vocab[k].get(w) || 0) + 1)));
     if (i % 250 === 249) yield;
   }
   const stems = [...post.keys()].sort();
@@ -138,12 +143,19 @@ function near(a, b, max) {
   }
   return d[a.length][b.length] <= max;
 }
-// The library's most used word within a slip or two of one it does not know
-function fix(w, ix) {
-  const max = w.length >= 7 ? 2 : 1;
+// The library's most used word, in the visitor's language, within a slip or two of one it does not know
+function fix(w, ix, lang) {
+  const max = w.length >= 8 ? 2 : 1;
   let best = null, n = 0;
-  for (const [v, c] of ix.vocab) if (c > n && v[0] === w[0] && near(w, v, max)) { best = v; n = c; }
+  for (const [v, c] of ix.vocab[lang] || ix.vocab.es) if (c > n && v[0] === w[0] && near(w, v, max)) { best = v; n = c; }
   return best;
+}
+// A German compound the pages do not use, as two words they do: "mietkaution" is Miete and Kaution
+function halves(w, ix) {
+  if (w.length < 9) return [];
+  const de = ix.vocab.de, has = (x) => x.length >= 4 && [x, x + 'e', x + 'en', x.replace(/(s|en|n|e)$/, '')].find((y) => y.length >= 4 && de.has(y));
+  for (let i = w.length - 4; i >= 4; i--) { const a = has(w.slice(0, i)), b = has(w.slice(i)); if (a && b) return [a, b]; }
+  return [];
 }
 // Index stems that begin with s (the word being typed)
 function starting(s, ix) {
@@ -153,6 +165,12 @@ function starting(s, ix) {
   for (let i = lo; i < ix.stems.length && ix.stems[i].startsWith(s) && out.length < 40; i++) out.push(ix.stems[i]);
   return out;
 }
+
+// A law asked for by its own name, in any of the languages ("Ley de los burós de crédito"): that law, whatever the words
+// may also mean
+const nameKey = (s) => [...new Set((fold(s).replace(/\([^)]*\)/g, ' ').match(/\p{L}{2,}/gu) || []).filter((w) => !STOP.has(w)))].sort().join(' ');
+const NAMES = new Map();
+for (const l of leyes.laws) ['es', 'en', 'de'].forEach((k) => { const n = nameKey(l.short[k]); if (n && (!NAMES.has(n) || NAMES.get(n).status.code === 'derogada')) NAMES.set(n, l); });
 
 // Reads the query: the law's number, an article, the words (corrected when the library does not have them)
 function parse(q, lang, ix) {
@@ -168,46 +186,65 @@ function parse(q, lang, ix) {
     if (law) text = text.replace(num[0], ' ');
   }
   const words = (text.match(/\p{L}+|\d+/gu) || []).filter((w) => !STOP.has(w));
-  // German: the library is written in Spanish and English, so the gloss carries the search and the German words only help
-  let raw = words, gloss = [];
-  if (lang === 'de' && words.length) {
-    try { gloss = (fold(require('../public/js/leo-de.js').gloss(q)).match(/\p{L}+/gu) || []).filter((w) => !STOP.has(w)); } catch { /* German words only */ }
-    if (gloss.length) raw = [];
-  }
+  const de = lang === 'de';
+  const glossed = (t) => { try { return (fold(require('../public/js/leo-de.js').gloss(t)).match(/\p{L}+/gu) || []).filter((w) => w.length > 1 && !STOP.has(w)); } catch { return []; } };
   const fixed = [];
   const terms = [];
-  (raw.length ? raw : gloss).forEach((w, i, all) => {
-    const last = typing && raw.length && i === all.length - 1 && text.trimEnd().endsWith(w);
+  // Every word written is a group (`g`), and what stands for it (its everyday twin, its English) is in the same group, so
+  // a law that has either has that word. An `extra` without a group only helps.
+  const help = (w, g) => { const s = stem(w); if (ix.post.has(s) && !STOP.has(w) && !terms.some((t) => t.s === s)) terms.push({ w, s, extra: true, g }); };
+  words.forEach((w, g) => {
+    const last = typing && g === words.length - 1 && text.trimEnd().endsWith(w);
     let s = stem(w);
-    if (last && w.length >= 3 && starting(s, ix).length) { terms.push({ w, s, pre: true }); return; }
     if (w.length < 2) return;
+    // German: the word itself in the pages' German, and its English, which also reaches the words the pages do not use
+    const en = de ? glossed(w).filter((x) => x !== w) : [];
+    if (last && w.length >= 3 && starting(s, ix).length) { terms.push({ w, s, g, pre: true }); en.forEach((x) => help(x, g)); return; }
+    if (terms.some((t) => t.s === s && !t.extra)) return;
     // an everyday word the library never uses ("usura") stands for its twin, not for a spelling slip
     const twin = !ix.post.has(s) && (SAME[s] || []).find((x) => ix.post.has(stem(x)));
-    if (twin) { if (!terms.some((t) => t.s === stem(twin))) terms.push({ w: twin, s: stem(twin) }); return; }
+    if (twin) { if (!terms.some((t) => t.s === stem(twin))) terms.push({ w: twin, s: stem(twin), g }); return; }
+    if (de && !ix.post.has(s)) {
+      const near = [...halves(w, ix), ...en].filter((x) => ix.post.has(stem(x)));
+      if (near.length) { near.forEach((x) => help(x, g)); return; }
+    }
     if (!ix.post.has(s) && w.length >= 5 && !/\d/.test(w)) {   // short words are too easily another word
-      const f = fix(w, ix);
+      const f = fix(w, ix, lang);
       if (f) { fixed.push({ from: w, to: f }); s = stem(f); w = f; }
     }
-    if (terms.some((t) => t.s === s)) return;
-    if (ix.post.has(s)) terms.push({ w, s });
-    else terms.push({ w, s, none: true });
+    if (terms.some((t) => t.s === s && !t.extra)) return;
+    if (de && ix.post.has(long(w))) s = long(w);
+    terms.push(ix.post.has(s) ? { w, s, g } : { w, s, g, none: true });
+    en.forEach((x) => help(x, g));
   });
-  // Help that is never required: the German words themselves (the cards' German) and everyday words for the library's own
-  if (!raw.length) words.forEach((w) => { const s = stem(w); if (ix.post.has(s) && !terms.some((t) => t.s === s)) terms.push({ w, s, extra: true }); });
-  terms.slice().forEach((t, g) => (SAME[t.s] || []).forEach((w) => { const s = stem(w); if (ix.post.has(s) && !terms.some((x) => x.s === s)) terms.push({ w, s, extra: true, of: t.extra ? undefined : g }); }));
-  return { terms: terms.filter((t) => !t.none), missing: terms.filter((t) => t.none).map((t) => t.w), law, art: art && art[1], fixed };
+  // Help that is never required: a German phrase read whole ("wurde gekündigt" is "fired") and everyday words for the library's own
+  if (de) glossed(q).forEach((w) => help(w));
+  terms.filter((t) => !t.none).forEach((t) => (SAME[t.s] || []).forEach((w) => help(w, t.g)));
+  // The situation the words describe names the law that leads and where in it to look (src/law-situations.js)
+  const plainQ = fixed.reduce((t, f) => t.replace(f.from, f.to), fold(q).slice(0, 120));   // a slip of a letter is still the plain question
+  const find = (t) => SITUATIONS.find(([, , re, not]) => re.test(t) && !(not && not.test(t)));
+  const asIs = law || !fixed.length ? null : find(fold(q).slice(0, 120));
+  // words that make sense as they were written were no slip ("cheated" is not "created")
+  if (asIs) { for (const f of fixed.splice(0)) { const i = terms.findIndex((t) => t.w === f.to); if (i >= 0) terms.splice(i, 1); } }
+  const named = law || art ? null : NAMES.get(nameKey(q)) || null;
+  let about = law ? null : asIs || find(plainQ);
+  const lead = about ? about[0].map((n) => leyes.laws.find((l) => l.id === n || l.id.startsWith('ley-' + n + '-') || l.id.startsWith(n + '-'))).filter(Boolean) : [];
+  if (named && lead[0] !== named) { about = null; lead.length = 0; }
+  if (about) (fold(about[1]).match(/\p{L}+/gu) || []).filter((w) => !STOP.has(w)).forEach((w) => {
+    const s = stem(w), t = terms.find((x) => x.s === s);
+    if (t) t.sit = true; else if (ix.post.has(s)) terms.push({ w, s, extra: true, sit: true, only: true });
+  });
+  return { terms: terms.filter((t) => !t.none), missing: terms.filter((t) => t.none).map((t) => t.w), law, art: art && art[1], fixed, lead, named };
 }
 
 function search(q, opts = {}) {
   const ix = index();
   const lang = opts.lang || 'es';
   const p = parse(q, lang, ix);
-  // Words the person wrote count; glossed ones only help, unless the gloss is all there is (a German word the library lacks)
-  const core = p.terms.some((t) => !t.extra);
-  // A word and its everyday twins are one group: a law that has either has that word
-  const group = (ti) => { const t = p.terms[ti]; return !core ? ti : !t.extra ? ti : t.of !== undefined ? t.of : null; };
-  const groups = (set) => new Set([...set].map(group).filter((g) => g !== null)).size;
-  const want = core ? p.terms.filter((t) => !t.extra).length : p.terms.length;
+  // How many of the words written a set of terms covers, each with whatever stands for it
+  const groups = (set) => new Set([...set].map((ti) => p.terms[ti].g).filter((g) => g !== undefined)).size;
+  const want = new Set(p.terms.map((t) => t.g).filter((g) => g !== undefined)).size;
+  const leads = new Set(p.lead);
   // Each term: the passages that hold it, with how rare it is
   const per = p.terms.map((t) => {
     const keys = t.pre ? starting(t.s, ix) : [t.s];
@@ -222,8 +259,9 @@ function search(q, opts = {}) {
   const pass = new Map();
   per.forEach(({ t, hits, idf }, ti) => hits.forEach((tf, i) => {
     const P = ix.passages[i];
+    if (t.only && !leads.has(P.law)) return;   // the situation's words look inside its own laws
     const sat = (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * P.len / ix.avg));
-    const v = KINDS[P.kind].w * idf * sat * (t.extra ? (t.of !== undefined ? 0.8 : 0.6) : 1);
+    const v = KINDS[P.kind].w * idf * sat * (t.extra && !t.only ? (t.g !== undefined ? 0.8 : 0.5) : 1);
     if (!pass.has(i)) pass.set(i, { i, score: 0, terms: new Set() });
     const x = pass.get(i); x.score += v; x.terms.add(ti);
   }));
@@ -233,8 +271,8 @@ function search(q, opts = {}) {
     const order = p.terms.filter((t) => !t.extra);
     [...pass.values()].filter((x) => x.terms.size > 1).sort((a, b) => b.score - a.score).slice(0, 300).forEach((x) => {
       const P = ix.passages[x.i];
-      const seq = (fold([P.t.es, P.t.en].filter(Boolean).join(' ')).match(WORD) || []).filter((w) => !STOP.has(w)).map(stem);
-      const is = (k, t) => (t.pre ? k.startsWith(t.s) : k === t.s);
+      const seq = (fold([P.t.es, P.t.en, P.t.de].filter(Boolean).join(' ')).match(WORD) || []).filter((w) => !STOP.has(w)).map(stem);
+      const is = (k, t) => (t.s[0] === '=' ? k === stem(t.w) : t.pre ? k.startsWith(t.s) : k === t.s);
       let pairs = 0;
       for (let a = 0; a < order.length - 1; a++) {
         for (let i = 0; i < seq.length - 1; i++) if (is(seq[i], order[a]) && is(seq[i + 1], order[a + 1])) { pairs++; break; }
@@ -243,8 +281,6 @@ function search(q, opts = {}) {
     });
   }
   const byLaw = new Map();
-  const plainQ = p.fixed.reduce((t, f) => t.replace(f.from, f.to), fold(q));   // a slip of a letter is still the plain question
-  const lead = LEAD.find(([re, , not]) => re.test(plainQ) && !(not && not.test(plainQ)));
   pass.forEach((x) => {
     const P = ix.passages[x.i];
     const cover = groups(x.terms);
@@ -254,27 +290,37 @@ function search(q, opts = {}) {
     x.terms.forEach((ti) => { L.terms.add(ti); L.best.set(ti, Math.max(L.best.get(ti) || 0, x.score / x.terms.size)); });
     L.list.push(x);
   });
-  if (p.law && !byLaw.has(p.law.id)) byLaw.set(p.law.id, { law: p.law, best: new Map(), list: [], terms: new Set() });
+  [p.law, p.named, ...p.lead].forEach((law) => { if (law && !byLaw.has(law.id)) byLaw.set(law.id, { law, best: new Map(), list: [], terms: new Set() }); });
   let rows = [...byLaw.values()].map((L) => {
     const top = L.list.sort((a, b) => b.score - a.score);
     const hits = groups(L.terms);
     let score = [...L.best.values()].reduce((a, v) => a + v, 0) + (top[0] ? top[0].score * 0.6 : 0) + top.slice(1, 4).reduce((a, x) => a + x.score * 0.1, 0);
-    if (p.law && L.law.id === p.law.id) score += 1000;
+    if (L.law === p.law || L.law === p.named) score += 1000;
     if (L.law.status && L.law.status.code === 'derogada') score *= 0.7;
-    if (lead && L.law.id === lead[1]) score *= 2.5;
     return { law: L.law, score, hits, top };
   });
   // Laws missing one word only come after those with all, and only when they are close
   const most = Math.max(0, ...rows.map((r) => r.hits));
   // Ranked by how well, weighed by how many of the words the law holds (a law missing one of four words can still lead)
-  const rank = (r) => r.score * Math.pow(want ? Math.min(1, r.hits / want) : 1, 2);
-  rows = rows.filter((r) => (p.law && r.law.id === p.law.id) || r.hits >= Math.max(1, most - (want > 2 ? 1 : 0)))
-    .sort((a, b) => rank(b) - rank(a));
+  rows.forEach((r) => { r.rank = r.score * Math.pow(want ? Math.min(1, r.hits / want) : 1, 2); });
+  // The situation's law comes first, and its companions near it, unless the words are another law's own name or a question
+  // of its page, word for word
+  if (p.lead.length) {
+    const own = Math.max(0, ...rows.filter((r) => leads.has(r.law)).map((r) => r.rank));
+    const theirs = (r, x) => groups(x.terms) === want && (ix.passages[x.i].kind === 'name' || (want > 2 && ix.passages[x.i].kind === 'faq' && r.rank > own));
+    const named = want > 1 && rows.some((r) => !leads.has(r.law) && r.top.some((x) => theirs(r, x)));
+    const best = Math.max(1, ...rows.filter((r) => !leads.has(r.law)).map((r) => r.rank));
+    rows.forEach((r) => { const i = p.lead.indexOf(r.law); if (i >= 0) r.rank = Math.max(r.rank, best * (i ? 0.95 - i * 0.1 : named ? 0.99 : 1.5)); });
+    const first = rows.find((r) => r.law === p.lead[0]);
+    if (!named) rows.forEach((r) => { if (r !== first && leads.has(r.law)) r.rank = Math.min(r.rank, first.rank * 0.99); });
+  }
+  rows = rows.filter((r) => (p.law && r.law.id === p.law.id) || r.law === p.named || leads.has(r.law) || r.hits >= Math.max(1, most - (want > 2 ? 1 : 0)))
+    .sort((a, b) => b.rank - a.rank);
   const facets = {};
   rows.forEach((r) => { facets[r.law.topic] = (facets[r.law.topic] || 0) + 1; });
   if (opts.topic && leyes.TOPICS[opts.topic]) rows = rows.filter((r) => r.law.topic === opts.topic);
-  rows.forEach((r) => { r.top.forEach((y) => { y.groups = groups(y.terms); }); });
-  return { ...p, want, rows, facets, ix };
+  rows.forEach((r) => { r.top.forEach((y) => { y.groups = groups(y.terms); y.sit = [...y.terms].filter((ti) => p.terms[ti].sit).length; }); });
+  return { ...p, want, rows, facets, ix, sits: p.terms.filter((t) => t.sit).length };
 }
 
 // ---------- for the page ----------
@@ -284,7 +330,7 @@ const marks = (text, terms) => {
   for (const m of String(text).matchAll(WORD)) {
     const s = stem(fold(m[0]));
     const f = fold(m[0]);
-    if (terms.some((t) => (t.pre ? s.startsWith(t.s) || f.startsWith(t.w) : s === t.s || (t.w.length >= 6 && f.length >= 5 && f.startsWith(t.w.slice(0, 5)))))) {
+    if (terms.some((t) => (t.s[0] === '=' ? f.startsWith(t.s.slice(1)) : t.pre ? s.startsWith(t.s) || f.startsWith(t.w) : s === t.s || (t.w.length >= 6 && f.length >= 5 && f.startsWith(t.w.slice(0, 5)))))) {
       if (m.index > at) out.push([text.slice(at, m.index), 0]);
       out.push([m[0], 1]); at = m.index + m[0].length;
     }
@@ -336,6 +382,7 @@ function show(P, terms, L, size = 220) {
 // The results as the page shows them
 function results(q, { lang = 'es', topic = '', L, limit = 24 } = {}) {
   const r = search(q, { lang, topic });
+  const said = r.terms.filter((t) => !t.only);   // only what the visitor wrote, or its twin, is marked
   const rows = r.rows.slice(0, limit).map((x) => {
     const shown = [];
     const kinds = new Map();
@@ -344,25 +391,42 @@ function results(q, { lang = 'es', topic = '', L, limit = 24 } = {}) {
       if (P.kind === 'name' || P.kind === 'summary' || P.kind === 'topic') continue;
       if ((kinds.get(P.kind) || 0) >= 2) continue;   // a mix of places, not five lines of the same section
       kinds.set(P.kind, (kinds.get(P.kind) || 0) + 1);
-      shown.push(show(P, r.terms, L));
+      shown.push(show(P, said, L));
       if (shown.length >= 3) break;
     }
-    return { law: x.law, short: marks(L(x.law.short), r.terms), summary: marks(L(x.law.summary), r.terms), snippets: shown };
+    return { law: x.law, short: marks(L(x.law.short), said), summary: marks(L(x.law.summary), said), snippets: shown };
   });
   // The short answer: the line that holds every word, from what the first law gives or asks or what people ask. With a
   // word the library does not know, the rest of the question is not the question: no short answer rather than a wrong one
   let answer = null;
   const first = r.rows[0];
-  if (first && r.want >= 2 && !r.missing.length) {
+  const led = first && r.lead[0] === first.law;
+  // A line speaks to the question when it holds its words; when they describe a situation, when it holds that one's
+  const direct = (z) => r.want >= 2 && z.groups >= Math.min(r.want, 3);
+  const speaks = (z, law, n = 3) => (r.lead[0] === law ? r.sits > 0 && z.sit >= Math.min(r.sits, n) : direct(z));
+  if (first && (r.want >= 2 || led) && !r.missing.length) {
     let best = null;
     const suffered = /^\W*(me|nos|mi|my|i was|i got)\b/.test(fold(q));   // "me botaron": not the line that tells an employer what to do
     first.top.forEach((z) => {
       if (suffered && r.ix.passages[z.i].kind === 'duty') return;
-      if (!['right', 'duty', 'faq'].includes(r.ix.passages[z.i].kind) || z.groups < Math.min(r.want, 3)) return;
+      if (!['right', 'duty', 'faq'].includes(r.ix.passages[z.i].kind) || !speaks(z, first.law)) return;
       if (!best || z.score > best.score) best = z;
     });
-    if (best) answer = { law: first.law, ...show(r.ix.passages[best.i], r.terms, L, 400) };
+    if (best) {
+      const P = r.ix.passages[best.i], page = P.kind === 'faq' && answers.of(P.law, P.i);
+      answer = { law: first.law, ...show(P, said, L, 400), page: page ? '/respuestas/' + page.slug : null, i: page ? P.i : -1, direct: direct(best) };
+    }
   }
+  // The questions with a page of their own (/respuestas) closest to these words, from the laws found first
+  const asked = [];
+  r.rows.slice(0, 6).forEach((x, k) => x.top.forEach((z) => {
+    const P = r.ix.passages[z.i];
+    if (P.kind !== 'faq' || (answer && answer.i === P.i && answer.law === P.law)) return;
+    if (!speaks(z, x.law, 2) && !(r.want < 2 && z.groups)) return;
+    const page = answers.of(P.law, P.i);
+    if (page) asked.push({ score: z.score * (k ? 0.6 : 1), law: P.law, q: marks(L(P.q), said), url: '/respuestas/' + page.slug });
+  }));
+  asked.sort((a, b) => b.score - a.score).splice(3);
   // "art 85": the article itself, in the law asked for or the first found
   let jump = null;
   if (r.art) {
@@ -372,7 +436,7 @@ function results(q, { lang = 'es', topic = '', L, limit = 24 } = {}) {
     const b = text && text.blocks.find((x) => x.id === id);
     if (b) jump = { law: owner, n: r.art, url: '/leyes/' + owner.id + '/texto#' + id, segs: cut([[b.t, 0]], 320) };
   }
-  return { rows, total: r.rows.length, answer, jump, fixed: r.fixed, missing: r.missing, facets: r.facets, exact: r.law };
+  return { rows, total: r.rows.length, answer, asked, jump, fixed: r.fixed, missing: r.missing, facets: r.facets, exact: r.law };
 }
 
 // Words to finish the one being typed: the library's names and the words of what the laws give and ask, most used first
