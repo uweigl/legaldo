@@ -22,7 +22,9 @@ const render = (res, id, view, data = {}) => {
 
 // Everything a visitor can look for, in one small list the quick search reads once.
 // The same for everyone in a language: built and compressed once every few minutes (src/perf.js → sendShared).
-r.get('/buscar.json', (req, res) => require('../perf').sendShared(req, res, 'buscar:' + res.locals.tr('es', 'en', 'de') + ':' + (res.locals.hasTemplates ? 1 : 0), () => searchIndex(req, res)));
+// ?parte=leyes: the law library's half (laws, answered questions, official figures), which only the search box reads:
+// Leo and the service pickers load the first list alone.
+r.get('/buscar.json', (req, res) => (req.query.parte === 'leyes' ? require('../perf').sendShared(req, res, 'buscar-leyes:' + res.locals.tr('es', 'en', 'de'), () => libraryIndex(res)) : require('../perf').sendShared(req, res, 'buscar:' + res.locals.tr('es', 'en', 'de') + ':' + (res.locals.hasTemplates ? 1 : 0), () => searchIndex(req, res))));
 function searchIndex(req, res) {
   const L = res.locals.L, t = tr(res);
   const items = [];
@@ -37,17 +39,39 @@ function searchIndex(req, res) {
   return items;
 }
 
+// g: r a question, l a law, c official figures, p a page of the library. w: more words to find it by (outside Spanish,
+// the Spanish ones, since people type "desahucio" in any language). h: the law's number, which points straight to it.
+function libraryIndex(res) {
+  const L = res.locals.L, t = tr(res), es = res.locals.lang === 'es';
+  const { label } = require('./laws'), C = require('../../config/cifras'), leyes = require('../../config/leyes');
+  const items = [];
+  const repealed = t('Derogada', 'Repealed', 'Aufgehoben');
+  leyes.laws.forEach((l) => {
+    const name = label(l, L), short = L(l.short);
+    items.push({ g: 'l', i: '📚', t: name === short ? short : `${name}: ${short}`, s: (l.status.code === 'derogada' ? repealed + ' · ' : '') + L(l.summary), u: `/leyes/${l.id}`,
+      w: [l.official, es ? '' : l.short.es].filter(Boolean).join(' '), h: l.number ? [l.number.toLowerCase().replace(/[^a-z0-9]+/g, ' ')] : undefined });
+  });
+  require('../answers').list.forEach((x) => { const a = L(x.a).replace(/\s+/g, ' '); items.push({ g: 'r', i: '❓', k: label(x.law, L), t: L(x.q), s: a.length > 170 ? a.slice(0, 170).replace(/\s+\S*$/, '') + '…' : a, u: `/respuestas/${x.slug}`, w: es ? undefined : x.q.es }); });
+  const names = (rows) => rows.flatMap((x) => { const w = x.it ? x.it.what : x.what; return es ? [w.es] : [L(w), w.es]; });
+  const cost = t('cuánto cuesta costo precio tasa', 'how much cost price fee', 'wie viel kostet kosten preis gebühr');
+  [{ id: C.WAGE.id, title: C.WAGE.title, rows: C.WAGE.rows, w: t('sueldo mínimo', 'lowest pay', 'Gehalt') + ' salario minimo sueldo' }, ...C.GROUPS].forEach((x) => items.push({ g: 'c', i: '📊', t: L(x.title), s: [...new Set(x.rows.map((y) => L((y.it || y).what)))].slice(0, 4).join(' · '), u: `/cifras#${x.id}`, w: (x.w || cost) + ' ' + names(x.rows).join(' ') }));
+  items.push({ g: 'p', i: '❓', t: t('Preguntas legales', 'Legal questions', 'Rechtsfragen'), s: t('Lo que más se pregunta, respondido con la ley y su artículo.', 'What people ask most, answered with the law and its article.', 'Was am häufigsten gefragt wird, beantwortet mit Gesetz und Artikel.'), u: '/respuestas' },
+    { g: 'p', i: '📊', t: t('Cifras oficiales', 'Official figures', 'Amtliche Zahlen'), s: t('Salario mínimo, tasas, impuestos y plazos, con su fuente.', 'Minimum wage, fees, taxes and deadlines, with their source.', 'Mindestlohn, Gebühren, Steuern und Fristen, mit Quelle.'), u: '/cifras', w: t('plazo plazos tarifa', 'deadline deadlines tariff', 'Frist Tarif') },
+    { g: 'p', i: '📚', t: t('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek'), s: t('Las leyes dominicanas en palabras sencillas.', 'Dominican laws in plain words.', 'Dominikanische Gesetze in einfachen Worten.'), u: '/leyes', w: 'leyes laws gesetze' });
+  return items;
+}
+
 // The legal terms only, for the definitions that open where a term stands in a page (public/js/app.js)
 r.get('/glosario.json', (req, res) => {
   const L = res.locals.L;
-  res.set('Cache-Control', 'private, max-age=300').json(glossary.map((g) => ({ t: g.term, s: L(g.def), u: '/glosario#' + encodeURIComponent(g.term) })));
+  res.vary('Cookie').set('Cache-Control', 'private, max-age=300').json(glossary.map((g) => ({ t: g.term, s: L(g.def), u: '/glosario#' + encodeURIComponent(g.term) })));
 });
 
 // What Leo can answer on his own: the questions and glossary the firm has already written and the lawyer reviews.
 // He matches a visitor's question against these in the browser; the visitor's words are never sent here.
 r.get('/leo.json', (req, res) => {
   // Everything the firm has written that Leo answers from (src/leo-library.js); matched in the browser
-  res.set('Cache-Control', 'private, max-age=300').json(require('../leo-library').build(res.locals.L));
+  res.vary('Cookie').set('Cache-Control', 'private, max-age=300').json(require('../leo-library').build(res.locals.L));
 });
 
 // The step-by-step of one service, for Leo (src/service-steps.js). Only the service id comes in, never the visitor's words.
@@ -55,7 +79,7 @@ r.get('/leo-pasos/:id', (req, res) => {
   const st = require('../service-steps'), id = String(req.params.id);
   const out = id === 'general' ? st.general(tr(res)) : st.stepsFor(id, tr(res), res.locals.L);
   if (!out) return res.status(404).json(null);
-  res.set('Cache-Control', 'private, max-age=300').json(out);
+  res.vary('Cookie').set('Cache-Control', 'private, max-age=300').json(out);
 });
 
 // A search that found nothing is the best hint of a missing service. Only the words are kept, with a count:

@@ -42,6 +42,26 @@ test('the quick search finds services from everyday words, missing accents and t
   assert.equal(top('xyzzy qwerty').length, 0);
 });
 
+test('the quick search also reads the laws, the answered questions and the official figures; the menu leads to them', async () => {
+  // The law library's half: every question that has a page, every law, the official figures; only when asked for
+  const lib = await (await fetch(base + '/buscar.json?parte=leyes')).json(), r0 = await fetch(base + '/buscar.json?parte=leyes&hl=de');
+  assert.match(r0.headers.get('vary'), /cookie/i, 'a change of language never shows the other language from the browser’s store');
+  const de = await r0.json(), A = require('../src/answers'), leyes = require('../config/leyes');
+  assert.equal(lib.filter((x) => x.g === 'r').length, A.list.length);
+  assert.equal(lib.filter((x) => x.g === 'l').length, leyes.laws.length);
+  assert.ok(lib.every((x) => x.t && x.s && x.u) && de.length === lib.length);
+  const idx0 = await (await fetch(base + '/buscar.json')).json(), F = matcher();
+  assert.ok(!idx0.some((x) => /^\/(respuestas|cifras)/.test(x.u)), 'the first list, which Leo reads, is as it was');
+  const top = (list, q) => F.rank(q, list, (it) => ({ t: it.t, b: it.s + ' ' + (it.k || '') + ' ' + (it.w || ''), h: it.h })).list[0].x.u;
+  assert.equal(top(lib, 'salario mínimo'), '/cifras#salario-minimo');
+  assert.equal(top(de, 'Mindestlohn'), '/cifras#salario-minimo');
+  assert.equal(top(lib, 'ley 16-92'), '/leyes/ley-16-92-codigo-de-trabajo');
+  assert.match(top(lib, 'despido embarazada'), /^\/respuestas\/.*embarazada/);
+  const page = await (await fetch(base + '/cifras')).text(), nav = page.slice(page.indexOf('<nav id="nav"'), page.indexOf('</nav>', page.indexOf('<nav id="nav"')));
+  for (const u of ['/respuestas', '/cifras', '/herramientas', '/guias', '/glosario', '/verificar', '/contacto', '/preguntas']) assert.ok(nav.includes('href="' + u + '"'), u);
+  assert.match(nav, /href="\/cifras" aria-current="page"/);
+});
+
 test('the service lists search with everyday phrases and show the way to a lawyer when nothing fits', async () => {
   const page = await html('/servicios');
   assert.match(page, /id="cat-q" data-filter-input="#svc-all" data-filter-smart/);
