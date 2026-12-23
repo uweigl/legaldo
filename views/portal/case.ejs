@@ -105,7 +105,7 @@
   <p class="case-closed-note" role="status">📁 <%= ph(tr('Este caso está cerrado. Sus documentos y mensajes siguen aquí para consultarlos. Si necesita retomarlo, escriba un mensaje a su abogado.', 'This case is closed. Your documents and messages remain here for reference. If you need to reopen it, send your lawyer a message.', 'Dieser Fall ist geschlossen. Ihre Dokumente und Nachrichten bleiben hier zum Nachlesen. Wenn Sie ihn wieder öffnen möchten, schreiben Sie Ihrer Anwältin oder Ihrem Anwalt eine Nachricht.')) %></p>
   <% } %>
   <% const signPending = c.documents.filter((d) => d.sign_requested && !d.signed_at); const receipts = c.documents.filter((d) => d.label === 'payment' && d.uploader_role !== 'admin');
-     const docsDone = checklist.filter((x) => x.files.length).length; const finished = c.status === 'completed' || c.status === 'closed'; %>
+     const docsDone = checklist.filter((x) => x.files.length).length, docsSkipped = checklist.filter((x) => x.skipped).length; const finished = c.status === 'completed' || c.status === 'closed'; %>
   <% const lf = !finished && locals.leoFile ? leoFile : null; const st0 = lf ? lf.step.kind : '';
      const balDue = c.quote_amount && payPlan(c).phase === 'balance';
      const tab0 = balDue ? 'honorarios' : signPending.length || finished || st0 === 'doc' ? 'documentos' : st0 === 'hire' || st0 === 'pay' ? 'honorarios' : 'mensajes';
@@ -307,7 +307,7 @@
         <% if (!c.quote_accepted_at) { %><p class="pre-hire-docs">✓ <%= tr('Puede subir sus documentos antes de contratar. Es gratis y no le compromete: si decide no contratar, no paga nada.', 'You can upload your documents before hiring. It is free and commits you to nothing: if you decide not to hire, you pay nothing.', 'Sie können Ihre Dokumente vor der Beauftragung hochladen. Das ist kostenlos und unverbindlich: Wenn Sie sich gegen eine Beauftragung entscheiden, zahlen Sie nichts.') %></p><% } %>
         <p class="safe-note">🔒 <%= ph(tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.', 'Nur Sie und Ihre Anwältin oder Ihr Anwalt sehen diese Dateien.')) %></p>
         <% if (checklist.length) { %>
-        <div class="doc-progress"><strong><%= docsDone %> <%= tr('de', 'of', 'von') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered', 'Dokumenten geliefert') %>
+        <div class="doc-progress"><strong><%= docsDone %> <%= tr('de', 'of', 'von') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered', 'Dokumenten geliefert') %><% if (docsSkipped) { %> · <%= tr(docsSkipped === 1 ? '1 que usted no tiene' : docsSkipped + ' que usted no tiene', docsSkipped + ' you do not have', docsSkipped + ', die Sie nicht haben') %><% } %>
           <span class="mini-bar mini-bar-wide" aria-hidden="true"><% checklist.forEach((x) => { %><i class="<%= x.files.length ? 'on' : '' %>"></i><% }) %></span></div>
         <% if (docsDone === checklist.length) { %><p class="docs-all" role="status">✅ <%= ph(tr('Entregó todo lo que pedimos. Si su abogado necesita algo más, se lo pedirá por mensaje.', 'You have delivered everything we asked for. If your lawyer needs anything else, they will ask by message.', 'Sie haben alles geliefert, worum wir gebeten haben. Falls noch etwas nötig ist, meldet sich Ihre Anwältin oder Ihr Anwalt per Nachricht.')) %></p><% } %>
         <%# The list always offers the next missing document, so the client can go through it one after another without leaving this tab %>
@@ -320,7 +320,7 @@
               <h3><%= L(x.label) %><span class="sr-only"> — <%= x.files.length ? tr('entregado', 'delivered', 'geliefert') : tr('pendiente', 'pending', 'ausstehend') %></span></h3>
               <% if (x.files.length) { %>
                 <p class="req-files"><% x.files.forEach((d) => { %><span class="req-file"><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a><% rmForm(d) %></span> <% }) %></p>
-                <details class="req-more"><summary><%= tr('Subir otra versión', 'Upload another version', 'Eine andere Fassung hochladen') %></summary><%- dropzone(base + '/documentos', x.i, false) %></details>
+                <details class="req-more"><summary><%= tr('Añadir otra página o archivo', 'Add another page or file', 'Weitere Seite oder Datei hinzufügen') %></summary><%- dropzone(base + '/documentos', x.i, false) %></details>
               <% } else if (x.i === firstOpen) { %>
                 <%- dropzone(base + '/documentos', x.i, false) %>
               <% } else { %>

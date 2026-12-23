@@ -11,6 +11,7 @@
   })[k];
   const badge = (state, at) => state === 'paid' ? ['is-paid', '✅ ' + tr('Confirmado', 'Confirmed', 'Bestätigt') + (at ? ' · ' + fmtDate(at) : '')]
     : state === 'reported' ? ['is-check', '🔎 ' + tr('Comprobante en revisión', 'Receipt being checked', 'Beleg wird geprüft')]
+    : state === 'over' ? ['is-later', tr('Caso cerrado', 'Case closed', 'Fall geschlossen')]
     : state === 'later' ? ['is-later', tr('Más adelante', 'Later', 'Später')]
     : ['is-due', tr('Por pagar', 'To pay', 'Zu zahlen')];
   const hired = items.filter((it) => it.accepted), proposed = items.filter((it) => !it.accepted);
@@ -45,11 +46,11 @@
       <% it.lines.forEach((l) => { const [cls, txt] = badge(l.state, l.at); %>
       <li class="<%= cls %>"><span class="pl-name"><%= lineName(l.key) %></span><strong class="pl-amt"><%= money(l.amount, p.currency) %></strong><span class="pl-state"><%= txt %></span><% if (l.rc) { %><%- include('../partials/receipt-line', { rc: l.rc, inv: l.inv, caseId: c.id }) %><% } %></li>
       <% }) %>
-      <% if (p.advance && p.owed == null) { %><li class="is-later"><span class="pl-name"><%= p.deal ? tr('Saldo, al conocer el valor de la operación', 'Balance, once the value of the transaction is known', 'Restbetrag, sobald der Wert des Geschäfts feststeht') : tr('Saldo, solo si se recupera algo', 'Balance, only if something is recovered', 'Restbetrag, nur wenn etwas beigetrieben wird') %></span><strong class="pl-amt">—</strong><span class="pl-state"><%= tr('Más adelante', 'Later', 'Später') %></span></li><% } %>
+      <% if (p.advance && p.owed == null && !it.over) { %><li class="is-later"><span class="pl-name"><%= p.deal ? tr('Saldo, al conocer el valor de la operación', 'Balance, once the value of the transaction is known', 'Restbetrag, sobald der Wert des Geschäfts feststeht') : tr('Saldo, solo si se recupera algo', 'Balance, only if something is recovered', 'Restbetrag, nur wenn etwas beigetrieben wird') %></span><strong class="pl-amt">—</strong><span class="pl-state"><%= tr('Más adelante', 'Later', 'Später') %></span></li><% } %>
     </ul>
     <% if (it.receipts.length) { %><p class="hint pay-rcpt"><%= tr('Sus comprobantes', 'Your receipts', 'Ihre Belege') %>: <% it.receipts.forEach((d, i) => { %><%= i ? ', ' : '' %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> (<%= fmtDate(d.created_at) %>)<% }) %></p><% } %>
     <p class="pay-acts">
-      <% if (p.due && p.state !== 'reported') { %><a class="btn btn-small" href="/portal/casos/<%= c.id %>#honorarios"><%= tr('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie') %> →</a><% } %>
+      <% if (p.due && p.state !== 'reported' && !it.over) { %><a class="btn btn-small" href="/portal/casos/<%= c.id %>#honorarios"><%= tr('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie') %> →</a><% } %>
       <% if (c.payment_status === 'paid') { %><a class="btn btn-small btn-ghost" href="/portal/casos/<%= c.id %>/contratacion"><%= tr('Constancia de contratación', 'Engagement record', 'Mandatsnachweis') %></a><% } %>
     </p>
   </article>
@@ -66,8 +67,8 @@
   <% if (consults.length) { %>
   <h2 class="pay-h"><%= tr('Consultas', 'Consultations', 'Beratungen') %></h2>
   <ul class="pay-lines pay-consults">
-    <% consults.forEach((k) => { const st = k.pay_status === 'paid' ? 'paid' : k.pay_status === 'reported' ? 'reported' : k.status === 'cancelled' ? 'none' : 'due'; const [cls, txt] = st === 'none' ? ['is-later', tr('Cancelada', 'Cancelled', 'Abgesagt')] : badge(st, null); %>
-    <li class="<%= cls %>"><span class="pl-name"><%= fmtDateTime(k.starts_at) %></span><strong class="pl-amt"><%= money(firm.consultation.dop, 'DOP') %></strong><span class="pl-state"><%= txt %><% if (st === 'due' && k.status === 'requested') { %> · <a href="/portal/consultas/<%= k.id %>/pago"><%= tr('Pagar', 'Pay', 'Bezahlen') %></a><% } %></span><% if (k.rc) { %><%- include('../partials/receipt-line', { rc: k.rc, inv: k.inv, consultId: k.id }) %><% } %></li>
+    <% consults.forEach((k) => { const st = k.status === 'cancelled' ? 'none' : k.pay_status === 'paid' ? 'paid' : k.pay_status === 'reported' ? 'reported' : 'due'; const [cls, txt] = st === 'none' ? ['is-later', tr('Cancelada', 'Cancelled', 'Abgesagt')] : badge(st, null); %>
+    <li class="<%= cls %>"><span class="pl-name"><%= fmtDateTime(k.starts_at) %></span><strong class="pl-amt"><%= money(firm.consultation.dop, 'DOP') %></strong><span class="pl-state"><%= txt %><% if (st === 'none' && k.pay_status !== 'due' && !k.credited_case_id) { %> · <%= tr('Juris le escribe sobre el pago', 'Juris will write to you about the payment', 'Juris schreibt Ihnen wegen der Zahlung') %><% } %><% if (st === 'due' && k.status === 'requested') { %> · <a href="/portal/consultas/<%= k.id %>/pago"><%= tr('Pagar', 'Pay', 'Bezahlen') %></a><% } %></span><% if (k.rc) { %><%- include('../partials/receipt-line', { rc: k.rc, inv: k.inv, consultId: k.id }) %><% } %></li>
     <% }) %>
   </ul>
   <% } %>

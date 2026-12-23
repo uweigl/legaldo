@@ -23,7 +23,8 @@
     <% if (urgent) { %>
       <h3><%= urgent.icon %> <%= L(urgent.title) %></h3>
       <p><%= L(urgent.text) %></p>
-      <p><a class="btn btn-xl" href="<%= urgent.href %>"><%= L(urgent.cta) %> →</a><% if (urgent.alt) { %> <a class="next-alt" href="<%= urgent.alt.href %>"><%= L(urgent.alt.cta) %></a><% } %></p>
+      <% if (urgent.slot != null) { %><%- dropzone(base0 + '/documentos', urgent.slot, true) %><% } %>
+      <p><% if (urgent.slot == null) { %><a class="btn btn-xl" href="<%= urgent.href %>"><%= L(urgent.cta) %> →</a><% } %><% if (urgent.alt) { %> <a class="next-alt" href="<%= urgent.alt.href %>"><%= L(urgent.alt.cta) %></a><% } %></p>
     <% } else if (st.kind === 'ask') { %>
       <form method="post" action="<%= base0 %>/datos" class="leo-ask">
         <% const again = locals.askAgain && askAgain.key === st.fact.key ? askAgain : null; %>
@@ -84,6 +85,9 @@
         <label for="leo-phone"><%= tr('Su teléfono, con el código del país', 'Your phone number, with the country code', 'Ihre Telefonnummer mit Ländervorwahl') %></label>
         <div class="leo-ask-row"><input id="leo-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+1 809 555 1234" required><button class="btn btn-small" type="submit"><%= tr('Guardar', 'Save', 'Speichern') %></button></div>
       </form>
+    <% } else if (locals.next && next.review) { /* the client answered the lawyer's request (src/client-request.js) */ %>
+      <h3><%= next.icon %> <%= L(next.title) %></h3>
+      <p><%= L(next.text) %></p>
     <% } else { %>
       <h3><%= f.pay.state === 'price' ? tr('Su abogado está fijando el precio', 'Your lawyer is setting the price', 'Ihre Anwältin oder Ihr Anwalt legt den Preis fest') : f.pay.state === 'reported' ? tr('Su abogado está verificando el pago', 'Your lawyer is verifying the payment', 'Ihre Anwältin oder Ihr Anwalt prüft die Zahlung') : tr('Su abogado tiene todo para trabajar', 'Your lawyer has everything to work', 'Ihre Anwältin oder Ihr Anwalt hat alles, um zu arbeiten') %></h3>
       <% const fmtM = (n, cur) => money(n, cur); %>
