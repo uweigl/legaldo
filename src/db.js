@@ -519,6 +519,7 @@ addColumn('documents', 'sha256', 'TEXT');
 addColumn('documents', 'signed_at', 'TEXT');
 addColumn('documents', 'signed_name', 'TEXT');
 addColumn('documents', 'signed_ip', 'TEXT');
+addColumn('documents', 'signed_by', 'INTEGER REFERENCES users(id)');   // the account that signed: on a company case, not always the one that opened it
 // Consultations are paid to book. Rows from before this rule count as paid.
 // Leo's instant reply to a client's message, kept under it: { es, en } as JSON.
 addColumn('messages', 'leo_reply', 'TEXT');

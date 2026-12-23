@@ -61,6 +61,14 @@ const T = {
     es: [(p) => `Datos de pago pedidos: ${p.ref}`, (p) => `${p.name} pide los datos de la cuenta para pagar la consulta ${p.ref}. Están en el plan de Leo.`],
     en: [(p) => `Payment details requested: ${p.ref}`, (p) => `${p.name} asks for the account details to pay for consultation ${p.ref}. It is in Leo's plan.`],
   },
+  request_answered: {
+    es: [(p) => `Respuesta del cliente en ${p.ref}`, (p) => `El cliente envió lo que usted le pidió en el caso ${p.ref}.`],
+    en: [(p) => `Client’s answer on ${p.ref}`, (p) => `The client sent what you asked for on case ${p.ref}.`],
+  },
+  consult_cancelled_client: {
+    es: [(p) => `Consulta cancelada por el cliente: ${p.ref}`, (p) => `${p.name} canceló la consulta ${p.ref}. El horario quedó libre. Revise en Consultas si estaba pagada.`],
+    en: [(p) => `Consultation cancelled by the client: ${p.ref}`, (p) => `${p.name} cancelled consultation ${p.ref}. The time is free again. Check under Consultations whether it was paid.`],
+  },
   consult_requested: {
     es: [() => 'Nueva solicitud de consulta', (p) => `${p.name} solicitó una consulta.`],
     en: [() => 'New consultation request', (p) => `${p.name} requested a consultation.`],

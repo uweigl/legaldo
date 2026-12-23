@@ -229,10 +229,11 @@ function remind(c, f) {
 }
 
 // Leo looks at a file before he files it: the same file sent twice is not kept twice; a photo so small it
-// may not be readable is kept, and the client is asked to check it.
-function checkUpload(c, file) {
+// may not be readable is kept, and the client is asked to check it. One file may answer two papers of the list, so for a
+// paper only what was already sent for that same paper counts as the same file.
+function checkUpload(c, file, label = null) {
   const hash = require('node:crypto').createHash('sha256').update(fs.readFileSync(file.path)).digest('hex');
-  const dup = require('./db').get('SELECT original_name, label FROM documents WHERE case_id = ? AND sha256 = ? AND removed_at IS NULL', c.id, hash) || null;
+  const dup = require('./db').get('SELECT original_name, label FROM documents WHERE case_id = ? AND sha256 = ? AND removed_at IS NULL AND (? IS NULL OR label = ?)', c.id, hash, label, label) || null;
   const small = /^image\//.test(file.mimetype || '') && file.size < 25 * 1024;
   return { dup, small };
 }

@@ -106,7 +106,7 @@ function device(ua) {
 r.post('/cuenta/sesiones', sec.requireAuth, (req, res) => {
   const keep = req.cookies.sid ? sha256(req.cookies.sid) : '';
   const n = run('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?', req.user.id, keep).changes;
-  res.flash('ok', n ? 'Listo: se cerró la sesión en los demás dispositivos. Solo este sigue abierto.' : 'No había otras sesiones abiertas. Solo este dispositivo está conectado.', n ? 'Done: all other devices were signed out. Only this one stays open.' : 'There were no other open sessions. Only this device is signed in.');
+  res.flash('ok', n ? 'Listo: se cerró la sesión en los demás dispositivos. Solo este sigue abierto.' : 'No había otras sesiones abiertas. Solo este dispositivo está conectado.', n ? 'Done: all other devices were signed out. Only this one stays open.' : 'There were no other open sessions. Only this device is signed in.', n ? 'Erledigt: Alle anderen Geräte wurden abgemeldet. Nur dieses bleibt angemeldet.' : 'Es gab keine anderen offenen Sitzungen. Nur dieses Gerät ist angemeldet.');
   res.redirect('/cuenta#actividad');
 });
 
@@ -263,7 +263,7 @@ r.post('/cuenta/contactos', sec.requireAuth, (req, res) => {
   }
   if (errors.length) return accountView(req, res, 400, errors, { contact_name: name, relation, contact });
   run('INSERT INTO authorized_contacts (user_id, name, relation, contact, created_at) VALUES (?,?,?,?,?)', req.user.id, name, relation, contact, now());
-  res.flash('ok', `Listo: la firma ya puede informar a ${name} sobre sus asuntos.`, `Done: the firm may now inform ${name} about your matters.`);
+  res.flash('ok', `Listo: la firma ya puede informar a ${name} sobre sus asuntos.`, `Done: the firm may now inform ${name} about your matters.`, `Erledigt: Die Kanzlei darf ${name} jetzt über Ihre Angelegenheiten informieren.`);
   res.redirect('/cuenta#contactos');
 });
 r.post('/cuenta/contactos/:id/eliminar', sec.requireAuth, (req, res) => {
