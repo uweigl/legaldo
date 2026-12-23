@@ -541,30 +541,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // A new account's email with a slip in a common address ("gmial.com"): every notice would go astray, so the right one is offered
-  const MAILS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'live.com', 'hotmail.es', 'yahoo.es', 'outlook.es'];
-  const REAL = /^(g?mail|ymail|email)\.(com|de)$|^(hotmail|outlook|yahoo|live)\.(com\.[a-z]{2}|co\.[a-z]{2}|es|de|fr|it|at|ch|ca|be|nl|cl|pt|ie|in|jp|kr|dk|se)$/;   // real addresses that look like a slip
-  const slip = (a, b) => {   // one letter missing, extra, changed, or two swapped
-    let i = 0; while (i < a.length && a[i] === b[i]) i++;
-    const x = a.slice(i), y = b.slice(i);
-    return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x.slice(2) === y.slice(2) && x[0] === y[1] && x[1] === y[0]);
-  };
-  const newPw = document.querySelector('form input[autocomplete="new-password"]');
-  const mail = newPw && newPw.form.querySelector('input[type="email"][autocomplete="email"]');
-  if (mail) {
-    const say = document.createElement('p'); say.className = 'mail-fix'; say.setAttribute('role', 'status'); mail.after(say);
-    mail.addEventListener('input', () => { say.textContent = ''; });
-    mail.addEventListener('change', () => {
-      const v = mail.value.trim(), at = v.lastIndexOf('@'), dom = v.slice(at + 1).toLowerCase();
-      say.textContent = '';
-      if (at < 1 || MAILS.includes(dom) || REAL.test(dom)) return;
-      const right = MAILS.find((d) => slip(dom, d)); if (!right) return;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost btn-small'; b.textContent = v.slice(0, at + 1) + right;
-      b.addEventListener('click', () => { mail.value = b.textContent; mail.dispatchEvent(new Event('input', { bubbles: true })); newPw.focus(); });
-      say.append(ldT('¿Quiso decir…?', 'Did you mean…?', 'Meinten Sie …?'), ' ', b);
-    });
-  }
-
   // A sent form shows it is working and cannot be sent twice
   document.addEventListener('submit', (e) => {
     const form = e.target;
