@@ -366,7 +366,7 @@ function services(days) {
   flush();
   const to = todayDR(), from = since(days), fromIso = isoFrom(from);
   const cat = require('../config/services');
-  const by = {};
+  const by = { __proto__: null };
   const row = (id) => (by[id] = by[id] || { id, views: 0, opened: 0, cases: 0, hired: 0, paid: 0, money: {} });
   for (const x of all(`SELECT step, service_id, SUM(n) AS n FROM funnel_daily WHERE day BETWEEN ? AND ? AND service_id <> '' GROUP BY step, service_id`, from, to)) {
     row(x.service_id)[x.step === 'service_view' ? 'views' : 'opened'] += x.n;

@@ -21,12 +21,12 @@ const CONSULT_STATUSES = {
   done: { es: 'Realizada', en: 'Completed', de: 'Abgeschlossen' },
 };
 // Consultations are held in Spanish, English or German; the client picks one when booking.
-const CALL_LANGS = {
+const CALL_LANGS = { __proto__: null,
   es: { es: 'Español', en: 'Spanish', de: 'Spanisch', flag: '🇩🇴' },
   en: { es: 'Inglés', en: 'English', de: 'Englisch', flag: '🇺🇸' },
   de: { es: 'Alemán', en: 'German', de: 'Deutsch', flag: '🇩🇪' },
 };
-const MODES = {
+const MODES = { __proto__: null,
   video: { es: 'Videollamada', en: 'Video call', de: 'Videoanruf' },
   whatsapp: { es: 'Llamada por WhatsApp', en: 'WhatsApp call', de: 'WhatsApp-Anruf' },
   phone: { es: 'Llamada telefónica', en: 'Phone call', de: 'Telefonanruf' },
@@ -73,7 +73,7 @@ function helpers(lang) {
   // tr('es', 'en', 'de'): a German text not written yet shows the English one
   const tr = (es, en, de) => i18n.pick(lang, es, en, de);
   const L = (obj) => i18n.pickObj(lang, obj);
-  const num = (n) => new Intl.NumberFormat('en-US').format(n);
+  const num = (n) => i18n.numberFormat('en-US').format(n);
   return {
     tr,
     L,
@@ -83,12 +83,12 @@ function helpers(lang) {
         : tr('su abogada o abogado', 'your lawyer', 'Ihre Anwältin oder Ihr Anwalt'),
     money: (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + num(amount),
     price: (p) => (p && p.n ? `${p.n}% ${L(p.of)}` : p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Le orientamos', 'We will guide you', 'Wir beraten Sie')),
-    fmtDate: (iso) => new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeZone: firm.timezone }).format(new Date(iso)),
+    fmtDate: (iso) => i18n.dateFormat(locale(lang), { dateStyle: 'medium', timeZone: firm.timezone }).format(new Date(iso)),
     fmtDateTime: (iso) =>
-      new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
-    fmtTime: (iso) => new Intl.DateTimeFormat(locale(lang), { timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
+      i18n.dateFormat(locale(lang), { dateStyle: 'medium', timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
+    fmtTime: (iso) => i18n.dateFormat(locale(lang), { timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
     fmtDay: (ymd) =>
-      new Intl.DateTimeFormat(locale(lang), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
+      i18n.dateFormat(locale(lang), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
         new Date(ymd + 'T12:00:00Z')
       ),
     statusLabel: (s) => L(STATUSES[s]) || s,

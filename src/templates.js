@@ -15,7 +15,7 @@ const defs = fs
   .filter((f) => f.endsWith('.js') && !f.startsWith('_'))
   .sort()
   .flatMap((f) => require(path.join(DIR, f)));
-const byId = Object.fromEntries(defs.map((d) => [d.id, d]));
+const byId = Object.assign(Object.create(null), Object.fromEntries(defs.map((d) => [d.id, d])));   // no prototype: ids come from the address
 
 const fieldsOf = (def) => def.sections.flatMap((s) => s.fields);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -60,7 +60,7 @@ function moneyText(amount, currency) {
   const c = CURRENCIES[currency] || CURRENCIES.DOP;
   const whole = Math.floor(amount);
   const cents = Math.round((amount - whole) * 100);
-  const figure = c.symbol + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
+  const figure = c.symbol + require('./i18n').numberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
   const de = whole >= 1e6 && whole % 1e6 === 0 ? ' de' : '';
   return `${figure} (${numberToWords(whole)}${de} ${c.words} con ${String(cents).padStart(2, '0')}/100)`;
 }

@@ -10,7 +10,7 @@ const { todayDR, dayParam } = require('./case-dates');
 const NOTICE_DAYS = [60, 30, 7];
 const LAWYER_DAYS = 30;
 // The service that usually renews what another one obtained. The lawyer can choose any other.
-const RENEWS = {
+const RENEWS = { __proto__: null,
   'residencia-temporal': 'residencia-renovacion',
   'residencia-inversion': 'residencia-renovacion',
   reunificacion: 'residencia-renovacion',

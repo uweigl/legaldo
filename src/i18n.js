@@ -27,4 +27,16 @@ const fromHeader = (h) => {
 const pick = (lang, es, en, de) => (lang === 'en' ? en : lang === 'de' ? (de != null && de !== '' ? de : en) : es);
 const pickObj = (lang, obj) => (obj ? (lang === 'es' ? obj.es : obj[lang] || obj.en || obj.es) || obj.es || '' : '');
 
-module.exports = { ALL, LIVE, isLive, fromHeader, pick, pickObj, locale: (l) => (ALL[l] || ALL.es).locale };
+// Date and number formatters, one kept per language and options. Each new Intl formatter holds native memory that Node's
+// garbage collector does not see: a page with 190 consultation times built hundreds and took 12 MB of the server a view.
+// Format dates and numbers in requests with these, never with `new Intl...` per value.
+const kept = new Map();
+const keep = (Kind) => (loc, opts) => {
+  const k = Kind.name + '|' + loc + '|' + JSON.stringify(opts || {});
+  if (!kept.has(k)) kept.set(k, new Kind(loc, opts));
+  return kept.get(k);
+};
+const dateFormat = keep(Intl.DateTimeFormat);
+const numberFormat = keep(Intl.NumberFormat);
+
+module.exports = { ALL, dateFormat, numberFormat, LIVE, isLive, fromHeader, pick, pickObj, locale: (l) => (ALL[l] || ALL.es).locale };

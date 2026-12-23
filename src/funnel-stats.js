@@ -32,7 +32,7 @@ function report(days) {
   // Cases count only from the first counted day, so they compare with visits counted the same way.
   const counted = get('SELECT MIN(day) AS d FROM funnel_daily');
   const from = counted && counted.d > since(days) ? counted.d : since(days);
-  const by = {}, langs = { es: blank(), en: blank(), de: blank() }, total = blank();
+  const by = { __proto__: null }, langs = { es: blank(), en: blank(), de: blank() }, total = blank();
   const row = (id) => (by[id] = by[id] || { id, ...blank() });
   for (const x of all('SELECT step, service_id, lang, SUM(n) AS n FROM funnel_daily WHERE day >= ? GROUP BY step, service_id, lang', from)) {
     const k = x.step === 'service_view' ? 'views' : 'opened';
