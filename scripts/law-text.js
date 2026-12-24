@@ -41,7 +41,7 @@ function pages(file, ocr) {
 }
 
 const norm = (s) => s.replace(/\s+/g, ' ').replace(/\d+/g, '#').trim().toLowerCase();
-const ART = /^(ART[IÍ]CULO|Art[ií]culo|Art\.|ART\.)\s*\d+/;
+const ART = /^(ART[IÍ]CULO\.?|Art[ií]culo\.?|Art\.|ART\.)\s*\d+/;
 const HEAD = /^(LIBRO|T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N|PARTE)\b/;
 const START = /^(P[AÁ]RRAFO|Párrafo|PÁRRAFO|[a-z]\)|\d{1,2}\)|\d{1,2}\.\s|[IVXL]+\.\s|[-•·]\s|CONSIDERANDO|Considerando|VISTA|Vista|VISTOS|HA DADO LA SIGUIENTE|DADA en|DADA EN|PROMULGO|Promulgo)/;
 
@@ -80,7 +80,7 @@ function clean(pgs) {
 
 function report(blocks) {
   const nums = [];
-  for (const b of blocks) { const m = /^(?:ART[IÍ]CULO|Art[ií]culo|Art\.|ART\.)\s*(\d+)/.exec(b); if (m) nums.push(Number(m[1])); }
+  for (const b of blocks) { const m = /^(?:ART[IÍ]CULO\.?|Art[ií]culo\.?|Art\.|ART\.)\s*(\d+)/.exec(b); if (m) nums.push(Number(m[1])); }
   const uniq = [...new Set(nums)].sort((a, b) => a - b);
   const max = uniq.length ? uniq[uniq.length - 1] : 0;
   const gaps = [];

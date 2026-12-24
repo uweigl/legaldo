@@ -131,7 +131,7 @@ module.exports = {
       a: { es: 'La ley habla del descuento a los miembros del Colegio, y con aviso por escrito al empleador (artículo 17). Si usted no es miembro y le descuentan, reclame por escrito a la empresa.', en: 'The law speaks of deducting from members of the Colegio, and with written notice to the employer (article 17). If you are not a member and money is deducted, complain in writing to the company.', de: 'Das Gesetz spricht vom Abzug bei Mitgliedern, nach schriftlicher Mitteilung an den Arbeitgeber (Artikel 17). Sind Sie kein Mitglied und es wird abgezogen, beschweren Sie sich schriftlich bei der Firma.' },
     },
     {
-      q: { es: 'Alquilo un espacio en la radio. ¿Me toca pagar?', en: 'I rent a slot on the radio. Do I have to pay?', de: 'Ich miete Sendezeit im Radio. Muss ich zahlen?' },
+      q: { es: 'Alquilo un espacio en la radio: ¿tengo que pagarle al CDP?', en: 'I rent a slot on the radio: do I have to pay the CDP?', de: 'Ich miete Sendezeit im Radio: Muss ich an das CDP zahlen?' },
       a: { es: 'Si su programa tiene anuncios, sí. La contribución corre por cuenta de quien alquila el espacio, y se paga a través de la emisora (artículo 22). Mire que su contrato lo diga claro.', en: 'If your programme carries adverts, yes. The contribution is paid by whoever rents the slot, through the station (article 22). Check that your contract says so clearly.', de: 'Wenn Ihre Sendung Werbung hat, ja. Den Beitrag trägt, wer die Sendezeit mietet, gezahlt wird über den Sender (Artikel 22). Achten Sie darauf, dass Ihr Vertrag das klar sagt.' },
     },
     {

@@ -144,5 +144,8 @@ const LIST = [
   [['20-23'], 'votar cédula colegio electoral', /\b(votar|elecciones|como voto|vote|voting|elections?|wahlen|wahllokal|abstimmen)\b/, /\b(pres[oa]s?|prison\w*|bota\w*)\b/],
   [['5-13'], 'discapacidad certificado', /\b(discapaci\w*|disab\w*|wheelchair|behinder\w*|rollstuhl\w*)\b/, /\b(autis\w*|senas|caipi)\b/],
   [['137-11'], 'amparo', /\b(amparo\w*)\b/],
+  [['25-26'], 'reportar persona desaparecida', /\b(desaparec\w*|no aparece|se (me )?perdio (mi|un|una) (hij[oa]|nin[oa]|mama|papa|abuel[oa]|herman[oa]|espos[oa]|familiar)|(child|daughter|son|mother|father|husband|wife) (is|went|has gone) missing|missing (person|child|people)|vermisst\w*|verschwunden\w*)\b/, /\b(document\w*|carro|celular|dinero|empresa|patron|jefe|company|boss)\b/],
+  [['2-25'], 'prospecto firmar contrato academia', /\b(prospecto\w*|academia de (beisbol|pelota)|buscon\w*|grandes ligas|(firm\w*|contrato)\b.*\b(yankees|dodgers|mets|pelota|beisbol|dsl)|baseball (academy|prospects?|contract|player)|baseball\w*)\b/],
+  [['84-99'], 'exportar impuestos devuelven', /\b(exporta\w*|exporting|exports?|exportier\w*|ausfuhr\w*)\b/, /\b(zonas? francas?|free zones?|freizone\w*|dato\w*|plaga\w*)\b/],
 ];
 module.exports = { LIST };

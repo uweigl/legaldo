@@ -785,4 +785,93 @@ module.exports = {
   'cuantas-cuotas-tengo-que-deber-para-que-me-incauten-el-motor': { part: 'Me atrasé' },
   // ley-19-01-defensor-del-pueblo
   'puedo-quejarme-por-un-familiar-que-no-puede-ir': { art: ['19'] },
+  // ley-10-91-colegio-de-periodistas
+  'hay-que-tener-titulo-para-ser-periodista-en-republica-dominicana': { svc: null },
+  'me-pueden-descontar-la-cuota-del-cdp-sin-ser-miembro': { svc: 'laboral' },
+  'alquilo-un-espacio-en-la-radio-tengo-que-pagarle-al-cdp': { svc: 'contrato' },
+  'el-colegio-puede-sancionar-a-un-periodista': { svc: 'colegios-profesionales' },
+  // ley-111-exequatur-profesional
+  'cuanto-cuesta-el-exequatur': { svc: 'exequatur-profesional' },
+  'estudie-en-otro-pais-puedo-ejercer-aqui': { svc: 'convalidacion-estudios' },
+  'como-se-si-un-profesional-tiene-exequatur': { svc: null },
+  'un-tecnico-necesita-exequatur': { svc: 'exequatur-profesional' },
+  'un-profesional-me-trato-muy-mal-que-hago': { svc: 'reclamo-profesional' },
+  // ley-14-24-tamizaje-neonatal
+  'la-prueba-del-talon-es-obligatoria-en-republica-dominicana': { svc: null },
+  'el-seguro-cubre-el-tamizaje-neonatal': { svc: 'ars-reclamo' },
+  'mi-bebe-nacio-en-la-casa-le-toca-la-prueba-del-talon': { svc: null },
+  'que-hago-si-el-hospital-no-le-hizo-la-prueba-del-talon-a-mi-bebe': { svc: 'negligencia-medica' },
+  // ley-2-25-prospectos-de-beisbol
+  'a-que-edad-puede-firmar-un-prospecto-con-un-equipo-de-grandes-ligas': { svc: 'deportistas-artistas' },
+  'los-jugadores-de-la-dsl-cobran-sueldo': { svc: 'deportistas-artistas' },
+  'soltaron-a-mi-hijo-de-la-academia-le-tocan-prestaciones': { svc: 'deportistas-artistas' },
+  'cuanto-puede-cobrar-el-entrenador-o-el-representante-de-un-prospecto-de-beisbol': { svc: 'deportistas-artistas' },
+  'puede-el-equipo-obligarnos-a-ir-a-un-tribunal-de-estados-unidos': { svc: 'deportistas-artistas' },
+  // ley-214-cementerios
+  'puedo-vender-el-espacio-que-tenemos-en-el-cementerio': { svc: 'municipal' },
+  'puede-el-ayuntamiento-quitarme-la-tumba': { svc: 'municipal' },
+  'cuanto-cuesta-un-espacio-en-el-cementerio-municipal': { svc: null },
+  'puedo-mover-los-restos-de-mi-papa-a-otro-cementerio': { svc: 'repatriacion-restos' },
+  'mi-familiar-murio-fuera-lo-puedo-enterrar-aqui': { svc: 'repatriacion-restos' },
+  // ley-25-26-alertas-rd
+  'cuanto-tiempo-hay-que-esperar-para-reportar-a-una-persona-desaparecida-en-rd': { svc: null },
+  'a-que-numero-llamo-si-alguien-desaparece': { svc: null },
+  'buscan-tambien-a-un-extranjero-desaparecido-o-a-alguien-sin-papeles': { svc: null },
+  'que-hago-si-se-llevaron-a-mi-hijo-para-otro-pais': { svc: 'restitucion-menores' },
+  'puedo-dar-una-pista-de-un-desaparecido-sin-que-se-sepa-quien-soy': { svc: null },
+  // ley-5096-estadistica-y-censos
+  'el-censo-le-pasa-mis-datos-a-impuestos-internos-o-a-migracion': { svc: 'derechos-datos' },
+  'como-se-que-es-del-censo-de-verdad': { svc: null },
+  'cada-cuanto-hay-censo': { svc: null },
+  'me-pagan-por-ayudar-en-el-censo': { svc: null },
+  'me-llego-una-carta-pidiendo-datos-de-mi-empresa-la-ignoro': { svc: 'datos-personales' },
+  // ley-6200-ejercicio-de-la-ingenieria
+  'como-se-si-un-ingeniero-esta-en-el-codia': { svc: null },
+  'necesito-un-ingeniero-para-ampliar-mi-casa': { svc: 'licencia-construccion' },
+  'que-hago-si-el-que-hizo-mi-casa-no-era-ingeniero': { svc: 'construccion' },
+  'el-agrimensor-tambien-tiene-que-estar-inscrito': { svc: 'deslinde' },
+  // ley-84-99-exportaciones
+  'como-recupero-los-impuestos-de-aduana-si-exporto-mi-producto': { svc: 'aduanas' },
+  'que-es-la-admision-temporal': { svc: 'aduanas' },
+  'me-devuelven-el-itbis-si-exporto': { svc: 'aduanas' },
+  'necesito-una-compania-para-exportar': { svc: 'srl' },
+  'que-pasa-si-no-exporto-a-tiempo-la-mercancia-que-entre-sin-pagar': { svc: 'aduanas' },
+  // ley-305-playas-y-costas
+  'las-playas-en-republica-dominicana-son-publicas': { svc: null },
+  'pueden-cobrarme-por-entrar-a-la-playa': { svc: null },
+  'a-cuantos-metros-del-mar-puedo-construir': { svc: 'ambiental' },
+  'la-regla-de-los-60-metros-vale-tambien-para-los-rios': { svc: 'ambiental' },
+  // ley-311-plaguicidas
+  'puedo-comprar-plaguicida-suelto-o-en-una-botella': { svc: null },
+  'que-hago-si-el-vecino-fumiga-y-me-cae-el-veneno': { svc: 'vecinos' },
+  'como-se-si-un-plaguicida-esta-permitido': { svc: null },
+  'que-necesito-para-abrir-una-tienda-agricola-que-venda-venenos': { svc: 'agroquimicos-veterinarios' },
+  // ley-318-patrimonio-cultural
+  'es-legal-tener-piezas-tainas-en-la-casa': { svc: 'consulta-inicial' },
+  'puedo-usar-un-detector-de-metales-en-la-playa': { svc: null },
+  'me-pagan-si-entrego-una-pieza-taina': { svc: null },
+  'que-permiso-necesito-para-arreglar-una-casa-en-la-ciudad-colonial': { svc: 'construccion' },
+  // ley-340-09-fuegos-artificiales
+  'son-legales-los-fuegos-artificiales-en-republica-dominicana': { svc: 'espectaculos-permisos' },
+  'puedo-traer-fuegos-artificiales-en-la-maleta': { svc: null },
+  'mi-hijo-menor-tiro-un-cohete-y-dano-un-carro-quien-paga': { svc: 'responsabilidad-civil' },
+  'van-a-quitar-la-ley-de-fuegos-artificiales': { svc: null },
+  // ley-60-23-bienes-incautados
+  'que-es-el-incabide': { svc: 'bienes-incautados' },
+  'cuanto-tarda-la-devolucion-de-un-vehiculo-incautado': { svc: 'bienes-incautados' },
+  'puede-la-policia-usar-mi-carro-incautado': { svc: 'bienes-incautados' },
+  'se-siguen-acumulando-los-impuestos-del-bien-incautado': { svc: 'bienes-incautados' },
+  'tengo-una-hipoteca-sobre-una-casa-incautada-pierdo-mi-dinero': { svc: 'bienes-incautados' },
+  // ley-716-funciones-de-los-consules
+  'sirve-aqui-un-poder-hecho-en-el-consulado': { svc: 'poder' },
+  'puedo-ir-a-cualquier-consulado-dominicano': { svc: 'poder' },
+  'un-consul-honorario-puede-hacer-mi-poder': { svc: 'poder' },
+  'mi-hermano-murio-en-otro-pais-y-dejo-cosas-alla-que-hago': { svc: 'sucesion-internacional' },
+  'para-firmar-en-el-consulado-los-testigos-tienen-que-ser-dominicanos': { svc: 'firma-desde-exterior' },
+  // ley-86-26-juegos-de-azar
+  'que-ley-regula-las-bancas-de-loteria-en-republica-dominicana': { svc: 'banca-loteria' },
+  'a-que-hora-puede-abrir-un-casino': { svc: 'licencias' },
+  'puede-un-colmado-tener-una-tragamonedas': { svc: 'licencias' },
+  'abrieron-una-banca-al-lado-de-la-escuela-es-legal': { svc: 'municipal' },
+  'me-negaron-o-cancelaron-la-licencia-de-la-banca-puedo-reclamar': { svc: 'recurso-administrativo' },
 };

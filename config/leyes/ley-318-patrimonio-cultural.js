@@ -129,7 +129,7 @@ module.exports = {
       a: { es: 'La ley de 1968 no habla de esos aparatos. Lo que prohíbe es excavar en busca de objetos arqueológicos (artículo 12). Si algo antiguo aparece, no lo saque: tire una foto y declárelo.', en: 'The 1968 law does not mention those devices. What it bans is digging for archaeological objects (article 12). If something ancient turns up, do not take it out: take a photo and declare it.', de: 'Das Gesetz von 1968 nennt solche Geräte nicht. Verboten ist das Graben nach archäologischen Gegenständen (Artikel 12). Taucht etwas Altes auf, nehmen Sie es nicht heraus: Foto machen und melden.' },
     },
     {
-      q: { es: '¿Me pagan si entrego una pieza?', en: 'Am I paid if I hand in a piece?', de: 'Bekomme ich Geld, wenn ich ein Stück abgebe?' },
+      q: { es: '¿Me pagan si entrego una pieza taína?', en: 'Am I paid if I hand in a Taíno piece?', de: 'Bekomme ich Geld, wenn ich ein Taíno-Fundstück abgebe?' },
       a: { es: 'La Ley 318 no promete ningún pago ni recompensa. Pregunte en el Ministerio de Cultura qué harán con la pieza y pida constancia por escrito.', en: 'Law 318 promises no payment or reward. Ask the Ministry of Culture what they will do with the piece, and ask for written proof.', de: 'Das Gesetz 318 verspricht weder Zahlung noch Belohnung. Fragen Sie das Kulturministerium, was mit dem Stück geschieht, und verlangen Sie einen schriftlichen Nachweis.' },
     },
     {

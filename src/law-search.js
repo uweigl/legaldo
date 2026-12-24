@@ -373,7 +373,7 @@ function show(P, terms, L, size = 220) {
   else { line = L(P.t); url = base + '#' + (K.at || ''); }
   if (P.kind === 'article' && P.n) head = L({ es: 'Artículo ', en: 'Article ', de: 'Artikel ' }) + P.n;
   if (P.kind === 'history' && P.year) head = String(P.year);
-  if (P.kind === 'text') { const m = /^(?:ART[IÍ]CULO|Art[ií]culo|Art\.)\s*(\d+\s*(?:bis|ter)?)/i.exec(line); if (m) head = L({ es: 'Artículo ', en: 'Article ', de: 'Artikel ' }) + m[1]; }
+  if (P.kind === 'text') { const m = /^(?:ART[IÍ]CULO\.?|Art[ií]culo\.?|Art\.)\s*(\d+\s*(?:bis|ter)?)/i.exec(line); if (m) head = L({ es: 'Artículo ', en: 'Article ', de: 'Artikel ' }) + m[1]; }
   if (P.kind === 'text') url = P.at ? url + P.at : url + frag(line);
   else url += frag(P.kind === 'faq' || P.kind === 'quiz' ? L(P.q) : line);
   return { kind: P.kind, label: L(K), head: head && marks(head, terms), segs: cut(marks(line, terms), size), url, spanish: P.kind === 'text' };

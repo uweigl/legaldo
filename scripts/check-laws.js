@@ -98,7 +98,7 @@ function check(file) {
         const tx = fs.readFileSync(tf, 'utf8');
         if (tx.length < 800) err('fulltext: the text is too short to be the whole law');
         if (/<[a-z/!]/i.test(tx.slice(0, 5000))) err('fulltext: plain text, no HTML');
-        (l.articles || []).filter((a) => !a.ley).forEach((a) => { const n = String(a.n).split(/\s/)[0]; if (!new RegExp('(ART[IÍ]CULO|Art[ií]culo|Art\\.|ART\\.)\\s*' + n + '\\b').test(tx)) console.warn(`  note ${base}: article ${a.n} not found in the full text`); });
+        (l.articles || []).filter((a) => !a.ley).forEach((a) => { const n = String(a.n).split(/\s/)[0]; if (!new RegExp('(ART[IÍ]CULO\\.?|Art[ií]culo\\.?|Art\\.|ART\\.)\\s*' + n + '\\b').test(tx)) console.warn(`  note ${base}: article ${a.n} not found in the full text`); });
       }
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(l.checked || '')) err('checked: YYYY-MM-DD');

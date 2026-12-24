@@ -28,7 +28,7 @@ module.exports = {
     de: 'Der Abschluss sagt, dass Sie studiert haben. Das Exequátur sagt, dass Sie den Beruf ausüben dürfen. Der Präsident erteilt es per Dekret. Dieses Gesetz von 1942 verlangt es für Berufe, die einen Universitätsabschluss erfordern.',
   },
   rights: [
-    { es: 'Puede preguntarle a su médico, a su abogado o a su ingeniero por su exequátur. El decreto que lo da sale en la Gaceta Oficial.', en: 'You can ask your doctor, lawyer or engineer for their exequátur. The decree granting it is published in the Official Gazette.', de: 'Sie dürfen Ihren Arzt, Anwalt oder Ingenieur nach dem Exequátur fragen. Das Dekret steht im Amtsblatt.' },
+    { es: 'Puede preguntarle al médico, al abogado o al ingeniero por su exequátur. El decreto que lo da sale en la Gaceta Oficial.', en: 'You can ask your doctor, lawyer or engineer for their exequátur. The decree granting it is published in the Official Gazette.', de: 'Sie dürfen Ihren Arzt, Anwalt oder Ingenieur nach dem Exequátur fragen. Das Dekret steht im Amtsblatt.' },
     { es: 'Puede ejercer con un título de otro país, si primero lo revalida aquí.', en: 'You can practise with a degree from another country, if you first have it validated here.', de: 'Sie dürfen mit einem ausländischen Abschluss arbeiten, wenn Sie ihn hier zuerst anerkennen lassen.' },
     { es: 'Su exequátur no se lo quitan por capricho. Por mala conducta decide un tribunal, y la suspensión tiene un tope.', en: 'Your exequátur cannot be taken away on a whim. For misconduct a court decides, and the suspension has a limit.', de: 'Ihr Exequátur nimmt Ihnen niemand aus Laune weg. Bei Fehlverhalten entscheidet ein Gericht, und die Sperre ist begrenzt.' },
   ],

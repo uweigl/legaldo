@@ -94,7 +94,7 @@ function cited(it) {
   return best ? [best] : [];
 }
 // An article's official wording runs from its number to the next one, chapter titles left out
-const START = /^(?:art[ií]culos?|arts?\.)\s*\d/i, CLOSE = /^(?:dad[ao] en|promulgo|transitori[ao]s?\b|(?:t[ií]tulo|cap[ií]tulo|secci[oó]n)\s+[ivxl\d]+\b)/i;
+const START = /^(?:art[ií]culos?\.?|arts?\.)\s*\d/i, CLOSE = /^(?:dad[ao] en|promulgo|transitori[ao]s?\b|(?:t[ií]tulo|cap[ií]tulo|secci[oó]n)\s+[ivxl\d]+\b)/i;
 function wording(text, n) {
   const at = text.blocks.findIndex((x) => x.id === 'art-' + n);
   if (at < 0) return null;

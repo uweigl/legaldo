@@ -131,7 +131,7 @@ module.exports = {
       a: { es: 'Fuera de los 60 metros contados desde la pleamar normal. Pueden existir más límites por zona turística, manglar o área protegida, así que pregunte también en Medio Ambiente, Turismo y el ayuntamiento.', en: 'Outside the 60 metres counted from the normal high tide. There may be further limits for a tourist zone, mangrove or protected area, so also ask at Environment, Tourism and the town hall.', de: 'Außerhalb der 60 Meter ab der normalen Flutlinie. In Tourismuszonen, an Mangroven oder in Schutzgebieten kann es weitere Grenzen geben. Fragen Sie auch bei Umwelt, Tourismus und Gemeinde.' },
     },
     {
-      q: { es: '¿La regla vale también para los ríos?', en: 'Does the rule also cover rivers?', de: 'Gilt die Regel auch für Flüsse?' },
+      q: { es: '¿La regla de los 60 metros vale también para los ríos?', en: 'Does the 60-metre rule also cover rivers?', de: 'Gilt die 60-Meter-Regel auch für Flüsse?' },
       a: { es: 'La Ley 305 habla de ríos, lagunas y lagos navegables hasta donde sube la marea. Para el resto de los ríos y sus orillas hay otras reglas, en las leyes de aguas y de medio ambiente.', en: 'Law 305 speaks of rivers, lagoons and lakes where boats can go, as far as the tide rises. For other rivers and their banks there are other rules, in the water and environment laws.', de: 'Das Gesetz 305 nennt schiffbare Flüsse, Lagunen und Seen, so weit die Flut reicht. Für andere Flüsse und Ufer gibt es andere Regeln, in den Gesetzen über Wasser und Umwelt.' },
     },
   ],
