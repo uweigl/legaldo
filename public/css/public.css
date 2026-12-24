@@ -4673,7 +4673,9 @@ html.is-app .pd-appcard { display: none; }
 .msg-seen span { letter-spacing: -.12em; margin-right: .2em; }
 .msg-seen.is-seen span { color: #1f7a4d; }
 /* Mis pagos (/portal/pagos) */
+.pay-now-list .btn { min-height: 48px; }
 /* Despacho: Cobros (/admin/cobros) */
+.cb-told.is-short { color: #8a5a00; }
 /* Bigger taps on client names that are links (Cobros rows, inbox head) */
 /* Plan del caso: the lawyer's steps (Despacho, editable) and the client's read-only view */
 .is-done .cplan-box { background: #1f7a4d; border-color: #1f7a4d; }
