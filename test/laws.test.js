@@ -429,3 +429,14 @@ test('the law search: everyday words in three languages find their law, German f
   assert.equal(S.results('mi jefe no me paga el sueldo ', { lang: 'es', L: (x) => (typeof x === 'string' ? x : x.es) }).answer, null);
   for (const l of leyes.laws.filter((x, i) => i % 8 === 0 || /^ley-(218-07|288-05|489-08|3-02|88-03)-/.test(x.id))) for (const lang of ['es', 'en', 'de']) assert.equal(S.search(l.short[lang] + ' ', { lang }).rows[0].law.id, l.id, l.short[lang]);
 });
+
+test('the history page is shared with its own picture, in the language of the link, light enough for WhatsApp', async () => {
+  for (const l of ['es', 'en', 'de']) {
+    const html = await (await get('/leyes/historia?hl=' + l)).text(), file = `/img/historia/compartir-${l}.jpg`;
+    for (const tag of ['og:image', 'twitter:image']) assert.match(html, new RegExp(`${tag}" content="[^"]*${file.replace('.', '\\.')}"`), `${l} ${tag}`);
+    const jpg = Buffer.from(await (await get(file)).arrayBuffer());
+    assert.ok(jpg.length > 20000 && jpg.length < 300000, `${l}: ${jpg.length} bytes`);
+    let i = 2; while (!(jpg[i + 1] >= 0xc0 && jpg[i + 1] <= 0xc2)) i += 2 + jpg.readUInt16BE(i + 2);   // the size is in the frame header
+    assert.deepEqual([jpg.readUInt16BE(i + 7), jpg.readUInt16BE(i + 5)], [1200, 630], l);
+  }
+});
