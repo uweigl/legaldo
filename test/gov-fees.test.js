@@ -17,7 +17,7 @@ let server, base;
 before(async () => { server = app.listen(0); await new Promise((r) => server.once('listening', r)); base = `http://127.0.0.1:${server.address().port}`; });
 after(() => { server.close(); fs.rmSync(process.env.DATA_DIR, { recursive: true, force: true }); });
 
-const text = (x) => x && typeof x.es === 'string' && x.es.trim() && typeof x.en === 'string' && x.en.trim();
+const text = (x) => x && ['es', 'en', 'de'].every((k) => typeof x[k] === 'string' && x[k].trim());
 
 test('every government-fee entry names a real service, is checked, and every amount has a source', () => {
   for (const [id, e] of Object.entries(govFees.all)) {
@@ -35,10 +35,36 @@ test('every government-fee entry names a real service, is checked, and every amo
       const pct = typeof it.pct === 'number' && it.pct > 0 && it.pct <= 100 && text(it.of);
       assert.ok([fixed, range, pct].filter(Boolean).length === 1, `${where}: one of dop, a dop range, or pct with of`);
       for (const k of ['per', 'when']) if (it[k]) assert.ok(text(it[k]), `${where}: ${k}`);
+      if (it.until !== undefined) assert.match(it.until, /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, `${where}: until`);
       assert.ok(it.src && typeof it.src.t === 'string' && it.src.t.trim(), `${where}: source`);
       if (it.src.u) assert.match(it.src.u, /^https:\/\//, `${where}: source link`);
     }
     for (const k of ['note', 'why']) if (e[k]) assert.ok(text(e[k]), `${where}: ${k}`);
+  }
+});
+
+test('a tax the law has ended leaves the list by itself on the day after its last one', () => {
+  const es = (o) => o.es, names = (id, day) => govFees.lines(govFees.get(id), es, day).map((r) => `${r.what} ${r.amount}`).join('\n');
+  // Ley 30-26, art. 59: 2% in 2026, 1% in 2027, nothing from 2028
+  assert.match(names('hipoteca', '2026-12-31'), /hipoteca 2% del monto/);
+  assert.doesNotMatch(names('hipoteca', '2027-01-01'), /hipoteca 2%/);
+  assert.match(names('hipoteca', '2027-12-31'), /hipoteca 1% del monto/);
+  assert.doesNotMatch(names('hipoteca', '2028-01-01'), /Impuesto por inscripción/);
+  // Art. 58: no company formation or capital increase tax from 2027
+  assert.match(names('srl', '2026-12-31'), /Impuesto de constitución de compañías 1%/);
+  assert.doesNotMatch(names('srl', '2027-01-01'), /Impuesto de constitución/);
+  for (const [id, e] of Object.entries(govFees.all)) assert.doesNotMatch(names(id, '2027-01-01'), /aumento de capital|constitución de compañías/, `${e.file}: ${id}`);
+  const C = require('../config/cifras'), of = (day) => C.groups(day).flatMap((g) => g.rows.map((r) => r.it.what.es + ' ' + (r.it.pct || '')));
+  assert.ok(of('2026-12-31').includes('Impuesto por inscripción de hipoteca 2'));
+  assert.ok(!of('2027-01-01').includes('Impuesto por inscripción de hipoteca 2') && of('2027-01-01').includes('Impuesto por inscripción de hipoteca 1'));
+  assert.ok(!of('2028-01-01').some((x) => /inscripción de hipoteca|constitución de compañías/.test(x)));
+});
+
+test('a contract with a price shows the notary’s scale, never only the RD$2,000 of an act without amounts', () => {
+  for (const id of ['compraventa', 'compra-extranjeros', 'compraventa-mejora', 'inmueble-hipotecado-venta', 'donacion-inmueble', 'permuta-aporte-terreno', 'hipoteca']) {
+    const e = govFees.get(id), n = e.items.filter((it) => it.kind === 'third' && /Honorarios del notario/.test(it.what.es));
+    assert.deepEqual(n.map((it) => it.dop), [[3000, 200000]], id);
+    assert.match(e.note.es, /RD\$30,000 hasta RD\$5 millones/, id);
   }
 });
 

@@ -114,7 +114,7 @@ module.exports = {
     },
     {
       q: { es: '¿Cuánto cuesta el traspaso de un vehículo?', en: 'How much does a vehicle transfer cost?' },
-      a: { es: 'El impuesto es el 2% del valor del vehículo, según la DGII. Aparte están la impresión de la matrícula y los gastos del notario. Si se pasa de los 90 días laborables, se suman recargos. La Ley 30-26 baja desde 2027 el impuesto de traspaso de los inmuebles, no el de los vehículos.', en: 'The tax is 2% of the vehicle’s value, according to the DGII. The printing of the registration and the notary’s costs are extra. After 90 working days, surcharges are added. Law 30-26 lowers the transfer tax on real estate from 2027, not the one on vehicles.', de: 'Die Steuer beträgt laut DGII 2 % des Fahrzeugwerts. Dazu kommen der Druck des Fahrzeugscheins und die Notarkosten. Nach 90 Werktagen kommen Zuschläge hinzu. Die Ley 30-26 senkt ab 2027 die Steuer auf Übertragungen von Immobilien, nicht die von Fahrzeugen.' },
+      a: { es: 'El impuesto es el 2% del valor del vehículo, según la DGII. Aparte están la impresión de la matrícula y los gastos del notario. Si se pasa de los 90 días laborables, se suman recargos. La Ley 30-26 no cambió este 2 %.', en: 'The tax is 2% of the vehicle’s value, according to the DGII. The printing of the registration and the notary’s costs are extra. After 90 working days, surcharges are added. Law 30-26 did not change this 2%.', de: 'Die Steuer beträgt laut DGII 2 % des Fahrzeugwerts. Dazu kommen der Druck des Fahrzeugscheins und die Notarkosten. Nach 90 Werktagen kommen Zuschläge hinzu. Die Ley 30-26 hat an diesen 2 % nichts geändert.' },
     },
     {
       q: { es: '¿Qué pasa si choca un carro que ya vendí?', en: 'What happens if a car I already sold crashes?' },

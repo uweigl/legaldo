@@ -4,6 +4,8 @@
 // cases against the State before the administrative court, regulators without a published fee or whose site could not
 // be opened (Aduanas, INTRANT, PGR, SIMV, DGCP, IDECOOP, the arbitration court of the Chamber of Commerce), JCE cédula
 // claims, municipal matters, sports disputes and professional disciplinary boards.
+// Every source linked here was opened again on 2026-12-23 and its amounts match, except the Ley 137-11 text on
+// poderjudicial.gob.do, which refuses automated readers.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const CHECKED = '2026-12';
 
@@ -21,7 +23,7 @@ const SRC = {
   adjudication: { t: 'Registro Inmobiliario, ficha «Adjudicación» (tasa por servicio, Ley 33-91 e impuesto de la DGII)', u: RI + 'ADJUDICACION.pdf' },
   transfer: { t: 'Ley 173-07, art. 7 (modifica el art. 20 de la Ley 288-04): 3% sobre el valor del inmueble transferido', u: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/173-07.pdf' },
   propertyCert: { t: 'Registro Inmobiliario, ficha «Certificación del estado jurídico del inmueble»', u: RI + 'CERTIFICACION_DEL_ESTADO_JURIDICO_DEL_INMUEBLE.pdf' },
-  notary: { t: 'Ley 140-15 del Notariado, art. 66 (tarifa mínima): vacación de una hora RD$1,000, de tres horas RD$2,000, traslado RD$3,000', u: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_ley_notariado.pdf' },
+  notary: { t: 'Ley 140-15 del Notariado, art. 66 (tarifa mínima): vacación de una hora RD$1,000, de tres horas RD$2,000, traslado RD$3,000', u: require('./_notary').URL_140 },
   proconsumidor: { t: 'Pro Consumidor, «¿Qué es una reclamación?»: precio, gratis', u: 'https://proconsumidor.gob.do/que-es-una-reclamacion/' },
   prousuario: { t: 'Superintendencia de Bancos, Reglamento de ProUsuario (2026): quejas y reclamaciones gratuitas', u: 'https://sb.gob.do/media/cwljkxke/tercera-resoluci%C3%B3n-jm-19-marzo-2026-aprobaci%C3%B3n-modificaci%C3%B3n-integral-reglamento-prousuario.pdf' },
   constitutional: { t: 'Ley 137-11, art. 7.6: la justicia constitucional no está sujeta a sellos, fianzas ni gastos', u: LEY_137 },
@@ -244,4 +246,7 @@ module.exports = {
       HABEAS_DATA,
     ],
   },
+  // Added 2026-12-23
+  'delito-tributario': { checked: CHECKED, items: [DGII_RECON],
+    note: b('Si el caso llega a los tribunales, los gastos de notificación dependen de cada acto y se los indicamos antes. Los impuestos y multas que resulten no son un costo del servicio.', 'If the case reaches the courts, service costs depend on each act and we tell you beforehand. Any taxes and fines that result are not a cost of the service.', 'Kommt der Fall vor Gericht, hängen die Zustellungskosten vom jeweiligen Akt ab, und wir nennen sie Ihnen vorher. Anfallende Steuern und Geldstrafen sind keine Kosten der Leistung.') },
 };

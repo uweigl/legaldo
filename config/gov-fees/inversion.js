@@ -1,5 +1,6 @@
 // What the State and third parties charge on top of the fee: foreign investment and tourism (see README.md here).
 // Verified 2026-12 against the official pages and PDFs linked in SRC.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const C = '2026-12';
 
@@ -74,4 +75,7 @@ module.exports = {
   'cuenta-bancaria': { checked: C, none: true, why: b('Abrir la cuenta no tiene tasas del Estado. El depósito inicial y las comisiones los fija cada banco y son parte de su cuenta, no un costo del servicio.', 'Opening the account carries no state fees. The opening deposit and charges are set by each bank and belong to your account, not to the cost of the service.', 'Die Kontoeröffnung ist frei von staatlichen Gebühren. Ersteinlage und Kontogebühren legt jede Bank fest; sie gehören zu Ihrem Konto, nicht zu den Kosten der Leistung.') },
   'alquiler-vacacional': { checked: C, none: true, why: advice },
   'family-office': { checked: C, none: true, why: b('Es coordinación y asesoría: no hay tasas del Estado. Cada trámite que haga falta (un traspaso, una renovación) tiene su propio servicio con sus costos publicados.', 'It is coordination and advice: there are no state fees. Each step needed (a transfer, a renewal) has its own service with its published costs.', 'Es ist Koordination und Beratung: Es fallen keine staatlichen Gebühren an. Jeder nötige Schritt (eine Übertragung, eine Erneuerung) hat seine eigene Leistung mit veröffentlichten Kosten.') },
+  // Added 2026-12-23
+  'impuestos-pensionados': { checked: C, items: [{ ...residencia, when: b('si hay que acreditar su residencia fiscal en el país', 'if your tax residence here must be proven', 'wenn Ihr steuerlicher Wohnsitz im Land nachgewiesen werden muss') }],
+    note: b('Los impuestos que le correspondan son los suyos propios, y se los explicamos. Las tasas de la residencia se pagan en ese trámite.', 'Any taxes you owe are your own, and we explain them. Residency fees are paid in that process.', 'Steuern, die Sie schulden, sind Ihre eigenen, und wir erklären sie Ihnen. Die Gebühren für den Aufenthalt werden in jenem Verfahren bezahlt.') },
 };

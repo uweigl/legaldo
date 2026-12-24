@@ -4,7 +4,7 @@
 // no longer matches stops the tests. The minimum wage has no service behind it, so it lives here,
 // read from the resolutions that set it.
 const b = (es, en, de) => ({ es, en, de });
-const fees = require('./gov-fees').all;
+const G = require('./gov-fees'), fees = G.all;
 
 function pick([by, name, amount, label]) {
   for (const e of Object.values(fees)) for (const it of e.items || []) {
@@ -37,7 +37,7 @@ const WAGE = {
   ],
 };
 
-const GROUPS = [
+const ROWS = [
   { id: 'jce', title: b('Actas, matrimonio, divorcio y cédula (JCE)', 'Certificates, marriage, divorce and ID card (JCE)', 'Urkunden, Heirat, Scheidung und Ausweis (JCE)'), rows: [
     ['JCE', 'Acta de nacimiento', 600], ['JCE', 'Acta de matrimonio', 600, NO], ['JCE', 'Acta de divorcio', 600, NO], ['JCE', 'Acta de defunción', 600, NO], ['JCE', 'Declaración del nacimiento', 0],
     ['JCE', 'Declaración de defunción fuera de plazo', 1200], ['JCE', 'Tasa de la JCE por celebrar el matrimonio', '7000,25000'], ['JCE', 'Registro y pronunciamiento del divorcio en la Oficialía', 3000], ['JCE', 'Transcripción del acta de nacimiento extranjera', 4000],
@@ -57,6 +57,8 @@ const GROUPS = [
   { id: 'otros', title: b('Nacionalidad y armas', 'Nationality and firearms', 'Staatsangehörigkeit und Waffen'), rows: [
     ['Ministerio de Interior', 'Naturalización: revisión, solicitud, examen y juramentación', 29200], ['Ministerio de Interior', 'Licencia original de tenencia: pistola o revólver', 6345, NO], ['Ministerio de Interior', 'Renovación de la licencia de tenencia: pistola o revólver', 5045, NO], ['Ministerio de Interior', 'Licencia de porte (emisión o renovación)', 805, NO]] },
 ].map((g) => ({ ...g, rows: g.rows.map(pick) }));
+// A tax that has ended (`until` in config/gov-fees) leaves the page by itself, without a restart.
+const groups = (day) => ROWS.map((g) => ({ ...g, rows: g.rows.filter((r) => G.live(r.it, day)) }));
 
 // Deadlines and figures the laws themselves set. Each row points at a question of the library (its law and some of its
 // words), whose page has the full answer, the article and the source: here only the short of it, for a quick look.
@@ -100,4 +102,4 @@ const IMPUESTOS = [
   row('ley-11-92-codigo-tributario', /recargo de la DGII/, b('Recargo por pagar tarde a la DGII', 'Surcharge for paying the DGII late', 'Säumniszuschlag der DGII'), b('3 % por mes', '3% a month', '3 % pro Monat'), b('por cada mes o fracción, hasta el 100 % del impuesto; desde el 1 de julio de 2026. El interés va aparte', 'for each month or part of one, up to 100% of the tax; since 1 July 2026. Interest is separate', 'je angefangenem Monat, höchstens 100 % der Steuer; seit 1. Juli 2026. Zinsen kommen hinzu')),
 ];
 
-module.exports = { WAGE, GROUPS, PLAZOS, LEY, IMPUESTOS };
+module.exports = { WAGE, groups, get GROUPS() { return groups(); }, PLAZOS, LEY, IMPUESTOS };

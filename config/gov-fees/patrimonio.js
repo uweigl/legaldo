@@ -1,6 +1,7 @@
 // What the State and third parties charge on top of the firm's fee: wills, estates and planning (see README.md here).
 // Verified December 2026: taxes from the laws as published by the DGII (Leyes 2569-50 and 30-26) and its donations page;
 // notary fees from the legal tariff in article 66 of Law 140-15; Registry charges from the Registro Inmobiliario sheets.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const RI = 'https://ri.gob.do/wp-content/uploads/Tramites/';
 const DGII_LAWS = 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/';
@@ -9,6 +10,7 @@ const checked = '2026-12';
 const src = {
   notaryLaw: { t: 'Ley 140-15 del Notariado, art. 66 (texto publicado por la DGII)', u: DGII_LAWS + 'Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' },
   estateLaw: { t: 'Ley 2569-50 de Sucesiones y Donaciones, art. 6 (texto publicado por la DGII)', u: DGII_LAWS + 'Otras%20Leyes%20de%20Inter%C3%A9s/25-69.pdf' },
+  law3026: { t: 'Ley 30-26 (texto publicado por la DGII)', u: DGII_LAWS + 'Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/30-26.pdf' },
   law3026: { t: 'Ley 30-26 (texto publicado por la DGII)', u: DGII_LAWS + 'Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/30-26.pdf' },
   donation: { t: 'DGII, Impuesto sobre Donaciones: 27 % del valor donado', u: 'https://dgii.gov.do/cicloContribuyente/obligacionesTributarias/principalesImpuestos/Paginas/impuestosDonaciones.aspx' },
   jce: { t: 'JCE, servicios y requisitos del Registro Civil', u: 'https://jce.gob.do/Servicios-y-Requisitos-Registro-Civil' },
@@ -93,8 +95,9 @@ module.exports = {
   'sucesion-antigua': { checked, items: estate, note: b('En sucesiones antiguas la DGII suele cobrar recargos e intereses por los años de atraso, y hay que declarar cada fallecimiento de la cadena.',
     'In old estates the DGII usually charges surcharges and interest for the years of delay, and each death in the chain must be declared.', 'Bei alten Nachlässen erhebt die DGII meist Zuschläge und Zinsen für die Jahre der Verspätung, und jeder Todesfall in der Kette muss erklärt werden.') },
   'impuesto-sucesoral': { checked, items: [estateTax,
-    { what: b('Impuesto sobre donaciones', 'Gift tax', 'Schenkungsteuer'), by: 'DGII', kind: 'state', pct: 27, of: b('el valor de lo donado', 'the value of the gift', 'des Werts der Schenkung'), when: b('si lo que se declara es una donación', 'if what is filed is a gift', 'wenn eine Schenkung erklärt wird'), src: src.donation }],
-    note: join(exempt, late) },
+    { what: b('Impuesto sobre donaciones', 'Gift tax', 'Schenkungsteuer'), by: 'DGII', kind: 'state', pct: 3, of: b('el valor de lo donado', 'the value of the gift', 'des Werts der Schenkung'), when: b('si se declara una donación a hijos o nietos, entre esposos o entre hermanos (Ley 30-26, art. 57)', 'if what is filed is a gift to children or grandchildren, between spouses or between siblings (Law 30-26, art. 57)', 'wenn eine Schenkung an Kinder oder Enkel, zwischen Ehegatten oder zwischen Geschwistern erklärt wird (Ley 30-26, Art. 57)'), src: src.law3026 },
+    { what: b('Impuesto sobre donaciones', 'Gift tax', 'Schenkungsteuer'), by: 'DGII', kind: 'state', pct: 27, of: b('el valor de lo donado', 'the value of the gift', 'des Werts der Schenkung'), when: b('si se declara una donación a otras personas', 'if what is filed is a gift to anyone else', 'wenn eine Schenkung an andere Personen erklärt wird'), src: src.donation }],
+    note: join(exempt, b('Una donación que no pasa del mínimo exento anual del impuesto sobre la renta no paga impuesto (Ley 30-26, art. 56); si dona varias veces a la misma persona, cuenta la suma del año.', 'A gift that does not exceed the yearly income tax exemption pays no tax (Law 30-26, art. 56); if you give to the same person several times, the year’s total counts.', 'Eine Schenkung, die den jährlichen Freibetrag der Einkommensteuer nicht übersteigt, ist steuerfrei (Ley 30-26, Art. 56); bei mehreren Schenkungen an dieselbe Person zählt die Jahressumme.'), late) },
   'traspaso-inmueble-heredado': { checked, items: estateHome, note: successionNote },
   'particion-amigable': { checked, items: [estateTax, titleStamp(src.partition, IF_PROPERTY)],
     note: b('El impuesto sucesoral se paga una sola vez: si ya se pagó, no se repite. Si el acuerdo se firma ante notario, sus honorarios siguen la escala de la Ley 140-15 según el valor.',

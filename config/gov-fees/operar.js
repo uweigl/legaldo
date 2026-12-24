@@ -1,6 +1,7 @@
 // Run and stay compliant (operar): what the State and third parties charge on top of the firm's fee.
 // See README.md here. Services whose official amounts could not be confirmed with a source are left out
 // on purpose and keep the general note.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 
 // Mercantile Registry (Cámara de Comercio y Producción): fees by share capital, in force since 1 Dec 2022.
@@ -21,7 +22,7 @@ const COLEGIO = { what: b('Contribución al Colegio de Abogados (Ley 3-19)', 'Ba
 // Law 173-07, art. 18 párrafo I: 1% of the capital increase, never less than RD$1,000. Abolished from 2027 by Law 30-26.
 const CAPITAL_TAX = { what: b('Impuesto por aumento de capital', 'Capital increase tax', 'Steuer auf Kapitalerhöhung'), by: 'DGII', kind: 'state', pct: 1, of: b('lo que aumenta el capital autorizado', 'the increase in authorised capital', 'der Erhöhung des genehmigten Kapitals'), min: 1000,
   when: b('si se aumenta el capital y se registra en 2026; desde 2027 ya no se paga (Ley 30-26)', 'if capital is increased and filed in 2026; from 2027 it is no longer paid (Law 30-26)', 'wenn das Kapital erhöht und 2026 eingetragen wird; ab 2027 entfällt sie (Ley 30-26)'),
-  src: { t: 'Ley 173-07, art. 18, párrafo I (texto publicado por la DGII)', u: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/173-07.pdf' } };
+  until: '2026-12-31', src: { t: 'Ley 173-07, art. 18, párrafo I (texto publicado por la DGII)', u: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/173-07.pdf' } };
 const PER_DOC = b('por cada documento que se inscribe', 'per document registered', 'pro eingetragenem Dokument');
 const BY_CAPITAL = b('según el capital social', 'by share capital', 'je nach Stammkapital');
 const renewal = (extra = {}) => Object.assign({
@@ -49,6 +50,18 @@ const none = (es, en, de) => ({ checked: '2026-12', none: true, why: b(es, en, d
 const ADVICE = ['Es asesoría y redacción del abogado: no hay tasas del Estado ni pagos a terceros.', 'This is legal advice and drafting: there are no state fees or third-party costs.', 'Es geht um anwaltliche Beratung und Entwürfe: Es fallen keine staatlichen Gebühren und keine Zahlungen an Dritte an.'];
 const DGII_FREE = ['Las solicitudes y respuestas ante la DGII no tienen costo. Lo que se pague es el impuesto que ya se debía, no un costo del servicio.', 'Filings and responses at the DGII are free. Any payment is tax that was already owed, not a cost of the service.', 'Anträge und Antworten bei der DGII sind kostenlos. Was gezahlt wird, ist bereits geschuldete Steuer, keine Kosten der Leistung.'];
 const LABOUR = ['Es asesoría y gestión laboral: no hay tasas del Estado. Salarios, prestaciones o cotizaciones son obligaciones de la empresa, no costos del servicio.', 'This is employment advice and handling: there are no state fees. Wages, severance or contributions are the company’s own obligations, not costs of the service.', 'Es geht um arbeitsrechtliche Beratung und Abwicklung: Es fallen keine staatlichen Gebühren an. Löhne, Abfindungen oder Beiträge sind eigene Pflichten des Unternehmens, keine Kosten der Leistung.'];
+
+// Read on the institutions' own pages, 2026-12-23
+const MT_FORM = (slug, t) => ({ t: 'Ministerio de Trabajo: registro del formulario ' + t, u: 'https://mt.gob.do/servicios/' + slug + '/' });
+const PER_SITE = b('por establecimiento, hasta 25 empleados', 'per establishment, up to 25 employees', 'pro Betrieb, bis zu 25 Beschäftigte');
+const PER_25 = b('por cada 25 empleados adicionales o fracción', 'per additional 25 employees or part of them', 'je weitere 25 Beschäftigte oder angefangene 25');
+const OVER_25 = b('si el establecimiento pasa de 25 empleados', 'if the establishment has more than 25 employees', 'wenn der Betrieb mehr als 25 Beschäftigte hat');
+const RNC_CAT = { t: 'DGII, catálogo de servicios del RNC (gratuito)', u: 'https://www.dgii.gov.do/servicios/Catlogos%20completos/RNC.pdf' };
+const rncFree = { what: b('Inscripción de la organización en el RNC', 'Registering the organisation with the DGII (RNC)', 'Registrierung der Organisation bei der DGII (RNC)'), by: 'DGII', kind: 'state', dop: 0, when: b('cuando la organización ya está incorporada o reconocida', 'once the organisation is incorporated or recognised', 'sobald die Organisation eingetragen oder anerkannt ist'), src: RNC_CAT };
+const INCORPORATION = b('Lo que cobre la institución que aprueba la incorporación se paga aparte; se lo confirmamos antes de pagar.', 'Whatever the institution that approves the incorporation charges is paid separately; we confirm it before you pay.', 'Was die Behörde berechnet, die die Eintragung genehmigt, wird gesondert bezahlt; wir bestätigen es, bevor Sie zahlen.');
+const minerd = (what, slug, when) => ({ what, by: 'Ministerio de Educación', kind: 'state', dop: 0, when, src: { t: 'Ministerio de Educación: ' + what.es + ' (gratuito)', u: 'https://ministeriodeeducacion.gob.do/servicios/mas-servicios/' + slug } });
+const companyGun = (what, dop) => ({ what, by: 'Ministerio de Interior y Policía', kind: 'state', dop, per: b('por arma', 'per firearm', 'pro Waffe'), when: b('al cambiar la persona que tiene asignada un arma de la empresa', 'when a company firearm is reassigned to another person', 'wenn eine Firmenwaffe einer anderen Person zugewiesen wird'),
+  src: { t: 'Ministerio de Interior y Policía: cambio de asignación de armas de fuego de persona jurídica', u: 'https://mip.gob.do/servicios/cambio-de-asignacion-de-tenencia-y-porte-de-armas-de-fuego-de-persona-juridica/' } });
 
 module.exports = {
   cumplimiento: {
@@ -260,9 +273,11 @@ module.exports = {
       onda(b('Registro de emisora FM', 'Registering an FM station', 'Registrierung eines UKW-Senders'), 7500, b('si es una emisora FM', 'for an FM station', 'für einen UKW-Sender')),
       onda(b('Registro de emisora AM', 'Registering an AM station', 'Registrierung eines Mittelwellensenders'), 5000, b('si es una emisora AM', 'for an AM station', 'für einen Mittelwellensender')),
       onda(b('Registro de emisora por internet', 'Registering an internet radio station', 'Registrierung eines Internetradios'), 3000, b('si es una emisora por internet', 'for an internet station', 'für einen Internetsender')),
+      { what: b('Registro de periódico, revista o boletín', 'Registering a newspaper, magazine or bulletin', 'Registrierung einer Zeitung, Zeitschrift oder eines Bulletins'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 1000, when: b('si publica un periódico, revista o boletín', 'if you publish a newspaper, magazine or bulletin', 'wenn Sie eine Zeitung, eine Zeitschrift oder ein Bulletin herausgeben'),
+        src: { t: 'Ministerio de Interior y Policía: declaración de propósito para la publicación de periódicos, revistas y boletines', u: 'https://mip.gob.do/servicios/registro-declaracion-de-proposito-para-publicacion-de-periodicos-revistas-y-boletines/' } },
     ],
-    note: b('Es la inscripción como usuario de obras ante la Oficina Nacional de Derecho de Autor. La concesión de frecuencia y las licencias de INDOTEL tienen sus propias tasas, que le confirmamos antes de pagar. Un medio solo digital o impreso no necesita concesión.',
-      'This is the registration as a user of protected works at the National Copyright Office. The INDOTEL frequency concession and licences have their own fees, which we confirm before you pay. A digital-only or print outlet needs no concession.', 'Dies ist die Registrierung als Nutzer geschützter Werke beim nationalen Urheberrechtsamt (ONDA). Die Frequenzkonzession und Lizenzen von INDOTEL haben eigene Gebühren, die wir bestätigen, bevor Sie zahlen. Ein reines Online- oder Printmedium braucht keine Konzession.'),
+    note: b('Las tasas de ONDA son la inscripción como usuario de obras ante la Oficina Nacional de Derecho de Autor. La concesión de frecuencia y las licencias de INDOTEL tienen sus propias tasas, que le confirmamos antes de pagar. Un medio solo digital o impreso no necesita concesión.',
+      'The ONDA fees are for registering as a user of protected works at the National Copyright Office. The INDOTEL frequency concession and licences have their own fees, which we confirm before you pay. A digital-only or print outlet needs no concession.', 'Die Gebühren der ONDA sind für die Registrierung als Nutzer geschützter Werke beim nationalen Urheberrechtsamt. Die Frequenzkonzession und Lizenzen von INDOTEL haben eigene Gebühren, die wir bestätigen, bevor Sie zahlen. Ein reines Online- oder Printmedium braucht keine Konzession.'),
   },
   'cable-internet-contenidos': {
     checked: '2026-12',
@@ -273,4 +288,26 @@ module.exports = {
     note: b('Los contratos con los programadores y los reclamos no tienen tasas del Estado. Las licencias de INDOTEL tienen sus propias tasas, que le confirmamos antes de pagar.',
       'Contracts with programmers and claims carry no state fees. INDOTEL licences have their own fees, which we confirm before you pay.', 'Verträge mit Programmanbietern und Beschwerden sind frei von staatlichen Gebühren. Lizenzen von INDOTEL haben eigene Gebühren, die wir bestätigen, bevor Sie zahlen.'),
   },
+  // Added 2026-12-23
+  'planilla-personal': { checked: '2026-12', items: [
+    { what: b('Registro de la planilla del personal fijo (DGT-3)', 'Registering the permanent staff list (DGT-3)', 'Registrierung der Liste des festen Personals (DGT-3)'), by: 'Ministerio de Trabajo', kind: 'state', dop: 700, per: PER_SITE, src: MT_FORM('registro-de-formulario-dgt-3-panilla-de-personal-fijo', 'DGT-3 (planilla de personal fijo)') },
+    { what: b('Empleados por encima de 25 en la planilla (DGT-3)', 'Employees above 25 on the staff list (DGT-3)', 'Beschäftigte über 25 auf der Liste (DGT-3)'), by: 'Ministerio de Trabajo', kind: 'state', dop: 200, per: PER_25, when: OVER_25, src: MT_FORM('registro-de-formulario-dgt-3-panilla-de-personal-fijo', 'DGT-3 (planilla de personal fijo)') },
+    { what: b('Registro de cambios en la planilla (DGT-4)', 'Registering staff changes (DGT-4)', 'Registrierung von Personaländerungen (DGT-4)'), by: 'Ministerio de Trabajo', kind: 'state', dop: 300, per: PER_SITE, when: b('si hubo altas, bajas o cambios de personal', 'if staff joined, left or changed', 'bei Zugängen, Abgängen oder Änderungen im Personal'), src: MT_FORM('registro-de-formulariodgt-4-cambios-en-la-planilla-de-personal-fijo', 'DGT-4 (cambios en la planilla)') },
+    { what: b('Empleados por encima de 25 en los cambios (DGT-4)', 'Employees above 25 in the changes (DGT-4)', 'Beschäftigte über 25 bei den Änderungen (DGT-4)'), by: 'Ministerio de Trabajo', kind: 'state', dop: 300, per: PER_25, when: OVER_25, src: MT_FORM('registro-de-formulariodgt-4-cambios-en-la-planilla-de-personal-fijo', 'DGT-4 (cambios en la planilla)') },
+  ] },
+  'responsable-tributario': { checked: '2026-12', items: [
+    { what: b('Designación del responsable ante la DGII', 'Appointing the responsible person at the DGII', 'Benennung der verantwortlichen Person bei der DGII'), by: 'DGII', kind: 'state', dop: 0, when: b('al actualizar el RNC', 'when the RNC is updated', 'bei der Aktualisierung des RNC'), src: RNC_CAT },
+    change({ when: b('si el acta se inscribe en el Registro Mercantil', 'if the minutes are filed at the Mercantile Registry', 'wenn das Protokoll beim Registro Mercantil eingetragen wird') }),
+    { ...COLEGIO, when: b('si el acta se inscribe en el Registro Mercantil', 'if the minutes are filed at the Mercantile Registry', 'wenn das Protokoll beim Registro Mercantil eingetragen wird') },
+  ] },
+  iglesias: { checked: '2026-12', items: [rncFree], note: INCORPORATION },
+  'clubes-deportivos': { checked: '2026-12', items: [rncFree], note: INCORPORATION },
+  partidos: { checked: '2026-12', items: [rncFree], note: b('Los costos de los recursos y del reconocimiento ante los órganos electorales dependen del caso; se los indicamos antes de pagar.', 'The costs of appeals and of recognition before the electoral bodies depend on the case; we tell you before you pay.', 'Die Kosten für Rechtsmittel und für die Anerkennung bei den Wahlbehörden hängen vom Fall ab; wir nennen sie Ihnen, bevor Sie zahlen.') },
+  educacion: { checked: '2026-12', items: [
+    minerd(b('Cambio de director del centro privado', 'Changing the head of the private school', 'Wechsel der Leitung der Privatschule'), 'aprobacion-cambio-de-director-de-instituciones-educativas-privadas', b('si cambia el director', 'if the head changes', 'wenn die Leitung wechselt')),
+    minerd(b('Cambio de nombre del centro privado', 'Changing the name of the private school', 'Namensänderung der Privatschule'), 'aprobacion-cambio-de-nombre-de-instituciones-educativas-privadas', b('si cambia el nombre', 'if the name changes', 'wenn sich der Name ändert')),
+  ], note: b('La autorización de un centro nuevo, y lo que pidan otras instituciones para universidades y centros técnicos, puede tener su propia tasa; se la confirmamos antes de pagar.', 'Authorising a new school, and what other institutions ask of universities and technical centres, may carry its own fee; we confirm it before you pay.', 'Die Genehmigung einer neuen Schule und Anforderungen anderer Behörden an Universitäten und technische Zentren können eigene Gebühren haben; wir bestätigen sie, bevor Sie zahlen.') },
+  'seguridad-privada': { checked: '2026-12', items: [
+    companyGun(b('Prueba balística', 'Ballistic test', 'Ballistische Prüfung'), 3267), companyGun(b('Tenencia del arma', 'Firearm possession licence', 'Besitzerlaubnis für die Waffe'), 5045), companyGun(b('Emisión del porte', 'Issuing the carry licence', 'Ausstellung der Trageerlaubnis'), 805),
+  ], note: b('La licencia para operar como empresa de seguridad la otorga otra institución, con sus propias tasas, que le confirmamos antes de pagar.', 'The licence to operate as a security company is granted by another institution, with its own fees, which we confirm before you pay.', 'Die Betriebserlaubnis als Sicherheitsunternehmen erteilt eine andere Behörde mit eigenen Gebühren, die wir bestätigen, bevor Sie zahlen.') },
 };

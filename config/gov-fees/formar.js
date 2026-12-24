@@ -1,5 +1,6 @@
 // What the State and third parties charge on top of the fee: starting a business (see README.md here).
 // Verified 2026-12 against the official pages and PDFs linked in SRC.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const C = '2026-12';
 
@@ -18,7 +19,7 @@ const impuesto = {
   what: b('Impuesto de constitución de compañías', 'Company formation tax', 'Steuer auf die Gesellschaftsgründung'), by: 'DGII', kind: 'state',
   pct: 1, of: b('su capital social autorizado', 'its authorized share capital', 'des genehmigten Gesellschaftskapitals'),
   when: b('si la sociedad se constituye en 2026; desde 2027 este impuesto queda derogado (Ley 30-26, art. 58)', 'if the company is formed in 2026; from 2027 this tax is repealed (Law 30-26, art. 58)', 'wenn die Gesellschaft 2026 gegründet wird; ab 2027 ist diese Steuer abgeschafft (Ley 30-26, Art. 58)'),
-  src: SRC.dgii1,
+  until: '2026-12-31', src: SRC.dgii1,
 };
 // Registro Mercantil: the Chamber charges by share capital bracket
 const rm = (dop, es, en, de) => ({ what: b('Registro Mercantil', 'Mercantile Registry', 'Registro Mercantil'), by: 'Cámara de Comercio', kind: 'state', dop, when: b(es, en, de), src: SRC.camara });
@@ -32,6 +33,9 @@ const registro = [
 const rmNote = b('El Registro Mercantil se cobra según el capital y se renueva cada dos años (Ley 3-02, art. 12); la renovación cuesta de RD$1,700 a RD$15,000 en estos mismos tramos. Por encima de RD$50 millones de capital, la tarifa sube según la tabla de la Cámara. La inscripción en el RNC de la DGII es gratuita.',
   'The Mercantile Registry is charged by share capital and is renewed every two years (Law 3-02, art. 12); renewal costs RD$1,700 to RD$15,000 in these same brackets. Above RD$50 million of capital, the fee rises per the Chamber’s table. Registering with the DGII (RNC) is free.', 'Das Registro Mercantil wird nach Gesellschaftskapital berechnet und alle zwei Jahre erneuert (Ley 3-02, Art. 12); die Erneuerung kostet in denselben Stufen RD$1,700 bis RD$15,000. Über RD$50 Millionen Kapital steigt die Gebühr nach der Tabelle der Handelskammer. Die Registrierung bei der DGII (RNC) ist kostenlos.');
 
+const rncOrg = { what: b('Inscripción de la organización en el RNC', 'Registering the organisation with the DGII (RNC)', 'Registrierung der Organisation bei der DGII (RNC)'), by: 'DGII', kind: 'state', dop: 0, when: b('cuando la organización ya está incorporada', 'once the organisation is incorporated', 'sobald die Organisation eingetragen ist'), src: SRC.rnc };
+const nombreOrg = { ...nombre, when: b('si registra el nombre en ONAPI', 'if you register the name at ONAPI', 'wenn Sie den Namen bei ONAPI eintragen') };
+const ORG_NOTE = b('Lo que cobre la institución que aprueba la incorporación se paga aparte; se lo confirmamos antes de pagar.', 'Whatever the institution that approves the incorporation charges is paid separately; we confirm it before you pay.', 'Was die Behörde berechnet, die die Eintragung genehmigt, wird gesondert bezahlt; wir bestätigen es, bevor Sie zahlen.');
 const company = { checked: C, items: [nombre, impuesto, ...registro], note: rmNote };
 
 module.exports = {
@@ -70,4 +74,9 @@ module.exports = {
     { what: b('Honorario del notario por el acuerdo de consorcio (mínimo legal)', 'Notary fee for the consortium agreement (legal minimum)', 'Notarhonorar für den Konsortialvertrag (gesetzliches Minimum)'), by: 'Notario', kind: 'third', dop: 2000, src: SRC.notary },
   ], note: b('RD$2,000 es el mínimo de la Ley 140-15 para un acto de valor indeterminado; si el acuerdo fija montos, el notario cobra según la escala de esa ley. Si la licitación pide certificaciones de la DGII o del Registro Mercantil de cada empresa, cada una cuesta RD$300 (DGII) o RD$1,000 (Cámara).',
     'RD$2,000 is the Law 140-15 minimum for an act of undetermined value; if the agreement sets amounts, the notary charges by that law’s scale. If the tender asks for DGII or Mercantile Registry certificates for each company, each costs RD$300 (DGII) or RD$1,000 (Chamber).', 'RD$2,000 ist das Minimum der Ley 140-15 für einen Akt ohne bestimmten Wert; legt der Vertrag Beträge fest, berechnet der Notar nach der Staffel dieses Gesetzes. Verlangt die Ausschreibung Bescheinigungen der DGII oder des Registro Mercantil für jedes Unternehmen, kostet jede RD$300 (DGII) bzw. RD$1,000 (Handelskammer).') },
+  // Added 2026-12-23. Each kind of organisation has its own sheet in the DGII's RNC catalogue, all of them free.
+  asfl: { checked: C, items: [rncOrg, nombreOrg], note: ORG_NOTE },
+  'ong-extranjera': { checked: C, items: [rncOrg, nombreOrg], note: b(ORG_NOTE.es + ' Los documentos del exterior se apostillan y traducen en su país, con costos de allá.', ORG_NOTE.en + ' Documents from abroad are apostilled and translated in their country, at its cost.', ORG_NOTE.de + ' Ausländische Dokumente werden in ihrem Land apostilliert und übersetzt, zu dessen Kosten.') },
+  'asociaciones-gremios': { checked: C, items: [rncOrg, nombreOrg], note: ORG_NOTE },
+  cooperativa: { checked: C, items: [rncOrg, nombreOrg], note: ORG_NOTE },
 };

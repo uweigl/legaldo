@@ -5,7 +5,8 @@
 // newspaper notices, DNA tests, the PGR legalisation, the MIREX apostille and the Migración exit permit for minors
 // could not be confirmed on an official page, so they are named in each note but not priced.
 // Left out (no sourced state or third-party fee to show): discapacidad, adolescente-penal, defensa-violencia,
-// convalidacion-estudios, alimentos-embarazo, rendicion-tutor, salud-mental, expediente-clinico.
+// alimentos-embarazo, rendicion-tutor, salud-mental, expediente-clinico.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const checked = '2026-12';
 const RI = 'https://ri.gob.do/wp-content/uploads/Tramites/DNRT/';
@@ -35,6 +36,7 @@ const MIN = b('como mínimo (tarifa legal)', 'minimum (legal tariff)', 'mindeste
 const notaryAct = (when) => notary('Honorarios del notario por el acto', 'Notary’s fee for the deed', 'Notarhonorar für den Akt', 2000, { per: MIN, ...(when ? { when } : {}) });
 const signatures = (when) => notary('Legalización de firmas del notario', 'Notary’s certification of signatures', 'Beglaubigung der Unterschriften durch den Notar', 2000, { per: MIN, ...(when ? { when } : {}) });
 const conventions = (when) => notary('Honorarios del notario por el acto de convenciones del divorcio', 'Notary’s fee for the divorce settlement deed', 'Notarhonorar für die Urkunde über die Scheidungsvereinbarungen', 10000, when ? { when } : {});
+const minerd = (es, en, de, slug, when) => ({ what: b(es, en, de), by: 'Ministerio de Educación', kind: 'state', dop: 0, when, src: { t: 'Ministerio de Educación: ' + es + ' (gratuito)', u: 'https://ministeriodeeducacion.gob.do/servicios/' + slug } });
 const inventory = { what: b('Inventario notarial de los bienes de los esposos', 'Notarial inventory of the spouses’ assets', 'Notarielles Verzeichnis des Vermögens der Ehegatten'), by: 'Notario', kind: 'third', pct: 1,
   of: b('el valor de los bienes inventariados', 'the value of the assets inventoried', 'des Werts des verzeichneten Vermögens'), when: b('si hay bienes que inventariar', 'if there are assets to inventory', 'wenn Vermögen zu verzeichnen ist'), src: SRC.notary };
 const IF_PROPERTY = b('si hay inmuebles', 'if there is real estate', 'wenn Immobilien vorhanden sind');
@@ -61,14 +63,15 @@ const kids = (note) => ({ checked, items: [childBirth], note: note || KIDS_COURT
 module.exports = {
   'actas-civil': {
     checked: '2026-12',
-    items: [acta],
+    items: [acta,
+      jce('Inscripción de la sentencia que rectifica el acta', 'Recording the judgment that corrects the certificate', 'Eintragung des Urteils, das die Urkunde berichtigt', 3000, { when: b('si el error se corrige con una sentencia y la persona es mayor de edad; para menores es gratis', 'if the error is corrected by a judgment and the person is an adult; free for minors', 'wenn der Fehler durch ein Urteil berichtigt wird und die Person volljährig ist; für Minderjährige kostenlos') })],
     note: b('Si el error solo se corrige con una sentencia, hay además costos del tribunal que dependen del caso.',
       'If the error can only be corrected by a court judgment, there are also court costs that depend on the case.', 'Lässt sich der Fehler nur durch ein Gerichtsurteil berichtigen, kommen Gerichtskosten hinzu, die vom Fall abhängen.'),
   },
 
   'declaracion-tardia': {
     checked: '2026-12',
-    items: [acta],
+    items: [jce('Registro del nacimiento fuera de plazo', 'Late birth registration', 'Verspätete Eintragung der Geburt', 0), acta],
     note: b('La declaración fuera de plazo se ratifica con una sentencia del tribunal, con costos que dependen del caso.',
       'A late registration is ratified by a court judgment, with costs that depend on the case.', 'Eine verspätete Eintragung wird durch ein Gerichtsurteil bestätigt; die Kosten hängen vom Fall ab.'),
   },
@@ -115,7 +118,8 @@ module.exports = {
     { ...pronounce, when: b('si la sentencia nunca se pronunció', 'if the judgment was never pronounced', 'wenn das Urteil nie verkündet wurde') },
     jce('Autorización de la JCE para asentar el divorcio', 'JCE authorization to record the divorce', 'Genehmigung der JCE zur Eintragung der Scheidung', 3000, { when: b('si la Oficialía la pide (por ejemplo, fuera de plazo)', 'if the registry office requires it (for example, when late)', 'wenn das Standesamt sie verlangt (zum Beispiel bei Fristversäumnis)') }),
   ], note: b('Si la sentencia nunca se notificó o venció, hay que volver al tribunal, con costos que dependen del caso.', 'If the judgment was never served or has lapsed, the case must go back to court, with costs that depend on the case.', 'Wurde das Urteil nie zugestellt oder ist es erloschen, muss der Fall erneut vor Gericht, mit Kosten, die vom Fall abhängen.') },
-  'divorcio-extranjeros': { checked, items: [conventions(b('si es por mutuo consentimiento', 'if it is by mutual consent', 'wenn sie einvernehmlich ist')), pronounce, divorceActa],
+  'divorcio-extranjeros': { checked, items: [conventions(b('si es por mutuo consentimiento', 'if it is by mutual consent', 'wenn sie einvernehmlich ist')), pronounce, divorceActa,
+    jce('Transcripción del divorcio dictado en el exterior', 'Transcription of a divorce granted abroad', 'Übertragung einer im Ausland ausgesprochenen Scheidung', 4000, { when: b('si ya se divorciaron fuera del país', 'if you already divorced outside the country', 'wenn Sie bereits im Ausland geschieden wurden') })],
     note: join(b('Las actas extranjeras deben venir apostilladas y traducidas, con costos del país donde se emitieron.', 'Foreign certificates must be apostilled and translated, at the cost of the country that issued them.', 'Ausländische Urkunden müssen apostilliert und übersetzt sein, zu den Kosten des Ausstellungslandes.'), COURT, ABROAD) },
   'medidas-provisionales-divorcio': { checked, items: [marriage, { ...childBirth, when: b('si hay hijos menores', 'if there are minor children', 'wenn minderjährige Kinder vorhanden sind') }], note: COURT },
   'nulidad-matrimonio': { checked, items: [marriage], note: COURT },
@@ -238,4 +242,9 @@ module.exports = {
   ], note: b('La denuncia ante el Ministerio Público no tiene costo.', 'The complaint to the Public Prosecutor has no cost.', 'Die Anzeige beim Ministerio Público ist kostenlos.') },
   notoriedad: { checked, items: [notaryAct()],
     note: b('Si el acto se usará ante la JCE o fuera del país, se legaliza en la Procuraduría, con su propia tasa, que le confirmamos antes de pagar.', 'If the deed will be used at the JCE or abroad, it is legalised at the Attorney General’s Office, with its own fee, which we confirm before you pay.', 'Soll die Urkunde bei der JCE oder im Ausland verwendet werden, wird sie bei der Procuraduría General legalisiert, mit eigener Gebühr, die wir bestätigen, bevor Sie zahlen.') },
+  // Added 2026-12-23, read on ministeriodeeducacion.gob.do (free services)
+  'convalidacion-estudios': { checked, items: [
+    minerd('Convalidación u homologación de estudios hechos en el exterior', 'Recognition of studies completed abroad', 'Anerkennung im Ausland abgeschlossener Schulzeiten', 'padres-y-alumnos/convalidacion-y-homologacion-de-estudios-realizados-en-el-extranjero', b('si son estudios de primaria o secundaria', 'for primary or secondary studies', 'bei Grund- oder Sekundarschulzeiten')),
+    minerd('Reválida del diploma de equivalencia (GED)', 'Recognition of the high-school equivalency diploma (GED)', 'Anerkennung des High-School-Äquivalenzdiploms (GED)', 'padres-y-alumnos/revalidacion-de-titulos-y-diplomas-obtenidos-mediante-leyes-especiales-equivalentes-a-la-educacion-secundaria-de-la-high-school-ged', b('si el título es un GED', 'if the diploma is a GED', 'wenn der Abschluss ein GED ist')),
+  ], note: b('Los documentos escolares se apostillan y traducen en el país donde se emitieron, con costos de allá. Los estudios universitarios los convalida el Ministerio de Educación Superior (MESCyT); si cobra una tasa, se la confirmamos antes de pagar.', 'School documents are apostilled and translated in the country that issued them, at its cost. University studies are recognised by the Ministry of Higher Education (MESCyT); if it charges a fee, we confirm it before you pay.', 'Schuldokumente werden im Ausstellungsland apostilliert und übersetzt, zu dessen Kosten. Hochschulstudien erkennt das Hochschulministerium (MESCyT) an; fällt dafür eine Gebühr an, bestätigen wir sie, bevor Sie zahlen.') },
 };

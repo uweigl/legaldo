@@ -1,6 +1,7 @@
 // What the State and third parties charge on top of the fee: trademarks and intellectual property (see README.md here).
 // ONAPI amounts are from its fee tables in force since 31 March 2023; ONDA amounts from its published fee table.
 // Verified 2026-12 against the official PDFs linked in SRC.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const C = '2026-12';
 
@@ -39,6 +40,7 @@ const ondaCase = [
   { what: b('Inspección de ONDA', 'ONDA inspection', 'Inspektion durch die ONDA'), by: 'ONDA', kind: 'state', dop: [5000, 8000], per: b('RD$5,000 en Santo Domingo y Santiago, RD$8,000 en el interior', 'RD$5,000 in Santo Domingo and Santiago, RD$8,000 elsewhere', 'RD$5,000 in Santo Domingo und Santiago, RD$8,000 anderswo'), when: IF_COPY, src: SRC.onda },
 ];
 
+const ABROAD_IP = b('Las tasas de cada oficina extranjera y los honorarios de los agentes de allá se pagan aparte; se los damos por escrito, país por país, antes de empezar.', 'Each foreign office’s fees and the local agents’ fees are paid separately; we give them to you in writing, country by country, before starting.', 'Die Gebühren jeder ausländischen Behörde und die Honorare der dortigen Vertreter werden gesondert bezahlt; wir nennen sie Ihnen schriftlich, Land für Land, bevor wir beginnen.');
 const ownWork = b('Redactamos y revisamos los contratos y documentos; esto no requiere tasas del Estado ni pagos a terceros.', 'We draft and review the contracts and documents; this involves no state fees or third-party payments.', 'Wir entwerfen und prüfen die Verträge und Dokumente; dabei fallen keine staatlichen Gebühren und keine Zahlungen an Dritte an.');
 
 module.exports = {
@@ -125,4 +127,11 @@ module.exports = {
   'permisos-uso-obras': { checked: C, items: ondaContrato,
     note: b('Inscribir la licencia en ONDA es opcional. Lo que el titular cobre por autorizar el uso lo negocia usted con él; no es un costo del servicio.', 'Recording the licence at ONDA is optional. What the rights holder charges for the permission is negotiated with them; it is not a cost of the service.', 'Die Eintragung der Lizenz bei der ONDA ist freiwillig. Was der Rechteinhaber für die Erlaubnis verlangt, wird mit ihm verhandelt; es gehört nicht zu den Kosten der Leistung.') },
   'musica-en-negocios': { checked: C, none: true, why: b('Le decimos qué debe pagar y a quién, y respondemos los cobros; esto no tiene tasas del Estado. Lo que cobre una sociedad de gestión por la música es un gasto de su negocio según su tarifa, no un costo del servicio.', 'We tell you what you owe and to whom, and answer the demands; this carries no state fees. What a collecting society charges for music is a cost of your business at its rate, not a cost of the service.', 'Wir sagen Ihnen, was Sie wem schulden, und beantworten die Forderungen; dabei fallen keine staatlichen Gebühren an. Was eine Verwertungsgesellschaft für Musik berechnet, sind Kosten Ihres Unternehmens zu deren Tarif, nicht Kosten der Leistung.') },
+  // Added 2026-12-23: the copy the foreign office asks for when the Dominican filing date is claimed.
+  'marca-internacional': { checked: C, items: [
+    { what: b('Copia certificada del documento de prioridad (hasta 10 hojas)', 'Certified copy of the priority document (up to 10 pages)', 'Beglaubigte Kopie des Prioritätsdokuments (bis zu 10 Seiten)'), by: 'ONAPI', kind: 'state', dop: 1725, when: b('si reclama la fecha de su solicitud dominicana', 'if you claim the date of your Dominican application', 'wenn Sie das Datum Ihrer dominikanischen Anmeldung beanspruchen'), src: SRC.signos },
+  ], note: ABROAD_IP },
+  'patente-exterior': { checked: C, items: [
+    { what: b('Copia certificada del documento de prioridad (hasta 10 hojas)', 'Certified copy of the priority document (up to 10 pages)', 'Beglaubigte Kopie des Prioritätsdokuments (bis zu 10 Seiten)'), by: 'ONAPI', kind: 'state', dop: 1980, when: b('si reclama la fecha de su solicitud dominicana', 'if you claim the date of your Dominican application', 'wenn Sie das Datum Ihrer dominikanischen Anmeldung beanspruchen'), src: SRC.inv },
+  ], note: ABROAD_IP },
 };
