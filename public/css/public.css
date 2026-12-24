@@ -4626,23 +4626,43 @@ html.is-app .pd-appcard { display: none; }
 .plan-move .link, .cal-nav .cal-today { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .inbox-next .btn { white-space: normal; overflow-wrap: anywhere; }
 /* ===== VIDEO ROOM (/sala/:token) ===== */
+/* Nothing floats over the call's own buttons, and a stray tap does not leave the call. */
+body:has(.call.is-in) :is(.lia, .tabbar) { display: none; }
 .call { margin-top: 1rem; }
 .call.has-remote .call-remote { display: block; }
 .call.self-back .call-self { transform: none; }
 .call:not(.is-in):not(.is-over) .call-self { width: 44%; max-width: 320px; }
 .call.cam-off .call-self, .call.no-cam .call-self { visibility: hidden; }
 .call.is-over .call-self { display: none; }
+.call.has-remote .call-wait { background: rgba(13, 27, 46, 0.8); }
+.call.has-remote .call-wait:not([hidden]) ~ .call-peer { visibility: hidden; }
+.call.is-sharing .call-self { transform: none; object-fit: contain; }
+.call-dev .btn { margin: 0.4rem 0 0; }
 .call-chat-log .me { align-self: flex-end; background: var(--gold-soft); }
 .call-chat-log .them { align-self: flex-start; background: #eef3f8; }
 .call-chat .hint { margin: 0.5rem 0 0; font-size: 0.85rem; }
 .call-chat-form .btn { flex: 0 0 auto; }
-/* Phones: the call's tool buttons become a compact row of icons; the name stays for screen readers and as a tip. */
+/* A phone held sideways: the picture leaves room for the buttons. */
+@media (max-height: 480px) and (min-width: 561px) {
+  .call .call-self { width: 18%; }
+}
+/* On a short screen "Colgar" comes first, so it is in sight without scrolling. */
+@media (max-height: 700px) and (max-width: 560px), (max-height: 480px) {
+  .call.is-in .call-hang { order: -1; }
+}
+/* Phones: the call's tool buttons become a small grid, each with its name under the icon. */
 @media (max-width: 560px) {
-  .call.is-in .call-bar { gap: 0.45rem; }
-  .call.is-in .call-btn { min-width: 48px; justify-content: center; padding: 0.5rem 0.7rem; font-size: 1.15rem; position: relative; }
-  .call.is-in .call-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Before joining: the button to join is in sight without scrolling. During the call: the picture leaves room for "Colgar". */
+  .call.is-in .call-stage { aspect-ratio: 3 / 4; max-height: 48vh; }
+  .call.is-in .call-stage:fullscreen { max-height: none; aspect-ratio: auto; }
+  .call:not(.is-in):not(.is-over) .call-self { width: 34%; }
+  .call.is-over .call-wait { padding-bottom: 0.8rem; }
+  .call.is-in .call-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr)); gap: 0.45rem; align-items: stretch; }
+  .call.is-in .call-btn { flex-direction: column; justify-content: center; gap: 0.1rem; min-width: 0; padding: 0.45rem 0.3rem; border-radius: 16px; font-size: 0.8rem; line-height: 1.2; text-align: center; position: relative; }
+  .call.is-in .call-btn > i { font-size: 1.35rem; }
+  .call.is-in .call-btn > span { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
   .call.is-in .call-btn .call-unread { position: absolute; top: -4px; right: -4px; font-size: 0.75rem; }
-  .call.is-in .call-hang { flex: 1 1 100%; }
+  .call.is-in .call-hang { grid-column: 1 / -1; }
   .call-chat-form .btn { flex: 1 1 100%; }
 }
 /* The invitation a client sees on every page while a lawyer waits in a video room. */
@@ -4739,6 +4759,7 @@ html.is-app .pd-appcard { display: none; }
 .receipt .receipt-no { font-size: 1.05rem; margin: -.3rem 0 .8rem; }
 .receipt .receipt-amt { font-size: 1.25rem; }
 /* Voice notes in a conversation (views/partials/thread.ejs, public/js/app.js) */
+.msg-send { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .voice-rec .btn { min-height: 44px; }
 .voice-rec .voice-state { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .voice-rec.is-rec .voice-state { color: var(--coral); font-weight: 600; }
@@ -4746,6 +4767,8 @@ html.is-app .pd-appcard { display: none; }
 .voice-rec .voice-drop { min-height: 44px; }
 .msg-voice { margin: .25rem 0 0; display: grid; gap: .35rem; }
 .msg-voice-t { font-weight: 600; font-size: .92em; }
+.msg-voice-dl { margin: 0; }
+.msg-voice-dl a { display: inline-block; padding: .3rem 0; }
 .msg-voice audio { width: 100%; max-width: 22rem; height: 40px; }
 @media (prefers-reduced-motion: no-preference) {
   .voice-rec.is-rec .voice-state::first-letter { animation: rec-blink 1s steps(2) infinite; }
