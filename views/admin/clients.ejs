@@ -17,6 +17,7 @@
         <%- include('../partials/service-select', { id: 'nc-svc', selected: nc.service_id || '', optional: true }) %></label>
       <label><%= tr('Lo que necesita, en sus palabras', 'What they need, in their words') %> <span class="optional"><%= tr('(si eligió un servicio)', '(if you chose a service)') %></span><textarea name="description" rows="3" minlength="10" maxlength="4000" data-needed-with="nc-svc"><%= nc.description || '' %></textarea></label>
       <p class="hint"><%= tr('Recibe un correo con un enlace (7 días) para entrar, aceptar la política de privacidad y los términos y, si quiere, elegir una contraseña. Usted queda como su abogado o abogada. El caso, si lo abre, tiene el precio publicado del servicio.', 'They get an email with a link (7 days) to sign in, accept the privacy policy and terms and, if they like, choose a password. You become their lawyer. The case, if you open one, has the service’s published price.') %></p>
+      <% if (nc.twin) { %><p class="cl-twin"><input type="hidden" name="twin_ok" value="<%= nc.twin.id %>"><%= tr('Ese teléfono ya es de', 'That phone already belongs to') %> <a href="/admin/clientes/<%= nc.twin.id %>"><strong><%= nc.twin.name %></strong></a>. <%= tr('Si es la misma persona, ábrale el caso en su ficha. Si es otra, toque el botón otra vez.', 'If it is the same person, open the case on their page. If it is someone else, tap the button again.') %></p><% } %>
       <div><button class="btn btn-small" type="submit"><%= tr('Crear la cuenta y enviar el enlace', 'Create the account and send the link') %></button></div>
     </form>
   </details>
@@ -25,8 +26,8 @@
   <% } else { %>
   <form class="ux5-bar" method="get" action="/admin/clientes" role="search" data-ux5-form>
     <div class="ux5-search">
-      <label class="big-search" for="ux5-q"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar cliente por nombre, correo, teléfono, país o número de caso', 'Search clients by name, email, phone, country or case number') %></span>
-        <input id="ux5-q" type="search" name="q" value="<%= q %>" autocomplete="off" enterkeyhint="search" data-ux5-q placeholder="<%= tr('Nombre, correo, teléfono o país…', 'Name, email, phone or country…') %>"></label>
+      <label class="big-search" for="ux5-q"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar cliente por nombre, correo, teléfono, país, servicio o número de caso', 'Search clients by name, email, phone, country, service or case number') %></span>
+        <input id="ux5-q" type="search" name="q" value="<%= q %>" autocomplete="off" enterkeyhint="search" data-ux5-q placeholder="<%= tr('Nombre, teléfono o n.º de caso…', 'Name, phone or case number…') %>"></label>
       <button class="btn ux5-go" type="submit"><%= tr('Buscar', 'Search') %></button>
     </div>
     <div class="ux5-selects ux5-selects-one">
@@ -57,10 +58,13 @@
             </div>
           </div>
           <p class="ux5-client-state">
-            <% if (u.mine) { %><span class="ux5-pill ux5-pill-me"><%= u.mine === 1 ? tr('1 caso espera algo de usted', '1 case is waiting on you') : tr(u.mine + ' casos esperan algo de usted', u.mine + ' cases are waiting on you') %></span>
+            <% if (u.closed_at) { %><span class="ux5-pill"><%= tr('Cuenta cerrada', 'Account closed') %></span>
+            <% } else if (u.waits) { %><a class="ux5-pill ux5-pill-me" href="/admin/mensajes?c=<%= u.waits.id %>#mensajes">💬 <%= u.waits.n === 1 ? tr('1 mensaje sin responder', '1 unanswered message') : tr(u.waits.n + ' mensajes sin responder', u.waits.n + ' unanswered messages') %></a>
+            <% } else if (u.mine) { %><span class="ux5-pill ux5-pill-me"><%= u.mine === 1 ? tr('1 caso espera algo de usted', '1 case is waiting on you') : tr(u.mine + ' casos esperan algo de usted', u.mine + ' cases are waiting on you') %></span>
             <% } else if (u.open.length) { %><span class="ux5-pill ux5-pill-client"><%= tr('Nada pendiente de usted', 'Nothing waiting on you') %></span>
             <% } else if (u.n_cases) { %><span class="ux5-pill"><%= tr('Sin casos abiertos', 'No open cases') %></span>
             <% } else { %><span class="ux5-pill"><%= tr('Cuenta creada, aún sin casos', 'Account created, no cases yet') %></span><% } %>
+            <% if (u.terms_pending && !u.closed_at) { %><span class="ux5-pill"><%= tr('Aún no ha entrado', 'Has not signed in yet') %></span><% } %>
           </p>
           <% if (shown.length) { %>
             <ul class="ux5-minicases" aria-label="<%= tr('Casos abiertos de', 'Open cases of') %> <%= u.name %>">
@@ -73,12 +77,12 @@
             </ul>
           <% } %>
           <p class="ux5-client-actions">
-            <a class="btn btn-small" href="/admin/clientes/<%= u.id %>">👤 <%= tr('Ficha del cliente', 'Client page') %></a>
-            <% if (u.n_cases) { %><a class="btn btn-ghost btn-small" href="/admin/casos?ver=todos&amp;q=<%= encodeURIComponent(u.email) %>">🗂️ <%= u.n_cases === 1 ? tr('Ver su caso', 'See their case') : tr('Ver sus ' + u.n_cases + ' casos', 'See their ' + u.n_cases + ' cases') %></a><% } %>
+            <a class="btn btn-ghost btn-small" href="/admin/clientes/<%= u.id %>">👤 <%= tr('Ficha', 'Client page') %></a>
+            <% if (u.write && !u.closed_at) { %><a class="btn <%= u.waits ? '' : 'btn-ghost ' %>btn-small" href="/admin/mensajes?c=<%= u.write %>#mensajes" aria-label="<%= (u.waits ? tr('Responder a', 'Reply to') : tr('Escribir a', 'Write to')) + ' ' + u.name %>">✍️ <%= u.waits ? tr('Responder', 'Reply') : tr('Escribir', 'Write') %></a><% } %>
+            <% if (u.n_cases > shown.length) { %><a class="btn btn-ghost btn-small" href="/admin/casos?ver=todos&amp;q=<%= encodeURIComponent(u.email) %>">🗂️ <%= u.n_cases === 1 ? tr('Ver su caso', 'See their case') : tr('Ver sus ' + u.n_cases + ' casos', 'See their ' + u.n_cases + ' cases') %></a><% } %>
             <% if (wa) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener" aria-label="WhatsApp: <%= u.phone %>">💬 WhatsApp</a><% } %>
-            <a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>" aria-label="<%= tr('Enviar correo a', 'Email') %> <%= u.email %>">✉️ <%= tr('Correo', 'Email') %></a>
           </p>
-          <p class="ux5-client-contact"><span><%= u.email %></span><% if (u.phone) { %> · <a href="tel:<%= u.phone.replace(/[^\d+]/g, '') %>"><%= u.phone %></a><% } %></p>
+          <p class="ux5-client-contact"><% if (u.closed_at) { %><span><%= tr('Ya no recibe correos', 'No longer gets emails') %></span><% } else { %><a href="mailto:<%= u.email %>"><%= u.email %></a><% } %><% if (u.phone) { %> · <a href="tel:<%= u.phone.replace(/[^\d+]/g, '') %>"><%= u.phone %></a><% } %></p>
           <% if (u.authorized) { %><p class="hint">🤝 <%= tr('Autorizó a', 'Authorized') %>: <%= u.authorized %></p><% } %>
         </li>
       <% }) %>

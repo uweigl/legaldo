@@ -2,7 +2,8 @@
 <%
   // Opiniones (src/routes/admin-extra.js, GET /admin/opiniones): what clients said when their case was completed.
   const faces = ['😞', '🙁', '😐', '🙂', '😄'];
-  const avgText = avg == null ? '—' : avg.toFixed(1).replace('.', lang === 'en' ? '.' : ',');
+  const dec = (x) => x.toFixed(1).replace('.', lang === 'en' ? '.' : ',');
+  const avgText = avg == null ? '—' : dec(avg);
 %>
 <section class="wrap section fb-page">
   <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
@@ -22,7 +23,7 @@
     </div>
     <% if (Object.keys(byLawyer).length > 1) { %>
     <div class="panel"><h2 class="fb-h"><%= tr('Por abogado', 'By lawyer') %></h2>
-      <ul class="plain fb-lawyers"><% Object.keys(byLawyer).forEach((k) => { const x = byLawyer[k]; %><li><%= k %> · <strong><%= (x.sum / x.n).toFixed(1) %></strong> <small>(<%= x.n %>)</small></li><% }) %></ul></div>
+      <ul class="plain fb-lawyers"><% Object.keys(byLawyer).forEach((k) => { const x = byLawyer[k]; %><li><%= k %> · <strong><%= dec(x.sum / x.n) %></strong> <small>(<%= x.n %>)</small></li><% }) %></ul></div>
     <% } %>
   </div>
 
@@ -34,7 +35,7 @@
       <% if (x.comment) { %><blockquote class="fb-comment"><%= x.comment %></blockquote><% } %>
       <% if (low) { %>
         <% if (x.followed_at) { %><p class="hint">✓ <%= tr('Se habló con el cliente el', 'Talked to the client on') %> <%= fmtDate(x.followed_at) %></p>
-        <% } else { %><form method="post" action="/admin/opiniones/<%= x.id %>/atendida" class="fb-follow"><%- csrfField %><span class="hint"><%= tr('Leo le puso una llamada en su plan.', 'Leo put a call in your plan.') %></span> <button class="btn btn-small" type="submit"><%= tr('Ya hablé con el cliente', 'I talked to the client') %></button></form><% } %>
+        <% } else { %><form method="post" action="/admin/opiniones/<%= x.id %>/atendida" class="fb-follow"><%- csrfField %><span class="hint"><%= !x.lawyer_id || x.lawyer_id === user.id ? tr('Leo le puso una llamada en su plan.', 'Leo put a call in your plan.') : tr('Leo puso una llamada en el plan de ' + x.lawyer_name + '.', 'Leo put a call in ' + x.lawyer_name + '’s plan.') %></span> <a class="btn btn-ghost btn-small" href="/admin/mensajes?c=<%= x.case_id %>#mensajes">💬 <%= tr('Escribirle', 'Write to them') %></a> <button class="btn btn-small" type="submit"><%= tr('Ya hablé con el cliente', 'I talked to the client') %></button></form><% } %>
       <% } %>
     </li>
     <% }) %>

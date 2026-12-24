@@ -27,8 +27,14 @@
         <% if (u.last_seen_at) { %><span>👀 <%= tr('Entró por última vez', 'Last visit') %> <%= fmtDate(u.last_seen_at) %></span><% } %>
       </p>
     </div>
-    <form method="post" action="/admin/clientes/<%= u.id %>/videollamada" class="cl-call"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Abre una sala de video ahora, sin cita. Su Oficina Digital suena y le llega un aviso sin detalles.', 'Opens a video room now, no appointment needed. Their Digital Office rings and they get a notice without details.') %>">📹 <%= tr('Videollamada ahora', 'Video call now') %></button></form>
+    <% if (!u.closed_at) { %><form method="post" action="/admin/clientes/<%= u.id %>/videollamada" class="cl-call"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Abre una sala de video ahora, sin cita. Su Oficina Digital suena y le llega un aviso sin detalles.', 'Opens a video room now, no appointment needed. Their Digital Office rings and they get a notice without details.') %>">📹 <%= tr('Videollamada ahora', 'Video call now') %></button></form><% } %>
   </header>
+  <nav class="cl-reach" aria-label="<%= tr('Hablar con el cliente', 'Reach the client') %>">
+    <% if (writeTo && !waiting.length && !u.closed_at) { %><a class="btn btn-small" href="/admin/mensajes?c=<%= writeTo %>#mensajes">✍️ <%= tr('Escribirle', 'Write to them') %></a><% } %>
+    <% if (wa) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp</a><% } %>
+    <% if (u.phone) { %><a class="btn btn-ghost btn-small" href="tel:<%= u.phone.replace(/[^\d+]/g, '') %>">📞 <%= tr('Llamar', 'Call') %></a><% } %>
+    <a class="btn btn-ghost btn-small" href="#nota">🔒 <%= u.firm_note ? tr('Ver la nota', 'See the note') : tr('Añadir nota', 'Add a note') %></a>
+  </nav>
   <% if (u.terms_pending && !u.closed_at) { %>
   <section class="panel cl-invite">
     <p>✉️ <%= tr('La firma abrió esta cuenta. ' + u.name.split(' ')[0] + ' aún no ha entrado a aceptar los términos.', 'The firm opened this account. ' + u.name.split(' ')[0] + ' has not signed in to accept the terms yet.') %></p>
@@ -54,7 +60,7 @@
 
   <% if (waiting.length || mine || news) { %>
     <div class="cl-now">
-      <% if (waiting.length) { %><a class="btn" href="/admin/mensajes?c=<%= waiting[0].id %>#mensajes">💬 <%= waiting.length === 1 ? tr('Le espera una respuesta', 'A reply is waiting') : tr(waiting.length + ' conversaciones esperan respuesta', waiting.length + ' conversations await a reply') %> →</a><% } %>
+      <% if (waiting.length) { %><a class="btn" href="/admin/mensajes?c=<%= writeTo %>#mensajes">💬 <%= waiting.length === 1 ? tr('Le espera una respuesta', 'A reply is waiting') : tr(waiting.length + ' conversaciones esperan respuesta', waiting.length + ' conversations await a reply') %> →</a><% } %>
       <% if (mine) { %><p class="hint"><%= mine === 1 ? tr('1 caso espera algo de usted.', '1 case is waiting on you.') : tr(mine + ' casos esperan algo de usted.', mine + ' cases are waiting on you.') %></p><% } %>
       <% if (news) { %><p class="hint"><%= news === 1 ? tr('1 caso tiene una novedad sin ver.', '1 case has an unseen update.') : tr(news + ' casos tienen novedades sin ver.', news + ' cases have unseen updates.') %></p><% } %>
     </div>
@@ -65,17 +71,19 @@
       <section class="panel" id="cl-casos">
         <h2>🗂️ <%= tr('Casos', 'Cases') %> <span class="count"><%= cs.length %></span></h2>
         <% if (!cs.length) { %><p class="empty"><%= tr('Creó su cuenta, pero aún no ha enviado un caso.', 'They created an account but have not sent a case yet.') %></p><% } %>
-        <details class="fold cl-newcase" id="nuevo-caso">
+        <% if (!u.closed_at) { const kc = newCase || {}; %>
+        <details class="fold cl-newcase" id="nuevo-caso"<%= newCase ? ' open' : '' %>>
           <summary><%= tr('＋ Abrir un caso para este cliente', '＋ Open a case for this client') %></summary>
           <form method="post" action="/admin/clientes/<%= u.id %>/caso" class="stack">
             <%- csrfField %>
             <label for="ncase-svc"><%= tr('Servicio', 'Service') %></label>
-            <%- include('../partials/service-select', { id: 'ncase-svc', selected: '' }) %>
-            <label><%= tr('Lo que necesita, en sus palabras', 'What they need, in their words') %><textarea name="description" rows="3" required minlength="10" maxlength="4000"></textarea></label>
+            <%- include('../partials/service-select', { id: 'ncase-svc', selected: kc.service_id || '' }) %>
+            <label><%= tr('Lo que necesita, en sus palabras', 'What they need, in their words') %><textarea name="description" rows="3" required minlength="10" maxlength="4000"><%= kc.description || '' %></textarea></label>
             <p class="hint"><%= tr('Como si lo hubiera enviado el cliente: precio publicado, su abogado o abogada, y un aviso sin detalles.', 'As if the client had sent it: published price, their lawyer, and a detail-free notice.') %></p>
             <div><button class="btn btn-small" type="submit"><%= tr('Abrir el caso', 'Open the case') %></button></div>
           </form>
         </details>
+        <% } %>
         <ul class="ux5-minicases cl-cases">
           <% open.concat(done).forEach((c) => { %>
             <li class="ux5-turn-<%= c.turn %>"><a href="<%= c.href %>">
@@ -93,8 +101,8 @@
         <ol class="thread cl-thread">
           <% messages.forEach((m) => { %>
             <li class="msg <%= m.author_role === 'admin' ? 'msg-mine' : '' %>">
-              <p class="msg-meta"><strong><%= m.author_role === 'admin' ? firm.name : u.name %></strong> · <%= m.ref %> · <%= fmtDateTime(m.created_at) %></p>
-              <p class="msg-body"><%= m.body.length > 400 ? m.body.slice(0, 400) + '…' : m.body %></p>
+              <p class="msg-meta"><strong><%= m.author_role === 'admin' ? firm.name : u.name %></strong> · <a href="/admin/mensajes?c=<%= m.case_id %>#mensajes"><%= m.ref %></a> · <%= fmtDateTime(m.created_at) %></p>
+              <p class="msg-body"><%= m.doc_id ? '🎤 ' + tr('Nota de voz', 'Voice note') + ' · ' + m.body.replace(/^🎤\s*/, '') : m.body.length > 400 ? m.body.slice(0, 400) + '…' : m.body %></p>
             </li>
           <% }) %>
         </ol>
@@ -129,7 +137,7 @@
     <aside class="cl-side">
       <section class="panel cl-contact">
         <h2><%= tr('Contacto', 'Contact') %></h2>
-        <p><a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>">✉️ <%= u.email %></a></p>
+        <% if (!u.closed_at) { %><p><a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>">✉️ <%= u.email %></a></p><% } %>
         <% if (wa) { %><p><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp <%= u.phone %></a></p><% } %>
         <% if (u.phone) { %><p><a class="btn btn-ghost btn-small" href="tel:<%= u.phone.replace(/[^\d+]/g, '') %>">📞 <%= u.phone %></a></p><% } %>
         <% if (authorized.length) { %>

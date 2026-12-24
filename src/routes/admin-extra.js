@@ -702,6 +702,16 @@ r.get('/embudo', (req, res) => {
   res.render('admin/funnel', { title: res.locals.tr('Embudo por servicio', 'Funnel by service'), rep: require('../funnel-stats').report(days), sources: require('../came-from').report(require('../funnel-stats').since(days)), services, ...viewHelpers(res) });
 });
 
+// A search box that takes a phone number the way people write it: "(809) 555-1000", "+1 809 555 1000" and
+// "8095551000" find the same client; anything else is matched word by word, accent-blind, against `hay`.
+const digitsOf = (s) => String(s || '').replace(/\D/g, '');
+function finder(q) {
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  let num = /^[\d\s().+-]+$/.test(q) ? digitsOf(q) : '';
+  if (num.length === 11 && num[0] === '1') num = num.slice(1);
+  return (hay, phone) => words.every((w) => hay.includes(w)) || (num.length >= 4 && digitsOf(phone).includes(num));
+}
+
 // ---------- messages: every conversation in one place ----------
 // The lawyer's inbox. A conversation is a case's thread; it "waits" while the last word is the client's.
 // Opening one shows the thread with its reply box beside the list (on a phone, instead of it).
@@ -709,14 +719,14 @@ function conversations(userId) {
   const rows = all(
     `SELECT c.id, c.ref, c.service_id, c.status, c.lawyer_id, c.user_id, c.unread_admin, c.msg_settled_id,
             u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.lang AS client_lang,
-            m.id AS last_id, m.body AS last_body, m.created_at AS last_at, au.role AS last_role,
+            m.id AS last_id, m.body AS last_body, m.created_at AS last_at, m.doc_id AS last_doc, m.author_id AS last_author, au.role AS last_role,
             (SELECT COUNT(*) FROM messages x WHERE x.case_id = c.id) AS n_msgs,
             (SELECT MIN(y.created_at) FROM messages y JOIN users yu ON yu.id = y.author_id
               WHERE y.case_id = c.id AND yu.role <> 'admin'
-                AND y.id > COALESCE((SELECT MAX(z.id) FROM messages z JOIN users zu ON zu.id = z.author_id WHERE z.case_id = c.id AND zu.role = 'admin'), 0)) AS waiting_since,
+                AND y.id > MAX(COALESCE(c.msg_settled_id, 0), COALESCE((SELECT MAX(z.id) FROM messages z JOIN users zu ON zu.id = z.author_id WHERE z.case_id = c.id AND zu.role = 'admin'), 0))) AS waiting_since,
             (SELECT COUNT(*) FROM messages y JOIN users yu ON yu.id = y.author_id
               WHERE y.case_id = c.id AND yu.role <> 'admin'
-                AND y.id > COALESCE((SELECT MAX(z.id) FROM messages z JOIN users zu ON zu.id = z.author_id WHERE z.case_id = c.id AND zu.role = 'admin'), 0)) AS n_waiting
+                AND y.id > MAX(COALESCE(c.msg_settled_id, 0), COALESCE((SELECT MAX(z.id) FROM messages z JOIN users zu ON zu.id = z.author_id WHERE z.case_id = c.id AND zu.role = 'admin'), 0))) AS n_waiting
        FROM cases c JOIN users u ON u.id = c.user_id
        JOIN messages m ON m.id = (SELECT MAX(x.id) FROM messages x WHERE x.case_id = c.id)
        JOIN users au ON au.id = m.author_id
@@ -736,32 +746,53 @@ function conversations(userId) {
 r.get('/mensajes', (req, res) => {
   const { tr } = res.locals;
   const team = lawyers();
-  const quien = team.length > 1 && req.query.quien !== 'todos' ? 'mios' : 'todos';
+  // "Toda la firma" stays chosen while going from one conversation to the next, after sending too.
+  const asked = ['mios', 'todos'].includes(req.query.quien) ? req.query.quien : '';
+  if (asked) res.cookie('inbox_quien', asked, sec.cookieOpts({ path: '/admin' }));
+  const quien = team.length > 1 && (asked || (req.cookies && req.cookies.inbox_quien)) !== 'todos' ? 'mios' : 'todos';
   const ver = req.query.ver === 'todas' ? 'todas' : 'esperan';
   const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 80) : '';
-  const words = norm(q).split(/\s+/).filter(Boolean);
   const every = conversations(req.user.id);
   const scoped = every.filter((x) => quien === 'todos' || x.mine);
   // Waiting ones: the one that has waited longest first. All: newest first.
   const waiting = scoped.filter((x) => x.waiting).sort((a, c) => (a.waiting_since || a.last_at).localeCompare(c.waiting_since || c.last_at));
   let rows = ver === 'esperan' && !q ? waiting : scoped;
-  rows = rows.filter((x) => words.every((w) => x.hay.includes(w)));
+  // Clients with a case and no messages yet, when searching: the lawyer can write first.
+  let fresh = [];
+  if (q) {
+    const hit = finder(q), n = norm(q);
+    // Any message of the conversation counts, not only the last one; the one found is shown in the list.
+    const said = new Map();
+    if (n.length >= 3) for (const m of all('SELECT case_id, body FROM messages WHERE doc_id IS NULL ORDER BY id DESC')) if (!said.has(m.case_id) && norm(m.body).includes(n)) said.set(m.case_id, m.body);
+    rows = rows.filter((x) => { x.found = said.get(x.id); return x.found || hit(x.hay, x.client_phone); });
+    const has = new Set(every.map((x) => x.id));
+    fresh = loadCases().filter((c) => !has.has(c.id) && (quien === 'todos' || work.isMine(c, req.user.id)) && hit(c.hay, c.client_phone)).sort(byRecent).slice(0, 8);
+  }
   const selId = Number(req.query.c) || 0;
   let sel = null;
   if (selId) {
     sel = require('../cases').loadCase(selId);
     if (!sel) return res.redirect('/admin/mensajes');
     sel.conv = every.find((x) => x.id === selId) || null;
+    sel.service = services.allById[sel.service_id] || null;
+    sel.firm_note = get('SELECT firm_note FROM users WHERE id = ?', sel.user_id).firm_note;
     require('../cases').markSeen(sel, req.user);
   }
-  const link = (extra = {}) => '/admin/mensajes' + toQuery({ ver: ver === 'todas' ? 'todas' : '', quien: quien === 'todos' && team.length > 1 ? 'todos' : '', q, ...extra });
+  const link = (extra = {}) => '/admin/mensajes' + toQuery({ ver: ver === 'todas' ? 'todas' : '', q, ...extra });
+  const at = q ? norm(q) : '';
   res.render('admin/messages', {
-    title: tr('Mensajes', 'Messages'), rows, sel, ver, quien, q, team, link,
+    title: tr('Mensajes', 'Messages'), rows, fresh, sel, ver, quien, q, team, link,
     nWaiting: waiting.length, nAll: scoped.length,
     // After answering one, the next person who waits, so the lawyer can go down the list without going back.
     nextWaiting: sel ? waiting.find((x) => x.id !== sel.id) || null : null,
     agoDays: (d) => (d === 0 ? tr('hoy', 'today') : d === 1 ? tr('ayer', 'yesterday') : tr(`hace ${d} días`, `${d} days ago`)),
     svc: (x) => (x.service ? res.locals.L(x.service.name) : x.service_id),
+    // The line under the name: what was found, or the last message (a voice note says so).
+    preview: (x) => {
+      if (x.found) { const i = Math.max(0, norm(x.found).indexOf(at) - 40); return (i ? '…' : '') + x.found.slice(i, i + 160); }
+      const who = x.last_role !== 'admin' ? '' : x.last_author === req.user.id ? tr('Usted: ', 'You: ') : 'Juris: ';
+      return who + (x.last_doc ? tr('Nota de voz', 'Voice note') + ' · ' + x.last_body.replace(/^🎤\s*/, '') : x.last_body.slice(0, 160));
+    },
     base: sel ? `/admin/casos/${sel.id}` : '',
     backTo: 'mensajes',
   });
@@ -774,7 +805,7 @@ r.post('/mensajes/:id/resuelto', (req, res, next) => {
   const last = get('SELECT MAX(id) AS id FROM messages WHERE case_id = ?', c.id).id;
   if (last) run('UPDATE cases SET msg_settled_id = ? WHERE id = ?', last, c.id);
   res.flash('ok', 'Listo: esta conversación ya no espera respuesta. Si el cliente vuelve a escribir, aparece de nuevo.', 'Done: this conversation no longer waits for a reply. If the client writes again, it shows up again.');
-  res.redirect(req.body.back === 'caso' ? '/admin/casos/' + c.id : '/admin/mensajes');
+  res.redirect(req.body.back === 'caso' ? '/admin/casos/' + c.id : `/admin/mensajes?c=${c.id}#mensajes`);   // there: the next one who waits
 });
 
 // ---------- video check ----------
@@ -803,6 +834,12 @@ r.post('/respuestas', (req, res) => {
   }
   res.redirect('/admin/respuestas');
 });
+r.post('/respuestas/:id', (req, res) => {
+  const body = String(req.body.body || '').trim().slice(0, 1000);
+  if (!body) res.flash('error', 'La respuesta no puede quedar vacía. No se cambió nada.', 'The reply cannot be empty. Nothing was changed.');
+  else if (run('UPDATE saved_replies SET body = ?, lang = ? WHERE id = ? AND user_id = ?', body, REPLY_LANGS.includes(req.body.lang) ? req.body.lang : null, Number(req.params.id), req.user.id).changes) res.flash('ok', 'Respuesta cambiada.', 'Reply changed.');
+  res.redirect('/admin/respuestas');
+});
 r.post('/respuestas/:id/borrar', (req, res) => {
   run('DELETE FROM saved_replies WHERE id = ? AND user_id = ?', Number(req.params.id), req.user.id);
   res.flash('ok', 'Respuesta borrada.', 'Reply deleted.');
@@ -827,23 +864,28 @@ r.get('/clientes', (req, res) => {
   );
   const byUser = new Map();
   for (const c of loadCases().sort(byPriority)) byUser.set(c.user_id, (byUser.get(c.user_id) || []).concat(c));
+  const waits = new Map();
+  for (const x of conversations(req.user.id).reverse()) if (x.waiting) { const w = waits.get(x.user_id) || { id: x.id, n: 0 }; w.n += x.n_waiting; waits.set(x.user_id, w); }
   for (const u of users) {
     u.cases = byUser.get(u.id) || [];
+    u.waits = waits.get(u.id) || null;
     u.n_cases = u.cases.length;
     u.open = u.cases.filter((c) => c.turn !== 'done');
     u.mine = u.cases.filter((c) => c.turn === 'me').length;
     u.last = u.cases.reduce((m, c) => (c.updated_at > m ? c.updated_at : m), u.created_at);
-    u.hay = norm([u.name, u.email, u.phone, u.country, u.authorized, u.cases.map((c) => c.ref).join(' ')].join(' ')) + ' ' + String(u.phone || '').replace(/\D/g, '');
+    u.hay = norm([u.name, u.email, u.phone, u.country, u.authorized, u.cases.map((c) => c.hay).join(' ')].join(' ')) + ' ' + digitsOf(u.phone);
+    u.write = u.waits ? u.waits.id : ((u.open[0] || u.cases[0] || {}).id || 0);   // the conversation "Escribir" opens
   }
-  const words = norm(q).split(/\s+/).filter(Boolean);
-  const rows = users.filter((u) => words.every((w) => u.hay.includes(w)));
+  const hit = finder(q);
+  const rows = users.filter((u) => hit(u.hay, u.phone));
   const name = (a, c) => norm(a.name).localeCompare(norm(c.name));
-  rows.sort({
+  const sort = {
     pendiente: (a, c) => (c.mine - a.mine) || (c.open.length - a.open.length) || name(a, c),
     nombre: name,
     reciente: (a, c) => (a.last < c.last ? 1 : a.last > c.last ? -1 : 0),
     nuevo: (a, c) => c.id - a.id,
-  }[orden]);
+  }[orden];
+  rows.sort((a, c) => (a.closed_at ? 1 : 0) - (c.closed_at ? 1 : 0) || sort(a, c));   // closed accounts last
   const limit = Math.min(2000, Math.max(PAGE, Number(req.query.mostrar) || PAGE));
   const more = '/admin/clientes' + toQuery({ q, orden: CLIENT_SORTS[req.query.orden] ? orden : '', mostrar: limit + PAGE });
   res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), services, newClient: typed.take(req.user.id, 'client'), rows: rows.slice(0, limit), found: rows.length, more, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
@@ -857,15 +899,16 @@ r.get('/opiniones', (req, res) => {
   const n = rows.length, avg = n ? rows.reduce((s, x) => s + x.score, 0) / n : null;
   const dist = [5, 4, 3, 2, 1].map((s) => ({ s, n: rows.filter((x) => x.score === s).length }));
   const byLawyer = {};
-  for (const x of rows) { const k = x.lawyer_name || '—'; (byLawyer[k] = byLawyer[k] || { n: 0, sum: 0 }); byLawyer[k].n++; byLawyer[k].sum += x.score; }
-  const finished = get(`SELECT COUNT(*) AS n FROM cases WHERE status = 'completed'`).n;
+  for (const x of rows) { const k = x.lawyer_name || res.locals.tr('Sin asignar', 'Not assigned'); (byLawyer[k] = byLawyer[k] || { n: 0, sum: 0 }); byLawyer[k].n++; byLawyer[k].sum += x.score; }
+  const finished = get(`SELECT COUNT(*) AS n FROM cases WHERE status = 'completed' OR id IN (SELECT case_id FROM case_feedback)`).n;
   res.render('admin/opinions', { title: res.locals.tr('Opiniones', 'Opinions'), rows, n, avg, dist, byLawyer, finished, svc: (id) => (services.allById[id] ? res.locals.L(services.allById[id].name) : id) });
 });
 
 r.post('/opiniones/:id/atendida', (req, res) => {
   run('UPDATE case_feedback SET followed_at = ? WHERE id = ? AND followed_at IS NULL', now(), Number(req.params.id));
+  const f = get('SELECT case_id FROM case_feedback WHERE id = ?', Number(req.params.id));
   res.flash('ok', 'Anotado: ya habló con el cliente.', 'Noted: you talked to the client.');
-  res.redirect('/admin/opiniones');
+  res.redirect('/admin/opiniones' + (f ? '#op-' + f.case_id : ''));
 });
 
 // ---------- a client who called or came in: the lawyer opens the account (src/invites.js) ----------
@@ -883,8 +926,17 @@ r.post('/clientes/nuevo', (req, res) => {
   if (v.name.length < 3) return fail('Escriba el nombre completo del cliente. No se creó nada.', 'Enter the client’s full name. Nothing was created.');
   if (!EMAIL_RE.test(v.email)) return fail('Escriba un correo válido: el cliente entra con él. No se creó nada.', 'Enter a valid email: the client signs in with it. Nothing was created.');
   const had = get('SELECT id, role FROM users WHERE email = ?', v.email);
-  if (had) { res.flash('error', 'Ya hay una cuenta con ese correo. Ábrale el caso desde su página.', 'There is already an account with that email. Open the case from their page.'); return res.redirect(had.role === 'client' ? '/admin/clientes/' + had.id + '#nuevo-caso' : '/admin/clientes'); }
+  if (had) { res.flash('error', 'Ya hay una cuenta con ese correo. Ábrale el caso desde aquí.', 'There is already an account with that email. Open the case from here.'); if (had.role === 'client') typed.keep(req.user.id, 'case' + had.id, { service_id: sid || '', description: desc }); return res.redirect(had.role === 'client' ? '/admin/clientes/' + had.id + '#nuevo-caso' : '/admin/clientes'); }
   if (sid && desc.length < 10) return fail('Escriba en unas palabras lo que el cliente necesita, para abrir su caso. No se creó nada.', 'Write in a few words what the client needs, to open their case. Nothing was created.');
+  // The phone of someone who is already a client: probably the same person, who wrote or signed up before. A second
+  // "Crear" goes through, since a family may share a phone.
+  const num = digitsOf(v.phone).slice(-10);
+  const twin = num.length >= 7 && all(`SELECT id, name, phone FROM users WHERE role = 'client' AND closed_at IS NULL AND phone IS NOT NULL ORDER BY id DESC`).find((x) => digitsOf(x.phone).slice(-10) === num);
+  if (twin && Number(req.body.twin_ok) !== twin.id) {
+    typed.keep(req.user.id, 'client', { ...v, service_id: sid || '', description: desc, twin });
+    res.flash('error', `Ese teléfono ya es de ${twin.name}. Mire si es la misma persona. No se creó nada.`, `That phone already belongs to ${twin.name}. Check whether it is the same person. Nothing was created.`);
+    return res.redirect('/admin/clientes#nuevo');
+  }
   const id = require('../invites').create(req.user, v);
   if (sid) cases.createCase({ id, email: v.email, name: v.name }, sid, desc, null, { notifyClient: false });
   res.flash('ok', 'Cuenta creada. ' + v.name + ' recibió un enlace para entrar y aceptar los términos (vale 7 días).' + (sid ? ' Su caso ya está abierto.' : ''), 'Account created. ' + v.name + ' got a link to sign in and accept the terms (valid 7 days).' + (sid ? ' Their case is open.' : ''));
@@ -905,6 +957,7 @@ r.post('/clientes/:id/caso', (req, res) => {
   const sid = services.byId[req.body.service_id] ? req.body.service_id : null;
   const desc = String(req.body.description || '').trim().slice(0, 4000);
   if (!sid || desc.length < 10) {
+    typed.keep(req.user.id, 'case' + u.id, { service_id: sid || '', description: desc });
     res.flash('error', 'Elija el servicio y escriba en unas palabras lo que el cliente necesita. No se abrió nada.', 'Choose the service and write in a few words what the client needs. Nothing was opened.');
     return res.redirect('/admin/clientes/' + u.id + '#nuevo-caso');
   }
@@ -938,7 +991,10 @@ r.get('/clientes/:id', (req, res, next) => {
     fees[k].paid += t.paid; fees[k].open += t.open || 0; fees[k].checking = fees[k].checking || t.checking;
   }
   res.render('admin/client', {
-    title: u.name, u, cs, services, messages, docs, nDocs, consultations, authorized, waiting, fees, team: lawyers(),
+    title: u.name, u, cs, services, newCase: typed.take(req.user.id, 'case' + u.id),
+    // Where "Escribirle" goes: who waits, else the last conversation, else the case that comes first.
+    writeTo: waiting.length ? waiting[0].id : messages.length ? messages[messages.length - 1].case_id : cs.length ? cs[0].id : 0,
+    messages, docs, nDocs, consultations, authorized, waiting, fees, team: lawyers(),
     refBy: require('../referrals').recommendedBy(u.id), companies: require('../companies').forUser(u.id), refs: require('../referrals').recommended(u.id),
     arrived: require('../visitor-profiles').forUser(u.id),
     ...viewHelpers(res),
