@@ -2,14 +2,20 @@
 <%# Leo's one list of what he still needs to bring the lawyer. One thing to do now; the rest folded away. %>
 <% if (c.status !== 'closed' && c.status !== 'completed') { const f = leoFile; const base0 = '/portal/casos/' + c.id; const st = f.step;
    const payText = { price: tr('Su abogado está fijando el precio. No tiene que hacer nada todavía.', 'Your lawyer is setting the price. Nothing to do yet.', 'Ihre Anwältin oder Ihr Anwalt legt gerade den Preis fest. Sie müssen noch nichts tun.'), hire: tr('Revise el precio y contrate.', 'Check the price and hire.', 'Prüfen Sie den Preis und beauftragen Sie.'), due: tr('Transfiera y suba el comprobante.', 'Transfer and upload the receipt.', 'Überweisen Sie und laden Sie den Beleg hoch.'), reported: tr('Recibí su comprobante. Su abogado lo está verificando.', 'I have your receipt. Your lawyer is verifying it.', 'Ich habe Ihren Beleg erhalten. Ihre Anwältin oder Ihr Anwalt prüft ihn gerade.'), paid: tr('Pago confirmado.', 'Payment confirmed.', 'Zahlung bestätigt.') }[f.pay.state];
+   const pp = payPlan(c), started = c.payment_status === 'paid';
+   // A signature, a reply or a balance comes first, in this one card
+   const urgent = locals.next && next.href && (next.icon === '✍️' || next.icon === '💬' || pp.phase === 'balance') ? next : null;
+   const outside = !urgent && st.kind === 'wait' && c.outside_at && started && !(locals.next && next.review) && pp.phase !== 'balance' ? outsideName(c) : null;
+   // The next date the client must go to in person: said here too, so "nothing to do" never hides a hearing
+   const goTo = (c.dates || []).find((d) => d.attend && d.on_date >= dateToday());
    const open = f.info.facts.filter((x) => !x.done), told = f.info.facts.filter((x) => x.done);
    const part = (n, t) => n >= t ? '✓' : `${n}/${t}`; %>
 <section class="panel leo-file" id="expediente" aria-labelledby="expediente-t">
   <div class="leo-file-head">
-    <img src="/img/mascota-<%= f.clientLeft === 0 ? 'ok' : 'docs' %>.svg" alt="" width="84" height="84">
+    <img src="/img/mascota-<%= f.clientLeft === 0 && !urgent ? 'ok' : 'docs' %>.svg" alt="" width="84" height="84">
     <div>
       <p class="eyebrow"><%= tr('Leo prepara su expediente', 'Leo is preparing your file', 'Leo bereitet Ihre Akte vor') %></p>
-      <h2 id="expediente-t"><%= st.kind === 'hire' ? tr('Mientras decide, ya puede subir sus documentos.', 'While you decide, you can already upload your documents.', 'Während Sie sich entscheiden, können Sie Ihre Dokumente schon hochladen.') : f.clientLeft === 0 ? tr('Ya le llevé todo a su abogado.', 'I have taken everything to your lawyer.', 'Ich habe alles an Ihre Anwältin oder Ihren Anwalt weitergegeben.') : f.clientLeft === 1 && st.kind === 'pay' ? tr('Solo falta su pago para que su abogado pueda empezar.', 'Only your payment is left before your lawyer can start.', 'Es fehlt nur noch Ihre Zahlung, dann kann Ihre Anwältin oder Ihr Anwalt beginnen.') : f.clientLeft === 1 ? tr('Me falta 1 cosa para que su abogado pueda empezar.', 'I need 1 more thing so your lawyer can start.', 'Mir fehlt noch 1 Punkt, damit Ihre Anwältin oder Ihr Anwalt beginnen kann.') : tr(`Me faltan ${f.clientLeft} cosas para que su abogado pueda empezar.`, `I need ${f.clientLeft} more things so your lawyer can start.`, `Mir fehlen noch ${f.clientLeft} Punkte, damit Ihre Anwältin oder Ihr Anwalt beginnen kann.`) %></h2>
+      <h2 id="expediente-t"><%= urgent ? tr('Falta una cosa de su parte.', 'One thing is needed from you.', 'Eines fehlt noch von Ihnen.') : st.kind === 'hire' ? tr('Mientras decide, ya puede subir sus documentos.', 'While you decide, you can already upload your documents.', 'Während Sie sich entscheiden, können Sie Ihre Dokumente schon hochladen.') : outside ? tr('Ya presentamos su expediente.', 'We have filed your case.', 'Wir haben Ihre Akte eingereicht.') : started && f.clientLeft ? (f.clientLeft === 1 ? tr('Me falta 1 cosa para completar su expediente.', 'I need 1 more thing to complete your file.', 'Mir fehlt noch 1 Punkt, um Ihre Akte zu vervollständigen.') : tr(`Me faltan ${f.clientLeft} cosas para completar su expediente.`, `I need ${f.clientLeft} more things to complete your file.`, `Mir fehlen noch ${f.clientLeft} Punkte, um Ihre Akte zu vervollständigen.`)): f.clientLeft === 0 ? tr('Ya le llevé todo a su abogado.', 'I have taken everything to your lawyer.', 'Ich habe alles an Ihre Anwältin oder Ihren Anwalt weitergegeben.') : f.clientLeft === 1 && st.kind === 'pay' ? tr('Solo falta su pago para que su abogado pueda empezar.', 'Only your payment is left before your lawyer can start.', 'Es fehlt nur noch Ihre Zahlung, dann kann Ihre Anwältin oder Ihr Anwalt beginnen.') : f.clientLeft === 1 ? tr('Me falta 1 cosa para que su abogado pueda empezar.', 'I need 1 more thing so your lawyer can start.', 'Mir fehlt noch 1 Punkt, damit Ihre Anwältin oder Ihr Anwalt beginnen kann.') : tr(`Me faltan ${f.clientLeft} cosas para que su abogado pueda empezar.`, `I need ${f.clientLeft} more things so your lawyer can start.`, `Mir fehlen noch ${f.clientLeft} Punkte, damit Ihre Anwältin oder Ihr Anwalt beginnen kann.`) %></h2>
       <% if (st.kind !== 'hire') { %><progress class="leo-file-bar" value="<%= f.pct %>" max="100" aria-label="<%= tr('Expediente completo al', 'File complete to', 'Akte vollständig zu') %> <%= f.pct %>%"><%= f.pct %>%</progress><% } %>
     </div>
   </div>
@@ -17,9 +23,8 @@
   <% if (f.world.urgent && st.kind !== 'hire') { const u = f.world.urgent; %>
   <p class="leo-file-sum leo-world-note">⏰ <%= tr('Vi en su relato una fecha próxima:', 'I saw a coming date in your story:', 'In Ihrer Schilderung habe ich ein nahes Datum gesehen:') %> <strong><%= u.date.split('-').reverse().join('/') %></strong><%= u.name ? ' (' + L(u.name).toLowerCase() + ')' : '' %>. <%= tr('Se la marqué a su abogado como prioridad.', 'I have marked it as a priority for your lawyer.', 'Ich habe es für Ihre Anwältin oder Ihren Anwalt als vorrangig markiert.') %></p>
   <% } %>
-  <% const urgent = locals.next && (next.icon === '✍️' || next.icon === '💬') && next.href ? next : null; /* a signature or a reply comes first, in this one card */ %>
   <div class="leo-now <%= st.kind === 'wait' && !urgent ? 'leo-now-wait' : '' %>">
-    <p class="leo-now-tag"><%= st.kind === 'wait' && !urgent ? tr('Ahora nos toca a nosotros', 'Now it is our turn', 'Jetzt sind wir an der Reihe') : tr('Ahora, solo esto', 'Right now, just this', 'Jetzt nur noch das') %></p>
+    <p class="leo-now-tag"><%= st.kind === 'wait' && !urgent ? (outside ? tr('Ahora le toca a esa oficina', 'It is that office’s turn now', 'Jetzt ist diese Stelle an der Reihe') : tr('Ahora nos toca a nosotros', 'Now it is our turn', 'Jetzt sind wir an der Reihe')) : tr('Ahora, solo esto', 'Right now, just this', 'Jetzt nur noch das') %></p>
     <% if (urgent) { %>
       <h3><%= urgent.icon %> <%= L(urgent.title) %></h3>
       <p><%= L(urgent.text) %></p>
@@ -73,7 +78,7 @@
     <% } else if (st.kind === 'pay') { %>
       <h3><%= f.pay.split ? tr('Haga su pago inicial', 'Make your starting payment', 'Leisten Sie Ihre erste Zahlung') : f.pay.advance ? tr('Pague el anticipo', 'Pay the advance', 'Zahlen Sie den Vorschuss') : tr('Haga su pago', 'Make your payment', 'Leisten Sie Ihre Zahlung') %>: <%= money(f.pay.first, c.quote_currency) %></h3>
       <% if (f.pay.advance) { %><p class="hint"><%= f.pay.deal ? tr((f.pay.first === f.pay.min ? 'Es el mínimo completo (' : 'Es la mitad del mínimo (') + money(f.pay.min, c.quote_currency) + ') y se descuenta de su ' + f.pay.pct + '% del valor de la operación.', (f.pay.first === f.pay.min ? 'It is the whole minimum (' : 'It is half the minimum (') + money(f.pay.min, c.quote_currency) + ') and is deducted from your ' + f.pay.pct + '% of the value of the transaction.', (f.pay.first === f.pay.min ? 'Es ist der ganze Mindestbetrag (' : 'Es ist die Hälfte des Mindestbetrags (') + money(f.pay.min, c.quote_currency) + ') und wird von Ihren ' + f.pay.pct + ' % des Werts des Geschäfts abgezogen.') : tr('Se descuenta del ' + f.pay.pct + '% de lo que se recupere.', 'It is deducted from the ' + f.pay.pct + '% of what is recovered.', 'Er wird von den ' + f.pay.pct + ' % des beigetriebenen Betrags abgezogen.') %></p><% } %>
-      <% if (f.pay.split) { %><p class="hint"><%= tr('Es la mitad de los honorarios. La otra mitad', 'It is half of the fee. The other half', 'Es ist die Hälfte des Honorars. Die andere Hälfte') %> (<%= money(f.pay.balance, c.quote_currency) %>) <%= tr('se paga cuando su caso termine.', 'is paid when your case is finished.', 'wird gezahlt, wenn Ihr Fall abgeschlossen ist.') %></p><% } %>
+      <% if (f.pay.split) { %><p class="hint"><%= pp.credit ? tr('Es la mitad de los honorarios, menos los ' + money(pp.credit, c.quote_currency) + ' de su consulta. La otra mitad', 'It is half of the fee, less the ' + money(pp.credit, c.quote_currency) + ' from your consultation. The other half', 'Es ist die Hälfte des Honorars, abzüglich ' + money(pp.credit, c.quote_currency) + ' aus Ihrer Beratung. Die andere Hälfte') : tr('Es la mitad de los honorarios. La otra mitad', 'It is half of the fee. The other half', 'Es ist die Hälfte des Honorars. Die andere Hälfte') %> (<%= money(f.pay.balance, c.quote_currency) %>) <%= tr('se paga cuando su caso termine.', 'is paid when your case is finished.', 'wird gezahlt, wenn Ihr Fall abgeschlossen ist.') %></p><% } %>
       <p><%= has.bank ? tr('Transfiera a la cuenta de la firma y súbame una foto del comprobante. Yo se lo llevo a su abogado.', 'Transfer to the firm’s account and upload a photo of the receipt. I take it to your lawyer.', 'Überweisen Sie auf das Konto der Kanzlei und laden Sie ein Foto des Belegs hoch. Ich gebe es an Ihre Anwältin oder Ihren Anwalt weiter.') : tr('Su abogado le envía los datos de la cuenta por mensaje. Cuando transfiera, súbame una foto del comprobante.', 'Your lawyer sends you the account details by message. Once you transfer, upload a photo of the receipt.', 'Ihre Anwältin oder Ihr Anwalt sendet Ihnen die Kontodaten per Nachricht. Wenn Sie überwiesen haben, laden Sie ein Foto des Belegs hoch.') %></p>
       <p><a class="btn btn-xl" href="#honorarios"><%= tr('Ver cómo pagar', 'See how to pay', 'Ansehen, wie Sie zahlen') %> →</a></p>
       <% if (payCanChoose(c)) { const po = payOptions(c); %><p class="hint"><a href="#honorarios"><%= po.isHalf ? tr('¿Prefiere pagar todo de una vez?', 'Would you rather pay it all at once?', 'Lieber alles auf einmal zahlen?') : tr('¿Prefiere pagar solo la mitad ahora?', 'Would you rather pay only half now?', 'Lieber jetzt nur die Hälfte zahlen?') %></a></p><% } %>
@@ -96,16 +101,17 @@
         <label for="leo-phone"><%= tr('Su teléfono, con el código del país', 'Your phone number, with the country code', 'Ihre Telefonnummer mit Ländervorwahl') %></label>
         <div class="leo-ask-row"><input id="leo-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+1 809 555 1234" required><button class="btn btn-small" type="submit"><%= tr('Guardar', 'Save', 'Speichern') %></button></div>
       </form>
-    <% } else if (locals.next && next.review) { /* the client answered the lawyer's request (src/client-request.js) */ %>
+    <% } else if (locals.next && next.wait && (outside || pp.phase === 'balance' || next.review)) { /* the file is with an office, the balance is being checked, or the client answered the lawyer's request (src/client-request.js) */ %>
       <h3><%= next.icon %> <%= L(next.title) %></h3>
       <p><%= L(next.text) %></p>
     <% } else { %>
       <h3><%= f.pay.state === 'price' ? tr('Su abogado está fijando el precio', 'Your lawyer is setting the price', 'Ihre Anwältin oder Ihr Anwalt legt den Preis fest') : f.pay.state === 'reported' ? tr('Su abogado está verificando el pago', 'Your lawyer is verifying the payment', 'Ihre Anwältin oder Ihr Anwalt prüft die Zahlung') : tr('Su abogado tiene todo para trabajar', 'Your lawyer has everything to work', 'Ihre Anwältin oder Ihr Anwalt hat alles, um zu arbeiten') %></h3>
       <% const fmtM = (n, cur) => money(n, cur); %>
+      <% if (f.pay.state === 'reported' && !f.pay.told) { %><p><%= tr('Recibí su comprobante. Le confirmo el pago aquí y por correo; no tiene que pagar nada más ahora.', 'I have your receipt. I will confirm the payment here and by email; there is nothing more to pay now.', 'Ich habe Ihren Beleg erhalten. Ich bestätige die Zahlung hier und per E-Mail; mehr ist jetzt nicht zu bezahlen.') %></p><% } %>
       <% if (f.pay.state === 'reported' && !f.pay.told) { %>
         <form method="post" action="<%= base0 %>/monto-pagado" class="leo-ask">
           <%- csrfField %>
-          <label for="paid-now"><%= tr('Mientras tanto, ¿cuánto transfirió? Así lo comparo con lo que corresponde', 'Meanwhile, how much did you transfer? I will compare it with what is due', 'Wie viel haben Sie in der Zwischenzeit überwiesen? Dann vergleiche ich es mit dem fälligen Betrag') %> (<%= fmtM(f.pay.due, c.quote_currency) %>).</label>
+          <label for="paid-now"><%= tr('Si quiere, dígame cuánto transfirió y lo comparo con lo que corresponde', 'If you like, tell me how much you transferred and I will compare it with what is due', 'Wenn Sie möchten, sagen Sie mir, wie viel Sie überwiesen haben; ich vergleiche es mit dem fälligen Betrag') %> (<%= fmtM(f.pay.due, c.quote_currency) %>).</label>
           <div class="leo-ask-row"><input id="paid-now" name="amount" maxlength="40" inputmode="decimal" autocomplete="off" placeholder="<%= c.quote_currency === 'USD' ? 'US$' : 'RD$' %>"><button class="btn" type="submit"><%= tr('Guardar', 'Save', 'Speichern') %></button></div>
         </form>
       <% } else if (f.pay.state === 'reported' && f.pay.told && f.pay.told.cur === c.quote_currency && f.pay.told.n < f.pay.due) { %>
@@ -114,6 +120,9 @@
       <p><%= tr('No tiene que hacer nada ahora. Le aviso aquí y por correo en cuanto haya novedad.', 'There is nothing for you to do now. I will tell you here and by email as soon as there is news.', 'Sie müssen jetzt nichts tun. Ich gebe Ihnen hier und per E-Mail Bescheid, sobald es Neuigkeiten gibt.') %></p>
       <% } %>
     <% } %>
+    <% if (goTo && c.quote_accepted_at) { const k = dateKinds[goTo.kind] || dateKinds.otro; %>
+      <p class="leo-file-sum leo-world-note"><%= tr('Recuerde esta fecha', 'Remember this date', 'Merken Sie sich diesen Termin') %>: <strong><%= goTo.title || L(k) %>, <%= goTo.at_time ? fmtDateTime(dateIso(goTo)) : fmtDate(dateIso(goTo)) %></strong>. <%= tr('Usted debe ir en persona.', 'You must attend in person.', 'Sie müssen persönlich erscheinen.') %> <a href="#fechas"><%= tr('Ver lugar y hora', 'See place and time', 'Ort und Uhrzeit ansehen') %></a></p>
+    <% } %>
     <% const extras = (c.documents || []).some((d) => d.uploader_role !== 'admin' && !d.label);
        if (f.evidence.length && !extras && ['pay', 'wait', 'phone'].includes(st.kind) && c.quote_accepted_at) { %>
       <details class="leo-skip leo-evidence"><summary><%= tr('En su relato menciona', 'In your story you mention', 'In Ihrer Schilderung erwähnen Sie') %> <%= f.evidence.map((e) => L(e.label)).join(', ') %>. <%= tr('Si los tiene, súbalos (opcional).', 'If you have them, upload them (optional).', 'Wenn Sie sie haben, laden Sie sie hoch (optional).') %></summary>
@@ -121,7 +130,7 @@
       </details>
     <% } %>
     <%# Paying early is allowed (the terms say so): one quiet line while Leo still gathers what the lawyer needs %>
-    <% if (c.quote_accepted_at && c.payment_status === 'none' && ['ask', 'doc'].includes(st.kind) && payPlan(c).phase === 'first') { %>
+    <% if (c.quote_accepted_at && c.payment_status === 'none' && ['ask', 'doc', 'phone'].includes(st.kind) && !urgent && payPlan(c).phase === 'first') { %>
       <p class="hint leo-pay-early"><%= tr('¿Prefiere dejar el pago inicial hecho?', 'Would you rather make the starting payment now?', 'Möchten Sie die erste Zahlung schon jetzt leisten?') %> <a href="#honorarios"><%= tr('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie') %> →</a></p>
     <% } %>
   </div>

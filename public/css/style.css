@@ -618,6 +618,7 @@ input[type='checkbox'], input[type='radio'] { width: 1.35rem; height: 1.35rem; }
 .drop-big .drop-icon { font-size: 3rem; }
 .drop-title { font-size: 1.1rem; }
 .drop-sub { font-size: 0.9rem; color: var(--muted); }
+@media (hover: none) and (pointer: coarse) { .drop-drag { display: none; } } /* nobody drags a file with a finger */
 .drop input[type=file] { margin-top: 0.6rem; }
 .drop .btn { margin-top: 0.6rem; }
 .js .drop input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -1683,7 +1684,6 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .case-jump b.jump-ok { background: #11aa5e; color: #fff; }
 #honorarios, #documentos, #mensajes, #historial { scroll-margin-top: 5.5rem; }
 
-.case-closed-note { margin: 1rem 0 0; padding: 0.9rem 1.1rem; border-radius: 14px; background: var(--sand); border: 1px solid var(--line); font-weight: 500; }
 
 /* Next-step card: an optional second way to answer */
 .next-actions { display: grid; gap: 0.6rem; justify-items: center; }

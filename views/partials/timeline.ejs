@@ -1,10 +1,13 @@
 <section class="panel" id="historial">
   <h2><%= tr('Historial', 'History', 'Verlauf') %></h2>
   <% const tlKeep = user.role === 'admin' || c.events.length <= 6 ? c.events.length : 4;
+     // A withdrawal is written in Spanish for the firm (portal.js, /retirar): shown in the reader's language
+     const OWN = { 'Retirado por el cliente antes de contratar.': tr('Retirado por el cliente antes de contratar.', 'Withdrawn by the client before hiring.', 'Vom Mandanten vor der Beauftragung zurückgezogen.'), 'Ya lo resolví': tr('Ya lo resolví', 'I already sorted it out', 'Ich habe es schon gelöst'), 'Por ahora no lo necesito': tr('Por ahora no lo necesito', 'I do not need it for now', 'Ich brauche es vorerst nicht'), 'Otro motivo': tr('Otro motivo', 'Another reason', 'Ein anderer Grund') };
+     const tlBody = (s) => (/^Retirado por el cliente/.test(s) ? s.split(' · ').map((x) => OWN[x] || x).join(' · ') : s);
      const tlRow = (e) => { %>
       <li>
         <p class="tl-head"><strong><%= eventLabel(e) %></strong> <span><%= fmtDateTime(e.created_at) %></span></p>
-        <% if (e.body) { %><p class="tl-body"><%= e.body %></p><% } %>
+        <% if (e.body) { %><p class="tl-body"><%= tlBody(e.body) %></p><% } %>
       </li>
   <% }; %>
   <% if (!c.events.length) { %><p class="empty"><%= tr('Aún no hay movimientos.', 'Nothing here yet.', 'Noch keine Einträge.') %></p><% } %>

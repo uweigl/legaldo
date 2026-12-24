@@ -412,7 +412,7 @@ function nextStep(c, checklist) {
   if ((c.status === 'completed' || pp.advance) && pp.phase === 'balance') {
     return pp.state === 'reported'
       ? wait('🔎', b('Estamos verificando el pago del saldo', 'We are verifying the balance payment', 'Wir prüfen die Restzahlung'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.', 'Wir haben Ihren Beleg erhalten. Wir bestätigen hier, sobald wir ihn geprüft haben.'))
-      : act('💳', b('Su caso terminó: pague el saldo', 'Your case is finished: pay the balance', 'Ihr Fall ist abgeschlossen: Bezahlen Sie den Restbetrag'), b('Queda la segunda mitad de los honorarios. Transfiera y suba una foto del comprobante.', 'The second half of the fee is due. Transfer it and upload a photo of the receipt.', 'Die zweite Hälfte des Honorars ist fällig. Überweisen Sie sie und laden Sie ein Foto des Belegs hoch.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
+      : act('💳', b('Su caso terminó: pague el saldo', 'Your case is finished: pay the balance', 'Ihr Fall ist abgeschlossen: Bezahlen Sie den Restbetrag'), b(`Queda la segunda mitad de los honorarios: ${money(pp.balance, c.quote_currency)}. Transfiera y suba una foto del comprobante.`, `The second half of the fee is due: ${money(pp.balance, c.quote_currency)}. Transfer it and upload a photo of the receipt.`, `Die zweite Hälfte des Honorars ist fällig: ${money(pp.balance, c.quote_currency)}. Überweisen Sie sie und laden Sie ein Foto des Belegs hoch.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
   }
   if (c.status === 'closed') return null;
   const toSign = c.documents.find((d) => d.sign_requested && !d.signed_at);
@@ -430,7 +430,7 @@ function nextStep(c, checklist) {
   if (c.status === 'waiting_client' && !answered) return requestStep(c, ask, rq, act, b);
   const missing = checklist.filter(stillOpen).length;
   // Leo's questions come before the documents, as on the case page: the client sees the same next thing in both places.
-  if (c.payment_status === 'none') {
+  {
     const lf = require('../leo-file').prepare(c, services.allById[c.service_id], checklist);
     const open = lf.info.facts.filter((f) => !f.done).length;
     if (lf.step && lf.step.kind === 'ask' && open) return act('📝', b(open === 1 ? 'Leo tiene 1 pregunta' : `Leo tiene ${open} preguntas`, open === 1 ? 'Leo has 1 question' : `Leo has ${open} questions`, open === 1 ? 'Leo hat 1 Frage' : `Leo hat ${open} Fragen`), b('Respóndalas con sus palabras; si no sabe algo, escriba «no sé».', 'Answer in your own words; if you do not know something, write “I don’t know”.', 'Antworten Sie in eigenen Worten; wenn Sie etwas nicht wissen, schreiben Sie „Weiß ich nicht“.'), `${base}#expediente`, b('Responder', 'Answer', 'Antworten'));
@@ -444,6 +444,11 @@ function nextStep(c, checklist) {
   if (c.payment_status === 'reported') return wait('🔎', b('Estamos verificando su pago', 'We are verifying your payment', 'Wir prüfen Ihre Zahlung'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.', 'Wir haben Ihren Beleg erhalten. Wir bestätigen hier, sobald wir ihn geprüft haben.'));
   if (missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`, missing === 1 ? 'Es fehlt 1 Dokument' : `Es fehlen ${missing} Dokumente`), b('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.', 'Ein deutliches Foto mit dem Handy genügt.'), `${base}#documentos`, b('Subir documentos', 'Upload documents', 'Dokumente hochladen'));
   if (answered) return Object.assign(wait('🔎', b('Recibimos lo que envió', 'We received what you sent', 'Wir haben erhalten, was Sie geschickt haben'), b('Un abogado de Juris lo revisa. Si hace falta algo más, se lo pedimos aquí.', 'A Juris lawyer is reviewing it. If anything else is needed, we ask you here.', 'Das Juris-Anwaltsteam prüft es. Wenn noch etwas fehlt, bitten wir Sie hier darum.')), { review: true });
+  // Filed with an outside office (src/outside.js): say where it is, not that we are working on it.
+  if (c.outside_at) {
+    const at = (l) => require('../outside').nameOf(c, (x) => x[l]);
+    return wait('⚖️', b(`Su expediente está en: ${at('es')}`, `Your file is at: ${at('en')}`, `Ihre Akte liegt bei: ${at('de')}`), b('Esperamos la respuesta de esa oficina. No tiene que hacer nada; le avisamos aquí y por correo.', 'We are waiting for that office to reply. There is nothing for you to do; we will tell you here and by email.', 'Wir warten auf die Antwort dieser Stelle. Sie müssen nichts tun; wir sagen Ihnen hier und per E-Mail Bescheid.'));
+  }
   return wait('⚖️', b('Estamos trabajando en su caso', 'We are working on your case', 'Wir arbeiten an Ihrem Fall'), b('No tiene que hacer nada ahora. Cada avance aparecerá aquí.', 'You do not need to do anything now. Every update will appear here.', 'Sie müssen jetzt nichts tun. Jede Neuigkeit erscheint hier.'));
 }
 
