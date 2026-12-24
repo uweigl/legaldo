@@ -145,7 +145,7 @@ module.exports = {
   ],
   checked: '2026-12-24',
   fulltext: {
-    name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 10681, undefined)',
+    name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 10681, 13 de julio de 2012)',
     url: 'https://www.consultoria.gov.do/api/document/3368639',
     fetched: '2026-12-24',
     edition: { es: 'texto original publicado en la Gaceta Oficial', en: 'original text published in the Official Gazette', de: 'im Amtsblatt veröffentlichter Originaltext' },

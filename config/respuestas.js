@@ -806,31 +806,6 @@ module.exports = {
   'es-legal-vender-camisetas-y-gorras-con-la-bandera-dominicana': { art: ['24', '25'], svc: 'publicidad-imagen', part: '¿Puedo usarla' },
   'se-aplaude-el-himno-nacional-dominicano-en-un-juego-de-pelota': { art: ['34', '35'], svc: null, part: '¿Qué hago cuando' },
   'soy-extranjero-puedo-poner-la-bandera-de-mi-pais-en-mi-casa-en-republica': { art: ['8'], svc: null, part: null },
-  // ley-454-08-inacif
-  'cuanto-cuesta-un-certificado-medico-legal-en-republica-dominicana': { art: ['16'], svc: 'queja-funcionarios', part: '¿De verdad' },
-  'donde-me-examina-un-medico-legista-si-me-golpearon': { art: ['13'], svc: 'victimas', part: 'Me golpearon' },
-  'puedo-llevar-mi-propio-perito-a-un-juicio-si-el-inacif-se-equivoco': { art: ['11'], svc: 'segunda-opinion', part: '¿Y si no' },
-  'quien-comprueba-si-una-firma-es-falsa-en-republica-dominicana': { art: ['14'], svc: 'falsificacion-firma', part: 'Falsificaron' },
-  'sirve-en-un-tribunal-dominicano-una-prueba-de-adn-hecha-en-otro-pais': { art: ['11'], svc: 'pruebas-exterior', part: '¿Vale aquí' },
-  // ley-110-13-chatarra-y-metales
-  'que-necesito-para-poner-un-negocio-de-compra-de-chatarra-en-republica-dominicana': { art: ['6', '7'], svc: 'licencias', part: '¿Qué papeles' },
-  'un-triciclero-que-recoge-hierro-viejo-necesita-permiso': { art: ['6'], svc: 'licencias', part: '¿Quién tiene' },
-  'la-policia-me-retuvo-un-camion-con-chatarra-que-hago': { art: ['11'], svc: 'mercancia-retenida', part: '¿Qué papel' },
-  'cuantos-anos-de-carcel-dan-por-robar-cables-de-cobre': { art: ['16'], svc: 'defensa-penal', part: '¿Qué castigos' },
-  'que-me-pasa-si-compre-metal-robado-sin-saberlo': { art: ['11', '17'], svc: 'defensa-penal', part: 'Compro metal' },
-  'se-puede-exportar-chatarra-desde-republica-dominicana': { art: ['12'], svc: 'comercio-internacional', part: '¿Quién tiene' },
-  // ley-166-12-calidad-y-medidas
-  'donde-denuncio-una-bomba-de-gasolina-que-da-menos-de-lo-que-marca': { art: ['110', '111'], svc: 'consumidor', part: '¿Me dieron' },
-  'que-significan-los-sellos-azul-amarillo-y-rojo-en-las-bombas-de-gasolina': { art: ['61'], svc: null, part: '¿Me dieron' },
-  'tengo-un-colmado-debo-hacer-revisar-mi-balanza': { art: ['112'], svc: 'defensa-proconsumidor', part: '¿Y la balanza' },
-  'es-obligatorio-cumplir-una-norma-nordom-para-vender-un-producto': { art: ['49', '90'], svc: 'registro-industrial', part: '¿Qué es' },
-  'es-legal-vender-por-libras-y-no-por-kilos-en-republica-dominicana': { art: ['69'], svc: null, part: null },
-  // ley-199-02-bono-portuarios
-  'cuanto-es-el-bono-navideno-de-los-trabajadores-portuarios': { art: ['2'], svc: null, part: '¿Cuánto dinero' },
-  'en-que-fecha-pagan-el-bono-navideno-a-los-portuarios': { art: ['2'], svc: null, part: '¿Cuándo y' },
-  'puede-el-sindicato-quedarse-con-parte-del-bono-navideno-de-un-portuario': { art: ['1', '2'], svc: 'sindicato-trabajadores', part: 'El sindicato' },
-  'trabajo-en-el-puerto-por-dias-sin-contrato-fijo-me-toca-el-bono-navideno': { art: ['3'], svc: 'laboral', part: '¿Quién tiene' },
-  'estoy-en-dos-sindicatos-portuarios-cobro-dos-veces-el-bono-navideno': { art: ['2'], svc: null, part: '¿Quién tiene' },
   // ley-216-11-mercados-fronterizos
   'que-necesito-para-vender-en-el-mercado-de-dajabon': { art: ['19', '20'], svc: 'vendedores-espacio-publico', part: '¿Cómo saco' },
   'que-dias-abre-el-mercado-binacional-de-dajabon': { art: ['9'], svc: null, part: '¿Dónde hay' },
@@ -849,11 +824,6 @@ module.exports = {
   'se-puede-bajar-un-impuesto-recogiendo-firmas-en-republica-dominicana': { art: ['8'], svc: null, part: '¿De qué puede' },
   'me-piden-la-cedula-para-firmar-por-una-ley-en-la-calle-es-normal': { art: ['16'], svc: null, part: '¿Cómo se recogen' },
   'la-junta-central-electoral-no-termina-de-validar-nuestras-firmas-que-hacemos': { art: ['19'], svc: 'amparo', part: '¿Quién revisa' },
-  // ley-180-01-conaleche
-  'hay-prestamos-baratos-para-ganaderos-de-leche-en-republica-dominicana': { art: ['7'], svc: 'agro', part: '¿Cómo es el' },
-  'cuanto-le-pueden-descontar-a-un-ganadero-por-litro-de-leche-vendido': { art: ['6'], svc: null, part: '¿Por qué me' },
-  'necesito-permiso-para-vender-queso-hecho-en-casa': { art: ['3'], svc: 'fabrica-alimentos', part: 'Hago queso' },
-  'como-reclamo-contra-una-regla-nueva-de-conaleche': { art: ['9', '10'], svc: 'recurso-administrativo', part: '¿Y si una' },
   // ley-86-11-fondos-publicos
   'se-puede-embargar-al-estado-dominicano': { art: ['1'], svc: 'cobro-sentencia-estado', part: '¿Por qué no' },
   'como-cobro-una-sentencia-contra-un-ministerio-en-republica-dominicana': { art: ['3', '4'], svc: 'cobro-sentencia-estado', part: 'Gané el juicio' },
@@ -865,4 +835,34 @@ module.exports = {
   'donde-consigo-matas-de-cafe-resistentes-a-la-roya': { art: ['6', '22'], svc: null, part: '¿Qué ayuda' },
   'hay-ayuda-para-que-un-pequeno-caficultor-consiga-un-prestamo': { art: ['6'], svc: 'agro', part: '¿Qué ayuda' },
   'que-necesito-para-vender-mi-cafe-en-fundas-con-mi-propia-marca': { art: ['6'], svc: 'registro-sanitario', part: '¿Puedo vender' },
+  // ley-166-12-calidad-y-medidas
+  'donde-denuncio-una-bomba-de-gasolina-que-da-menos-de-lo-que-marca': { art: ['110', '111'], svc: 'consumidor', part: '¿Me dieron' },
+  'que-significan-los-sellos-azul-amarillo-y-rojo-en-las-bombas-de-gasolina': { art: ['61'], svc: null, part: '¿Me dieron' },
+  'tengo-un-colmado-debo-hacer-revisar-mi-balanza': { art: ['112'], svc: 'defensa-proconsumidor', part: '¿Y la balanza' },
+  'es-obligatorio-cumplir-una-norma-nordom-para-vender-un-producto': { art: ['49', '90'], svc: 'registro-industrial', part: '¿Qué es' },
+  'es-legal-vender-por-libras-y-no-por-kilos-en-republica-dominicana': { art: ['69'], svc: null, part: null },
+  // ley-180-01-conaleche
+  'hay-prestamos-baratos-para-ganaderos-de-leche-en-republica-dominicana': { art: ['7'], svc: 'agro', part: '¿Cómo es el' },
+  'cuanto-le-pueden-descontar-a-un-ganadero-por-litro-de-leche-vendido': { art: ['6'], svc: null, part: '¿Por qué me' },
+  'necesito-permiso-para-vender-queso-hecho-en-casa': { art: ['3'], svc: 'fabrica-alimentos', part: 'Hago queso' },
+  'como-reclamo-contra-una-regla-nueva-de-conaleche': { art: ['9', '10'], svc: 'recurso-administrativo', part: '¿Y si una' },
+  // ley-199-02-bono-portuarios
+  'cuanto-es-el-bono-navideno-de-los-trabajadores-portuarios': { art: ['2'], svc: null, part: '¿Cuánto dinero' },
+  'en-que-fecha-pagan-el-bono-navideno-a-los-portuarios': { art: ['2'], svc: null, part: '¿Cuándo y' },
+  'puede-el-sindicato-quedarse-con-parte-del-bono-navideno-de-un-portuario': { art: ['1', '2'], svc: 'sindicato-trabajadores', part: 'El sindicato' },
+  'trabajo-en-el-puerto-por-dias-sin-contrato-fijo-me-toca-el-bono-navideno': { art: ['3'], svc: 'laboral', part: '¿Quién tiene' },
+  'estoy-en-dos-sindicatos-portuarios-cobro-dos-veces-el-bono-navideno': { art: ['2'], svc: null, part: '¿Quién tiene' },
+  // ley-454-08-inacif
+  'cuanto-cuesta-un-certificado-medico-legal-en-republica-dominicana': { art: ['16'], svc: 'queja-funcionarios', part: '¿De verdad' },
+  'donde-me-examina-un-medico-legista-si-me-golpearon': { art: ['13'], svc: 'victimas', part: 'Me golpearon' },
+  'puedo-llevar-mi-propio-perito-a-un-juicio-si-el-inacif-se-equivoco': { art: ['11'], svc: 'segunda-opinion', part: '¿Y si no' },
+  'quien-comprueba-si-una-firma-es-falsa-en-republica-dominicana': { art: ['14'], svc: 'falsificacion-firma', part: 'Falsificaron' },
+  'sirve-en-un-tribunal-dominicano-una-prueba-de-adn-hecha-en-otro-pais': { art: ['11'], svc: 'pruebas-exterior', part: '¿Vale aquí' },
+  // ley-110-13-chatarra-y-metales
+  'que-necesito-para-poner-un-negocio-de-compra-de-chatarra-en-republica-dominicana': { art: ['6', '7'], svc: 'licencias', part: '¿Qué papeles' },
+  'un-triciclero-que-recoge-hierro-viejo-necesita-permiso': { art: ['6'], svc: 'licencias', part: '¿Quién tiene' },
+  'la-policia-me-retuvo-un-camion-con-chatarra-que-hago': { art: ['11'], svc: 'mercancia-retenida', part: '¿Qué papel' },
+  'cuantos-anos-de-carcel-dan-por-robar-cables-de-cobre': { art: ['16'], svc: 'defensa-penal', part: '¿Qué castigos' },
+  'que-me-pasa-si-compre-metal-robado-sin-saberlo': { art: ['11', '17'], svc: 'defensa-penal', part: 'Compro metal' },
+  'se-puede-exportar-chatarra-desde-republica-dominicana': { art: ['12'], svc: 'comercio-internacional', part: '¿Quién tiene' },
 };

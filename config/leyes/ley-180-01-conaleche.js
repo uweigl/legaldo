@@ -130,7 +130,7 @@ module.exports = {
   ],
   checked: '2026-12-24',
   fulltext: {
-    name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 10109, undefined)',
+    name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 10109)',
     url: 'https://www.consultoria.gov.do/api/document/3338653',
     fetched: '2026-12-24',
     edition: { es: 'texto original publicado en la Gaceta Oficial', en: 'original text published in the Official Gazette', de: 'im Amtsblatt veröffentlichter Originaltext' },

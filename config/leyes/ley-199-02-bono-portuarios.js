@@ -103,7 +103,7 @@ module.exports = {
   },
   articles: [
     { n: '1', es: 'Crea el bono navideño para todos los trabajadores portuarios.', en: 'Creates the Christmas bonus for all port workers.', de: 'Schafft den Weihnachtsbonus für alle Hafenarbeiter.' },
-    { n: '2', es: 'Cuánto es: dos meses o mes y medio del salario mínimo público. Se paga antes del 20 de diciembre.', en: 'How much: two months or one and a half of the public minimum wage. Paid by 20 December.', de: 'Die Höhe: zwei oder anderthalb Monate öffentlicher Mindestlohn. Zahlung bis 20. Dezember.' },
+    { n: '2', es: 'Cuánto es: dos meses o mes y medio del salario mínimo público. Se paga a más tardar el 20 de diciembre.', en: 'How much: two months or one and a half of the public minimum wage. Paid by 20 December at the latest.', de: 'Die Höhe: zwei oder anderthalb Monate öffentlicher Mindestlohn. Zahlung spätestens am 20. Dezember.' },
     { n: '3', es: 'Quién cuenta: el que maneja carga del mar o trabaja en el puerto.', en: 'Who counts: anyone who handles sea cargo or works in the port.', de: 'Wer zählt: wer Seefracht bewegt oder im Hafen arbeitet.' },
     { n: '4', es: 'El dinero sale cada año del presupuesto del Estado.', en: 'The money comes from the State budget every year.', de: 'Das Geld kommt jedes Jahr aus dem Staatshaushalt.' },
   ],
@@ -144,7 +144,7 @@ module.exports = {
   ],
   checked: '2026-12-24',
   fulltext: {
-    name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 10270, undefined)',
+    name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 10270)',
     url: 'https://www.consultoria.gov.do/api/document/3338757',
     fetched: '2026-12-24',
     edition: { es: 'texto original publicado en la Gaceta Oficial', en: 'original text published in the Official Gazette', de: 'im Amtsblatt veröffentlichter Originaltext' },
