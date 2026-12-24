@@ -6,7 +6,7 @@
     <p class="hint"><%= S.N(live.thirty) %> <%= tr('en los últimos 30 minutos', 'in the last 30 minutes') %></p>
     <% if (live.pages.length) { %>
     <h3 class="st-h3"><%= tr('Qué están viendo', 'What they are looking at') %></h3>
-    <ol class="st-list"><% S.list(live.pages, (k) => k === '/portal' ? tr('Oficina Digital', 'Digital Office') : k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+    <ol class="st-list"><% S.list(live.pages, S.page).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
     <% } %>
     <p class="hint"><%= tr('Sin saber quiénes son. Se cuenta desde el último reinicio del servidor.', 'Without knowing who they are. Counted since the server last restarted.') %> <a href="/admin/leo"><%= tr('Chats con Leo', 'Chats with Leo') %></a></p>
   </section>
@@ -26,7 +26,7 @@
       </li>
       <% }) %>
     </ul>
-    <details class="st-goal-form"<%- goals.set ? '' : ' open' %>>
+    <details class="st-goal-form">
       <summary><%= goals.set ? tr('Cambiar las metas', 'Change the goals') : tr('Poner metas', 'Set goals') %></summary>
       <form method="post" action="/admin/estadisticas/metas" class="stack">
         <%- csrfField %>

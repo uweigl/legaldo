@@ -6400,6 +6400,14 @@ body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 2
 .lc-reply textarea { width: 100%; }
 .lc-reply .btn { justify-self: start; }
 .lc-page code { overflow-wrap: anywhere; }
+.lc-page .filters a, .st-page .filters a { display: inline-flex; align-items: center; min-height: 44px; }
+.lc-page .filters { margin-bottom: 1.1rem; }
+.lc-allread { margin: -0.8rem 0 1rem; }
+.lc-allread .link { min-height: 44px; }
+.lc-state { margin: 0; font-size: 0.95rem; color: var(--ink); }
+.lc-state-on { color: var(--ok); font-weight: 600; }
+.lc-state[hidden] { display: none; }
+.lc-meta strong { font-weight: 600; color: var(--ink); }
 /* The home page's example case card: the bar follows the step it is on (config/case-examples.js) */
 .c1-show .case-progress.cp-at-2 b::after { width: 32%; }
 .c1-show .case-progress.cp-at-3 b::after { width: 52%; }
@@ -6501,6 +6509,8 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .st-tbl th[scope="row"], .st-tbl thead th:first-child { text-align: left; min-width: 10rem; }
 .st-tbl thead th { font-weight: 600; color: var(--muted); font-size: 0.82rem; }
 .st-tbl td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-tbl tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 640px) { .st-tbl th[scope="row"], .st-tbl thead th:first-child { min-width: 7.5rem; } }
 .st-files { white-space: normal !important; font-size: 0.82rem; }
 .st-tbl th { text-transform: none; letter-spacing: normal; }
 .st-tbl th[scope="row"] { display: table-cell; font-weight: 500; font-size: 0.9rem; white-space: normal; color: var(--ink); }

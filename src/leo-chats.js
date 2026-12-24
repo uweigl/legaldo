@@ -60,15 +60,46 @@ function reply(chatId, lawyer, body) {
   return true;
 }
 
-// The Despacho's list: newest first, with what the lawyers have not read yet.
-function list(limit = 100) {
+// Who still has the chat open: their browser asks for a lawyer's message every few seconds (leo-talk.js, at most every
+// 20) while the page is in view. Kept in memory only, never written, so a lawyer knows whether the person will read them.
+const HERE_MS = 45e3;
+const here = new Map();   // chat id → when it last asked
+function touch(chat) {
+  const t = Date.now();
+  if (here.size > 500) for (const [k, at] of here) if (t - at > HERE_MS) here.delete(k);
+  here.set(chat.id, t);
+}
+const isHere = (c) => Date.now() - (here.get(c.id) || 0) < HERE_MS;
+
+// The Despacho's list: newest first, with what the lawyers have not read yet. only: 'sin-leer', 'vivo' or 'clientes'.
+const UNREAD = "EXISTS (SELECT 1 FROM leo_chat_lines x WHERE x.chat_id = c.id AND x.who = 'me' AND x.id > c.seen_line)";
+const ONLY = { __proto__: null, 'sin-leer': UNREAD, clientes: 'c.user_id IS NOT NULL' };
+const liveSince = () => new Date(Date.now() - LIVE_MS).toISOString();
+function list(limit = 100, only = '') {
+  const live = only === 'vivo';
   return all(`SELECT c.*, u.name AS client_name,
       (SELECT COUNT(*) FROM leo_chat_lines x WHERE x.chat_id = c.id AND x.who = 'me') AS n_me,
       (SELECT COUNT(*) FROM leo_chat_lines x WHERE x.chat_id = c.id AND x.who = 'me' AND x.id > c.seen_line) AS unseen,
       (SELECT body FROM leo_chat_lines x WHERE x.chat_id = c.id AND x.who = 'me' ORDER BY x.id LIMIT 1) AS first_words,
       (SELECT name FROM users l WHERE l.id = c.joined_by) AS joined_name
     FROM leo_chats c LEFT JOIN users u ON u.id = c.user_id
-    WHERE c.last_visitor_at IS NOT NULL ORDER BY c.last_at DESC LIMIT ?`, limit);
+    WHERE c.last_visitor_at IS NOT NULL ${ONLY[only] ? 'AND ' + ONLY[only] : live ? 'AND c.last_visitor_at > ?' : ''} ORDER BY c.last_at DESC LIMIT ?`, ...(live ? [liveSince()] : []), limit);
+}
+const counts = () => get(`SELECT COUNT(*) AS todos, COALESCE(SUM(${UNREAD}), 0) AS "sin-leer", COALESCE(SUM(c.last_visitor_at > ?), 0) AS vivo,
+  COALESCE(SUM(c.user_id IS NOT NULL), 0) AS clientes FROM leo_chats c WHERE c.last_visitor_at IS NOT NULL`, liveSince());
+// The next one nobody read, newest first; and the visit it was part of (src/visitor-profiles.js), when still kept.
+const nextUnread = (id) => (get(`SELECT c.id FROM leo_chats c WHERE c.id <> ? AND c.last_visitor_at IS NOT NULL AND ${UNREAD} ORDER BY c.last_at DESC LIMIT 1`, id) || {}).id || null;
+const profileOf = (id) => (get("SELECT profile_id FROM visitor_events WHERE kind = 'leo_chat' AND key = ? ORDER BY id DESC LIMIT 1", String(id)) || {}).profile_id || null;
+// The services Leo named in each chat (site-insights reads his "→ name" lines), for the list and the chat's own page.
+function named(ids) {
+  const out = {};
+  if (!ids.length) return out;
+  const { servicesNamed } = require('./site-insights');
+  for (const l of all(`SELECT chat_id, body FROM leo_chat_lines WHERE who = 'leo' AND body LIKE '%→%' AND chat_id IN (${ids.map(() => '?').join(',')}) ORDER BY id`, ...ids)) {
+    const set = (out[l.chat_id] = out[l.chat_id] || new Set());
+    for (const id of servicesNamed(l.body)) set.add(id);
+  }
+  return out;
 }
 const unseenCount = () => get(`SELECT COUNT(*) AS n FROM leo_chats c WHERE c.last_visitor_at IS NOT NULL
   AND EXISTS (SELECT 1 FROM leo_chat_lines x WHERE x.chat_id = c.id AND x.who = 'me' AND x.id > c.seen_line)`).n;
@@ -81,10 +112,15 @@ function lines(chatId, after = 0) {
 function markSeen(chatId) {
   run('UPDATE leo_chats SET seen_line = COALESCE((SELECT MAX(id) FROM leo_chat_lines WHERE chat_id = ?), 0) WHERE id = ?', chatId, chatId);
 }
+// Everything up to the newest line the page showed, so one that arrives meanwhile stays unread.
+function markAllSeen(upTo) {
+  run(`UPDATE leo_chats SET seen_line = MAX(seen_line, COALESCE((SELECT MAX(x.id) FROM leo_chat_lines x WHERE x.chat_id = leo_chats.id AND x.id <= ?), 0))`, upTo);
+}
+const lastLine = () => get('SELECT COALESCE(MAX(id), 0) AS n FROM leo_chat_lines').n;
 function prune() {
   const old = new Date(Date.now() - KEEP_DAYS * 864e5).toISOString();
   run('DELETE FROM leo_chat_lines WHERE chat_id IN (SELECT id FROM leo_chats WHERE last_at < ?)', old);
   run('DELETE FROM leo_chats WHERE last_at < ?', old);
 }
 
-module.exports = { start, add, byToken, lawyerLines, reply, list, unseenCount, isLive, lines, markSeen, prune, KEEP_DAYS, LIVE_MS };
+module.exports = { start, add, byToken, lawyerLines, reply, list, counts, nextUnread, profileOf, named, touch, isHere, markAllSeen, lastLine, unseenCount, isLive, lines, markSeen, prune, KEEP_DAYS, LIVE_MS };

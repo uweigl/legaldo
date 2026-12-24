@@ -6,10 +6,19 @@
 <section class="wrap section lc-page">
   <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
   <h1>🦉 <%= tr('Chats con Leo', 'Chats with Leo') %></h1>
-  <p class="lead"><%= tr('Lo que la gente conversa con Leo en el sitio. Puede leer cualquier conversación y escribir en ella: la persona lo ve en su chat con Leo mientras tenga la página abierta.', 'What people talk about with Leo on the site. You can read any conversation and write in it: the person sees it in their chat with Leo while the page is open.') %></p>
+  <p class="hint"><%= tr('Lo que la gente conversa con Leo en el sitio. Puede leer cualquier conversación y escribir en ella: la persona lo ve en su chat con Leo mientras tenga la página abierta.', 'What people talk about with Leo on the site. You can read any conversation and write in it: the person sees it in their chat with Leo while the page is open.') %></p>
   <p class="hint"><%= tr('El chat le avisa a la persona que los abogados de Juris pueden leerlo. Se guarda ' + keepDays + ' días.', 'The chat tells the person that Juris lawyers can read it. Kept for ' + keepDays + ' days.') %></p>
 
-  <% if (!rows.length) { %>
+  <% if (n.todos) { %>
+  <nav class="filters" aria-label="<%= tr('Qué chats ver', 'Which chats to show', 'Welche Chats') %>">
+    <% [['todos', tr('Todos', 'All', 'Alle')], ['sin-leer', tr('Sin leer', 'Unread', 'Ungelesen')], ['vivo', tr('En vivo', 'Live', 'Live')], ['clientes', tr('De clientes', 'From clients', 'Von Mandanten')]].forEach(([id, label]) => { %><a href="/admin/leo<%= id === 'todos' ? '' : '?ver=' + id %>"<%- id === ver ? ' aria-current="page"' : '' %>><%= label %> (<%= n[id] %>)</a><% }) %>
+  </nav>
+  <% if (n['sin-leer'] > 1) { %><form method="post" action="/admin/leo/leidos" class="lc-allread"><%- csrfField %><input type="hidden" name="hasta" value="<%= last %>"><button class="link" type="submit"><%= tr('Marcar todos como leídos', 'Mark all as read', 'Alle als gelesen markieren') %></button></form><% } %>
+  <% } %>
+
+  <% if (!rows.length && n.todos) { %>
+    <div class="panel empty-state"><p><%= ver === 'sin-leer' ? tr('Ha leído todos los chats.', 'You have read every chat.', 'Sie haben alle Chats gelesen.') : ver === 'vivo' ? tr('Nadie está escribiendo a Leo en este momento.', 'Nobody is writing to Leo right now.', 'Im Moment schreibt niemand an Leo.') : tr('Ningún cliente con cuenta ha escrito a Leo.', 'No client with an account has written to Leo.', 'Kein Mandant mit Konto hat Leo geschrieben.') %> <a href="/admin/leo"><%= tr('Ver todos', 'See all', 'Alle anzeigen') %></a></p></div>
+  <% } else if (!rows.length) { %>
     <div class="panel empty-state"><p><%= tr('Todavía no hay conversaciones. Aparecen aquí cuando alguien le escribe a Leo.', 'No conversations yet. They show up here when someone writes to Leo.') %></p></div>
   <% } else { %>
   <ul class="lc-list" data-lc-list>
@@ -23,7 +32,7 @@
           <% if (c.unseen) { %><span class="dot-count"><%= c.unseen %><span class="sr-only"> <%= tr('sin leer', 'unread') %></span></span><% } %>
         </span>
         <span class="lc-words">“<%= String(c.first_words || '').slice(0, 160) %><%= String(c.first_words || '').length > 160 ? '…' : '' %>”</span>
-        <span class="hint lc-meta"><%= c.n_me === 1 ? tr('1 mensaje', '1 message') : tr(c.n_me + ' mensajes', c.n_me + ' messages') %><% if (c.page) { %> · <%= c.page %><% } %><% if (c.joined_name) { %> · <%= tr('Se unió', 'Joined by') %> <%= c.joined_name %><% } %></span>
+        <span class="hint lc-meta"><%= c.n_me === 1 ? tr('1 mensaje', '1 message') : tr(c.n_me + ' mensajes', c.n_me + ' messages') %><% if (c.page) { %> · <%= tr('en', 'on', 'auf') %> <%= pageName(c.page) %><% } %><% if (c.named.length) { %> · <%= tr('Leo le habló de', 'Leo named', 'Leo nannte') %> <strong><%= c.named.map((id) => L(services.allById[id].name)).join(', ') %></strong><% } %><% if (c.joined_name) { %> · <%= tr('Se unió', 'Joined by') %> <%= c.joined_name %><% } %></span>
       </a>
     </li>
     <% }) %>

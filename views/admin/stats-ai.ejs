@@ -1,0 +1,18 @@
+<%# Estadísticas → Buscadores e IA: people (not robots) who followed a link in an AI assistant's answer (src/site-insights.js fromAI, leads). %>
+<section class="panel" id="desde-ia">
+  <h2><%= tr('Personas que llegan desde una IA', 'People who come from an AI assistant', 'Personen, die über eine KI kommen') %></h2>
+  <% if (!ai.rows.length) { %><p class="hint"><%= tr('Nadie ha llegado todavía desde ChatGPT, Claude, Perplexity, Gemini, Copilot u otro asistente en este periodo.', 'Nobody has come from ChatGPT, Claude, Perplexity, Gemini, Copilot or another assistant in this period yet.', 'In diesem Zeitraum kam noch niemand über ChatGPT, Claude, Perplexity, Gemini, Copilot oder einen anderen Assistenten.') %></p><% } else { %>
+  <p class="st-live-n"><strong><%= S.N(ai.visits) %></strong> <%= ai.visits === 1 ? tr('visita', 'visit', 'Besuch') : tr('visitas', 'visits', 'Besuche') %> · <%= (Math.round(ai.visits * 1000 / ai.all) / 10).toLocaleString(S.loc) %>% <%= tr('de todas', 'of all visits', 'aller Besuche') %></p>
+  <div class="st-scroll">
+  <table class="st-tbl">
+    <thead><tr><th scope="col"><%= tr('Asistente', 'Assistant', 'Assistent') %></th><th scope="col"><%= tr('Visitas', 'Visits', 'Besuche') %></th><th scope="col"><%= tr('Casos', 'Cases', 'Fälle') %></th><th scope="col"><%= tr('Formulario', 'Form', 'Formular') %></th><th scope="col">Leo</th><th scope="col"><%= tr('Consultas', 'Consultations', 'Beratungen') %></th></tr></thead>
+    <tbody><% ai.rows.forEach((r) => { %><tr><th scope="row"><%= S.src(r.src) %></th><td><%= S.N(r.visits) %></td><td><%= S.N(r.goals.case) %></td><td><%= S.N(r.goals.intake) %></td><td><%= S.N(r.goals.leo) %></td><td><%= S.N(r.goals.consult) %></td></tr><% }) %></tbody>
+  </table>
+  </div>
+  <% if (ld.aiPages.length) { %>
+  <h3 class="st-h3"><%= tr('Las páginas a las que enlazan', 'The pages they link to', 'Die Seiten, auf die sie verlinken') %></h3>
+  <ol class="st-list"><% S.list(ld.aiPages, S.page).forEach((r) => { %><li><span class="st-name"><a href="<%= r.key %>"><%= r.name %></a></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+  <p class="hint"><%= tr('Son las que conviene mantener al día: un asistente ya las está citando.', 'These are the ones to keep up to date: an assistant is already citing them.', 'Diese Seiten sollten aktuell bleiben: Ein Assistent zitiert sie bereits.') %><% if (ld.days < rep.days) { %> <%= tr('Últimos ' + ld.days + ' días.', 'Last ' + ld.days + ' days.', 'Letzte ' + ld.days + ' Tage.') %><% } %></p>
+  <% } %><% } %>
+  <p class="hint"><%= tr('Cuenta quien siguió un enlace, en esa misma visita. Muchas aplicaciones de IA no dicen de dónde viene la persona (esas visitas salen en «Directo»), y los resúmenes de IA dentro del buscador de Google cuentan como Google: la cifra real es mayor.', 'Counts people who followed a link, on that same visit. Many AI apps do not say where a person comes from (those visits show as “Direct”), and AI summaries inside Google search count as Google: the real figure is higher.', 'Gezählt wird, wer einem Link folgte, im selben Besuch. Viele KI-Apps nennen die Herkunft nicht (dann „Direkt“), und KI-Übersichten in der Google-Suche zählen als Google: Die wahre Zahl ist höher.') %></p>
+</section>

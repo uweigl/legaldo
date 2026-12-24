@@ -5089,6 +5089,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     return fetch(src + '?after=' + after, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j) return;
       if (live) live.hidden = !j.live;
+      document.querySelectorAll('[data-lc-here]').forEach(function (x) { x.hidden = (x.dataset.lcHere === '1') !== !!j.here; });
       var end = nearEnd();
       j.lines.forEach(add);
       if (j.lines.length && end && form) form.scrollIntoView({ block: 'end', behavior: 'smooth' });

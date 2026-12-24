@@ -22,7 +22,7 @@
     <h2><%= tr('Opiniones de los clientes', 'Client opinions') %></h2>
     <% const op = cr.opinions; %>
     <% if (!op.n) { %><p class="hint"><%= tr('Ninguna opinión en este periodo.', 'No opinions in this period.') %></p><% } else { %>
-    <p class="st-live-n"><strong><%= op.avg.toLocaleString(lang === 'es' ? 'es-DO' : 'en-US') %></strong> <%= tr('de 5 de promedio', 'out of 5 on average') %> · <%= S.N(op.n) %> <%= op.n === 1 ? tr('opinión', 'opinion') : tr('opiniones', 'opinions') %></p>
+    <p class="st-live-n"><strong><%= op.avg.toLocaleString(S.loc) %></strong> <%= tr('de 5 de promedio', 'out of 5 on average') %> · <%= S.N(op.n) %> <%= op.n === 1 ? tr('opinión', 'opinion') : tr('opiniones', 'opinions') %></p>
     <ol class="st-list"><% const mx = Math.max(1, ...op.scores); [5, 4, 3, 2, 1].forEach((k) => { %><li><span class="st-name"><%= k %> ★</span><span class="st-n"><%= S.N(op.scores[k - 1]) %></span><%- chart.share(op.scores[k - 1] / mx) %></li><% }) %></ol>
     <% } %>
     <p class="hint"><a href="/admin/opiniones"><%= tr('Leer las opiniones', 'Read the opinions') %></a></p>

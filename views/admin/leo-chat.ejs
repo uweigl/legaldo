@@ -8,9 +8,11 @@
   <h1>🦉 <%= c.client_name || tr('Visitante', 'Visitor') %></h1>
   <p class="hint">
     <span class="lc-live" data-lc-live <%- live ? '' : 'hidden' %>><%= tr('En vivo', 'Live') %></span>
-    <%= LANG_NAME[c.lang] || c.lang %> · <%= tr('Empezó', 'Started') %> <%= fmtDateTime(c.started_at) %><% if (c.page) { %> · <%= tr('en', 'on') %> <code><%= c.page %></code><% } %>
+    <%= LANG_NAME[c.lang] || c.lang %> · <%= tr('Empezó', 'Started') %> <%= fmtDateTime(c.started_at) %><% if (c.page) { %> · <%= tr('en', 'on', 'auf') %> <a href="<%= String(c.page).split('?')[0] %>"><%= pageName(c.page) %></a><% } %>
     <% if (c.user_id) { %> · <a href="/admin/clientes/<%= c.user_id %>"><%= tr('Ver la ficha del cliente', 'See the client page') %></a><% } %>
+    <% if (profile) { %> · <a href="/admin/estadisticas/perfil/<%= profile %>"><%= tr('Qué páginas ha visto', 'Pages they have seen', 'Besuchte Seiten') %></a><% } %>
   </p>
+  <% if (named.length) { %><p class="lc-named"><%= tr('Leo le habló de:', 'Leo named:', 'Leo nannte:') %> <% named.forEach((id, i) => { %><%= i ? ' · ' : '' %><a href="/servicios/<%= id %>"><%= L(services.allById[id].name) %></a><% }) %></p><% } %>
 
   <ol class="lc-thread" data-lc-thread data-lc-src="/admin/leo/<%= c.id %>.json" data-lc-after="<%= lines.length ? lines[lines.length - 1].id : 0 %>"
       data-lc-names='<%= JSON.stringify({ me: c.client_name || tr("Visitante", "Visitor"), leo: "Leo" }) %>'>
@@ -26,8 +28,11 @@
     <%- csrfField %>
     <label for="lc-body"><%= tr('Escribir en el chat', 'Write in the chat') %></label>
     <textarea id="lc-body" name="body" rows="3" maxlength="2000" required placeholder="<%= c.lang === 'en' ? 'Hello, I am a Juris lawyer. How can I help?' : c.lang === 'de' ? 'Guten Tag, ich bin Anwalt/Anwältin bei Juris. Wie kann ich helfen?' : 'Hola, soy abogado/a de Juris. ¿En qué le puedo ayudar?' %>"></textarea>
-    <p class="hint"><%= tr('La persona lo ve en su chat con Leo, con su nombre, mientras tenga la página abierta. Escriba en el idioma del chat:', 'The person sees it in their chat with Leo, with your name, while the page is open. Write in the chat’s language:') %> <strong><%= LANG_NAME[c.lang] || c.lang %></strong>.</p>
+    <p class="lc-state lc-state-on" data-lc-here="1"<%- here ? '' : ' hidden' %>><%= tr('La persona tiene la página abierta: verá su mensaje, con su nombre, en unos segundos.', 'The person has the page open: they will see your message, with your name, within seconds.', 'Die Person hat die Seite offen: Sie sieht Ihre Nachricht mit Ihrem Namen in wenigen Sekunden.') %></p>
+    <p class="lc-state" data-lc-here="0"<%- here ? ' hidden' : '' %>><%= tr('En este momento la persona no vería su mensaje: salió de la página o dejó de escribir hace rato. Le llega solo si vuelve al chat en esta misma visita.', 'Right now the person would not see your message: they left the page or stopped writing a while ago. It reaches them only if they return to the chat on this same visit.', 'Im Moment würde die Person Ihre Nachricht nicht sehen: Sie hat die Seite verlassen oder schreibt seit einer Weile nicht mehr. Sie erhält sie nur, wenn sie beim selben Besuch in den Chat zurückkehrt.') %><% if (c.user_id) { %> <a href="/admin/clientes/<%= c.user_id %>"><%= tr('Escríbale desde su ficha.', 'Write to them from their page.', 'Schreiben Sie über die Mandantenseite.') %></a><% } %></p>
+    <p class="hint"><%= tr('Escriba en el idioma del chat:', 'Write in the chat’s language:', 'Schreiben Sie in der Sprache des Chats:') %> <strong><%= LANG_NAME[c.lang] || c.lang %></strong>.</p>
     <button class="btn" type="submit"><%= tr('Enviar', 'Send') %></button>
   </form>
+  <% if (next) { %><p><a class="btn btn-ghost" href="/admin/leo/<%= next %>"><%= tr('Siguiente sin leer', 'Next unread', 'Nächster ungelesener') %> →</a></p><% } %>
 </section>
 <%- include('../partials/bottom') %>

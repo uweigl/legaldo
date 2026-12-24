@@ -3,7 +3,8 @@
 <% const N = (n) => Number(n || 0).toLocaleString(lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US');
    const now = rep.now, before = rep.before;
    // The change against the period before, in words a lawyer reads at a glance.
-   const change = (a, b) => {
+   const change = (a, b, known = true) => {
+     if (!known) return { cls: '', text: tr('sin comparación: el periodo anterior no se contó entero', 'no comparison: the period before was not fully counted', 'kein Vergleich: Der Zeitraum davor wurde nicht ganz gezählt') };
      if (!b) return a ? { cls: 'up', text: tr('nuevo en este periodo', 'new this period') } : { cls: '', text: tr('igual que antes', 'same as before') };
      const p = Math.round((a - b) * 100 / b);
      return p === 0 ? { cls: '', text: tr('igual que el periodo anterior', 'same as the period before') }
@@ -34,7 +35,6 @@
 <section class="wrap section st-page">
   <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
   <h1>📈 <%= tr('Estadísticas', 'Statistics') %></h1>
-  <p class="hint"><%= tr('Cuántas personas visitan el sitio, qué leen, de dónde llegan, qué tan rápido carga y cómo van los casos y los cobros. Los totales se cuentan sin cookies; la pestaña Perfiles usa un código al azar por navegador. Nunca se guardan direcciones IP; no cuentan los buscadores ni los abogados de la firma.', 'How many people visit the site, what they read, where they come from, how fast it loads, and how cases and payments are going. Totals are counted without cookies; the Profiles tab uses a random code per browser. IP addresses are never kept; search robots and the firm’s lawyers are not counted.') %><% if (rep.countingSince) { %> <%= tr('Visitas contadas desde el', 'Visits counted since') %> <%= S.longDate(rep.countingSince) %>.<% } %></p>
 
   <nav class="st-tabs" aria-label="<%= tr('Secciones', 'Sections') %>">
     <% tabs.forEach(([id, ico, label]) => { %><a href="/admin/estadisticas?ver=<%= id %>&amp;dias=<%= rep.days %>" <%- id === ver ? 'aria-current="page"' : '' %>><%= ico %> <%= label %></a><% }) %>
@@ -45,14 +45,13 @@
   <p class="hint st-range"><%= S.longDate(rep.from) %> – <%= S.longDate(rep.to) %> · <%= tr('comparado con', 'compared with') %> <%= S.longDate(rep.prevFrom) %> – <%= S.longDate(rep.prevTo) %></p>
 
   <% if (ver === 'resumen') { %>
-  <%- include('stats-now') %>
   <section class="panel">
     <h2><%= tr('Lo principal', 'Key numbers') %></h2>
     <ul class="st-kpis">
-      <li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('De visita a caso', 'Visit to case') %></span><strong><%= conv(now.cases, now.visitors) %></strong>
-        <small><%= now.cases > now.visitors ? tr('Aún no: las visitas se cuentan desde hace poco y hay más casos que visitantes contados.', 'Not yet: visits have only been counted for a short while, and there are more cases than counted visitors.') : tr('casos enviados por cada 100 visitantes', 'cases sent per 100 visitors') %><% if (before.visitors) { %> · <%= tr('antes', 'before') %> <%= conv(before.cases, before.visitors) %><% } %></small></li>
+      <li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('De visita a caso', 'Visit to case') %></span><strong><%= conv(rep.rate.cases, rep.rate.visitors) %></strong>
+        <small><%= rep.rate.cases > rep.rate.visitors ? tr('Aún no: las visitas se cuentan desde hace poco y hay más casos que visitantes contados.', 'Not yet: visits have only been counted for a short while, and there are more cases than counted visitors.') : tr('casos enviados por cada 100 visitantes', 'cases sent per 100 visitors') %><% if (rep.rate.from !== rep.from && rep.rate.cases <= rep.rate.visitors) { %>, <%= tr('desde el', 'since') %> <%= dayText(rep.rate.from) %><% } %><% if (rep.siteBefore && before.visitors) { %> · <%= tr('antes', 'before') %> <%= conv(before.cases, before.visitors) %><% } %></small></li>
       <li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('De caso a contratación', 'Case to hire') %></span><strong><%= conv(now.hired, now.cases) %></strong>
-        <small><%= tr('contrataciones por cada 100 casos enviados', 'hires per 100 cases sent') %><% if (before.cases) { %> · <%= tr('antes', 'before') %> <%= conv(before.hired, before.cases) %><% } %></small></li>
+        <small><%= now.hired > now.cases ? tr('Hubo más contrataciones que casos nuevos: venían de antes.', 'More hires than new cases: they came from before.', 'Mehr Beauftragungen als neue Fälle: Sie stammen von früher.') : tr('contrataciones por cada 100 casos enviados', 'hires per 100 cases sent') %><% if (before.cases) { %> · <%= tr('antes', 'before') %> <%= conv(before.hired, before.cases) %><% } %></small></li>
       <% curs.forEach((cur) => { const c = change(now.money[cur] || 0, before.money[cur] || 0); %>
       <li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('Cobrado y confirmado', 'Collected and confirmed') %></span><strong><%= money(now.money[cur] || 0, cur) %></strong>
         <small class="st-ch <%= c.cls %>"><%= c.text %></small></li>
@@ -63,10 +62,12 @@
     </ul>
   </section>
 
+  <%- include('stats-leads') %>
+  <%- include('stats-now') %>
   <section class="panel">
     <h2><%= tr('Día a día', 'Day by day') %><% if (rep.step > 1) { %> <span class="hint"><%= tr('(por semana)', '(by week)') %></span><% } %></h2>
     <div class="st-grid">
-      <% tiles.forEach(([k, ico, title, sub]) => { const c = change(now[k], before[k]); %>
+      <% tiles.forEach(([k, ico, title, sub]) => { const c = change(now[k], before[k], rep.siteBefore || !['visitors', 'views'].includes(k)); %>
       <figure class="st-tile">
         <figcaption><span class="st-k-label"><%= ico %> <%= title %></span><strong><%= N(now[k]) %></strong><small class="st-ch <%= c.cls %>"><%= c.text %></small></figcaption>
         <%- chart.columns(pts(k), { label: title + ': ' + N(now[k]) }) %>
@@ -101,8 +102,8 @@
       <h2><%= tr('Páginas más vistas', 'Most viewed pages') %></h2>
       <% if (!rep.pages.length) { %><p class="hint"><%= tr('Todavía no hay visitas contadas en este periodo.', 'No visits counted in this period yet.') %></p><% } else { %>
       <ol class="st-list">
-        <% list(rep.pages, (k) => k === '/portal' ? tr('Oficina Digital (páginas de clientes)', 'Digital Office (client pages)') : k).forEach((r) => { %>
-        <li><span class="st-name"><% if (r.key === '/portal') { %><%= r.name %><% } else { %><a href="<%= r.key %>"><%= r.name %></a><% } %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li>
+        <% list(rep.pages, S.page).forEach((r) => { %>
+        <li><span class="st-name"><% if (r.key === '/portal') { %><%= r.name %><% } else { %><a href="<%= r.key %>" title="<%= r.key %>"><%= r.name %></a><% } %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li>
         <% }) %>
       </ol><% } %>
     </section>
@@ -111,8 +112,8 @@
       <h2><%= tr('Por dónde entran', 'Where visits start') %></h2>
       <% if (!rep.entries.length) { %><p class="hint"><%= tr('Todavía no hay visitas contadas en este periodo.', 'No visits counted in this period yet.') %></p><% } else { %>
       <ol class="st-list">
-        <% list(rep.entries, (k) => k === '/portal' ? tr('Oficina Digital (páginas de clientes)', 'Digital Office (client pages)') : k).forEach((r) => { %>
-        <li><span class="st-name"><% if (r.key === '/portal') { %><%= r.name %><% } else { %><a href="<%= r.key %>"><%= r.name %></a><% } %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li>
+        <% list(rep.entries, S.page).forEach((r) => { %>
+        <li><span class="st-name"><% if (r.key === '/portal') { %><%= r.name %><% } else { %><a href="<%= r.key %>" title="<%= r.key %>"><%= r.name %></a><% } %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li>
         <% }) %>
       </ol><% } %>
       <p class="hint"><%= tr('La primera página de una visita: la que encontraron en un buscador, en una publicación o escribiendo la dirección. Es la que más conviene cuidar.', 'The first page of a visit: the one found in a search engine, in a post or by typing the address. It is the one most worth caring for.') %></p>
@@ -122,7 +123,7 @@
       <h2><%= tr('De dónde llegan', 'Where visitors come from') %></h2>
       <% if (!rep.sources.length) { %><p class="hint"><%= tr('Nadie llegó desde otro sitio en este periodo (o llegaron escribiendo la dirección).', 'Nobody came from another site in this period (or they typed the address).') %></p><% } else { %>
       <ol class="st-list">
-        <% list(rep.sources, (k) => k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li><% }) %>
+        <% list(rep.sources, S.src).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li><% }) %>
       </ol><% } %>
       <p class="hint"><%= tr('Las visitas que llegan desde otro sitio o con una etiqueta en el enlace (?utm_source=…). Quién se hizo cliente está en', 'Visits that came from another site or with a tag in the link (?utm_source=…). Who became a client is in') %> <a href="/admin/embudo?dias=<%= Math.min(rep.days, 90) %>"><%= tr('Del inicio al cobro', 'From visit to payment') %></a>.</p>
     </section>
@@ -194,5 +195,6 @@
   <% if (ver === 'servicios') { %><%- include('stats-services') %><% } %>
   <% if (ver === 'casos') { %><%- include('stats-cases') %><% } %>
   <% if (ver === 'buscadores') { %><%- include('stats-robots') %><% } %>
+  <p class="hint"><%= tr('Cuántas personas visitan el sitio, qué leen, de dónde llegan, qué tan rápido carga y cómo van los casos y los cobros. Los totales se cuentan sin cookies; la pestaña Perfiles usa un código al azar por navegador. Nunca se guardan direcciones IP; no cuentan los buscadores ni los abogados de la firma.', 'How many people visit the site, what they read, where they come from, how fast it loads, and how cases and payments are going. Totals are counted without cookies; the Profiles tab uses a random code per browser. IP addresses are never kept; search robots and the firm’s lawyers are not counted.') %><% if (rep.countingSince) { %> <%= tr('Visitas contadas desde el', 'Visits counted since') %> <%= S.longDate(rep.countingSince) %>.<% } %></p>
 </section>
 <%- include('../partials/bottom') %>

@@ -166,7 +166,10 @@ function timeline(id) {
 }
 
 // Estadísticas → Perfiles.
-function report(days) {
+// Which recent profiles to list: everybody, those who opened the form and sent nothing, those who sent a case, or
+// those an AI assistant brought.
+const WHO = ['todos', 'sin-enviar', 'caso', 'ia'];
+function report(days, who = 'todos') {
   const from = new Date(Date.now() - days * 864e5).toISOString();
   const active = all('SELECT id, created_at, visits FROM visitor_profiles WHERE last_at >= ?', from);
   const fresh = all('SELECT id, created_at FROM visitor_profiles WHERE created_at >= ?', from);
@@ -182,23 +185,27 @@ function report(days) {
   for (const p of active) { const b = p.visits >= 10 ? '10+' : p.visits >= 5 ? '5-9' : p.visits >= 3 ? '3-4' : String(p.visits || 1); dist[b] = (dist[b] || 0) + 1; }
   const sums = all('SELECT case_summary FROM visitor_profiles WHERE case_summary IS NOT NULL').map((r) => parse(r.case_summary)).filter((s) => s && s.at >= from);
   // Pages read by the profiles that sent a case in the period, against those that did not.
-  const caseIds = new Set(all("SELECT DISTINCT profile_id FROM visitor_events WHERE kind = 'goal' AND key = 'case' AND at >= ?", from).map((r) => r.profile_id));
+  // Only what they opened before sending it, and without the steps of the form itself, which everybody who sends one opens.
+  const caseAt = new Map(all("SELECT profile_id, MAX(id) AS id FROM visitor_events WHERE kind = 'goal' AND key = 'case' AND at >= ? GROUP BY profile_id", from).map((r) => [r.profile_id, r.id]));
   const seen = new Map();
-  for (const r of all("SELECT DISTINCT profile_id, key FROM visitor_events WHERE kind = 'page' AND at >= ? AND key != '/portal'", from)) {
+  for (const r of all("SELECT profile_id, key, MIN(id) AS id FROM visitor_events WHERE kind = 'page' AND at >= ? GROUP BY profile_id, key", from)) {
+    if (/^\/(portal|empezar|ingresar|registro|recuperar|restablecer)(\/|$)/.test(r.key) || (caseAt.has(r.profile_id) && r.id > caseAt.get(r.profile_id))) continue;
     if (!seen.has(r.key)) seen.set(r.key, { yes: 0, no: 0 });
-    seen.get(r.key)[caseIds.has(r.profile_id) ? 'yes' : 'no']++;
+    seen.get(r.key)[caseAt.has(r.profile_id) ? 'yes' : 'no']++;
   }
-  const nYes = caseIds.size, nNo = Math.max(0, active.length - nYes);
-  const pages = [...seen.entries()].map(([path, c]) => ({ path, yes: nYes ? c.yes / nYes : 0, no: nNo ? c.no / nNo : 0, n: c.yes + c.no }))
-    .sort((a, b) => b.yes - a.yes || b.n - a.n).slice(0, 12);
+  const nYes = caseAt.size, nNo = Math.max(0, active.length - nYes);
+  const pages = [...seen.entries()].map(([path, c]) => ({ path, yes: nYes ? c.yes / nYes : 0, no: nNo ? c.no / nNo : 0, yesN: c.yes, noN: c.no }))
+    .filter((r) => r.yesN).sort((a, b) => (b.yes - b.no) - (a.yes - a.no) || b.yesN - a.yesN).slice(0, 12);
+  const { channelOf } = require('./came-from');
   const recent = all(`SELECT vp.id, vp.created_at, vp.last_at, vp.visits, vp.pages, vp.first_src, vp.first_camp, vp.device, vp.lang, vp.user_id, u.name AS user_name,
       (SELECT GROUP_CONCAT(DISTINCT key) FROM visitor_events e WHERE e.profile_id = vp.id AND e.kind = 'goal') AS goals
-    FROM visitor_profiles vp LEFT JOIN users u ON u.id = vp.user_id WHERE vp.last_at >= ? ORDER BY vp.last_at DESC LIMIT 40`, from);
+    FROM visitor_profiles vp LEFT JOIN users u ON u.id = vp.user_id WHERE vp.last_at >= ? ORDER BY vp.last_at DESC LIMIT ${who === 'todos' ? 40 : 2000}`, from)
+    .filter((p) => { const g = (p.goals || '').split(','); return who === 'caso' ? g.includes('case') : who === 'sin-enviar' ? g.includes('intake') && !g.includes('case') : who !== 'ia' || channelOf(p.first_src) === 'ai'; }).slice(0, 40);
   return {
     active: active.length, fresh: fresh.length, dist, back7: back(7), back30: back(30),
     toCase: { n: sums.length, days: median(sums.map((s) => s.days)), visits: median(sums.map((s) => s.visits)) },
-    cases: nYes, pages, recent,
+    cases: nYes, others: nNo, pages, recent, who,
   };
 }
 
-module.exports = { COOKIE, KEEP_DAYS, mark, forgetUser, page, read, search, goal, leoChat, link, prune, forUser, timeline, report, profileOf, tokenOf };
+module.exports = { COOKIE, KEEP_DAYS, mark, forgetUser, page, read, search, goal, leoChat, link, prune, forUser, timeline, report, WHO, profileOf, tokenOf };

@@ -3,8 +3,10 @@
    const spanText = (x) => rob.step > 1 ? tr('semana del ', 'week of ') + S.dayText(x.day) : S.dayText(x.day);
    const sum = (g) => rob.series.reduce((a, x) => a + x[g], 0);
    const fileName = { '/robots.txt': 'robots.txt', '/sitemap.xml': 'sitemap', '/llms.txt': 'llms.txt', '/llms-full.txt': 'llms-full' }; %>
+<%- include('stats-ai') %>
+
 <section class="panel">
-  <h2><%= tr('Quién lee el sitio', 'Who reads the site') %></h2>
+  <h2><%= tr('Qué robots leen el sitio', 'Which robots read the site', 'Welche Robots die Website lesen') %></h2>
   <div class="st-grid">
     <% [['search', '🔎'], ['ai', '✨'], ['preview', '🔗']].forEach(([g, ico]) => { %>
     <figure class="st-tile">
@@ -32,7 +34,7 @@
   <section class="panel">
     <h2><%= tr('Páginas que leen más', 'Pages they read most') %></h2>
     <% if (!rob.top.length) { %><p class="hint"><%= tr('Todavía nada en este periodo.', 'Nothing in this period yet.') %></p><% } else { %>
-    <ol class="st-list"><% S.list(rob.top, (k) => k || tr('(otra)', '(other)')).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+    <ol class="st-list"><% S.list(rob.top, (k) => k ? S.page(k) : tr('(otra)', '(other)')).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
     <p class="hint"><%= S.N(rob.crawled) %> <%= tr('páginas distintas leídas en el periodo, de', 'different pages read in the period, out of') %> <%= S.N(rob.sitemapSize) %> <%= tr('en el mapa del sitio (en los tres idiomas).', 'in the sitemap (in all three languages).') %></p>
     <% } %>
   </section>

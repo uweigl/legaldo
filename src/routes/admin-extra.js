@@ -644,6 +644,9 @@ function statHelpers(res) {
     longDate: (d) => require('../i18n').dateFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
     cases: (n) => nf.format(n) + ' ' + (n === 1 ? tr('caso', 'case') : tr('casos', 'cases')),
     monthName: (m) => mf.format(new Date(m + '-15T12:00:00Z')),
+    page: (p) => require('../page-names').nameOf(p, res.locals.L),
+    src: (s) => require('../came-from').nameOf(s, tr),
+    loc,
     list: (rows, name) => { const max = Math.max(1, ...rows.map((r) => r.n)); return rows.map((r) => ({ ...r, name: name(r.key), bar: chart.share(r.n / max) })); },
     // A duration in days, shown in hours when under a day.
     days: (d) => (d == null ? '–' : d < 1 ? tr(`${Math.max(1, Math.round(d * 24))} h`, `${Math.max(1, Math.round(d * 24))} h`) : tr(`${Math.round(d)} ${Math.round(d) === 1 ? 'día' : 'días'}`, `${Math.round(d)} ${Math.round(d) === 1 ? 'day' : 'days'}`)),
@@ -661,9 +664,9 @@ r.get('/estadisticas', (req, res) => {
     title: tr('Estadísticas', 'Statistics'), rep: st.report(days), periods: STAT_DAYS, ver, tabs,
     chart: require('../mini-chart'), S: statHelpers(res),
     reply: t.median == null ? null : hoursText(t.median, tr), replyN: t.n,
-    live: ver === 'resumen' ? st.liveNow() : null, goals: ver === 'resumen' ? st.goals() : null,
+    live: ver === 'resumen' ? st.liveNow() : null, ld: ['resumen', 'buscadores'].includes(ver) ? require('../site-insights').leads(days) : null, ai: ver === 'buscadores' ? require('../site-insights').fromAI(days) : null, goals: ver === 'resumen' ? st.goals() : null,
     beh: ['visitantes', 'comportamiento'].includes(ver) ? require('../site-insights').behaviour(days) : null, lt: ver === 'leo' ? require('../site-insights').leoTopics(days) : null,
-    svc: ver === 'servicios' ? st.services(days) : null, cr: ver === 'casos' ? st.casesReport(days) : null, rob: ver === 'buscadores' ? st.robots(days) : null, vpr: ver === 'perfiles' ? require('../visitor-profiles').report(days) : null,
+    svc: ver === 'servicios' ? st.services(days) : null, cr: ver === 'casos' ? st.casesReport(days) : null, rob: ver === 'buscadores' ? st.robots(days) : null, vpr: ver === 'perfiles' ? require('../visitor-profiles').report(days, require('../visitor-profiles').WHO.includes(req.query.quienes) ? req.query.quienes : 'todos') : null,
     ...viewHelpers(res),
   });
 });
@@ -709,7 +712,7 @@ r.get('/estadisticas.csv', (req, res) => {
 // per service and per language, for the last 7, 30 or 90 days.
 r.get('/embudo', (req, res) => {
   const days = [7, 30, 90].includes(Number(req.query.dias)) ? Number(req.query.dias) : 30;
-  res.render('admin/funnel', { title: res.locals.tr('Embudo por servicio', 'Funnel by service'), rep: require('../funnel-stats').report(days), sources: require('../came-from').report(require('../funnel-stats').since(days)), services, ...viewHelpers(res) });
+  res.render('admin/funnel', { title: res.locals.tr('Embudo por servicio', 'Funnel by service'), rep: require('../funnel-stats').report(days), sources: require('../came-from').report(require('../funnel-stats').since(days)), S: statHelpers(res), services, ...viewHelpers(res) });
 });
 
 // ---------- messages: every conversation in one place ----------
@@ -1009,8 +1012,15 @@ r.post('/clientes/:id/abogado', (req, res, next) => {
 const leoChats = require('../leo-chats');
 const LANG_NAME = { es: 'Español', en: 'English', de: 'Deutsch' };
 r.get('/leo', (req, res) => {
-  const rows = leoChats.list(150).map((c) => ({ ...c, live: leoChats.isLive(c) }));
-  res.render('admin/leo-chats', { title: res.locals.tr('Chats con Leo', 'Chats with Leo'), rows, LANG_NAME, keepDays: leoChats.KEEP_DAYS });
+  const ver = ['sin-leer', 'vivo', 'clientes'].includes(req.query.ver) ? req.query.ver : 'todos';
+  const last = leoChats.lastLine(), found = leoChats.list(150, ver), named = leoChats.named(found.map((c) => c.id));
+  const rows = found.map((c) => ({ ...c, live: leoChats.isLive(c), named: [...(named[c.id] || [])].slice(-2) }));
+  res.render('admin/leo-chats', { title: res.locals.tr('Chats con Leo', 'Chats with Leo'), rows, ver, last, n: leoChats.counts(), services, pageName: (p) => require('../page-names').nameOf(p, res.locals.L), LANG_NAME, keepDays: leoChats.KEEP_DAYS, ...viewHelpers(res) });
+});
+r.post('/leo/leidos', (req, res) => {
+  const upTo = Number(req.body.hasta);
+  if (Number.isSafeInteger(upTo) && upTo > 0) { leoChats.markAllSeen(upTo); res.flash('ok', 'Los chats quedan como leídos.', 'The chats are marked as read.'); }
+  res.redirect('/admin/leo');
 });
 const chatLine = (res, x) => ({ id: x.id, who: x.who, text: x.body, name: x.name || '', when: res.locals.fmtDateTime(x.at) });
 r.get('/leo/:id.json', (req, res) => {
@@ -1019,14 +1029,15 @@ r.get('/leo/:id.json', (req, res) => {
   if (!c) return res.status(404).json({ ok: false });
   const lines = leoChats.lines(c.id, req.query.after).map((x) => chatLine(res, x));
   if (lines.length) leoChats.markSeen(c.id);
-  res.json({ ok: true, live: leoChats.isLive(c), lines });
+  res.json({ ok: true, live: leoChats.isLive(c), here: leoChats.isHere(c), lines });
 });
 r.get('/leo/:id', (req, res, next) => {
   const c = get(`SELECT c.*, u.name AS client_name FROM leo_chats c LEFT JOIN users u ON u.id = c.user_id WHERE c.id = ?`, Number(req.params.id));
   if (!c) return next();
   const lines = leoChats.lines(c.id).map((x) => chatLine(res, x));
   leoChats.markSeen(c.id);
-  res.render('admin/leo-chat', { title: res.locals.tr('Chat con Leo', 'Chat with Leo'), c, lines, live: leoChats.isLive(c), LANG_NAME });
+  res.render('admin/leo-chat', { title: res.locals.tr('Chat con Leo', 'Chat with Leo'), c, lines, live: leoChats.isLive(c), here: leoChats.isHere(c), next: leoChats.nextUnread(c.id), profile: leoChats.profileOf(c.id), named: [...(leoChats.named([c.id])[c.id] || [])],
+    services, pageName: (p) => require('../page-names').nameOf(p, res.locals.L), LANG_NAME, ...viewHelpers(res) });
 });
 r.post('/leo/:id', (req, res, next) => {
   const c = get('SELECT id FROM leo_chats WHERE id = ?', Number(req.params.id));
