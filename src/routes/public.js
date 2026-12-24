@@ -95,8 +95,8 @@ const govFees = require('../../config/gov-fees');
 const govFixed = {};
 for (const s of services.list) { const g = govFees.get(s.id), t = govFees.fixedTotal(g); if (t) govFixed[s.id] = t; else if (g && !g.none && t == null) govFixed[s.id] = 'var'; }
 r.get('/servicios', (req, res) => res.render('services', { title: res.locals.tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise'), services, govFixed }));
-r.get('/privacidad', (req, res) => res.render('legal', { title: res.locals.tr('Política de privacidad', 'Privacy policy', 'Datenschutzerklärung'), doc: 'privacy' }));
-r.get('/terminos', (req, res) => res.render('legal', { title: res.locals.tr('Términos de servicio', 'Terms of service', 'Nutzungsbedingungen'), doc: 'terms' }));
+const legal = require('../../config/legal');
+for (const [url, doc] of [['/privacidad', 'privacy'], ['/terminos', 'terms']]) r.get(url, (req, res) => res.render('legal', { title: res.locals.L(legal[doc].title), doc, text: legal[doc] }));
 
 // The visitor says who they are; the site then shows what fits them first. Clearing it is the same form with no value.
 r.post('/perfil', (req, res) => {
