@@ -2,6 +2,7 @@
 <% const loc = i18n.locale(lang);
    const monthRaw = i18n.dateFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(mes + '-15T12:00:00Z'));
    const monthName = monthRaw.charAt(0).toUpperCase() + monthRaw.slice(1);
+   const late = (list) => list.some((t) => t.late || (t.due < today && !t.done && !t.soft));
    const longDay = (d) => i18n.dateFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
    const wk = lang === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : lang === 'de' ? ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] : ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
    const items = days[sel] || [];
@@ -18,11 +19,11 @@
     <% if (mes !== today.slice(0, 7) || sel !== today) { %><a class="link cal-today" href="/admin/agenda"><%= tr('Hoy', 'Today') %></a><% } %>
   </div>
 
-  <div class="cal" role="grid" aria-label="<%= monthName %>">
-    <% wk.forEach((w) => { %><div class="cal-wd" role="columnheader"><%= w %></div><% }) %>
+  <div class="cal" role="group" aria-label="<%= monthName %>">
+    <% wk.forEach((w) => { %><div class="cal-wd" aria-hidden="true"><%= w %></div><% }) %>
     <% grid.forEach((d) => { const list = days[d] || []; const out = d.slice(0, 7) !== mes; %>
-      <a role="gridcell" href="/admin/agenda?dia=<%= d %>#dia" class="cal-day<%= out ? ' is-out' : '' %><%= d === today ? ' is-today' : '' %><%= d === sel ? ' is-sel' : '' %><%= !isWorkday(d) ? ' is-off' : '' %><%= list.some((t) => t.late || (t.due < today && !t.done && !t.soft)) ? ' is-late' : '' %>"<%- d === sel ? ' aria-current="date"' : '' %>>
-        <span class="cal-n"><%= Number(d.slice(8)) %></span>
+      <a href="/admin/agenda?dia=<%= d %>#dia" class="cal-day<%= out ? ' is-out' : '' %><%= d === today ? ' is-today' : '' %><%= d === sel ? ' is-sel' : '' %><%= !isWorkday(d) ? ' is-off' : '' %><%= late(list) ? ' is-late' : '' %>"<%- d === sel ? ' aria-current="date"' : '' %>>
+        <span class="cal-n"><span aria-hidden="true"><%= Number(d.slice(8)) %></span><span class="sr-only"><%= longDay(d) %><%= late(list) ? tr(', con tareas atrasadas', ', with overdue tasks') : '' %></span></span>
         <% if (list.length) { %>
           <span class="cal-chips">
             <% list.slice(0, 3).forEach((t) => { %><span class="cal-chip cal-<%= t.kind %><%= t.done ? ' is-done' : '' %>"><%= t.icon %><span class="cal-chip-t"> <%= t.time ? t.time + ' ' : '' %><%= t.who ? t.who.split(' · ')[0] : L(t.title) %></span></span><% }) %>

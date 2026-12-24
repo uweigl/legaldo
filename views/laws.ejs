@@ -19,7 +19,7 @@
 </section>
 <% if (!q && !tema) { %><section class="wrap section-tight" data-lw-band>
   <% if (locals.lawVideos && lawVideos.length) { %><div class="vp-band">
-    <h3><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %></h3>
+    <h2><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %></h2>
     <p class="hp-sub"><%= tr('Un minuto cada una, con Leo. Toque para verlas aquí mismo.', 'One minute each, with Leo. Tap to watch right here.', 'Je eine Minute, mit Leo. Tippen Sie, um sie gleich hier zu sehen.') %></p>
     <div class="vp-grid"><% lawVideos.forEach((l) => { %><div><%- include('partials/law-player', { pv: LV.video(l.id, lang), pl: l, plang: lang, tile: true }) %></div><% }) %></div>
     <% if (videoCount > lawVideos.length) { %><p><a href="/leyes/videos"><%= tr('Ver los ' + videoCount + ' videos', 'See all ' + videoCount + ' videos', 'Alle ' + videoCount + ' Videos ansehen') %> →</a></p><% } %>

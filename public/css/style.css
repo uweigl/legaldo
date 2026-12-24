@@ -259,7 +259,7 @@ input[type='file'] { font: inherit; max-width: 100%; }
 .day-tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.3rem 0.2rem 0.8rem; }
 .day-tab { flex: none; font: inherit; font-size: 0.92rem; background: #fff; border: 1.5px solid #b9ae98; border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; color: var(--ink); text-transform: capitalize; }
 .day-tab[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: #fff; }
-.day h3 { font-size: 1.05rem; text-transform: capitalize; margin-top: 0.8rem; }
+.day h2 { font-size: 1.05rem; text-transform: capitalize; margin-top: 0.8rem; }
 .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr)); gap: 0.5rem; }
 .slot { position: relative; font-weight: 500; }
 .slot input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
@@ -2368,6 +2368,10 @@ html { scroll-padding-top: 5.5rem; scroll-padding-bottom: 5.5rem; }
   .btn, .chip, .badge, .panel, .tpl-card, .flash, .lia summary, .term { border: 1px solid ButtonText; }
   .office-chip i, .live-dot i { forced-color-adjust: none; }
   .term-pop, .find { border: 2px solid CanvasText; }
+  /* Progress is drawn with backgrounds, which this mode removes: what is done or current gets the system's highlight */
+  .stepper .done::after, .stepper .current::after, .stepper .done::before, .mini-steps .done::before, .mini-steps .current::before, .mini-bar i.on, .goal-bar i, .mo-prog i::after { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+  .mini-bar i, .goal-bar, .mo-prog i { border: 1px solid CanvasText; }
+  [aria-current='step'] { text-decoration: underline; text-underline-offset: 4px; }
 }
 
 /* ---- Screen-reader-only live region made by 9.js ---- */
@@ -3356,7 +3360,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .site-footer .foot-fold > summary h2 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #fff; }
   .site-footer .foot-fold { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
   .site-footer .foot-nav { padding-top: 0; }
-  .site-footer .foot-nav .foot-fold > ul { grid-template-columns: 1fr 1fr; column-gap: 1.2rem; padding-bottom: 0.8rem; }
+  .site-footer .foot-nav .foot-fold > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; padding-bottom: 0.8rem; overflow-wrap: anywhere; }
   .site-footer .foot-nav .foot-fold > ul a { text-decoration: none; }
   @media (max-width: 339px) { .site-footer .foot-nav .foot-fold > ul { grid-template-columns: 1fr; } }
   .site-footer .foot-all { margin-top: 0.2rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
@@ -3893,6 +3897,7 @@ details.c5-facts .t8-facts { margin-top: 0.3rem; }
 /* The figure is the answer: it leads the panel */
 .t8-tool .t8-total { font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.15; margin: 0.2rem 0 0.4rem; overflow-wrap: anywhere; }
 nav.c5-tabs .count { margin-left: 0.4rem; }
+nav.c5-tabs a[aria-current] .count { color: inherit; }
 @media (prefers-reduced-motion: reduce) { details.c5-again > summary::before, details.c5-fold > summary::before { transition: none; } }
 /* Print and share sit quietly under the result */
 .t8-tool .t8-share { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
@@ -4118,7 +4123,7 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .plan-agenda { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .plan-agenda a { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.55rem 0.8rem; border-radius: 10px; background: #f3f6fb; color: inherit; text-decoration: none; }
 .plan-agenda time { font-weight: 700; color: #002d62; min-width: 3.2rem; font-variant-numeric: tabular-nums; }
-.plan-agenda .is-past a { opacity: 0.55; }
+.plan-agenda .is-past :is(a, time) { color: #5b6577; }
 .plan-agenda .hint { margin: 0 0 0 auto; }
 .plan-now { border: 2px solid #002d62; border-radius: 14px; padding: 1rem 1.1rem; background: #fbfcfe; }
 .plan-now-k { margin: 0 0 0.2rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #ce1126; font-weight: 700; }
@@ -4140,7 +4145,7 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .plan-t { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .plan-t small { color: #5b6577; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .plan-done li { padding: 0.45rem 0; color: #5b6577; }
-.plan-list li.is-done { opacity: 0.6; }
+.plan-list li.is-done, .plan-list li.is-done strong { color: #5b6577; }
 details.plan-fold { margin: 0.6rem 0 0; padding: 0; border: 0; }
 .plan-fold > summary { cursor: pointer; font-weight: 600; color: #002d62; padding: 0.3rem 0; margin: 0; min-height: 44px; display: flex; align-items: center; gap: 0.45rem; list-style: none; }
 .plan-fold > summary::-webkit-details-marker { display: none; }
@@ -4172,7 +4177,7 @@ details.plan-fold { margin: 0.6rem 0 0; padding: 0; border: 0; }
 .cal-wd { font-size: 0.78rem; text-transform: uppercase; color: #5b6577; text-align: center; padding: 0.2rem 0; }
 .cal-day { min-height: 6.2rem; border: 1px solid #e3e7ee; border-radius: 10px; padding: 0.3rem 0.35rem; background: #fff; color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 0.2rem; overflow: hidden; }
 .cal-day:hover { border-color: #9fb2d3; }
-.cal-day.is-out { opacity: 0.45; }
+.cal-day.is-out { opacity: 0.7; }
 .cal-day.is-off { background: #f7f8fa; }
 .cal-day.is-today .cal-n { background: #002d62; color: #fff; border-radius: 99px; padding: 0 0.45rem; }
 .cal-day.is-sel { border: 2px solid #002d62; }
@@ -4183,7 +4188,7 @@ details.plan-fold { margin: 0.6rem 0 0; padding: 0; border: 0; }
 .cal-chip.cal-call, .cal-chip.cal-confirm { background: #e6f0ff; }
 .cal-chip.cal-rem { background: #fff4d6; }
 .cal-chip.cal-finish { background: #f3eefc; }
-.cal-chip.is-done { text-decoration: line-through; opacity: 0.6; }
+.cal-chip.is-done { text-decoration: line-through; color: #5b6577; }
 .cal-more { font-size: 0.72rem; color: #5b6577; }
 .cal-dots { display: none; }
 .cal-dayview { margin-top: 1.4rem; }
@@ -5661,7 +5666,7 @@ body.in-call :is(.lia, .tabbar) { display: none; }
 .pay-lines .pl-state { grid-column: 1 / -1; font-size: .9em; color: var(--muted); }
 .pay-lines .is-paid .pl-state { color: #1f7a4d; }
 .pay-lines .is-due .pl-state { color: #8a5a00; font-weight: 600; }
-.pay-lines .is-later { opacity: .8; }
+.pay-lines .is-later { color: var(--muted); }
 .pay-acts { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 0; }
 .pay-acts:empty { display: none; }
 .pay-rcpt a { overflow-wrap: anywhere; }
@@ -5727,7 +5732,7 @@ body.in-call :is(.lia, .tabbar) { display: none; }
 /* Fechas del caso (src/case-dates.js): the lawyer's list and form, and the client's "Fechas importantes". */
 .cdate-list { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.5rem; }
 .cdate { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; align-items: flex-start; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
-.cdate.is-past { opacity: 0.6; }
+.cdate.is-past, .cdate.is-past strong { color: var(--muted); }
 .cdate-ico { font-size: 1.4rem; line-height: 1.2; flex: none; }
 .cdate-t { flex: 1 1 12rem; min-width: 0; display: grid; gap: 0.2rem; overflow-wrap: anywhere; }
 .cdate-t small { color: var(--muted, #5a6472); }
@@ -6791,7 +6796,7 @@ html.h-lwt { scroll-behavior: auto; scroll-padding-top: calc(var(--hdr-h, 60px) 
 .svc-laws .hp-law { align-items: start; }
 .svc-laws .hp-law span { padding: 0.55rem 0.8rem 0.55rem 0; }
 .lw-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 1rem 0; }
-.btn-wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+.btn-wa { background: #1a7f45; border-color: #1a7f45; color: #fff; }
 .btn-wa:hover { background: #17733e; border-color: #17733e; color: #fff; }
 .lw-week { max-width: 640px; margin: 1rem 0 0.4rem; }
 .case-laws { margin: 1.4rem 0; }
@@ -7594,7 +7599,7 @@ html:lang(de) .vp-tile figcaption strong { -webkit-hyphens: auto; hyphens: auto;
 .vp-tile figcaption small { display: block; color: var(--muted); font-size: 0.88rem; }
 .vp-tile figcaption span { color: var(--teal); font-weight: 600; font-size: 0.94rem; text-decoration: underline; text-underline-offset: 3px; }
 .vp-band { margin-top: 2.2rem; }
-.vp-band h3 { margin: 0 0 0.3rem; font-size: 1.35rem; }
+.vp-band :is(h2, h3) { margin: 0 0 0.3rem; font-size: 1.35rem; }
 @media (max-width: 560px) { .vp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.8rem; } .vp-tile figcaption strong { font-size: 1rem; } }
 /* A single video: its words stand beside it, no empty half */
 @media (min-width: 320px) {

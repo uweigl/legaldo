@@ -71,7 +71,7 @@
       </div>
       <% days.forEach((d) => { %>
         <div class="day" data-day="<%= d.date %>">
-          <h3><%= fmtDay(d.date) %></h3>
+          <h2><%= fmtDay(d.date) %></h2>
           <% [[tr('Mañana', 'Morning', 'Vormittag'), d.slots.filter((s) => drHour(s) < 12)], [tr('Tarde', 'Afternoon', 'Nachmittag'), d.slots.filter((s) => drHour(s) >= 12)]].forEach(([part, list]) => { if (!list.length) return; %>
           <p class="ux4-part"><%= part %></p>
           <div class="slot-grid">
