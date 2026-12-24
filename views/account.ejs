@@ -12,17 +12,19 @@
   const people = (n) => n === 1 ? tr('1 persona', '1 person', '1 Person') : tr(n + ' personas', n + ' people', n + ' Personen');
   const alone = tr('Nadie más que usted', 'Nobody but you', 'Niemand außer Ihnen');
   const state = { datos: user.phone || tr('Falta su WhatsApp o teléfono', 'Your WhatsApp or phone is missing', 'Ihre WhatsApp- oder Telefonnummer fehlt'),
-    preferencias: { en: 'English', de: 'Deutsch' }[user.lang] || 'Español',
+    preferencias: tr('Idioma', 'Language', 'Sprache') + ': ' + ({ en: 'English', de: 'Deutsch' }[user.lang] || 'Español'),
     actividad: sessionCount > 1 ? tr('Abierta en ' + sessionCount + ' dispositivos', 'Open on ' + sessionCount + ' devices', 'Auf ' + sessionCount + ' Geräten geöffnet') : tr('Abierta solo en este dispositivo', 'Open on this device only', 'Nur auf diesem Gerät geöffnet') };
   if (!hasPw) state.clave = tr('Entra con un código a su correo', 'You sign in with an emailed code', 'Anmeldung mit Code per E-Mail');
   if (isClient) {
     const all = Object.values(notices.settings), off = all.some((x) => !x.email && !x.push), some = all.some((x) => !x.email || !x.push);
     const day = [['passport_expires', tr('Pasaporte', 'Passport', 'Reisepass')], ['cedula_expires', tr('Cédula', 'ID card', 'Personalausweis')]].filter(([k]) => user[k]).map(([k, n]) => n + ': ' + fmtDate(user[k] + 'T16:00:00Z'));
+    const seeing = new Set(access.filter((x) => x.user_id).map((x) => x.email)).size, asked = access.filter((x) => !x.user_id).length;
     Object.assign(state, { correo: pendingMail ? tr('Falta abrir el enlace que enviamos', 'The link we sent is still to be opened', 'Der gesendete Link ist noch zu öffnen') : user.email,
       avisos: off ? tr('Tiene avisos apagados', 'Some notices are off', 'Einige sind ausgeschaltet') : some ? tr('Encendidos, como usted eligió', 'On, the way you chose', 'Eingeschaltet, wie Sie gewählt haben') : tr('Todos encendidos', 'All on', 'Alle eingeschaltet'),
       vencimientos: day.length ? day.join(' · ') : tr('Sin fechas anotadas', 'No dates noted', 'Keine Daten eingetragen'),
       contactos: contacts.length ? people(contacts.length) : alone,
-      acceso: access.length ? people(new Set(access.map((x) => x.email)).size) : teams.length ? tr('Usted y el equipo de su empresa', 'You and your company team', 'Sie und das Team Ihres Unternehmens') : alone,
+      acceso: [seeing && people(seeing), asked && (asked === 1 ? tr('1 invitación sin aceptar', '1 invitation not accepted yet', '1 Einladung noch nicht angenommen') : tr(asked + ' invitaciones sin aceptar', asked + ' invitations not accepted yet', asked + ' Einladungen noch nicht angenommen'))].filter(Boolean).join(' · ')
+        || (teams.length ? tr('Usted, Juris y el equipo de su empresa', 'You, Juris and your company team', 'Sie, Juris und das Team Ihres Unternehmens') : tr('Solo usted y Juris', 'Only you and Juris', 'Nur Sie und Juris')),
       cerrar: user.close_requested_at ? tr('Pedido enviado', 'Request sent', 'Anfrage gesendet') : '' });
   }
   const st = (k) => state[k] ? ' <span class="acct-state">' + escapeAttr(state[k]) + '</span>' : '';
@@ -341,7 +343,7 @@
       <p><%= tr('Pidió cerrar su cuenta el', 'You asked to close your account on', 'Sie haben am') %> <%= fmtDate(user.close_requested_at) %><%= tr('. Un abogado de Juris lo revisa y le confirma por correo cuando quede cerrada. Hasta entonces todo sigue funcionando igual.', '. A Juris lawyer reviews it and confirms by email when it is closed. Until then everything keeps working as before.', ' gebeten, Ihr Konto zu schließen. Ein Anwalt oder eine Anwältin von Juris prüft das und bestätigt Ihnen per E-Mail, wenn es geschlossen ist. Bis dahin funktioniert alles wie bisher.') %></p>
       <form method="post" action="/cuenta/cerrar"><%- csrfField %><input type="hidden" name="do" value="no"><button class="btn btn-ghost" type="submit"><%= tr('Ya no quiero cerrarla', 'I no longer want to close it', 'Ich möchte es doch nicht schließen') %></button></form>
     <% } else { %>
-      <% if (openCases) { %><p class="acct-note"><%= openCases === 1 ? tr('Tiene 1 caso sin terminar.', 'You have 1 unfinished case.', 'Sie haben 1 nicht abgeschlossenen Fall.') : tr('Tiene ' + openCases + ' casos sin terminar.', 'You have ' + openCases + ' unfinished cases.', 'Sie haben ' + openCases + ' nicht abgeschlossene Fälle.') %> <%= tr('Con la cuenta cerrada no podrá verlos aquí.', 'With the account closed you will not be able to see them here.', 'Wenn das Konto geschlossen ist, sehen Sie sie hier nicht mehr.') %></p><% } %>
+      <% if (openCases) { %><p class="acct-note"><%= openCases === 1 ? tr('Tiene 1 caso sin terminar.', 'You have 1 unfinished case.', 'Sie haben 1 nicht abgeschlossenen Fall.') : tr('Tiene ' + openCases + ' casos sin terminar.', 'You have ' + openCases + ' unfinished cases.', 'Sie haben ' + openCases + ' nicht abgeschlossene Fälle.') %> <%= tr('Con la cuenta cerrada ya no podrá seguir sus casos aquí.', 'With the account closed you can no longer follow your cases here.', 'Wenn das Konto geschlossen ist, können Sie Ihre Fälle hier nicht mehr verfolgen.') %></p><% } %>
       <p><%= tr('Nada se cierra al instante: un abogado de Juris revisa su pedido, y puede retirarlo mientras tanto. Cuando la cuenta quede cerrada:', 'Nothing closes at once: a Juris lawyer reviews your request, and you can take it back in the meantime. Once the account is closed:', 'Nichts wird sofort geschlossen: Ein Anwalt oder eine Anwältin von Juris prüft Ihre Anfrage, und Sie können sie so lange zurückziehen. Wenn das Konto geschlossen ist:') %></p>
       <ul>
         <li><%= tr('Ya no podrá entrar a la Oficina Digital ni recibirá avisos.', 'You can no longer sign in to the Digital Office or get notices.', 'Sie können sich nicht mehr im Digitalen Büro anmelden und erhalten keine Benachrichtigungen.') %></li>

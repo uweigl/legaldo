@@ -58,8 +58,8 @@
           <div class="field"><label for="ci-mail-<%= co.id %>"><%= tr('Correo', 'Email', 'E-Mail') %></label><input id="ci-mail-<%= co.id %>" name="email" type="email" required maxlength="120" autocomplete="off" inputmode="email" autocapitalize="off" value="<%= typedOf(iv, 'email', '') %>"></div>
           <div class="field"><label for="ci-role-<%= co.id %>"><%= tr('Puede', 'Can', 'Darf') %></label>
             <select id="ci-role-<%= co.id %>" name="role">
-              <option value="member"><%= tr('Ver y trabajar en los casos de la empresa', 'See and work on the company cases', 'Die Fälle des Unternehmens sehen und bearbeiten') %></option>
-              <option value="admin"<%= typedOf(iv, 'role', '') === 'admin' ? ' selected' : '' %>><%= tr('Eso, y además administrar el equipo', 'That, and also manage the team', 'Das und außerdem das Team verwalten') %></option>
+              <option value="member"><%= tr('Trabajar en los casos', 'Work on the cases', 'Fälle bearbeiten') %></option>
+              <option value="admin"<%= typedOf(iv, 'role', '') === 'admin' ? ' selected' : '' %>><%= tr('Eso y administrar el equipo', 'That and manage the team', 'Auch das Team verwalten') %></option>
             </select></div>
           <p class="hint"><%= tr('Verá todos los casos de la empresa, con sus mensajes, documentos y pagos. Para que alguien siga solo un caso, invítelo desde ese caso, en «Personas de confianza».', 'They will see all the company cases, with their messages, documents and payments. For someone to follow just one case, invite them from that case, under “Trusted people”.', 'Die Person sieht alle Fälle des Unternehmens, mit Nachrichten, Dokumenten und Zahlungen. Soll jemand nur einen Fall verfolgen, laden Sie die Person in diesem Fall unter „Vertrauenspersonen“ ein.') %></p>
           <button class="btn" type="submit"><%= tr('Enviar invitación', 'Send invitation', 'Einladung senden') %></button>

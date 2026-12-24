@@ -71,6 +71,7 @@ const pages = [
   [/^\/cuenta/, b('Mi cuenta', 'My account', 'Mein Konto'), [
     b('Aquí actualiza sus datos y su contraseña.', 'Update your details and password here.', 'Hier aktualisieren Sie Ihre Daten und Ihr Passwort.'),
     b('Puede autorizar a un familiar para que hable con la firma por usted.', 'You can authorize a relative to speak with the firm on your behalf.', 'Sie können einen Angehörigen bevollmächtigen, in Ihrem Namen mit der Kanzlei zu sprechen.'),
+    b('En «Quién ve mis casos» está cada persona que puede abrir uno, y ahí le quita el acceso.', '“Who sees my cases” lists everyone who can open one, and that is where you remove their access.', 'Unter „Wer meine Fälle sieht“ steht jede Person, die einen Fall öffnen kann. Dort entziehen Sie den Zugang.'),
   ]],
   [/.*/, b('Cómo funciona', 'How it works', 'So funktioniert es'), [
     b('Elija su servicio y vea el precio antes de empezar.', 'Pick your service and see the price before you start.', 'Wählen Sie Ihre Leistung und sehen Sie den Preis, bevor Sie beginnen.'),

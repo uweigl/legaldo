@@ -13,7 +13,7 @@
     </div>
   <% } else { %>
     <p class="lead"><%= tr('Le invitaron al equipo de ' + m.company_name + ' en la Oficina Digital de ' + firm.name + '. Verá los casos de la empresa y podrá trabajar en ellos.', 'You were invited to the ' + m.company_name + ' team in the ' + firm.name + ' Digital Office. You will see the company cases and be able to work on them.', 'Sie wurden in das Team von ' + m.company_name + ' im Digitalen Büro von ' + firm.name + ' eingeladen. Sie sehen die Fälle des Unternehmens und können daran mitarbeiten.') %></p>
-    <p><%= tr('Para aceptar, entre o cree su cuenta con el correo al que llegó la invitación:', 'To accept, sign in or create your account with the email the invitation was sent to:', 'Melden Sie sich zum Annehmen mit der E-Mail-Adresse an, an die die Einladung ging, oder erstellen Sie damit Ihr Konto:') %> <strong><%= m.email %></strong></p>
+    <p><%= tr('Para aceptar, entre o cree su cuenta con el correo al que llegó la invitación:', 'To accept, sign in or create your account with the email the invitation was sent to:', 'Melden Sie sich zum Annehmen mit der E-Mail-Adresse an, an die die Einladung ging, oder erstellen Sie damit Ihr Konto:') %> <strong class="acct-mail"><%= m.email %></strong></p>
     <p class="inv-acts">
       <a class="btn" href="/ingresar?correo=<%= encodeURIComponent(m.email) %>&amp;next=<%= encodeURIComponent('/empresa/invitacion/' + m.token) %>"><%= tr('Entrar', 'Sign in', 'Anmelden') %></a>
       <a class="btn btn-ghost" href="/registro?correo=<%= encodeURIComponent(m.email) %>&amp;next=<%= encodeURIComponent('/empresa/invitacion/' + m.token) %>"><%= tr('Crear mi cuenta', 'Create my account', 'Mein Konto erstellen') %></a>
