@@ -137,6 +137,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 - **History windows** (`windows` in `config/law-eras.js`): short silent clips from the law videos behind wooden shutters; each rests on a `history` line of its law.
 - **Client dashboard**: it says "Usted está al día" only when no case, unpaid consultation or lawyer's message is waiting; an unpaid consultation is always the first task.
 - **One next step**: the case page's card and the dashboard must say the same thing. `nextStep` (src/routes/portal.js) decides signature, lawyer's request, balance and outside office, and the card shows it. A closed case never offers hiring or asks for a payment, except a percentage balance already recorded.
+- **Uploads** (`form[data-drop]`, app.js): the file is held in the page until our server has it ("Intentar de nuevo", by itself when back online); several go one by one (`espera=1`, the last with `varios=N`); `drop:sent` tells scan.js to delete its pages. Photos over 2.5 MB of a listed paper or receipt are made lighter; "other document" photos go untouched, as they may be proof. Lists show a small copy of heavy JPEGs (src/previews.js).
 
 ## Languages: Spanish, English, German
 
