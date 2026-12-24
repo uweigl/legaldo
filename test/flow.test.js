@@ -2974,7 +2974,7 @@ test('estadísticas behaviour: visits, journeys, reading, searches, campaigns an
 test('estadísticas: what brings cases, visits from AI assistants, one row per day, and no private address kept', async () => {
   const st = require('../src/site-stats'), ins = require('../src/site-insights');
   assert.equal(st.pageOf('/documentos/12/editar'), '/portal', 'a client’s own document is private');
-  assert.equal(st.pageOf('/restablecer/0123456789abcdef'), '/restablecer', 'the one-time key of a password link is never counted');
+  assert.equal(st.pageOf('/restablecer/0123456789abcdef'), '/portal', 'the one-time key of a password link is never counted');
   assert.doesNotMatch(await (await browser().get('/restablecer/0123456789abcdef')).text(), /js\/replay\.js/);
   st.sweepVisits(true);
   const row = (t, id) => t.find((r) => r.id === id) || { n: 0, case: 0, intake: 0 };
