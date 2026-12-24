@@ -97,6 +97,7 @@ r.post('/restablecer/:token', (req, res) => {
   run('UPDATE users SET password_hash = ? WHERE id = ?', sec.hashPassword(password), reset.user_id);
   endLinks(reset.user_id);
   run('DELETE FROM sessions WHERE user_id = ?', reset.user_id); // sign out everywhere
+  notify(get('SELECT email FROM users WHERE id = ?', reset.user_id).email, 'password_changed');
   res.flash('ok', 'Contraseña actualizada. Ya puede ingresar.', 'Password updated. You can sign in now.', 'Passwort aktualisiert. Sie können sich jetzt anmelden.');
   res.redirect('/ingresar');
 });
@@ -176,7 +177,7 @@ r.post('/cuenta/cerrar', sec.requireAuth, (req, res) => {
   } else {
     if (req.user.close_requested_at) return res.redirect('/cuenta#cerrar');   // sent twice: one request, one notice
     ac.request(req.user.id, req.body.note);
-    require('../notify').notify(require('../cases').lawyerEmail(req.user), 'account_close_request', {});
+    require('../notify').notify(require('../cases').lawyerEmail(req.user), 'account_close_request', { path: `/admin/clientes/${req.user.id}#cierre` });
     res.flash('ok', 'Recibimos su pedido. Un abogado de Juris lo revisa y le confirma por correo cuando la cuenta quede cerrada.', 'We received your request. A Juris lawyer reviews it and confirms by email when the account is closed.', 'Wir haben Ihre Anfrage erhalten. Ein Anwalt oder eine Anwältin von Juris prüft sie und bestätigt Ihnen per E-Mail, wenn das Konto geschlossen ist.');
   }
   res.redirect('/cuenta#cerrar');
@@ -279,6 +280,7 @@ r.post('/cuenta/clave', sec.requireAuth, (req, res) => {
   // Sign out every other device, keep this one.
   run('DELETE FROM sessions WHERE user_id = ?', req.user.id);
   sec.createSession(res, req.user.id);
+  notify(req.user.email, 'password_changed');
   res.flash('ok', 'Contraseña cambiada. Se cerró la sesión en sus otros dispositivos.', 'Password changed. Your other devices were signed out.', 'Passwort geändert. Ihre anderen Geräte wurden abgemeldet.');
   res.redirect('/cuenta#clave');
 });

@@ -106,7 +106,7 @@ r.post('/consultas/:id/reprogramar', (req, res) => {
   }
   if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
   const due = k.pay_status === 'due';   // still to be paid: the lawyer hears of it with the receipt, as with any booking
-  if (!due) notify(cases.lawyerEmail((k.case_id && get('SELECT lawyer_id FROM cases WHERE id = ?', k.case_id)) || req.user), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
+  if (!due) notify(cases.lawyerEmail((k.case_id && get('SELECT lawyer_id FROM cases WHERE id = ?', k.case_id)) || req.user), 'consult_requested', { name: req.user.name, path: '/admin/consultas#k-' + k.id });
   const when = (lang) => require('../i18n').dateFormat(require('../i18n').locale(lang), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(slot));
   if (due) {
     res.flash('ok', `Consulta cambiada: ${when('es')} (hora de Santo Domingo), ${MODES[mode].es}. Falta el pago para reservarla.`, `Consultation moved: ${when('en')} (Santo Domingo time), ${MODES[mode].en}. It still has to be paid to book it.`, `Beratung verschoben: ${when('de')} (Ortszeit Santo Domingo), ${MODES[mode].de || MODES[mode].en}. Zum Buchen fehlt noch die Zahlung.`);

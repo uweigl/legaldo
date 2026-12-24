@@ -1326,7 +1326,7 @@ test('the Oficina Digital installs as an app and sends detail-free push notices'
   require('../src/notify').notify('push@test.local', 'new_message', { ref: 'LD-TEST-1', caseId: 99 });
   const n = outbox.at(-1);
   assert.equal(n.userId, client.id);
-  assert.equal(n.url, '/portal/casos/99');
+  assert.equal(n.url, '/portal/casos/99#mensajes');
   assert.match(n.body, /mensaje nuevo/);
   require('../src/notify').notify('push@test.local', 'password_reset', { path: '/restablecer/x' });
   assert.equal(outbox.at(-1), n);

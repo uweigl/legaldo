@@ -188,13 +188,28 @@ function sentBefore(c, author, key) {
   return m ? m.id : null;
 }
 
+// Several messages in a row are one email: another one within 15 minutes, while the last is still unread, only updates
+// the notice on the phone. Once the other side has read them, the next message is an email again.
+// Kept in memory who had the last email: a case handed to another lawyer meanwhile is news to them.
+const BURST_MIN = 15;
+const mailedTo = new Map();   // case and side -> address
+function tellMessage(c, author, id) {
+  const firmSide = author.role === 'admin', read = get('SELECT client_read_id AS client, firm_read_id AS firm FROM cases WHERE id = ?', c.id);
+  const before = get(`SELECT m.id FROM messages m JOIN users u ON u.id = m.author_id WHERE m.case_id = ? AND m.id < ? AND m.created_at > ? AND (u.role = 'admin') = ? ORDER BY m.id DESC LIMIT 1`,
+    c.id, id, new Date(Date.now() - BURST_MIN * 60e3).toISOString(), firmSide ? 1 : 0);
+  const to = firmSide ? c.client_email : lawyerEmail(c), side = c.id + (firmSide ? ' client' : ' firm');
+  const waiting = Boolean(before && before.id > ((firmSide ? read.client : read.firm) || 0) && mailedTo.get(side) === to);
+  mailedTo.set(side, to);
+  notify(to, 'new_message', { ref: c.ref, caseId: c.id, noEmail: waiting });
+}
+
 function addMessage(c, author, body, key) {
   const text = String(body || '').trim().slice(0, 5000);
   if (!text) return false;
   const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at, send_key) VALUES (?,?,?,?,?)', c.id, author.id, text, now(), sendKey(key));
   const col = author.role === 'admin' ? 'unread_client' : 'unread_admin';
   run(`UPDATE cases SET ${col} = ${col} + 1, updated_at = ? WHERE id = ?`, now(), c.id);
-  notify(author.role === 'admin' ? c.client_email : lawyerEmail(c), 'new_message', { ref: c.ref, caseId: c.id });
+  tellMessage(c, author, id);
   return id || true;
 }
 
@@ -206,7 +221,7 @@ function addVoice(c, author, file, seconds, key) {
   const doc = get('SELECT id FROM documents WHERE case_id = ? AND stored_name = ?', c.id, file.filename);
   const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at, doc_id, send_key) VALUES (?,?,?,?,?,?)', c.id, author.id, `🎤 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, now(), doc.id, sendKey(key));
   // addDocument counted one unread item already; the note is one message, not two.
-  notify(author.role === 'admin' ? c.client_email : lawyerEmail(c), 'new_message', { ref: c.ref, caseId: c.id });
+  tellMessage(c, author, id);
   return id;
 }
 const isVoiceFile = (file) => Boolean(file) && VOICE_EXT.has(path.extname(file.originalname).toLowerCase());

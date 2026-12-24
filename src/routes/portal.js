@@ -996,7 +996,7 @@ r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
   if (k.receipt_stored) require('node:fs').rm(path.join(UPLOAD_DIR, path.basename(k.receipt_stored)), { force: true }, () => {});
   const name = Buffer.from(req.file.originalname, 'latin1').toString('utf8').slice(0, 200);
   run(`UPDATE consultations SET pay_status = 'reported', receipt_stored = ?, receipt_name = ?, receipt_mime = ?, receipt_at = ? WHERE id = ?`, req.file.filename, name, req.file.mimetype, now(), k.id);
-  if (k.pay_status === 'due') notify(cases.lawyerEmail((k.case_id && get('SELECT lawyer_id FROM cases WHERE id = ?', k.case_id)) || req.user), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
+  if (k.pay_status === 'due') notify(cases.lawyerEmail((k.case_id && get('SELECT lawyer_id FROM cases WHERE id = ?', k.case_id)) || req.user), 'consult_requested', { name: req.user.name, path: '/admin/consultas#k-' + k.id });
   const when = (lang) => require('../i18n').dateFormat(require('../i18n').locale(lang), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(k.starts_at));
   res.flash('ok', `Recibimos su comprobante. Su horario (${when('es')}, hora de Santo Domingo) queda reservado: el abogado verifica el pago, confirma la consulta y usted recibe un correo.`, `We received your receipt. Your time (${when('en')}, Santo Domingo time) is held: the lawyer verifies the payment, confirms the consultation and you get an email.`, `Wir haben Ihren Beleg erhalten. Ihre Uhrzeit (${when('de')}, Ortszeit Santo Domingo) ist reserviert: Das Juris-Anwaltsteam prüft die Zahlung, bestätigt die Beratung, und Sie erhalten eine E-Mail.`);
   res.moment('receipt');
