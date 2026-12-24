@@ -342,7 +342,7 @@
     if (navigator.mediaDevices.getDisplayMedia && !phone) btn('share').hidden = false;
     btn('full').hidden = !(stage.requestFullscreen || stage.webkitRequestFullscreen || remote.webkitEnterFullscreen);
     btn('pip').hidden = !(document.pictureInPictureEnabled && remote.requestPictureInPicture);
-    root.classList.add('is-in');
+    root.classList.add('is-in'); document.body.classList.add('in-call');
     say(T('wait'));
     root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     after = -1;
@@ -366,7 +366,7 @@
     chatBox.hidden = true; flashTitle(false);
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     if (document.pictureInPictureElement) document.exitPictureInPicture().catch(function () {});
-    root.classList.remove('is-in'); root.classList.add('is-over');
+    root.classList.remove('is-in'); document.body.classList.remove('in-call'); root.classList.add('is-over');
     afterEl.hidden = false;
     if (hadFocus) afterEl.querySelector('a').focus({ preventScroll: true });
   }

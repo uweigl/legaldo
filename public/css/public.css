@@ -4638,7 +4638,7 @@ html.is-app .pd-appcard { display: none; }
 .inbox-next .btn { white-space: normal; overflow-wrap: anywhere; }
 /* ===== VIDEO ROOM (/sala/:token) ===== */
 /* Nothing floats over the call's own buttons, and a stray tap does not leave the call. */
-body:has(.call.is-in) :is(.lia, .tabbar) { display: none; }
+body.in-call :is(.lia, .tabbar) { display: none; }
 .call { margin-top: 1rem; }
 .call.has-remote .call-remote { display: block; }
 .call.self-back .call-self { transform: none; }

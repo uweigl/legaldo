@@ -5504,7 +5504,7 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 /* ===== VIDEO ROOM (/sala/:token) ===== */
 .call-page h1 { overflow-wrap: anywhere; }
 /* Nothing floats over the call's own buttons, and a stray tap does not leave the call. */
-body:has(.call.is-in) :is(.lia, .tabbar) { display: none; }
+body.in-call :is(.lia, .tabbar) { display: none; }
 .call { margin-top: 1rem; }
 .call-stage { position: relative; background: #0d1b2e; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; min-height: 260px; max-height: 72vh; width: 100%; }
 @media (max-width: 640px) { .call-stage { aspect-ratio: 3 / 4; } }
