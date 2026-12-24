@@ -11,6 +11,7 @@ module.exports = {
   'cuantas-veces-puede-reelegirse-el-presidente-segun-la-constitucion-de-2024': { svc: null },
   'la-constitucion-protege-la-union-libre': { svc: 'union-libre' },
   'puede-la-policia-entrar-a-mi-casa-o-revisar-mi-celular': { svc: 'abuso-policial' },
+  'me-pueden-meter-preso-por-una-deuda': { art: ['40'], svc: 'deudas' },
   // codigo-civil
   'que-dice-el-articulo-1382-del-codigo-civil-dominicano': { art: ['1382'], svc: 'responsabilidad-civil' },
   'la-esposa-hereda-al-esposo-en-republica-dominicana': { art: ['1474'], svc: 'conyuge-sobreviviente' },

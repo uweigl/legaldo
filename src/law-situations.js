@@ -69,6 +69,7 @@ const LIST = [
   [['122-05'], 'junta de vecinos incorporarse', /\b(junta de vecinos|fundacion|ong|sin fines de lucro|non.?profit|ngo|charity|neighbou?rhood association|verein(e|en|s)?|stiftung\w*)\b/],
   [['287-04'], 'denunciar ruido molesto', /\b(ruid\w*|bulla|musica (alta|duro|a todo)|bocinas?|teteo|nois\w*|loud (music|neighbou?r\w*|party)|larm\w*|laut\w* (nachbar\w*|musik|party)|ruhestorung\w*|nachbar\w*\b.*\blaut\w*)\b/],
   [['160-21', '675', '687'], 'licencia de construccion', /\b((permiso|licencia)\w* (de|para) constru\w*|construir (una |mi )?casa|building permit|construction permit|build (a|my) house|baugenehmigung\w*|haus bauen)\b/],
+  [['constitucion'], 'preso deuda delito', /\b(pres[oa]s?|carcel|prision|jail|prison|arrest\w*|gefangnis|haft)\b.*\b(deud\w*|deb(o|er|emos)|tarjeta|prestamo|debts?|owe|owing|loans?|credit cards?|schulden|kredit\w*)\b|\b(deud\w*|deb(o|er)|tarjeta|prestamo|debts?|owe|loans?|credit cards?|schulden|kredit\w*)\b.*\b(pres[oa]s?|carcel|prision|jail|prison|gefangnis|haft)\b/, /\b(pension\w*|manutencion|cheques?|child support|unterhalt|scheck\w*)\b/],
   [['82-25'], 'bien de familia', /\b(bien de familia|quitar\w*\b.*\bcasa\b.*\b(deuda|prestamo)|family homestead)\b/],
   [['189-11'], 'vivienda de bajo costo hipotecario', /\b(bono (de )?vivienda|vivienda de bajo costo|en planos|fideicomiso|hipoteca\w*|mortgage|low.?cost housing|off.?plan|hypothek\w*|wohnbaukredit)\b/, /\b(registro|conservaduria)\b/],
   [['344'], 'expropiacion pagar terreno', /\b(expropi\w*|estado\b.*\bquit\w*\b.*\bterreno|enteign\w*|eminent domain)\b/],
