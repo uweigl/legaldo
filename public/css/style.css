@@ -490,7 +490,8 @@ fieldset[hidden] { display: none; }
 .celebrate h2 { margin: 0 0 0.3rem; }
 .celebrate p { margin: 0; }
 .celebrate + .next, .next + .cf-card { margin-top: 1.2rem; }
-@media (max-width: 600px) { .celebrate { flex-wrap: nowrap; gap: 0.9rem; padding: 1rem; } .celebrate > img { width: 92px; height: 92px; flex: none; } } /* beside the text, so the next step stays in sight */
+@media (max-width: 340px) { .case-office h1 { font-size: 1.45rem; } .leo-now .btn-xl { padding-inline: 0.9rem; } } /* the longest words whole at 280px */
+@media (min-width: 341px) and (max-width: 600px) { .celebrate { flex-wrap: nowrap; gap: 0.9rem; padding: 1rem; } .celebrate > img { width: 92px; height: 92px; flex: none; } } /* beside the text, so the next step stays in sight */
 .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; background: var(--coral); animation: fall 2.6s ease-in 0.2s 2 both; }
 .confetti i:nth-child(3n) { background: var(--teal); }
 .confetti i:nth-child(3n+1) { background: #f2b400; }
