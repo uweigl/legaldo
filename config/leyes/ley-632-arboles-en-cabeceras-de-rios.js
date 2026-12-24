@@ -126,5 +126,5 @@ module.exports = {
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2018, Ley núm. 57-18 Sectorial Forestal, artículo 38 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2018.pdf' },
   ],
   checked: '2026-12-24',
-  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Ley núm. 632, copia escaneada de la Colección de Leyes)', url: 'https://www.consultoria.gov.do/consultas', fetched: '2026-12-24', edition: { es: 'texto original de 1977', en: 'original 1977 text', de: 'Originaltext von 1977' }, ocr: true },
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Ley núm. 632, copia escaneada de la Colección de Leyes)', url: 'https://www.consultoria.gov.do/consultas', fetched: '2026-12-24', edition: { es: 'texto original de 1977, sin la página de la promulgación, que no se lee en la copia', en: 'original 1977 text, without the promulgation page, which cannot be read in the copy', de: 'Originaltext von 1977, ohne die Seite der Verkündung, die in der Kopie nicht lesbar ist' }, ocr: true },
 };
