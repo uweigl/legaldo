@@ -9,7 +9,7 @@ module.exports = {
   short: { es: 'Ley de Ordenamiento Territorial y Uso de Suelo', en: 'Land-Use and Territorial Planning Law', de: 'Gesetz über Raumordnung und Bodennutzung' },
   official: 'Ley núm. 368-22 de Ordenamiento Territorial, Uso de Suelo y Asentamientos Humanos. Crea el Sistema Nacional de Información Territorial',
   date: '2022-12-22',
-  gaceta: null,
+  gaceta: 'G. O. núm. 11092',
   status: {
     code: 'modificada',
     note: {
@@ -160,6 +160,7 @@ module.exports = {
   services: ['ambiental', 'municipal', 'due-diligence-terreno', 'licencia-construccion', 'subdivision', 'proyecto-inmobiliario'],
   related: ['ley-6232-planeamiento-urbano', 'ley-160-21-vivienda', 'ley-675-urbanizacion-y-ornato', 'ley-176-07-municipios', 'ley-64-00-medio-ambiente', 'ley-202-04-areas-protegidas'],
   sources: [
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley núm. 368-22, Gaceta Oficial núm. 11092 del 22 de diciembre de 2022 (PDF)', url: 'https://www.consultoria.gov.do/api/document/3400549' },
     { name: 'Hacienda: Ley núm. 45-25 que dispone la fusión del Ministerio de Hacienda y el Ministerio de Economía, Planificación y Desarrollo (PDF, 21 de julio de 2025)', url: 'https://www.hacienda.gob.do/wp-content/uploads/2025/07/Ley-45-25.pdf' },
     { name: 'Tribunal Constitucional: sentencia TC/1146/23, sobre los artículos 26 y 28 de la Ley 368-22', url: 'https://tribunalconstitucional.gob.do/content/sentencia-tc114623' },
     { name: 'Tribunal Constitucional: sentencia TC/1373/25, sobre los permisos de uso de suelo (12 de diciembre de 2025)', url: 'https://tribunalconstitucional.gob.do/content/sentencia-tc137325' },
@@ -169,5 +170,6 @@ module.exports = {
     { name: 'Acento: Ordenamiento territorial, uso de suelo y asentamientos humanos (opinión, Telésforo González Mercado, 10 de enero de 2023)', url: 'https://acento.com.do/opinion/ordenamiento-territorial-uso-de-suelo-y-asentamientos-humanos-9151001.html' },
     { name: 'Acento: Fedomu y ministerios forman mesa para la implementación de la Ley 368-22 (16 de abril de 2024)', url: 'https://acento.com.do/actualidad/fedomu-y-ministerios-forman-mesa-para-la-implementacion-de-la-ley-368-22-9327949.html' },
   ],
-  checked: '2026-12-23',
+  checked: '2026-12-24',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 11092, 22 de diciembre de 2022)', url: 'https://www.consultoria.gov.do/api/document/3400549', fetched: '2026-12-24', edition: { es: 'texto original de 2022, sin la sentencia TC/1146/23 ni la Ley 45-25', en: 'original 2022 text, without ruling TC/1146/23 or Law 45-25', de: 'Originaltext von 2022, ohne das Urteil TC/1146/23 und die Ley 45-25' }, ocr: false },
 };

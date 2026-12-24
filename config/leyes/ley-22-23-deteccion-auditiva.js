@@ -113,7 +113,7 @@ module.exports = {
     { q: { es: '¿Qué es un implante coclear?', en: 'What is a cochlear implant?' }, a: { es: 'Es un aparato que se coloca por dentro del oído. Convierte el sonido en señales eléctricas que llegan al nervio, para personas a las que el audífono no les basta.', en: 'It is a device placed inside the ear. It turns sound into electrical signals that reach the nerve, for people for whom a hearing aid is not enough.' } },
   ],
   services: ['ars-reclamo', 'amparo-salud', 'discapacidad'],
-  related: ['ley-43-23-lengua-de-senas', 'ley-5-13-discapacidad', 'ley-42-01-salud', 'ley-87-01-seguridad-social', 'ley-8-95-lactancia-materna'],
+  related: ['ley-43-23-lengua-de-senas', 'ley-5-13-discapacidad', 'ley-14-24-tamizaje-neonatal', 'ley-42-01-salud', 'ley-87-01-seguridad-social', 'ley-8-95-lactancia-materna'],
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Ley núm. 22-23, Gaceta Oficial núm. 11101 del 28 de febrero de 2023 (tomo de 2023, PDF)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2023.pdf' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: consulta de legislación (título, fecha y Gaceta de las leyes 22-23 y 14-24)', url: 'https://www.consultoria.gov.do/consultas' },

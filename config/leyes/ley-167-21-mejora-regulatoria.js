@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Sigue vigente. La Ley núm. 14-25, del 20 de enero de 2025, modificó varios de sus artículos. Lo que explicamos aquí viene del texto de 2021; no pudimos leer el texto de la Ley 14-25, así que algún detalle puede haber cambiado. Un abogado de Juris puede revisar el texto vigente para su caso.',
-      en: 'Still in force. Law 14-25 of 20 January 2025 amended several of its articles. What we explain here comes from the 2021 text; we could not read the text of Law 14-25, so some detail may have changed. A Juris lawyer can check the current text for your case.',
+      es: 'Sigue vigente. La Ley núm. 14-25, del 16 de enero de 2025, modificó varios de sus artículos y quitó el 11 y el 12. Una regla que le toca a usted: mientras el Registro Único no funcione del todo, lo que cada oficina publica en su propia página también es válido (artículo 45 bis).',
+      en: 'Still in force. Law 14-25 of 16 January 2025 amended several of its articles and removed articles 11 and 12. One rule that affects you: until the single register is fully working, what each office publishes on its own website is also valid (article 45 bis).', de: 'Weiter in Kraft. Das Gesetz Nr. 14-25 vom 16. Januar 2025 änderte mehrere seiner Artikel und strich die Artikel 11 und 12. Eine Regel, die Sie betrifft: Solange das zentrale Register nicht voll funktioniert, gilt auch, was jede Stelle auf ihrer eigenen Website veröffentlicht (Artikel 45 bis).',
     },
   },
   topic: 'derechos',
@@ -89,7 +89,7 @@ module.exports = {
     { year: '2018', es: 'Otro decreto arranca el Programa de Simplificación de Trámites.', en: 'Another decree launches the Paperwork Simplification Programme.' },
     { year: '2021', es: 'El 9 de agosto se promulga la Ley 167-21. El Congreso dijo que el exceso de burocracia atrasa las solicitudes y las hace más caras para todos.', en: 'On 9 August Law 167-21 is enacted. Congress said too much red tape delays requests and makes them more costly for everyone.' },
     { year: '2022', es: 'El Decreto 486-22 aprueba el reglamento de la ley.', en: 'Decree 486-22 approves the law’s regulation.' },
-    { year: '2025', es: 'La Ley 14-25, del 20 de enero, cambia varios de sus artículos.', en: 'Law 14-25, of 20 January, changes several of its articles.' },
+    { year: '2025', es: 'La Ley 14-25, del 16 de enero, cambia varios de sus artículos.', en: 'Law 14-25, of 16 January, changes several of its articles.', de: 'Das Gesetz 14-25 vom 16. Januar ändert mehrere seiner Artikel.' },
   ],
   quiz: [
     { q: { es: 'Una oficina pública me puede pedir cualquier papel que se le ocurra.', en: 'A public office can ask me for any paper it thinks of.' }, true: false, a: { es: 'No. Solo puede pedir requisitos inscritos en el Registro Único de Mejora Regulatoria, y le debe decir qué norma los exige.', en: 'No. It can only ask for requirements listed in the Single Regulatory Register, and must tell you which rule requires them.' } },
@@ -129,9 +129,10 @@ module.exports = {
   related: ['ley-107-13-derechos-ante-la-administracion', 'ley-200-04-acceso-a-la-informacion', 'ley-126-02-comercio-electronico'],
   sources: [
     { name: 'Senado, Memoria Histórica: Ley de Mejora Regulatoria y Simplificación de Trámites, texto aprobado y firmado (27 de julio de 2021)', url: 'https://memoriahistorica.senadord.gob.do/items/3b127913-efa9-4fa5-bab3-b373cc8a6183' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley núm. 14-25, Gaceta Oficial núm. 11185 del 20 de enero de 2025 (PDF)', url: 'https://www.consultoria.gov.do/api/document/3402979' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: proyecto de decreto de 2026 que cita la Ley 167-21 del 9 de agosto de 2021 y la Ley 14-25 que la modifica', url: 'https://www.consultoria.gov.do/uploads/1789176001177-adb7b532-b479-4d23-8cd4-5f3055ccde24.pdf' },
     { name: 'Acento: Mejores regulaciones igual a instituciones públicas más efectivas (22 de agosto de 2023; reglamento, Decreto 486-22)', url: 'https://acento.com.do/opinion/mejores-regulaciones-igual-a-instituciones-publicas-mas-efectivas-9237522.html' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-24',
   fulltext: { name: 'INDOTEL', url: 'https://indotel.gob.do/wp-content/uploads/2024/04/Ley-No.-167-21-de-Mejora-Regulatoria-y-Simplificacion-de-Tramites.-G.-O.-11030.pdf', fetched: '2026-12-20', edition: { es: 'texto original publicado en la Gaceta Oficial núm. 11030 (12 de agosto de 2021); sin la modificación de la Ley 14-25', en: 'original text as published in Gaceta Oficial no. 11030 (12 August 2021); without the change made by Law 14-25' }, ocr: false, page: 1 },
 };

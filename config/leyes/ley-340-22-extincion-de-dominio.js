@@ -151,7 +151,7 @@ module.exports = {
     },
   ],
   services: ['bienes-incautados', 'defensa-penal', 'efectivo-retenido', 'penal-economico'],
-  related: ['ley-155-17-lavado-de-activos', 'ley-97-25-codigo-procesal-penal', 'ley-74-25-codigo-penal', 'ley-50-88-drogas', 'ley-17-19-comercio-ilicito-y-contrabando'],
+  related: ['ley-60-23-bienes-incautados', 'ley-155-17-lavado-de-activos', 'ley-97-25-codigo-procesal-penal', 'ley-74-25-codigo-penal', 'ley-50-88-drogas', 'ley-17-19-comercio-ilicito-y-contrabando'],
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial de 2022, Ley núm. 340-22, G. O. núm. 11076 del 29 de julio de 2022 (PDF, desde la página 2185 del archivo)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2022.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial de 2023, Ley núm. 60-23, G. O. núm. 11125 del 30 de octubre de 2023 (PDF, desde la página 4208 del archivo)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2023.pdf' },
