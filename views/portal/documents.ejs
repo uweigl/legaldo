@@ -16,7 +16,7 @@
   const empty = !missing.length && !toSign.length && !fromFirm.length && !mine.length && !made.length;
   const fileRow = (d, extra) => { %>
     <li class="md-file">
-      <%- include('../partials/doc-thumb', { d, fallback: '<span class="md-ico" aria-hidden="true">' + (/\.pdf$/i.test(d.original_name) ? '📕' : /\.(jpe?g|png|webp|heic)$/i.test(d.original_name) ? '🖼️' : '📄') + '</span>' }) %>
+      <%- include('../partials/doc-thumb', { d, fallback: '<span class="md-ico" aria-hidden="true">' + (/\.pdf$/i.test(d.original_name) ? '📕' : /\.(jpe?g|jfif|png|webp|hei[cf])$/i.test(d.original_name) ? '🖼️' : '📄') + '</span>' }) %>
       <span class="md-t">
         <strong><%= d.original_name %></strong>
         <small><%= extra %> · <a href="/portal/casos/<%= d.case_id %>#documentos"><%= caseName(d.case_id) %></a> · <%= fmtDate(d.created_at) %><% if (d.size) { %> · <%= fileSize(d.size) %><% } %></small>
@@ -24,6 +24,8 @@
       <span class="md-acts">
         <% if (canView(d)) { %><a class="btn btn-small btn-ghost" href="/portal/archivos/<%= d.id %>?ver=1" target="_blank" rel="noopener"<%- docPreview(d).can ? ' data-dv="' + d.id + '" data-dv-n="' + docPreview(d).pages + '" data-dv-name="' + escapeAttr(d.original_name) + '"' : '' %>><%= tr('Ver', 'View', 'Ansehen') %><span class="sr-only"> <%= d.original_name %></span></a><% } %>
         <a class="btn btn-small btn-ghost" href="/portal/archivos/<%= d.id %>" download><%= tr('Descargar', 'Download', 'Herunterladen') %><span class="sr-only"> <%= d.original_name %></span></a>
+        <%# A wrong photo is taken back right here (portal.js, /documentos/:docId/quitar) %>
+        <% const dc = byId[d.case_id]; if (d.uploader_id === user.id && d.label !== 'payment' && !d.sign_requested && dc && dc.status !== 'closed') { %><form method="post" action="/portal/casos/<%= d.case_id %>/documentos/<%= d.id %>/quitar" class="file-remove" data-confirm="<%= tr('¿Quitar «' + d.original_name + '»? La firma ya no lo verá. Puede subir otro cuando quiera.', 'Remove “' + d.original_name + '”? The firm will no longer see it. You can upload another whenever you like.', '„' + d.original_name + '“ entfernen? Die Kanzlei sieht es dann nicht mehr. Sie können jederzeit ein anderes hochladen.') %>"><%- csrfField %><input type="hidden" name="back" value="documentos"><button class="link file-remove-btn" type="submit"><%= tr('Quitar', 'Remove', 'Entfernen') %><span class="sr-only"> <%= d.original_name %></span></button></form><% } %>
       </span>
     </li>
   <% }; %>
@@ -57,7 +59,7 @@
   <% if (missing.length) { %>
   <section class="panel md-block md-missing" id="faltan" aria-labelledby="md-miss-h">
     <h2 id="md-miss-h"><%= tr('Le falta entregar', 'Still to deliver', 'Noch zu liefern') %></h2>
-    <p class="hint"><%= tr('Toque «Subir» y tome una foto o elija el archivo. Si no tiene un papel, dígalo en su caso: puede seguir sin él.', 'Tap “Upload” and take a photo or choose the file. If you do not have a paper, say so in your case: you can carry on without it.', 'Tippen Sie auf „Hochladen“ und machen Sie ein Foto oder wählen Sie die Datei. Wenn Sie ein Papier nicht haben, sagen Sie es in Ihrem Fall: Sie können ohne weitermachen.') %></p>
+    <p class="hint"><%= tr('Toque «Subir» y tome una foto o elija el archivo; si son varias fotos, puede elegirlas todas juntas. Si no tiene un papel, dígalo en su caso: puede seguir sin él.', 'Tap “Upload” and take a photo or choose the file; if there are several photos, you can choose them all together. If you do not have a paper, say so in your case: you can carry on without it.', 'Tippen Sie auf „Hochladen“ und machen Sie ein Foto oder wählen Sie die Datei; mehrere Fotos können Sie zusammen auswählen. Wenn Sie ein Papier nicht haben, sagen Sie es in Ihrem Fall: Sie können ohne weitermachen.') %></p>
     <% missing.forEach((g) => { %>
       <h3 class="md-case"><a href="/portal/casos/<%= g.c.id %>#documentos"><%= caseName(g.c.id) %></a> <small><%= g.c.ref %></small></h3>
       <ul class="md-list">

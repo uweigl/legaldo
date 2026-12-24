@@ -626,6 +626,8 @@ input[type='checkbox'], input[type='radio'] { width: 1.35rem; height: 1.35rem; }
 .drop .btn { margin-top: 0.6rem; }
 .js .drop input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .js .drop .btn { display: none; }
+.js .drop .drop-again:not([hidden]) { display: flex; width: 100%; min-height: 52px; margin-bottom: 0.5rem; justify-content: center; }
+.drop-title:focus { outline: none; }
 .drop.busy .drop-zone { border-style: solid; border-color: #11aa5e; background: #f4fdf8; pointer-events: none; }
 .drop.busy .drop-icon { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -5314,10 +5316,11 @@ html.is-app .pd-appcard { display: none; }
 .md-t { display: grid; gap: 0.15rem; min-width: 0; }
 .md-t strong { overflow-wrap: anywhere; }
 .md-t small { color: var(--muted); overflow-wrap: anywhere; }
-.md-acts { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; }
+.md-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; justify-content: flex-end; }
 .md-acts .btn, .md-up > summary { min-height: 44px; display: inline-flex; align-items: center; }
 .md-case { margin: 1rem 0 0; font-size: 1.05rem; overflow-wrap: anywhere; }
 .md-case small { color: var(--muted); font-weight: 400; }
+.md-up, .md-up:last-of-type { border: 0; padding: 0; margin: 0; }
 .md-up > summary { list-style: none; cursor: pointer; }
 .md-up > summary::-webkit-details-marker { display: none; }
 .md-up[open] { grid-column: 1 / -1; }
