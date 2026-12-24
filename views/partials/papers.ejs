@@ -9,7 +9,7 @@
   data-t-added="<%= tr('Añadido', 'Added', 'Hinzugefügt') %>"
   data-t-gone="<%= tr('Quitado', 'Removed', 'Entfernt') %>"
   data-t-drop="<%= tr('Quitar', 'Remove', 'Entfernen') %>">
-  <label class="pp-add"><span class="pp-ico" aria-hidden="true">📷</span><span><strong data-pp-title><%= tr('Añadir una foto de sus papeles', 'Add a photo of your documents', 'Foto Ihrer Dokumente hinzufügen') %></strong><small><%= tr('Acta, contrato, carta… Opcional: puede hacerlo después.', 'Certificate, contract, letter… Optional: you can do it later.', 'Urkunde, Vertrag, Brief … Optional, auch später möglich.') %></small></span><input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,image/*" data-pp-input></label>
+  <label class="pp-add"><span class="pp-ico" aria-hidden="true">📷</span><span><strong data-pp-title><%= tr('Añadir una foto de sus papeles', 'Add a photo of your documents', 'Foto Ihrer Dokumente hinzufügen') %></strong><small><span class="pp-eg"><%= tr('Acta, contrato, carta…', 'Certificate, contract, letter…', 'Urkunde, Vertrag, Brief …') %> </span><%= tr('Opcional: puede hacerlo después.', 'Optional: you can do it later.', 'Optional, auch später möglich.') %></small></span><input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,image/*" data-pp-input></label>
   <ul class="pp-list" data-pp-list></ul>
   <p class="pp-note" data-pp-note hidden><%= tr('Se quedan en este dispositivo y entran a su caso cuando usted lo envíe.', 'They stay on this device and go into your case when you send it.', 'Sie bleiben auf diesem Gerät und kommen in Ihren Fall, sobald Sie ihn senden.') %></p>
   <p class="sr-only" role="status" data-pp-said></p>

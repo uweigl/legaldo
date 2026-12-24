@@ -427,6 +427,7 @@ r.post('/empezar/varios', (req, res) => {
 
 r.get('/empezar', (req, res) => {
   const asked = (services.allById[req.query.servicio] || {}).mergedInto || req.query.servicio;
+  if (asked === 'consulta-inicial' && !req.query.renueva) return res.redirect('/consulta' + (['en', 'de'].includes(req.query.hl) ? '?hl=' + req.query.hl : ''));   // a time is chosen there, not a case sent
   const service = services.byId[asked] ? String(asked) : '';
   const area = services.areas.some((a) => a.id === req.query.area) ? String(req.query.area) : '';
   const form = { service };
