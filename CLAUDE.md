@@ -38,6 +38,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 - Everyday phrasings per service live in `config/service-phrases.json`, in Spanish and in English. English and German visitors are matched through the English ones (German is glossed into English), so a new or reworded service gets English phrasings as well as Spanish ones: real first-person wording, not legal terms.
 - Try the change in the chat on a running server (`npm run dev`), in Spanish, English and German, with a multi-turn follow-up: a need, then "¿cuánto cuesta?", then "¿qué documentos necesito?".
 - German: `test/leo-de.test.js` holds the glossed finder to a minimum on two sets of 150 German messages written apart from the code. Tune on `test/fixtures-leo-gold-de.json`; `test/fixtures-leo-gold-de2.json` is held out: read only its score, never its messages, so the score stays honest. Grow the word list in `public/js/leo-de.js` from general German and the catalog's words, choosing the English words the catalog itself uses ("fired", "partner", "paternity").
+- English: sure rules go in `REFINE_EN` (`public/js/leo-talk.js`, also read by glossed German), phrasings in `config/service-phrases.json`; `test/fixtures-leo-gold-en2.json` is held out: read only its score. A rule must never take the emergency line away from a message where a person hits, threatens or follows someone.
 
 ## House rules for the site
 

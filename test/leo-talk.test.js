@@ -113,6 +113,8 @@ test('English: expats, Dominicans abroad, buyers and tourists reach their own se
     ['i need a power of attorney', 'poder'], ['i want to make a will', 'testamento'], ['what documents do i need for a divorce', 'divorcio'], ['i want to buy a villa in las terrenas', 'compra-extranjeros'], ['my wife hits me', 'violencia'], ['my father died and left a house', 'sucesion']])
     assert.equal((await first('en', q)).services[0], id, q);
   assert.doesNotMatch((await first('en', 'a motorbike hit me and took off')).text, /911/);
+  for (const m of ['in the car he hit me', 'my husband is a taxi driver and hit me', 'we were in the car and my boyfriend hit me', 'my husband hit me'])
+    assert.match((await first('en', m)).text, /911/, m);   // a person hit them: the emergency line stays
   assert.match((await first('en', 'how can i pay you')).text, /bank transfer/i);
 });
 
