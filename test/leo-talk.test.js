@@ -192,3 +192,20 @@ test('a tapped estimate, "not that service", a question in between, and a new ma
   // the state of a case is behind the sign-in
   assert.ok((await open('es').say('¿cómo va mi caso?')).links.includes('/ingresar'));
 });
+
+test('German, turn by turn: the follow-up questions stay with the service he found', async () => {
+  const c = open('de');
+  assert.equal((await c.say('Grüezi, ich möchte eine Wohnung in Sosua kaufen')).services[0], 'compra-extranjeros');
+  for (const q of ['Was kostet mich das?', 'Wie lange geht das ungefähr?', 'Welche Papiere braucht ihr von mir?', 'Kann ich das in Raten zahlen?', 'Wie geht es jetzt weiter?']) assert.equal((await c.say(q)).services[0], 'compra-extranjeros', q);
+  assert.ok((await c.say('Gut, dann legen wir los')).links.includes('/empezar?servicio=compra-extranjeros'));
+  const d = open('de');
+  await d.say('ich wurde gekündigt');
+  await d.say('vorgestern');
+  assert.match((await d.say('drei Jahre')).text, /verdient/);
+  assert.match((await d.say('35000 Pesos im Monat')).links.join(' '), /salario=35000/);
+  const e = open('de');
+  await e.say('ich hab ein Problem');
+  assert.deepEqual((await e.say('mit meinem Vermieter')).services, []);
+  assert.equal((await e.say('er gibt mir die Kaution nicht zurück')).services[0], 'inquilino');
+  assert.equal((await open('de').say('Kann ich einen Termin ausmachen?')).links[0], '/consulta');
+});
