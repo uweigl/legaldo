@@ -3,8 +3,7 @@
 <article>
 <section class="wrap narrow section page-head s2-head">
   <% if (area && area.id) { %><img class="s2-art illus" src="/img/escena-<%= area.id %>.svg" alt="" width="480" height="320" loading="lazy"><% } %>
-  <p><a href="/servicios">← <%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a></p>
-  <p class="eyebrow"><a href="/areas/<%= area.id %>"><%= L(area.name) %></a></p>
+  <p class="lw-crumbs s2-crumbs"><a href="/servicios">← <%= tr('Servicios', 'Services', 'Leistungen') %></a> · <a href="/areas/<%= area.id %>"><%= L(area.name) %></a></p>
   <h1><%= name %></h1>
   <p class="lead"><%= L(s.summary) %></p>
   <% if (safety) { %><p class="s2-safety"><%= L(safety.text) %> <a href="/leyes/<%= safety.law %>"><%= tr('Qué dice la ley', 'What the law says', 'Was das Gesetz sagt') %></a></p><% } %>

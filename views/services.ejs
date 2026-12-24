@@ -19,7 +19,6 @@
   <p class="eyebrow"><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></p>
   <h1><%= tr('Sepa cuánto cuesta antes de contratar', 'Know the cost before you hire', 'Kennen Sie die Kosten vor der Beauftragung') %></h1>
   <p class="lead"><%= tr('El precio que ve es el que paga por los honorarios: contrate sin esperar cotización. Los impuestos y tasas del Estado son aparte.', 'The price you see is the fee you pay: hire without waiting for a quote. Government taxes and fees are separate.', 'Der Preis, den Sie sehen, ist das Honorar, das Sie zahlen: Beauftragen Sie ohne Warten auf ein Angebot. Steuern und Gebühren des Staates kommen hinzu.') %></p>
-  <p class="ms-link"><a href="/empezar/varios">🧩 <%= tr('¿Varios trámites a la vez? Mudarse al país, comprar una propiedad, abrir una empresa o una herencia', 'Several matters at once? Moving here, buying a property, starting a company or an inheritance', 'Mehrere Anliegen auf einmal? Umzug, Immobilienkauf, Firmengründung oder ein Erbe') %> →</a></p>
 </section>
 
 <div class="wrap cat-find">
@@ -28,6 +27,7 @@
   <p class="cat-try" data-cat-try hidden><span><%= tr('Pruebe con:', 'Try:', 'Versuchen Sie:') %></span>
     <% [['divorcio', 'divorce', 'Scheidung'], ['marca', 'trademark', 'Marke'], ['SRL', 'SRL', 'SRL'], ['herencia', 'inheritance', 'Erbschaft'], ['título', 'title', 'Eigentumstitel'], ['residencia', 'residency', 'Aufenthalt']].forEach(([es, en, de]) => { %><button type="button" class="chip" data-cat-q="<%= tr(es, en, de) %>"><%= tr(es, en, de) %></button><% }) %>
   </p>
+  <p class="ms-link"><a href="/empezar/varios">🧩 <%= tr('¿Varios trámites a la vez? Mudarse al país, comprar una propiedad, abrir una empresa o una herencia', 'Several matters at once? Moving here, buying a property, starting a company or an inheritance', 'Mehrere Anliegen auf einmal? Umzug, Immobilienkauf, Firmengründung oder ein Erbe') %> →</a></p>
   <%- include('partials/search-none') %>
   <p class="saved-row cat-saved" data-saved-row data-cat-saved hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:', 'Ihre gemerkten Leistungen:') %></strong> </p>
   <h2 class="cat-sub area-links"><%= tr('O elija un área', 'Or pick an area', 'Oder wählen Sie ein Rechtsgebiet') %></h2>

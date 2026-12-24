@@ -3,7 +3,7 @@
   <img class="lw-hero" src="/img/leyes/biblioteca.webp" alt="" width="480" height="300" loading="eager" decoding="async">
   <p class="eyebrow"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></p>
   <h1><%= tr('Las leyes dominicanas, explicadas como se las explicaría un vecino', 'Dominican laws, explained the way a neighbour would', 'Dominikanische Gesetze, erklärt wie von einem Nachbarn') %></h1>
-  <p class="lead"><%= tr(`${total} leyes que tocan la vida diaria: el trabajo, la tierra, la familia, la casa, el negocio, la calle. Cada una en palabras sencillas: lo que la ley le da, lo que le pide, un ejemplo de la vida real y la fuente oficial.`, `${total} laws that touch daily life: work, land, family, home, business, the street. Each in plain words: what the law gives you, what it asks of you, a real-life example and the official source.`, `${total} Gesetze aus dem Alltag: Arbeit, Land, Familie, Wohnung, Geschäft, Straße. Jedes in einfachen Worten: was es Ihnen gibt, was es verlangt, ein Beispiel aus dem Leben und die amtliche Quelle.`) %></p>
+  <p class="lead"><%= tr(`${total} leyes en palabras sencillas: lo que cada una le da, lo que le pide y su fuente oficial.`, `${total} laws in plain words: what each one gives you, what it asks of you and its official source.`, `${total} Gesetze in einfachen Worten: was jedes Ihnen gibt, was es verlangt und seine amtliche Quelle.`) %></p>
   <form class="lw-search" method="get" action="/leyes" role="search" data-lw-search>
     <label for="lw-q" class="sr-only"><%= tr('Buscar en las leyes', 'Search the laws', 'In den Gesetzen suchen') %></label>
     <span class="lw-qwrap"><input id="lw-q" name="q" type="search" value="<%= q %>" maxlength="80" placeholder="<%= tr('Me botaron, 16-92…', 'I was fired, 16-92…', 'Kündigung, 16-92 …') %>" autocomplete="off" spellcheck="false" aria-controls="lw-results" aria-describedby="lw-q-tip"><span class="lw-ghost" aria-hidden="true" hidden><span class="lw-ghost-typed"></span><span class="lw-ghost-rest"></span></span></span>
@@ -11,13 +11,23 @@
     <% if (tema) { %><input type="hidden" name="tema" value="<%= tema %>"><% } %>
     <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
   </form>
-  <p id="lw-q-tip" class="lw-tip"><%= tr('Escríbalo con sus palabras o con el número: “16-92 art. 177”. Busca mientras escribe, en lo que cada ley da y pide, sus preguntas y sus artículos.', 'Use your own words or the number: “16-92 art. 177”. It searches as you type, in what each law gives and asks, its questions and its articles.', 'Mit eigenen Worten oder mit der Nummer: „16-92 Art. 177“. Gesucht wird beim Tippen: in Rechten, Pflichten, Fragen und Artikeln jedes Gesetzes.') %></p>
+  <p id="lw-q-tip" class="lw-tip"><%= tr('Con sus palabras o con el número: “16-92 art. 177”.', 'In your own words or by number: “16-92 art. 177”.', 'Mit eigenen Worten oder mit der Nummer: „16-92 Art. 177“.') %></p>
   <% const tries = lang === 'de' ? ['Kündigung schwanger', 'Mietkaution', 'Erbe ohne Testament', 'Urlaub', 'Gesetz 16-92 Art. 177'] : lang === 'en' ? ['fired while pregnant', 'rent deposit', 'inheritance without a will', 'vacation days', 'Law 16-92 art. 177'] : ['me botaron embarazada', 'depósito del alquiler', 'herencia sin testamento', 'vacaciones', 'Ley 16-92 art. 177']; %>
   <p class="lw-try" data-lw-tries<% if (q) { %> hidden<% } %>><span><%= tr('Pruebe:', 'Try:', 'Probieren Sie:') %></span> <% tries.forEach((x) => { %><a class="chip" href="/leyes?q=<%= encodeURIComponent(x) %><%= lang !== 'es' ? '&hl=' + lang : '' %>" data-lw-try="<%= x %>"><%= x %></a> <% }) %></p>
-  <p class="lw-histlink"><a href="/leyes/historia"><%= tr('La historia dominicana contada por sus leyes', 'Dominican history told through its laws', 'Die dominikanische Geschichte, erzählt durch ihre Gesetze') %> →</a> · <a href="/respuestas"><%= tr('Preguntas respondidas', 'Questions answered', 'Beantwortete Fragen') %></a> · <a href="/cifras"><%= tr('Cifras oficiales', 'Official figures', 'Amtliche Zahlen') %></a><% if (locals.videoCount) { %> · <a href="/leyes/videos"><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %> (<%= videoCount %>) →</a><% } %></p>
-  <% if (locals.lawWeek) { %><div class="lw-week"<% if (q) { %> hidden<% } %> data-lw-week><%- include('partials/law-week', { wl: lawWeek, compact: true }) %></div><% } %>
 </section>
+<% if (!tema) { %><section class="wrap section-tight lw-pick" data-lw-pick<% if (q) { %> hidden<% } %>>
+  <h2 id="lw-pick-h"><%= tr('O elija un tema', 'Or pick a topic', 'Oder wählen Sie ein Thema') %></h2>
+  <nav class="filters lw-topics" aria-labelledby="lw-pick-h"><% Object.entries(leyes.TOPICS).forEach(([id, t]) => { const n = leyes.laws.filter((l) => l.topic === id).length; if (n) { %><a href="#<%= id %>"><b><%= L(t) %></b> <small><%= n %></small></a><% } }) %></nav>
+  <ul class="lw-ways">
+    <li><a href="/respuestas"><strong><%= tr('Preguntas respondidas', 'Questions answered', 'Beantwortete Fragen') %></strong> <span><%= tr('¿Me pueden botar embarazada?', 'Can I be fired while pregnant?', 'Kündigung in der Schwangerschaft?') %></span></a></li>
+    <li><a href="/cifras"><strong><%= tr('Cifras oficiales', 'Official figures', 'Amtliche Zahlen') %></strong> <span><%= tr('Salario mínimo, plazos y tasas', 'Minimum wage, deadlines and fees', 'Mindestlohn, Fristen und Gebühren') %></span></a></li>
+    <li><a href="/leyes/historia"><strong><%= tr('La historia', 'The history', 'Die Geschichte') %></strong> <span><%= tr('El país contado por sus leyes', 'The country told through its laws', 'Das Land, erzählt durch seine Gesetze') %></span></a></li>
+    <% if (locals.videoCount) { %><li><a href="/leyes/videos"><strong><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %></strong> <span><%= tr('Un minuto cada una, con Leo', 'One minute each, with Leo', 'Je eine Minute, mit Leo') %></span></a></li><% } %>
+  </ul>
+</section><% } %>
+<%- include('partials/law-results') %>
 <% if (!q && !tema) { %><section class="wrap section-tight" data-lw-band>
+  <% if (locals.lawWeek) { %><div class="lw-week"<% if (q) { %> hidden<% } %> data-lw-week><%- include('partials/law-week', { wl: lawWeek, compact: true }) %></div><% } %>
   <% if (locals.lawVideos && lawVideos.length) { %><div class="vp-band">
     <h2><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %></h2>
     <p class="hp-sub"><%= tr('Un minuto cada una, con Leo. Toque para verlas aquí mismo.', 'One minute each, with Leo. Tap to watch right here.', 'Je eine Minute, mit Leo. Tippen Sie, um sie gleich hier zu sehen.') %></p>
@@ -25,7 +35,6 @@
     <% if (videoCount > lawVideos.length) { %><p><a href="/leyes/videos"><%= tr('Ver los ' + videoCount + ' videos', 'See all ' + videoCount + ' videos', 'Alle ' + videoCount + ' Videos ansehen') %> →</a></p><% } %>
   </div><% } %>
 </section><% } %>
-<%- include('partials/law-results') %>
 <section class="wrap narrow section-tight">
   <p class="hint"><%= tr('Información general, en palabras sencillas, que no sustituye la asesoría de un abogado para su caso. Las leyes cambian: cada página dice de qué fuente sale y el día en que la leímos. No están todas las leyes del país; vamos sumando las que más tocan la vida de la gente.', 'General information in plain words that does not replace a lawyer’s advice for your case. Laws change: each page names its source and the day we read it. Not every law of the country is here yet; we keep adding the ones that touch people’s lives most.', 'Allgemeine Informationen in einfachen Worten, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Gesetze ändern sich: Jede Seite nennt ihre Quelle und den Tag, an dem wir sie gelesen haben. Noch sind nicht alle Gesetze des Landes hier; wir ergänzen die, die das Leben der Menschen am meisten berühren.') %></p>
   <p><a href="/guias"><%= tr('Guías de trámites', 'Guides to procedures', 'Ratgeber zu Verfahren') %></a> · <a href="/glosario"><%= tr('Glosario legal', 'Legal glossary', 'Rechtsglossar') %></a> · <a href="/servicios"><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a></p>

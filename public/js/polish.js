@@ -44,7 +44,9 @@
       return f.value.trim() !== '' && f.checkValidity() && !(f.minLength > 0 && f.value.trim().length < f.minLength);
     };
     var paint = function () {
+      var now = sets.length > 1 && !sets[1].classList.contains('calm-off') && fields[0].every(ok) ? 1 : 0;   // where the visitor is
       fields.forEach(function (list, n) {
+        segs[n].classList.toggle('is-now', n === now); tags[n].classList.toggle('is-now', n === now);
         // a part with nothing required fills once the visitor has reached it
         var done = list.length ? list.filter(ok).length / list.length : (n === 0 || !sets[n].classList.contains('calm-off') ? 1 : 0);
         segs[n].style.setProperty('--mo-fill', String(done));
@@ -56,6 +58,7 @@
     var later = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; paint(); }); };
     form.addEventListener('input', later);
     form.addEventListener('change', later);
+    form.addEventListener('click', later);
     paint();
   }
 

@@ -10,7 +10,7 @@
   const hl = form.querySelector('input[name="hl"]');
   const temaInput = form.querySelector('input[name="tema"]');
   const week = document.querySelector('[data-lw-week]'), band = document.querySelector('[data-lw-band]');
-  const tries = document.querySelector('[data-lw-tries]');
+  const tries = document.querySelector('[data-lw-tries]'), pick = document.querySelector('[data-lw-pick]');
   const ghost = form.querySelector('.lw-ghost');
   const typed = ghost && ghost.querySelector('.lw-ghost-typed');
   const rest = ghost && ghost.querySelector('.lw-ghost-rest');
@@ -55,7 +55,7 @@
         head.classList.toggle('lw-on', on);
         if (on && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start' });
       }
-      if (tries) tries.hidden = on;
+      if (tries) tries.hidden = on; if (pick) pick.hidden = on;
       if (temaInput) temaInput.value = tema;
       history.replaceState(history.state, '', address(q, false).pathname + address(q, false).search);
       note(q);
@@ -146,7 +146,7 @@
   // Arrow keys move through the results; "/" anywhere (outside a field) comes back to the box
   out.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const all = [...out.querySelectorAll('.lw-nav, .lw-card')];
+    const all = [...out.querySelectorAll('.lw-nav, .lw-card')].filter((x) => x.getClientRects().length || !x.closest('details:not([open])'));
     const i = all.indexOf(document.activeElement);
     if (i < 0) return;
     e.preventDefault();

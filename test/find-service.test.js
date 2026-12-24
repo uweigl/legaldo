@@ -94,7 +94,7 @@ test('the service lists search with everyday phrases and show the way to a lawye
   const chosen = await html('/empezar?servicio=srl');
   assert.match(chosen, /class="field pk pk-is-pre"/);
   assert.match(chosen, /value="srl" required checked/);
-  assert.doesNotMatch(chosen, /Son tres cosas: elija el servicio/);
+  assert.doesNotMatch(chosen, /Son dos pasos: primero su caso/);
   const en = await html('/servicios?hl=en');
   assert.match(en, /You do not need to know what the service is called/);
 });

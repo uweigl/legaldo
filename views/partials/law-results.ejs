@@ -46,18 +46,18 @@
   </ol><% } %>
 </section>
 <% } else { %>
-<% if (groups.length > 1) { %><nav class="wrap filters lw-topics" aria-label="<%= tr('Por tema', 'By topic', 'Nach Thema') %>"><% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.name) %></a><% }) %></nav><% } %>
+<%# Every law stays in the page (links work without a script); four per topic show, the rest wait behind one tap %>
+<% const PEEK = 4, card = (l) => { const num = l.kind === 'ley' && l.number ? label(l, L) : (l.kind === 'codigo' ? tr('Código', 'Code', 'Gesetzbuch') : tr('Constitución', 'Constitution', 'Verfassung')); %><a class="lw-card" href="/leyes/<%= l.id %>">
+    <img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
+    <span class="lw-num"><%= num %><% if (l.status && l.status.code === 'derogada') { %> · <%= tr('derogada', 'repealed', 'aufgehoben') %><% } %></span>
+    <strong><%= L(l.short) %></strong>
+    <span><%= L(l.summary) %></span>
+  </a><% }; %>
 <% groups.forEach((g) => { %>
 <section class="wrap section-tight lw-group" id="<%= g.id %>">
   <h2><%= L(g.name) %></h2>
-  <div class="lw-grid">
-  <% g.items.forEach((l) => { %><a class="lw-card" href="/leyes/<%= l.id %>">
-    <img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
-    <% const num = l.kind === 'ley' && l.number ? label(l, L) : (l.kind === 'codigo' ? tr('Código', 'Code', 'Gesetzbuch') : tr('Constitución', 'Constitution', 'Verfassung')); %><span class="lw-num"><%= num %><% if (l.status && l.status.code === 'derogada') { %> · <%= tr('derogada', 'repealed', 'aufgehoben') %><% } %></span>
-    <strong><%= L(l.short) %></strong>
-    <span><%= L(l.summary) %></span>
-  </a><% }) %>
-  </div>
+  <% const all = tema || g.items.length <= PEEK + 1, rest = all ? [] : g.items.slice(PEEK); %><div class="lw-grid"><% (all ? g.items : g.items.slice(0, PEEK)).forEach(card); %></div>
+  <% if (rest.length) { %><details class="lw-rest"><summary><span class="lw-rest-closed"><%= tr('Ver las otras ' + rest.length + ' leyes', 'See the other ' + rest.length + ' laws', 'Die weiteren ' + rest.length + ' Gesetze ansehen') %></span><span class="lw-rest-open"><%= tr('Ver menos', 'Show fewer', 'Weniger anzeigen') %></span></summary><div class="lw-grid"><% rest.forEach(card); %></div></details><% } %>
 </section>
 <% }) %>
 <% } %>
