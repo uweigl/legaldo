@@ -46,8 +46,9 @@ function cleanTaxId(s) {
 }
 const showTaxId = (d) => (!d ? '' : d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 10)}-${d.slice(10)}` : `${d.slice(0, 1)}-${d.slice(1, 3)}-${d.slice(3, 8)}-${d.slice(8)}`);
 
+// One request per payment: on a company's case, the one a colleague made counts for everyone who sees the case.
 const requestFor = (userId, { caseId, consultId, part }) => (caseId
-  ? get('SELECT * FROM invoice_requests WHERE user_id = ? AND case_id = ? AND part = ? ORDER BY id DESC LIMIT 1', userId, caseId, part)
+  ? get('SELECT * FROM invoice_requests WHERE case_id = ? AND part = ? ORDER BY id DESC LIMIT 1', caseId, part)
   : get('SELECT * FROM invoice_requests WHERE user_id = ? AND consultation_id = ? ORDER BY id DESC LIMIT 1', userId, consultId));
 
 function request(user, { caseId, consultId, part, name, taxId, now }) {

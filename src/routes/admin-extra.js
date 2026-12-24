@@ -361,12 +361,21 @@ r.get('/cobros', (req, res) => {
     const p = pay.plan(c); c.plan = p;
     if (p.state === 'reported') { c.receipt = receiptOf(c); c.since = (c.receipt && c.receipt.created_at) || c.updated_at; verify.push(c); }
     else if (p.phase === 'balance') { c.since = eventAt(c, ['recovered', 'status']) || c.updated_at; owed.push(c); }
+    else if (pay.over(c)) continue;   // closed: the client is not asked for it either
     else if (p.phase === 'first') { c.since = c.quote_accepted_at; waiting.push(c); }
     else if (p.advance && p.owed == null && ['completed', 'closed'].includes(c.status)) { c.since = c.updated_at; toRecord.push(c); }
   }
+  // What the client said they transferred for this payment (Leo asks, src/leo-file.js), beside what is due
+  for (const c of verify) {
+    const f = get("SELECT value FROM case_facts WHERE case_id = ? AND key = '_paid_amount'", c.id);
+    let t = null; try { t = f && JSON.parse(f.value); } catch (e) { t = null; }
+    if (t && t.phase === c.plan.phase) c.told = { n: t.n, cur: t.cur, short: t.cur === c.quote_currency && t.n < c.plan.due ? c.plan.due - t.n : 0, other: t.cur !== c.quote_currency };
+  }
+  const mine = (k) => quien === 'todos' || work.isMine(k, req.user.id);
+  const CONSULT_FROM = 'FROM consultations k JOIN users u ON u.id = k.user_id LEFT JOIN cases kc ON kc.id = k.case_id';
   const consults = all(
-    `SELECT k.*, u.name AS client_name FROM consultations k JOIN users u ON u.id = k.user_id
-      WHERE k.pay_status = 'reported' AND k.status = 'requested' ORDER BY k.receipt_at`);
+    `SELECT k.*, u.name AS client_name, COALESCE(kc.lawyer_id, u.lawyer_id) AS lawyer_id ${CONSULT_FROM}
+      WHERE k.pay_status = 'reported' AND k.status = 'requested' ORDER BY k.receipt_at`).filter(mine);
   // Collected: the latest confirmation of each payment that is still confirmed today.
   const months = [monthOf(new Date().toISOString())];
   { const d = new Date(Date.parse(months[0] + '-15T12:00:00Z')); d.setUTCMonth(d.getUTCMonth() - 1); months.push(d.toISOString().slice(0, 7)); }
@@ -379,7 +388,8 @@ r.get('/cobros', (req, res) => {
   }
   got.sort((a, c) => c.at.localeCompare(a.at));
   // Consultations by the day their payment was confirmed; older records have only the receipt or the appointment.
-  const paidConsults = all(`SELECT COALESCE(paid_at, receipt_at, starts_at) AS at FROM consultations WHERE pay_status = 'paid' AND status <> 'cancelled'`);
+  const paidConsults = all(`SELECT COALESCE(k.paid_at, k.receipt_at, k.starts_at) AS at, COALESCE(kc.lawyer_id, u.lawyer_id) AS lawyer_id ${CONSULT_FROM}
+     WHERE k.pay_status = 'paid' AND (k.status <> 'cancelled' OR k.credited_case_id IS NOT NULL)`).filter(mine);
   const totals = months.map((m) => {
     const t = {};
     for (const g of got) if (monthOf(g.at) === m) t[g.c.quote_currency || 'DOP'] = (t[g.c.quote_currency || 'DOP'] || 0) + g.amount;
