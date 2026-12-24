@@ -162,6 +162,7 @@ app.use((req, res, next) => {
     user: req.user,
     flash,
     path: req.path,
+    privatePage: sec.PRIVATE_PAGE.test(req.path) || /^\/admin(\/|$)/i.test(req.path),   // no recorder on it (top.ejs)
     csrfField: `<input type="hidden" name="_csrf" value="${csrf}">`,
     year: new Date().getFullYear(),
     hasTemplates: anyPublished(),
@@ -227,7 +228,7 @@ app.use(sec.csrfProtect);
 
 // Private and account pages must stay out of search engines.
 app.use((req, res, next) => {
-  if (/^\/(portal|admin|documentos|cuenta|ingresar|registro|recuperar|restablecer)(\/|$)/.test(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow');
+  if (sec.PRIVATE_PAGE.test(req.path) || /^\/(admin|ingresar|registro|recuperar)(\/|$)/i.test(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow');
   next();
 });
 

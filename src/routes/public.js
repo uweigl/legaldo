@@ -225,7 +225,8 @@ r.post('/ingresar', (req, res) => {
     return loginView(req, res, 200, { step: 'code', email, next });
   }
 
-  if (sec.rateLimited('login:' + ip(req), 10, 15 * 60e3))
+  // Per connection, and per account from anywhere; past that, the code by email still opens the door to its owner.
+  if (sec.rateLimited('login:' + ip(req), 10, 15 * 60e3) || sec.rateLimited('login-to:' + email, 30, 15 * 60e3))
     return fail(429, 'Demasiados intentos. Espere 15 minutos e intente de nuevo.', 'Too many attempts. Wait 15 minutes and try again.', 'Zu viele Versuche. Warten Sie 15 Minuten und versuchen Sie es noch einmal.');
 
   const u = get('SELECT * FROM users WHERE email = ?', email);

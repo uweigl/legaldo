@@ -86,12 +86,17 @@ function csrfValid(req) {
 // themselves once multer has run. Only those routes are exempt here.
 const UPLOAD_ROUTE = /^\/(portal\/consultas\/\d+\/pago|(portal|admin)\/casos\/\d+\/(documentos|nota-de-voz)|portal\/casos\/\d+\/pago|portal\/compartidos\/\d+\/documentos|admin\/facturas\/\d+)$/;
 
+// Pages that are one person's: the office, the account, the documents they wrote with a template, and addresses that
+// carry a one-use link. The statistics and the visitor profiles know them only as "/portal" (site-stats.pageOf), the
+// recorder is not loaded on them (top.ejs) and search engines are kept out. Any letter case: Express answers /Portal too.
+const PRIVATE_PAGE = /^\/(portal|cuenta|sala|documentos|bienvenida|invitacion|empresa\/invitacion|restablecer|ingresar\/enlace)(\/|$)/i;
+
 // The page the form was on (same site only), so "Reload this page" opens a page, not the form's address.
 function backTo(req) {
   if (!req.get('referer')) return null;
   try {
     const u = new URL(req.get('referer') || '', `${req.protocol}://${req.get('host')}`);
-    if (u.host === req.get('host') && u.pathname.startsWith('/')) return u.pathname + u.search + u.hash;
+    if (u.host === req.get('host') && u.pathname.startsWith('/')) return u.pathname.replace(/^\/[/\\]+/, '/') + u.search + u.hash;   // never "//otro-sitio.com"
   } catch { /* no usable referer */ }
   return null;
 }
@@ -130,7 +135,8 @@ function requireAdmin(req, res, next) {
 // Only allow redirects to local paths.
 function safeNext(next, fallback = '/') {
   const s = String(next || '');
-  return /^\/(?![/\\])/.test(s) ? s : fallback;
+  // No control characters either: browsers drop a tab or a line break, and "/<tab>/otro-sitio.com" would leave the site.
+  return /^\/(?![/\\])[^\u0000-\u001f\u007f]*$/.test(s) ? s : fallback;
 }
 
 // ---------- rate limiting (in-memory, per process) ----------
@@ -168,6 +174,9 @@ function securityHeaders(req, res, next) {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'same-origin',
     'X-Frame-Options': 'DENY',
+    // Only our own pages may ask for the camera and microphone (video calls, voice notes, the scanner) or share the
+    // screen, and the site asks for nothing else.
+    'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=()',
   });
   // The site's own SVG artwork animates with a style block inside the file. Those files get a policy
   // that allows only that: no scripts, no network, nothing else.
@@ -180,6 +189,7 @@ module.exports = {
   backTo,
   clientAddress,
   PROD,
+  PRIVATE_PAGE,
   hashPassword,
   verifyPassword,
   parseCookies,

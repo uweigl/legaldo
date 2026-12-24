@@ -214,7 +214,7 @@ r.post('/cuenta/ficha', sec.requireAuth, (req, res) => {
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return accountView(req, res, 400, [{ field: 'law_email', es: 'Revise el correo de contacto.', en: 'Check the contact email.', de: 'Prüfen Sie die Kontakt-E-Mail.' }]);
   // "Fuera de la oficina hasta": a day from today on, or nothing
-  const away = /^\d{4}-\d{2}-\d{2}$/.test(String(req.body.away_until || '')) && req.body.away_until >= require('../slots').todayDR() ? req.body.away_until : null;
+  const until = require('../case-dates').dayParam(req.body.away_until), away = until && until >= require('../slots').todayDR() ? until : null;
   run('UPDATE users SET law_title = ?, bar_no = ?, law_langs = ?, law_bio = ?, law_email = ?, law_phone = ?, away_until = ? WHERE id = ?',
     title, clean(req.body.bar_no, 60) || null, langs || null, String(req.body.law_bio || '').trim().slice(0, 700) || null, email || null, phone || null, away, req.user.id);
   res.flash('ok', 'Ficha guardada. Sus clientes la ven en su Oficina Digital.', 'Card saved. Your clients see it in their Digital Office.', 'Profil gespeichert. Ihre Mandanten sehen es in ihrem Digitalen Büro.');

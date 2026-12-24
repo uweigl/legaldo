@@ -4,7 +4,7 @@
 // Names are Dominican institutions and keep their Spanish names in every language.
 const { get, run, now } = require('./db');
 
-const OFFICES = {
+const OFFICES = { __proto__: null,
   dgii: { es: 'DGII (Impuestos Internos)', en: 'DGII (tax office)', de: 'DGII (Steuerbehörde)' },
   titulos: { es: 'Registro de Títulos', en: 'Registro de Títulos (land registry)', de: 'Registro de Títulos (Grundbuchamt)' },
   mensuras: { es: 'Mensuras Catastrales', en: 'Mensuras Catastrales (cadastre)', de: 'Mensuras Catastrales (Katasteramt)' },
@@ -30,7 +30,7 @@ function set(c, body, today) {
   if (!key) return { error: 'office' };
   const name = String(body.name || '').replace(/\s+/g, ' ').trim().slice(0, 80) || null;
   if (key === 'otra' && !name) return { error: 'name' };
-  const since = /^\d{4}-\d{2}-\d{2}$/.test(String(body.since || '')) && String(body.since) <= today ? String(body.since) : today;
+  const day = require('./case-dates').dayParam(body.since), since = day && day <= today ? day : today;
   const ref = String(body.ref || '').replace(/\s+/g, ' ').trim().slice(0, 60) || null;
   run('UPDATE cases SET outside_at = ?, outside_name = ?, outside_since = ?, outside_ref = ?, updated_at = ? WHERE id = ?', key, key === 'otra' ? name : null, since, ref, now(), c.id);
   return { case: get('SELECT * FROM cases WHERE id = ?', c.id) };

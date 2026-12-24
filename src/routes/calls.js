@@ -56,6 +56,7 @@ r.get('/:token/s', room, (req, res) => {
 
 r.post('/:token/s', room, (req, res) => {
   if (!calls.isActive(req.room)) return res.status(410).json({ ok: false });
+  if (require('../security').rateLimited('signal:' + req.user.id, 1500, 10 * 60e3)) return res.status(429).json({ ok: false });   // a call's setup needs a few dozen
   calls.here(req.room, req.user);
   res.json({ ok: calls.signal(req.room, req.user, String(req.body.kind || ''), req.body.body) });
 });

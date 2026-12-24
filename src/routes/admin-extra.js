@@ -188,7 +188,7 @@ const SORTS = {
   cliente: { label: b('Cliente (A–Z)', 'Client (A–Z)'), fn: (a, c) => norm(a.client_name).localeCompare(norm(c.client_name)) || byRecent(a, c) },
   numero: { label: b('Número de caso (nuevos primero)', 'Case number (newest first)'), fn: (a, c) => c.id - a.id },
 };
-const VIEWS = {
+const VIEWS = { __proto__: null,
   mio: { label: b('Le toca a usted', 'Your turn'), test: (c) => c.turn === 'me' },
   novedades: { label: b('Novedades sin ver', 'Unseen updates'), test: (c) => !!c.news },
   cliente: { label: b('Le toca al cliente', 'Client’s turn'), test: (c) => c.turn === 'client' },
@@ -464,7 +464,7 @@ r.get('/pulso.json', (req, res) => {
 });
 
 const lawyers = () => all(`SELECT id, name, email FROM users WHERE role = 'admin' ORDER BY id`);
-const dayParam = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? String(s) : null);
+const { dayParam } = require('../case-dates');   // a day that exists: "2026-99-99" stopped the page
 const timeParam = (s) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || '')) ? String(s) : null);
 
 r.post('/plan/posponer', (req, res) => {
@@ -490,7 +490,7 @@ r.post('/plan/posponer', (req, res) => {
 
 r.get('/agenda', (req, res) => {
   const today = todayDR();
-  const mes = /^\d{4}-\d{2}$/.test(String(req.query.mes || '')) ? String(req.query.mes) : (dayParam(req.query.dia) || today).slice(0, 7);
+  const mes = /^\d{4}-(0[1-9]|1[0-2])$/.test(String(req.query.mes || '')) ? String(req.query.mes) : (dayParam(req.query.dia) || today).slice(0, 7);
   const sel = dayParam(req.query.dia) || (mes === today.slice(0, 7) ? today : mes + '-01');
   const first = mes + '-01';
   const lead = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7; // weeks start on Monday
@@ -872,7 +872,7 @@ r.post('/respuestas/:id/borrar', (req, res) => {
 });
 
 // ---------- clients ----------
-const CLIENT_SORTS = {
+const CLIENT_SORTS = { __proto__: null,
   pendiente: b('Con algo pendiente de usted primero', 'With something waiting on you first'),
   nombre: b('Nombre (A–Z)', 'Name (A–Z)'),
   reciente: b('Actividad más reciente', 'Latest activity'),
@@ -1136,7 +1136,7 @@ const LVID = () => require('../law-video');
 const vidLang = (req) => (['es', 'en', 'de'].includes(req.query.lengua) ? req.query.lengua : 'es');
 r.get('/videos', (req, res) => {
   const leyes = require('../../config/leyes');
-  const tema = leyes.TOPICS[req.query.tema] ? String(req.query.tema) : '';
+  const tema = Object.hasOwn(leyes.TOPICS, String(req.query.tema)) ? String(req.query.tema) : '';
   const rows = leyes.laws.filter((l) => !tema || l.topic === tema).map((l) => ({ law: l, v: LVID().video(l.id), langs: LVID().languages(l.id), seconds: LVID().script(l).seconds, clips: LVID().clips(l).length }));
   rows.sort((a, b) => Number(Boolean(b.v)) - Number(Boolean(a.v)) || Object.keys(leyes.TOPICS).indexOf(a.law.topic) - Object.keys(leyes.TOPICS).indexOf(b.law.topic));
   res.render('admin/law-videos', { title: res.locals.tr('Videos de leyes', 'Law videos'), rows, tema, leyes, label: LT().label, clock: LVID().clock, done: LVID().published().length });

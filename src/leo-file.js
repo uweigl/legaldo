@@ -16,7 +16,7 @@ const QUESTIONS = {};
 fs.readFileSync(path.join(__dirname, '../public/js/leo.js'), 'utf8')
   .replace(/q_([a-z]+)_([a-z]+): \{ any: T\(\['((?:[^'\\]|\\.)+)'\], \['((?:[^'\\]|\\.)+)'\](?:, \['((?:[^'\\]|\\.)+)'\])?\)/g, (m, topic, fact, es, en, de) => { const un = (s) => s && s.replace(/\\'/g, "'"); (QUESTIONS[topic] = QUESTIONS[topic] || {})[fact] = b(un(es), un(en), un(de)); return m; });
 
-const LABEL = {
+const LABEL = { __proto__: null,
   tiempo: b('Tiempo', 'Length of time', 'Dauer'), salario: b('Salario mensual', 'Monthly salary', 'Monatsgehalt'), fecha: b('Fecha', 'Date', 'Datum'), motivo: b('Motivo que le dieron', 'Reason given', 'Genannter Grund'),
   contrato: b('Contrato', 'Contract', 'Vertrag'), monto: b('Monto', 'Amount', 'Betrag'), hijos: b('Hijos menores', 'Children under 18', 'Kinder unter 18'), acuerdo: b('¿Hay acuerdo?', 'Agreement?', 'Einigung?'),
   testamento: b('Testamento', 'Will', 'Testament'), bienes: b('Bienes', 'Assets', 'Vermögen'), herederos: b('Herederos', 'Heirs', 'Erben'), documento: b('Prueba de la deuda', 'Proof of the debt', 'Nachweis der Schuld'),

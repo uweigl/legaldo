@@ -50,11 +50,21 @@ function subject() {
   return process.env.VAPID_SUBJECT || (/^https:\/\//.test(base) ? base : 'mailto:' + firm.email);
 }
 
+// Our server writes to this address, so it must be a push service on the open internet: a host name (never a number or
+// a name of a private network), the usual port, no user name.
+function publicHost(endpoint) {
+  try {
+    const u = new URL(endpoint), h = u.hostname.toLowerCase().replace(/\.$/, '');
+    return !u.port && !u.username && !u.password && /^[a-z0-9.-]+\.[a-z][a-z0-9-]*$/.test(h) && !/(^|\.)(internal|local|localhost|localdomain|lan|home|corp|intranet|arpa|flycast|invalid)$/.test(h);
+  } catch { return false; }
+}
+
 const B64URL = /^[A-Za-z0-9_-]+=*$/;
 // A subscription as the browser gives it. Only https push services, sane sizes.
 function clean(b) {
   const endpoint = String(b.endpoint || ''), p256dh = String(b.p256dh || ''), auth = String(b.auth || '');
   if (!/^https:\/\/[^\s]+$/.test(endpoint) || endpoint.length > 1000) return null;
+  if (!publicHost(endpoint)) return null;
   if (!B64URL.test(p256dh) || p256dh.length < 40 || p256dh.length > 200) return null;
   if (!B64URL.test(auth) || auth.length < 10 || auth.length > 60) return null;
   return { endpoint, p256dh, auth, device: String(b.device || '').slice(0, 60) };
@@ -66,6 +76,8 @@ function subscribe(userId, s) {
   run(`INSERT INTO push_subs (user_id, endpoint, p256dh, auth, device, created_at) VALUES (?, ?, ?, ?, ?, ?)
        ON CONFLICT(endpoint) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth, device = excluded.device`,
   userId, s.endpoint, s.p256dh, s.auth, s.device, now());
+  // A person's twenty newest devices; without a limit one account could make every notice go out thousands of times
+  run('DELETE FROM push_subs WHERE user_id = ? AND id NOT IN (SELECT id FROM push_subs WHERE user_id = ? ORDER BY id DESC LIMIT 20)', userId, userId);
 }
 
 const unsubscribe = (userId, endpoint) => run('DELETE FROM push_subs WHERE user_id = ? AND endpoint = ?', userId, String(endpoint || ''));

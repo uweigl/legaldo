@@ -126,7 +126,8 @@ function one(id) {
 
 function prune() {
   const cut = new Date(Date.now() - KEEP_DAYS * 864e5).toISOString();
-  for (const r of all('SELECT id FROM visitor_replays WHERE last_at < ?', cut)) { run('DELETE FROM replay_chunks WHERE replay_id = ?', r.id); run('DELETE FROM visitor_replays WHERE id = ?', r.id); }
+  // Private pages are never recorded; an older recording of one (the documents written with a template) goes at once.
+  for (const r of all("SELECT id FROM visitor_replays WHERE last_at < ? OR page LIKE '/documentos/%' OR page LIKE '/restablecer/%'", cut)) { run('DELETE FROM replay_chunks WHERE replay_id = ?', r.id); run('DELETE FROM visitor_replays WHERE id = ?', r.id); }
 }
 
 module.exports = { KEEP_DAYS, save, forProfile, one, prune, clean };

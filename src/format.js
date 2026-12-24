@@ -3,7 +3,7 @@ const i18n = require('./i18n');
 
 const locale = i18n.locale;
 
-const STATUSES = {
+const STATUSES = { __proto__: null,
   received: { es: 'Recibido', en: 'Received', de: 'Eingegangen' },
   reviewing: { es: 'En revisión', en: 'Under review', de: 'In Prüfung' },
   quoted: { es: 'Listo para contratar', en: 'Ready to hire', de: 'Bereit zur Beauftragung' },

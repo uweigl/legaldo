@@ -5,7 +5,7 @@
 const firm = require('../config/firm');
 const { get, all, run, now } = require('./db');
 
-const KINDS = {
+const KINDS = { __proto__: null,
   audiencia: { icon: '⚖️', es: 'Audiencia', en: 'Hearing', de: 'Gerichtstermin (Audiencia)' },
   firma: { icon: '✍️', es: 'Firma', en: 'Signing', de: 'Unterzeichnung' },
   cita: { icon: '📍', es: 'Cita', en: 'Appointment', de: 'Termin' },
