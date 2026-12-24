@@ -271,6 +271,16 @@ test('money worries, trust and small talk keep the service in hand', async () =>
   assert.ok((await e.say('yes please')).links.includes('/empezar?servicio=familiar-detenido'));
 });
 
+test('a greeting is greeted back, and where someone is from does not change the service', async () => {
+  const c = open('es');
+  assert.match((await c.say('hola leo')).text, /Hola/);
+  await c.say('el precio de la residencia');
+  const svc = c.state().asked.lastSvc;
+  assert.match(svc, /residencia/);
+  await c.say('soy cubano');
+  assert.equal(c.state().asked.lastSvc, svc);
+});
+
 test('a signed-in client is sent to the page that shows it', async () => {
   const cases = [{ id: 7, ref: 'JR-2026-0007', service: 'Divorcio', title: 'Suba el acta', text: '', href: '/portal/casos/7', cta: 'Abrir', wait: false }];
   const c = open('es', '/', cases);

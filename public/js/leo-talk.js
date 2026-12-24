@@ -91,17 +91,26 @@
     return id ? aspectOpts(id).concat(nx, [{ t: T('No es ese servicio', 'Not that service', 'Nicht diese Leistung'), a: 'not', soft: 1 }, OTHER]) : areaOpts();
   };
 
-  var toLast = function () { var li = log.lastElementChild; if (li) log.scrollTop = li.offsetHeight > log.clientHeight ? li.offsetTop - log.offsetTop : log.scrollHeight; };
+  // A long answer from its first line; and an answer with the 911 button from that message, even on the smallest phone
+  var toLast = function () {
+    var li = log.lastElementChild, call = li;
+    while (call && !/chat-me/.test(call.className) && !call.querySelector('a[href^="tel:"]')) call = call.previousElementSibling;
+    if (call && !/chat-me/.test(call.className)) li = call;
+    if (li) log.scrollTop = li !== log.lastElementChild || li.offsetHeight > log.clientHeight ? li.offsetTop - log.offsetTop : log.scrollHeight;
+  };
   var moved = 0;
   ['wheel', 'touchmove'].forEach(function (e) { log.addEventListener(e, function () { moved = Date.now(); }, { passive: true }); });
   var draw = function (t, fresh) {
     var li = el('li', 'chat-' + t.who + (fresh ? ' chat-new' : ''));
     if (t.who === 'lawyer') li.append(el('p', 'chat-name', (t.name || T('Un abogado', 'A lawyer', 'Das Anwaltsteam')) + ' · Juris'));
+    var addLink = function (l) { var a = el('a', 'chat-link' + (l.cls ? ' ' + l.cls : '')); a.href = l.u; a.append(el('strong', '', l.t)); if (l.s) a.append(el('small', '', l.s)); li.append(a); };
+    var tel = (t.links || []).filter(function (l) { return /^tel:/.test(l.u); });
+    tel.forEach(addLink);   // the emergency call is above the words
     if (t.text) li.append(el('p', '', t.text));
     if (t.list) { var ol = el('ol', 'chat-steps'); t.list.forEach(function (x) { ol.append(el('li', '', x)); }); li.append(ol); }
-    var links = (t.links || []).slice(), top = links[0] && links[0].go;
+    var links = (t.links || []).filter(function (l) { return tel.indexOf(l) < 0; }), top = links[0] && links[0].go;
     if (top && !links.some(function (l) { return /^\/empezar/.test(l.u); })) links.splice(1, 0, { u: '/empezar?servicio=' + encodeURIComponent(top), t: T('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen'), cls: 'chat-go' });
-    links.forEach(function (l) { var a = el('a', 'chat-link' + (l.cls ? ' ' + l.cls : '')); a.href = l.u; a.append(el('strong', '', l.t)); if (l.s) a.append(el('small', '', l.s)); li.append(a); });
+    links.forEach(addLink);
     if (t.send) { var b = el('button', 'btn btn-small chat-send', D.send); b.type = 'button'; b.dataset.chatSend = '1'; li.append(b); }
     if (t.opts && t.opts.length) li.append(options(t.opts));
     log.append(li);
@@ -728,6 +737,8 @@
   var AGREE = /^(si|claro( que si)?|yes|yeah|sure|ok si|si claro|dale)( por favor| please| gracias)?\W*$/;
   var TURN = /^(no |ok |ay |oh |well |bueno |pero |but |espere? |wait )*(perdon[ae]? |sorry |espera |wait |mejor (no |dicho )?|olvid\w+ (eso|lo|esto)?|dejalo |cambie de (idea|opinion)|en realidad|la verdad es que|lo que (quiero|necesito)|actually|forget (it|that)|never ?mind|instead|i changed my mind|i would rather|i'd rather|no wait)\b/;
   var ALSO = /^(y |and |ok |bueno )*(tambien|ademas|aparte( de eso)?|otra cosa|also|besides|in addition|another thing|i also|we also)\b/;
+  // "soy cubano", "I am American": where they are from, not another matter
+  var WHO_AM = /^(yo )?(soy|somos|i am|i'?m|we are|ich bin) (an? )?(de |from |aus )?[a-z]+(an[oa]s?|ens[ei]s?|es[ae]?s?|ol[ae]?s?|ish|ian|ean|er|erin|isch)[.!]*$/;
   var WANTS = /^(quiero|queremos|necesito|quisiera|i want|i need|we want|we need|i would like|i'd like)\b/;
   var FILLER = /^((no|ok|ay|oh|well|bueno|pero|but|perdon[ae]?|sorry|esper[ae]|wait|mejor|dicho|olvid\w+|eso|esto|dejalo|cambie de (idea|opinion)|en realidad|la verdad es que|actually|forget (it|that)|never ?mind|instead|i changed my mind|y|and|primero|first|tambien|ademas|also|besides|just)[\s,.;:]+)+/;
   var needsHelp = function (p) { return ALSO.test(p) || TURN.test(p); };
@@ -846,6 +857,8 @@
       return leoSays([{ text: 'It looks like you write in English. The whole site, and I, can switch to English:', links: [{ u: location.pathname + '?hl=en', t: 'Switch to English' }], opts: [{ t: 'Continue in Spanish', a: 'again', v: heard }] }], 'bright');
     }
     if (!answer.inner && care(p, orig)) return;
+    // only a greeting ("hi Leo"): greeted back, not the written answer about who Leo is
+    if (!pending && p.length < 40) for (var g = 0; g < 2; g++) if (INTENTS[g][0].test(p)) return leoSays(INTENTS[g][2](), INTENTS[g][1]);
     if (!answer.inner && D.client && clientAsks(p)) return;
     if (!answer.inner && CASE_Q.test(p.replace(/^[¿¡\s]+/, ''))) return myCases();
     if (!answer.inner && direct(p)) return;
@@ -1090,7 +1103,7 @@
     // 2. what fits, with its price a tap away
     var unclear = pick || (u.topic && story.length > 1) || REFINE.some(function (x) { return x[2] && x[0].test(plain(all)); }) ? '' : vague(all);
     // a short addition with no matter of its own ("ayer", "he is american") does not change the service he already found
-    var stays = !pick && !wasTap && asked.lastSvc && story.length > 1 && text.length < 60 && !WANTS.test(plain(text)) && !Mind.understand(text).topic && !vague(story[0]);
+    var stays = !pick && !wasTap && asked.lastSvc && story.length > 1 && text.length < 60 && !WANTS.test(plain(text)) && !Mind.understand(text).topic && !vague(story[0]) || !pick && !wasTap && !!asked.lastSvc && WHO_AM.test(plain(text).trim());
     (pick ? byIds([pick]) : stays ? byIds([asked.lastSvc]) : unclear ? Promise.resolve([]) : services(all, u.topic)).then(function (found) {
       // a tapped answer adds a fact; it does not change the service he already found
       if (found.length && !(wasTap && asked.lastSvc)) asked.lastSvc = found[0].u.split('/').pop();
