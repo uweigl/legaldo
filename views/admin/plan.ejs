@@ -11,12 +11,15 @@
    const go = (t) => { const [path, hash] = t.href.split('#'); return path + (path.includes('?') ? '&' : '?') + 'plan=1' + (hash ? '#' + hash : ''); };
    // The button says what it does.
    const VERB = { pay: ['Ver el pago', 'See the payment'], reply: ['Leer y responder', 'Read and reply'], price: ['Poner los honorarios', 'Set the fee'], news: ['Escribir la novedad', 'Write the update'], seen: ['Verlo', 'See it'],
-     start: ['Abrir el expediente', 'Open the file'], confirm: ['Abrir la consulta', 'Open the consultation'], call: ['Abrir la consulta', 'Open the consultation'], case_date: ['Abrir el caso', 'Open the case'], rem: ['Abrir', 'Open'], invoice: ['Ver el pedido', 'See the request'] };
+     claim: ['Revisar el plazo', 'Check the time limit'], start: ['Abrir el expediente', 'Open the file'], confirm: ['Abrir la consulta', 'Open the consultation'], call: ['Abrir la consulta', 'Open the consultation'], case_date: ['Abrir el caso', 'Open the case'], rem: ['Abrir', 'Open'], invoice: ['Ver el pedido', 'See the request'] };
    const verb = (t) => tr(...(VERB[t.kind] || ['Empezar', 'Start']));
    const soonIn = (t) => t.inMin > 0 ? tr('En ' + t.inMin + ' min', 'In ' + t.inMin + ' min') : tr('Es la hora', 'It is time');
    const dayName = (d) => i18n.dateFormat(i18n.locale(lang), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
    const move = (t) => { %><form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><button class="link" type="submit" title="<%= tr('Pasarla a su próximo día de trabajo', 'Move it to your next working day') %>"><%= tr('Mañana', 'Tomorrow') %></button></form><% };
    const notDate = (t) => { %><form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><input type="hidden" name="never" value="1"><button class="link" type="submit" title="<%= tr('Leo no vuelve a preguntarle por ese día', 'Leo will not ask about that day again') %>"><%= tr('No es una fecha del caso', 'Not a date of the case') %></button></form><% };
+   const claimOff = (t) => { %><form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><input type="hidden" name="never" value="1"><button class="link" type="submit" title="<%= tr('Leo no vuelve a avisarle de ese plazo', 'Leo will not warn you about that time limit again') %>"><%= tr('Ya está atendido', 'Already dealt with') %></button></form><% };
+   // Who, about what, and in the client's own words: enough to choose without opening each case
+   const about = (t) => { if (t.who) { const [name, ...ref] = t.who.split(' · '); %><small><% if (t.svc) { %><%= name %><span class="plan-ref"> · <%= ref.join(' · ') %></span> · <%= L(t.svc) %><% } else { %><%= t.who %><% } %></small><% } if (t.say) { %><small class="plan-say">«<%= t.say %>»</small><% } };
    const doneBtn = (t, big) => { %><form method="post" action="/admin/recordatorios/<%= t.reminderId %>/hecho" class="plan-move"><%- csrfField %><button class="<%= big ? 'btn btn-ghost' : 'link plan-done-link' %>" type="submit">✓ <%= tr('Hecho', 'Done') %></button></form><% }; %>
 <section class="leo-plan" id="plan" aria-labelledby="plan-h">
   <div class="plan-head">
@@ -31,22 +34,23 @@
   <% const agenda = p.agenda.filter((t) => !p.next || t.key !== p.next.key); if (agenda.length) { %>
     <ol class="plan-agenda" aria-label="<%= tr('Agenda de hoy', 'Today’s agenda') %>">
       <% agenda.forEach((t) => { %>
-        <li class="<%= t.past ? 'is-past' : '' %>"><a href="<%= go(t) %>"><time><%= t.time || tr('Hoy', 'Today') %></time> <span aria-hidden="true"><%= t.icon %></span> <span><%= L(t.title) %><% if (t.who) { %> · <%= t.who %><% } %></span><% if (t.past) { %> <span class="hint"><%= tr('ya pasó', 'time passed') %></span><% } %></a></li>
+        <li class="<%= t.past ? 'is-past' : '' %>"><a href="<%= go(t) %>"><time><%= t.time ? clock(t.time) : tr('Hoy', 'Today') %></time> <span aria-hidden="true"><%= t.icon %></span> <span><%= L(t.title) %><% if (t.who) { %> · <%= t.who %><% } %></span><% if (t.past) { %> <span class="hint"><%= tr('ya pasó', 'time passed') %></span><% } %></a></li>
       <% }) %>
     </ol>
   <% } %>
 
   <% if (first) { const t = first; %>
     <div class="plan-now">
-      <p class="plan-now-k"><% if (p.next) { %><%= soonIn(t) %> · <%= t.time %><% } else { %><%= tr('Ahora', 'Now') %> · <%= doneN + 1 %>/<%= p.total %><% } %></p>
+      <p class="plan-now-k"><% if (p.next) { %><%= soonIn(t) %> · <%= clock(t.time) %><% } else { %><%= tr('Ahora', 'Now') %> · <%= doneN + 1 %>/<%= p.total %><% } %></p>
       <h3><span aria-hidden="true"><%= t.icon %></span> <%= L(t.title) %></h3>
       <% if (t.who) { %><p class="plan-who"><%= t.who %><% if (t.svc) { %> · <%= L(t.svc) %><% } %></p><% } %>
+      <% if (t.say) { %><p class="plan-say">«<%= t.say %>»</p><% } %>
       <p class="plan-tags"><% if (!p.next) { %><span class="plan-due<%= t.late ? ' is-late' : '' %>"><%= due(t) %></span> <% } %><span>⏱ <%= mins(t.mins) %></span></p>
       <div class="plan-acts">
         <a class="btn btn-xl" href="<%= go(t) %>"><%= verb(t) %> →</a>
         <% if (t.kind === 'rem') doneBtn(t, true); %>
         <% if (canMove(t)) move(t); %>
-        <% if (t.kind === 'date') notDate(t); %>
+        <% if (t.kind === 'date') notDate(t); if (t.kind === 'claim') claimOff(t); %>
       </div>
     </div>
     <% if (rest.length) { %>
@@ -60,9 +64,9 @@
       <ol class="plan-list" start="2">
         <% rest.forEach((t) => { %>
           <li>
-            <a href="<%= go(t) %>"><span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %></span>
+            <a href="<%= go(t) %>"><span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% about(t); %></span>
               <span class="plan-due<%= t.late ? ' is-late' : '' %>"><%= t.late ? due(t) : '⏱ ' + mins(t.mins) %></span></a>
-            <% if (t.kind === 'rem') doneBtn(t); else if (canMove(t)) move(t); if (t.kind === 'date') notDate(t); %>
+            <% if (t.kind === 'rem') doneBtn(t); else if (canMove(t)) move(t); if (t.kind === 'date') notDate(t); if (t.kind === 'claim') claimOff(t); %>
           </li>
         <% }) %>
       </ol>
@@ -70,7 +74,7 @@
   <% } else { %>
     <div class="plan-now plan-clear">
       <h3>🎉 <%= upcoming.length ? tr('Nada más por ahora', 'Nothing else for now') : p.total ? tr('Terminó su plan de hoy', 'You finished today’s plan') : tr('Hoy no tiene tareas pendientes', 'No tasks for today') %></h3>
-      <p><%= upcoming.length && upcoming[0].time ? tr('Lo próximo de hoy es a las ' + upcoming[0].time + '.', 'Next today is at ' + upcoming[0].time + '.') : p.extra.length ? tr('Si le queda tiempo, abajo tiene ' + p.extra.length + ' cosas opcionales. Si no, descanse: Leo le avisa cuando llegue algo.', 'If you have time, there are ' + p.extra.length + ' optional things below. If not, rest: Leo lets you know when something comes in.') : tr('Leo le avisa cuando llegue algo.', 'Leo lets you know when something comes in.') %></p>
+      <p><%= upcoming.length && upcoming[0].time ? tr('Lo próximo de hoy es a las ' + clock(upcoming[0].time) + '.', 'Next today is at ' + clock(upcoming[0].time) + '.') : p.extra.length ? tr('Si le queda tiempo, abajo tiene ' + p.extra.length + ' cosas opcionales. Si no, descanse: Leo le avisa cuando llegue algo.', 'If you have time, there are ' + p.extra.length + ' optional things below. If not, rest: Leo lets you know when something comes in.') : tr('Leo le avisa cuando llegue algo.', 'Leo lets you know when something comes in.') %></p>
     </div>
   <% } %>
 
@@ -111,7 +115,7 @@
       <h3 class="plan-sub"><%= tr('Próximos días', 'Coming up') %></h3>
       <ol class="plan-list plan-soon">
         <% p.soon.slice(0, 4).forEach((t) => { %>
-          <li><a href="<%= t.href %>"><time datetime="<%= t.due %>"><%= dayName(t.due) %><% if (t.time) { %> <b><%= t.time %></b><% } %></time> <span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %></span></a></li>
+          <li><a href="<%= t.href %>"><time datetime="<%= t.due %>"><%= dayName(t.due) %><% if (t.time) { %> <b><%= clock(t.time) %></b><% } %></time> <span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %></span></a></li>
         <% }) %>
       </ol>
       <% if (p.soon.length > 4) { %><p class="hint"><%= tr('Y ' + (p.soon.length - 4) + ' más en la agenda.', 'And ' + (p.soon.length - 4) + ' more on the calendar.') %></p><% } %>

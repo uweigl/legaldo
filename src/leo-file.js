@@ -199,6 +199,13 @@ function claimDeadline(topic, service, answers, as, at) {
   return d ? { end: d.end, left: d.left, art: d.d.art, from: end } : null;
 }
 
+// The same deadline without preparing the whole file, for the lawyer's plan and the case list.
+function claimOf(c, service) {
+  if (!service || !CLAIMS[service.id]) return null;
+  const topic = topicFor(c, service), at = Date.parse(c.created_at) || Date.now();
+  return claimDeadline(topic, service, answersFor(c.id), Mind.understandAs(c.description || '', topic, null, at), at);
+}
+
 const put = (c, key, value) => run(`INSERT INTO case_facts (case_id, key, value, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(case_id, key) DO UPDATE SET value = excluded.value, created_at = excluded.created_at`, c.id, key, value, now());
 
 // "No lo tengo": Leo stops asking for that document and tells the lawyer what the client said about it.
@@ -313,4 +320,4 @@ function autoRemind(c, f, at = Date.now()) {
 
 // Checklist slots the client said they do not have.
 const skippedSlots = (caseId) => new Set(all("SELECT key FROM case_facts WHERE case_id = ? AND key LIKE 'doc:%'", caseId).map((r) => Number(r.key.slice(4))));
-module.exports = { skippedSlots, fileFromMessage, autoRemind, lastClientActivity, NUDGE, HIRE_NUDGE, checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };
+module.exports = { claimOf, skippedSlots, fileFromMessage, autoRemind, lastClientActivity, NUDGE, HIRE_NUDGE, checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };

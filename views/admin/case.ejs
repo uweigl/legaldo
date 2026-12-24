@@ -255,7 +255,7 @@
           <li class="cdate <%= d.on_date < dateToday() ? 'is-past' : '' %>">
             <span class="cdate-ico" aria-hidden="true"><%= k.icon %></span>
             <span class="cdate-t"><% if (d.title) { %><small class="cdate-kind"><%= L(k) %></small><% } %><strong><%= d.title || L(k) %></strong>
-              <small><%= fmtDay(d.on_date) %><%= d.at_time ? ' · ' + d.at_time : '' %><%= d.place ? ' · ' + d.place : '' %><%= d.attend ? ' · ' + tr('el cliente debe ir', 'the client must attend') : '' %><%= d.reminded_at ? ' · ' + tr('recordado', 'reminded') : '' %></small></span>
+              <small><%= fmtDay(d.on_date) %><%= d.at_time ? ' · ' + clock(d.at_time) : '' %><%= d.place ? ' · ' + d.place : '' %><%= d.attend ? ' · ' + tr('el cliente debe ir', 'the client must attend') : '' %><%= d.reminded_at ? ' · ' + tr('recordado', 'reminded') : '' %></small></span>
             <% if (d.on_date >= dateToday()) { %><form method="post" action="<%= base %>/fechas" data-confirm="<%= tr('¿Cancelar esta fecha? El cliente recibe un aviso.', 'Cancel this date? The client gets a notice.') %>"><%- csrfField %><input type="hidden" name="action" value="cancel"><input type="hidden" name="date" value="<%= d.id %>"><button class="link" type="submit"><%= tr('Cancelar', 'Cancel') %></button></form><% } %>
           </li>
           <% }) %>
@@ -426,7 +426,7 @@
         <% if (caseReminders.length) { %>
           <ul class="plan-list">
             <% caseReminders.forEach((x) => { %>
-              <li class="<%= x.done_at ? 'is-done' : '' %>"><span class="plan-t"><strong><%= x.done_at ? '✓ ' : '' %><%= x.text %></strong><small><%= fmtDay(x.due_on) %><%= x.at_time ? ' · ' + x.at_time : '' %></small></span>
+              <li class="<%= x.done_at ? 'is-done' : '' %>"><span class="plan-t"><strong><%= x.done_at ? '✓ ' : '' %><%= x.text %></strong><small><%= fmtDay(x.due_on) %><%= x.at_time ? ' · ' + clock(x.at_time) : '' %></small></span>
                 <% if (!x.done_at) { %><form method="post" action="/admin/recordatorios/<%= x.id %>/hecho" class="plan-move"><%- csrfField %><input type="hidden" name="back" value="<%= base %>#recordatorios"><button class="link" type="submit">✓ <%= tr('Hecho', 'Done') %></button></form><% } %></li>
             <% }) %>
           </ul>

@@ -13,6 +13,9 @@
       <% if (act) { %><span class="cb-act"><%- act %></span><% } %>
     </li>
   <% };
+  // What the lawyer can do about money that has not come: Leo's detail-free reminder, or a message of their own.
+  const chase = (c, leo) => (leo ? '<form method="post" action="/admin/casos/' + c.id + '/recordar">' + csrfField + '<input type="hidden" name="back" value="cobros"><button class="btn btn-small btn-ghost" type="submit" data-tip="' + escapeAttr(tr('Le escribe por correo que en su Oficina Digital le falta algo, sin detalles ni montos', 'Emails them that something is pending in their Digital Office, with no details or amounts')) + '">🦉 ' + tr('Recordarle', 'Remind them') + '</button></form>' : '')
+    + '<a class="btn btn-small btn-ghost" href="/admin/mensajes?c=' + c.id + '#mensajes">💬 ' + tr('Escribirle', 'Write to them') + '</a>';
   const total = (list) => { const t = {}; list.forEach((c) => { t[c.quote_currency || 'DOP'] = (t[c.quote_currency || 'DOP'] || 0) + c.plan.due; }); return sumText(t); };
 %>
 <section class="wrap section cb-page">
@@ -97,7 +100,7 @@
   <section class="panel cb-block" aria-labelledby="cb-o">
     <h2 id="cb-o">⏳ <%= tr('Saldos por cobrar', 'Balances to collect') %><% if (owed.length) { %> · <%= total(owed) %><% } %></h2>
     <% if (!owed.length) { %><p class="empty"><%= tr('Ningún saldo pendiente.', 'No balance pending.') %></p><% } %>
-    <ul class="cb-list"><% owed.forEach((c) => { row(c, money(c.plan.due, c.quote_currency), (c.plan.advance ? (c.plan.deal ? tr('Saldo sobre el valor de la operación', 'Balance on the value of the transaction') : tr('Saldo sobre lo recuperado', 'Balance on the amount recovered')) : tr('Segunda mitad, caso terminado', 'Second half, case finished')) + ' · ' + when(age(c.since))); }) %></ul>
+    <ul class="cb-list"><% owed.forEach((c) => { row(c, money(c.plan.due, c.quote_currency), (c.plan.advance ? (c.plan.deal ? tr('Saldo sobre el valor de la operación', 'Balance on the value of the transaction') : tr('Saldo sobre lo recuperado', 'Balance on the amount recovered')) : tr('Segunda mitad, caso terminado', 'Second half, case finished')) + ' · ' + when(age(c.since)), chase(c)); }) %></ul>
   </section>
 
   <% if (toRecord.length) { %>
@@ -111,7 +114,7 @@
   <section class="panel cb-block" aria-labelledby="cb-w">
     <h2 id="cb-w">🤝 <%= tr('Contrataron y aún no pagan', 'Hired, not paid yet') %><% if (waiting.length) { %> · <%= total(waiting) %><% } %></h2>
     <% if (!waiting.length) { %><p class="empty"><%= tr('Nadie.', 'No one.') %></p><% } %>
-    <ul class="cb-list"><% waiting.forEach((c) => { row(c, money(c.plan.due, c.quote_currency), what(c.plan.advance ? 'advance' : c.plan.split ? 'first' : 'full') + ' · ' + tr('contrató', 'hired') + ' ' + when(age(c.since))); }) %></ul>
+    <ul class="cb-list"><% waiting.forEach((c) => { row(c, money(c.plan.due, c.quote_currency), what(c.plan.advance ? 'advance' : c.plan.split ? 'first' : 'full') + ' · ' + tr('contrató', 'hired') + ' ' + when(age(c.since)), chase(c, true)); }) %></ul>
     <p class="hint"><%= tr('Leo le pide el pago al cliente cuando tiene todo lo necesario para empezar.', 'Leo asks the client for the payment once he has everything needed to start.') %></p>
   </section>
 

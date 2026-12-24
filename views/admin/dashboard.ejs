@@ -35,7 +35,7 @@
     <% if (locals.backupDue) { %><li class="is-due"><a href="/admin/respaldo">💾 <span><%= tr('7 días sin copia de seguridad', '7 days without a backup') %></span> <span aria-hidden="true">→</span></a></li><% } %>
   </ul><% } %>
   <% const planLeft = plan.left, first = plan.next; %>
-  <%- include('../partials/guide', { small: true, pose: planLeft || first ? 'guia' : 'fiesta', say: first ? tr('Primero su cita de las ' + first.time + '. Lo demás lo tengo en orden para después.', 'First, your ' + first.time + ' appointment. I have the rest in order for afterwards.')
+  <%- include('../partials/guide', { small: true, pose: planLeft || first ? 'guia' : 'fiesta', say: first ? tr('Primero su cita de las ' + clock(first.time) + '. Lo demás lo tengo en orden para después.', 'First, your ' + clock(first.time) + ' appointment. I have the rest in order for afterwards.')
     : planLeft && !plan.main.length ? tr('Sus tareas están al día. Hoy le queda lo que ve en la agenda.', 'Your tasks are up to date. What is left today is on your agenda.')
     : planLeft
     ? (plan.done.length ? tr('Va muy bien: ' + plan.done.length + (plan.done.length === 1 ? ' hecha' : ' hechas') + '. ' + (planLeft === 1 ? 'Le queda 1' : 'Le quedan ' + planLeft) + '. Siga con la que le marco.', 'Going well: ' + plan.done.length + ' done, ' + planLeft + ' to go. Carry on with the one I marked.') : tr('Le preparé su plan de hoy: ' + planLeft + (planLeft === 1 ? ' tarea' : ' tareas') + ', en orden. Empiece por la primera; yo vigilo los plazos.', 'I prepared your plan for today: ' + planLeft + (planLeft === 1 ? ' task' : ' tasks') + ', in order. Start with the first; I watch the deadlines.'))
@@ -83,6 +83,13 @@
     </div>
 
     <aside class="col-side">
+      <% const sums = (t) => Object.keys(t).length ? Object.keys(t).map((k) => money(t[k], k)).join(' + ') : money(0, 'DOP'); const mn = moneyNow; %>
+      <h2 class="dash-money-h">💵 <%= tr('Sus cobros', 'Your payments') %></h2>
+      <ul class="ux5-summary-list dash-money">
+        <% if (mn.verify) { %><li class="is-due"><a href="/admin/cobros#cb-v"><span><%= tr('Comprobantes por verificar', 'Receipts to verify') %></span><strong><%= mn.verify %></strong></a></li><% } %>
+        <li><a href="/admin/cobros#cb-o"><span><%= tr('Por cobrar', 'Still to collect') %><% if (mn.dueN) { %> <small><%= mn.dueN === 1 ? tr('1 caso', '1 case') : tr(mn.dueN + ' casos', mn.dueN + ' cases') %></small><% } %></span><strong><%= sums(mn.due) %></strong></a></li>
+        <li><a href="/admin/cobros"><span><%= tr('Cobrado este mes', 'Collected this month') %></span><strong><%= sums(mn.month) %></strong></a></li>
+      </ul>
       <h2>📅 <%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
       <% if (!consultations.length) { %>
         <p class="empty"><%= tr('No hay consultas agendadas.', 'No consultations booked.') %></p>
@@ -119,14 +126,10 @@
       <p class="hint"><a href="/admin/embudo">📊 <%= tr('Por servicio y por idioma, desde la primera visita', 'By service and language, from the first visit') %> →</a></p>
       <% if (owed) { %><p class="hint"><a href="/admin/cobros"><%= tr('Saldos por cobrar de casos terminados', 'Balances owed on finished cases') %></a>: <strong><%= owed %></strong></p><% } %>
       </details>
+      <%# Only what a lawyer starts from here; the rest of the office is in the menu, under Más. %>
       <p class="quick-links">
-        <a class="btn btn-ghost" href="/admin/casos?limpiar=1">🗂️ <%= tr('Todos los casos', 'All cases') %></a>
+        <a class="btn btn-ghost" href="/admin/clientes#nuevo">＋ <%= tr('Nuevo cliente', 'New client') %></a>
         <a class="btn btn-ghost" href="/admin/plantillas">📄 <%= tr('Plantillas', 'Templates') %></a>
-        <a class="btn btn-ghost" href="/admin/cobros">💵 <%= tr('Cobros', 'Payments') %></a>
-        <a class="btn btn-ghost" href="/admin/opiniones">⭐ <%= tr('Opiniones', 'Opinions') %></a>
-        <a class="btn btn-ghost" href="/admin/respaldo">💾 <%= tr('Copia de seguridad', 'Backup') %></a>
-        <a class="btn btn-ghost" href="/admin/correo">✉️ <%= tr('Probar el correo', 'Test email') %></a>
-        <a class="btn btn-ghost" href="/admin/prueba-video">🎥 <%= tr('Probar videollamadas', 'Test video calls') %></a>
       </p>
     </aside>
   </div>

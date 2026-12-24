@@ -211,3 +211,31 @@ test('of the ordinary work, what is late goes first; a renewal is late only once
   assert.deepEqual(p.main.filter((t) => t.kind !== 'finish').map((t) => t.kind), ['start', 'price', 'renew']);
   assert.equal(p.main.find((t) => t.kind === 'renew').late, 0);
 });
+
+test('the legal time to claim enters the plan three weeks before, first in its last week, and leaves when settled', () => {
+  const at = (today, o = {}) => work.caseTasks(kase({ step: 'hire', turn: 'client', status: 'quoted', claim: { end: '2027-01-24' }, ...o }), today, new Set()).find((t) => t.kind === 'claim');
+  assert.equal(at('2026-12-24').due, '2027-01-03'); assert.equal(at('2026-12-24').asap, false);
+  assert.equal(at('2027-01-05').due, '2027-01-05'); assert.equal(at('2027-01-05').pri, 3);
+  assert.equal(at('2027-01-18').pri, 0);
+  assert.match(at('2027-01-18').title.es, /vence el 24\/01\/2027/);
+  assert.match(at('2027-01-30').title.es, /venció el 24\/01\/2027/);
+  assert.ok(work.canMove(at('2027-01-18')));
+  for (const o of [{ status: 'completed' }, { outside_at: 'tribunal' }, { date_days: '2027-01-20,2027-01-24' }, { claim: null }]) assert.equal(at('2027-01-18', o), undefined);
+  const input = base({ today: '2026-12-24', cases: [kase({ step: 'hire', turn: 'client', status: 'quoted', claim: { end: '2027-01-24' } })] });
+  assert.equal(work.calendar(input, '2026-12-24', '2027-01-31')['2027-01-24'][0].kind, 'claim', 'the agenda shows the last day itself');
+  assert.equal(work.planFor({ ...input, today: '2027-01-26' }).main.find((t) => t.kind === 'claim').late, 2);
+  assert.equal(work.planFor({ ...input, today: '2027-01-20', snoozed: new Map([['claim:1:2027-01-24', work.NEVER]]) }).main.length, 0);
+});
+
+test('a task says what it is about: the service and the client\u2019s own words', () => {
+  const t = (o) => work.caseTasks(kase(o), '2026-12-15', new Set())[0];
+  assert.equal(t({ step: 'reply', last_msg_body: 'Hola,\n ¿cuánto   tarda?' }).say, 'Hola, ¿cuánto tarda?');
+  assert.equal(t({ step: 'reply', last_msg_body: '🎤 0:03' }).say, 'Nota de voz · 0:03');
+  assert.equal(t({ step: 'hire', turn: 'client', news: 'created', description: 'Quiero una SRL' }).say, 'Quiero una SRL');
+  assert.equal(t({ step: 'hire', turn: 'client', news: 'accepted', description: 'Quiero una SRL' }).say, '');
+});
+
+test('hours are written as people read them in each language', () => {
+  const { clock } = require('../src/clock');
+  assert.match(clock('14:30', 'es'), /^2:30\u00a0p\.\u00a0m\.$/); assert.match(clock('14:30', 'en'), /^2:30\u00a0PM$/); assert.equal(clock('14:30', 'de'), '14:30'); assert.equal(clock(null, 'es'), '');
+});

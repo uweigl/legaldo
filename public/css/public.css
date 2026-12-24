@@ -6673,3 +6673,12 @@ body.is-searching .an-first, body.is-searching .an-found, body.is-searching .an-
 .fg-n { font-weight: 700; font-size: 1.12rem; overflow-wrap: normal; text-align: right; font-variant-numeric: tabular-nums; }
 .fg-n span { font-weight: 400; font-size: 0.88rem; white-space: nowrap; }
 .fg-src { grid-column: 1 / -1; line-height: 1.4; }
+/* ---- Despacho: what each task is about, the money at a glance, and rows that line up ---- */
+@media (max-width: 700px) {
+  .ux5-cases .ux5-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+}
+@media (max-width: 340px) {
+  .ux5-cases .ux5-tabs { grid-template-columns: 1fr; }
+}
+/* The card that waits on the client is pale: the dark shading of the blue card only muddied it */
+.next.next-wait { background-image: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)); box-shadow: 0 10px 24px -18px rgba(0, 26, 61, 0.45); }

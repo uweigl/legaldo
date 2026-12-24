@@ -30,7 +30,7 @@
           </p><% } %>
           <p class="pre"><%= k.topic %></p>
           <% if (live && k.sameDay.length) { %><ul class="ux6-same">
-            <% k.sameDay.forEach((d) => { %><li class="<%= d.clash ? 'is-clash' : '' %>"><%= d.clash ? '⚠️ ' + tr('Se cruza con', 'Clashes with') : tr('Ese día también tiene', 'That day you also have') %>: <a href="/admin/casos/<%= d.case_id %>#fechas"><%= L(d.name) %><%= d.at_time ? ' ' + d.at_time : '' %></a> · <%= d.client_name %></li><% }) %>
+            <% k.sameDay.forEach((d) => { %><li class="<%= d.clash ? 'is-clash' : '' %>"><%= d.clash ? '⚠️ ' + tr('Se cruza con', 'Clashes with') : tr('Ese día también tiene', 'That day you also have') %>: <a href="/admin/casos/<%= d.case_id %>#fechas"><%= L(d.name) %><%= d.at_time ? ' ' + clock(d.at_time) : '' %></a> · <%= d.client_name %></li><% }) %>
           </ul><% } %>
           <p class="actions"><a class="btn btn-ghost btn-small" href="mailto:<%= k.client_email %>">✉️ <%= tr('Correo', 'Email') %></a>
             <% if (wa) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp</a><% } %>

@@ -182,6 +182,11 @@ const T = {
     es: [(p) => `Su agenda del ${p.day}`, (p) => `Recordatorio de Leo: el ${p.day} tiene ${p.n === 1 ? 'una fecha de un caso' : p.n + ' fechas de casos'} en su agenda. Ábrala para ver la hora y el lugar.`],
     en: [(p) => `Your calendar for ${p.dayEn}`, (p) => `Reminder from Leo: on ${p.dayEn} you have ${p.n === 1 ? 'a case date' : p.n + ' case dates'} in your calendar. Open it to see the time and place.`],
   },
+  consult_link: {
+    es: [() => 'Cambió cómo entrar a su consulta', () => 'Su consulta sigue en pie, el mismo día y a la misma hora. Cambió la forma de entrar: véala en su Oficina Digital.'],
+    en: [() => 'How to join your consultation changed', () => 'Your consultation stands, on the same day and at the same time. The way to join changed: see it in your Digital Office.'],
+    de: [() => 'Neuer Zugang zu Ihrer Beratung', () => 'Ihre Beratung bleibt bestehen, am selben Tag und zur selben Uhrzeit. Nur der Zugang hat sich geändert: Sie finden ihn in Ihrem Digitalen Büro.'],
+  },
   consult_confirmed: {
     es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y cómo entrar están en su Oficina Digital.'],
     en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and how to join are in your Digital Office.'],
@@ -306,7 +311,7 @@ const PART = {
   admin: { new_message: 'mensajes', payment_reported: 'honorarios', request_answered: 'documentos', doc_signed: 'documentos', file_ready: 'expediente' },
 };
 // Notices about no case, sent without a path of their own.
-const HOME = { consult_confirmed: '/portal#consultas', consult_cancelled: '/portal/consulta', consult_bank: '/admin#plan', account_close_request: '/admin#plan', email_changed: '/contacto', password_changed: '/recuperar', account_closed: '/' };
+const HOME = { consult_confirmed: '/portal#consultas', consult_link: '/portal#consultas', consult_cancelled: '/portal/consulta', consult_bank: '/admin#plan', account_close_request: '/admin#plan', email_changed: '/contacto', password_changed: '/recuperar', account_closed: '/' };
 // Only for whoever holds the mailbox: never shown on a device, and the email says nothing about cases.
 const MAIL_ONLY = ['password_reset', 'login_code', 'email_change_confirm', 'account_invite'];
 // The person may not be able to enter their Oficina Digital: the email names the public contact page instead.

@@ -7774,3 +7774,28 @@ body.is-searching .an-first, body.is-searching .an-found, body.is-searching .an-
 .fg-rows dt { font-weight: 400; overflow-wrap: anywhere; hyphens: auto; } .fg-rows dt a { display: block; } .fg-rows > div[hidden], .fg section[hidden] { display: none; } .fg-rows small { color: var(--muted); font-weight: 400; font-size: 0.88rem; } .fg-rows dd { margin: 0; }
 .fg .filter-count { margin: 0.3rem 0; } .fg .filter-count:empty { display: none; } .fg-rows + .hint { margin-top: 0.7rem; }
 .fg-n { font-weight: 700; font-size: 1.12rem; overflow-wrap: normal; text-align: right; font-variant-numeric: tabular-nums; } .fg-n span { font-weight: 400; font-size: 0.88rem; white-space: nowrap; } .fg-src { grid-column: 1 / -1; line-height: 1.4; }
+
+/* ---- Despacho: what each task is about, the money at a glance, and rows that line up ---- */
+.plan-say { color: #3c4657; }
+small.plan-say { font-style: italic; }
+p.plan-say { margin: .1rem 0 .5rem; font-style: italic; overflow-wrap: anywhere; }
+.plan-t small.plan-say { white-space: nowrap; }
+.dash-money small { color: var(--muted); }
+.dash-money strong { white-space: nowrap; }
+.dash-money .is-due a { background: #fff6e0; color: #5c3d00; }
+.cb-act { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; }
+.cb-act form { margin: 0; }
+.ux5-claim { background: #fbdde1; color: #8a0b1c; }
+@media (min-width: 1000px) {
+  /* Status and action keep the same width on every row, so each column reads straight down */
+  .ux5-cases .ux5-row a { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1.2fr) 9.8rem 9.4rem; }
+  .ux5-cases .ux5-cta { text-align: right; }
+}
+@media (max-width: 700px) {
+  .plan-ref { display: none; }
+  .ux5-cases .ux5-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  .ux5-cases .ux5-tab { justify-content: space-between; padding: .3rem .7rem; font-size: .92rem; line-height: 1.2; }
+}
+@media (max-width: 340px) { .ux5-cases .ux5-tabs { grid-template-columns: 1fr; } }
+/* The card that waits on the client is pale: the dark shading of the blue card only muddied it */
+.next.next-wait { background-image: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)); box-shadow: 0 10px 24px -18px rgba(0, 26, 61, 0.45); }

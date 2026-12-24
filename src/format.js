@@ -1,6 +1,8 @@
 const firm = require('../config/firm');
 const i18n = require('./i18n');
 
+const { clock } = require('./clock');
+
 const locale = i18n.locale;
 
 const STATUSES = { __proto__: null,
@@ -87,6 +89,8 @@ function helpers(lang) {
     fmtDateTime: (iso) =>
       i18n.dateFormat(locale(lang), { dateStyle: 'medium', timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
     fmtTime: (iso) => i18n.dateFormat(locale(lang), { timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
+    // "14:30" as people here say it ("2:30 p. m."); German keeps 24 hours
+    clock: (hm) => clock(hm, lang),
     fmtDay: (ymd) =>
       i18n.dateFormat(locale(lang), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
         new Date(ymd + 'T12:00:00Z')

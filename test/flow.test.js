@@ -577,6 +577,9 @@ test('agenda: reminders are moved, clashes and the next days are shown, days are
   await law.post('/admin/consultas/' + kid, { action: 'paid_confirm' });
   assert.deepEqual({ ...get('SELECT status, pay_status FROM consultations WHERE id = ?', kid) }, { status: 'confirmed', pay_status: 'paid' });
   assert.equal(count('consult_confirmed', 'agenda44@test.local'), 1);
+  // Only the way to join changes: the client is told that, not that the consultation was confirmed again.
+  await law.post('/admin/consultas/' + kid, { action: 'confirm', meeting_link: 'https://meet.example.com/abc' });
+  assert.equal(count('consult_confirmed', 'agenda44@test.local'), 1); assert.equal(count('consult_link', 'agenda44@test.local'), 1);
   // Monday's hearing: the lawyer hears of it on Friday, the client of both on Sunday, each once and without details.
   run('UPDATE case_dates SET created_at = ? WHERE id = ?', '2026-01-01T12:00:00.000Z', did);
   before = count('case_dates_lawyer', 'lawyer@test.local');
@@ -4097,4 +4100,29 @@ test('a message or voice note sent twice with the same key (its answer was lost 
   for (let i = 0; i < 2; i++) assert.equal((await c.upload(`${caseUrl}/nota-de-voz`, 'nota.webm', 'webm', { fields: { secs: '5', key: 'voz-12345678' } })).status, 200);
   assert.equal(n(), had + 6); assert.equal(docs(), files + 1);
   assert.equal(await rev(), before); // a voice note is a message, not "news on this case"
+});
+
+test('Despacho: the payment figures agree with Cobros, an unpaid client can be reminded there, and the time to claim is shown', async () => {
+  const office = require('../src/routes/admin-extra'), work = require('../src/workday'), { todayDR } = require('../src/case-dates');
+  const law = await lawyerIn(), c = browser(), me = get(`SELECT id FROM users WHERE email = 'lawyer@test.local'`).id;
+  const id = Number((await c.post('/empezar', intake('cobro65@test.local'))).headers.get('location').split('#')[0].split('/').pop());
+  run(`UPDATE cases SET lawyer_id = ?, service_id = 'demanda-laboral', quote_amount = 7777, quote_currency = 'DOP', quote_accepted_at = ?, status = 'quoted' WHERE id = ?`, me, new Date().toISOString(), id);
+  // The job ended about seven weeks ago: the two months run out within three weeks
+  const left = work.addDays(todayDR(), -50);
+  run(`INSERT INTO case_facts (case_id, key, value, created_at) VALUES (?, 'fecha', ?, ?)`, id, left.split('-').reverse().join('/'), new Date().toISOString());
+  const x = office.loadCases().find((y) => y.id === id);
+  assert.ok(x.claim && x.claim.left > 0 && x.claim.left <= 21, JSON.stringify(x.claim));
+  const task = work.allTasks(office.leoInput(me)).find((t) => t.key.startsWith(`claim:${id}:`));
+  assert.ok(task && task.asap);
+  const home = await (await law.get('/admin')).text(), cobros = await (await law.get('/admin/cobros')).text(), list = await (await law.get('/admin/casos')).text();
+  assert.match(home, /El plazo para reclamar vence el/); assert.match(home, /Cobrado este mes/); assert.match(list, /Vence el plazo para reclamar/);
+  const sums = (html, re) => { const m = re.exec(html), t = {}; for (const x of m ? m[1].match(/(RD|US)\$[\d,.]+/g) || [] : []) t[x.slice(0, 2)] = Number(x.slice(3).replace(/,/g, '')); return t; };
+  const due = sums(home, /Por cobrar[^]*?<strong>([^<]+)</), owed = sums(cobros, /Saldos por cobrar · ([^<]+)</), unpaid = sums(cobros, /aún no pagan · ([^<]+)</);
+  assert.ok(unpaid.RD >= 7777);
+  for (const cur of ['RD', 'US']) assert.equal(due[cur] || 0, (owed[cur] || 0) + (unpaid[cur] || 0), cur);
+  const r = await law.post(`/admin/casos/${id}/recordar`, { back: 'cobros' });
+  assert.equal(r.headers.get('location'), '/admin/cobros');
+  // Dealt with: it leaves the plan for good
+  await law.post('/admin/plan/posponer', { key: task.key, never: '1' });
+  assert.ok(!work.planFor(office.leoInput(me)).main.concat(work.planFor(office.leoInput(me)).later).some((t) => t.key === task.key));
 });

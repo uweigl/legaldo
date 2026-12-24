@@ -81,6 +81,7 @@
               <span class="ux5-next">
                 <span class="ux5-turn"><%= turnText(c) %></span>
                 <% if (c.turn !== 'done') { %><span class="ux5-step"><span aria-hidden="true"><%= st.icon %></span> <%= stepText(c) %></span><% } %><% if (c.plan_n) { %> <span class="ux5-plan" title="<%= tr('Plan del caso', 'Case plan') %>">🗺️ <%= c.plan_done %>/<%= c.plan_n %></span><% } %>
+                <% if (c.claim && c.claim.left <= 30) { %><span class="ux5-news ux5-claim"><span aria-hidden="true">⏰</span> <%= c.claim.left < 0 ? tr('Plazo para reclamar vencido', 'Time to claim ended') : tr('Vence el plazo para reclamar', 'Time to claim ends') %>: <%= fmtDate(c.claim.end + 'T12:00:00Z') %></span><% } %>
                 <% if (c.news) { %><span class="ux5-news"><span aria-hidden="true">🔔</span> <%= tr('Sin ver', 'Unseen') %>: <%= L(NEWS[c.news]) %></span><% } %>
               </span>
               <span class="ux5-meta">

@@ -13,12 +13,13 @@
    const CLASH = tr('Se cruza con otra cita a esa hora', 'Clashes with another appointment at that time');
    const why = (t) => t.done ? '' : t.kind === 'rem' ? (t.due < today && !t.timed ? tr('Era para el ' + longDay(t.due), 'It was for ' + longDay(t.due)) : '')
      : t.kind === 'call' && !t.key.startsWith('ask') && t.due < today ? tr('Sin cerrar: márquela como realizada o cancélela', 'Not closed: mark it completed or cancel it')
+     : t.kind === 'claim' ? tr('Cálculo de Leo con la fecha que dio el cliente: confírmelo', 'Leo’s calculation from the date the client gave: confirm it')
      : t.timed ? '' : t.soft ? tr('Según el tiempo publicado del servicio', 'From the service’s published time')
      : t.due < today ? tr('Atrasada: venció el ' + longDay(t.due), 'Late: it was due ' + longDay(t.due)) : t.due > today ? tr('Plazo que vigila Leo', 'A deadline Leo watches') : '';
    const item = (t) => { %>
           <li class="cal-item<%= t.done ? ' is-done' : '' %>">
             <a href="<%= t.href || '#dia' %>"><span aria-hidden="true"><%= t.icon %></span>
-              <span class="plan-t"><strong><%= t.time ? t.time + ' · ' : '' %><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %>
+              <span class="plan-t"><strong><%= t.time ? clock(t.time) + ' · ' : '' %><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %>
                 <% if (t.clash) { %><small class="cal-clash">⚠️ <%= CLASH %></small><% } %><% if (why(t)) { %><small class="cal-why"><%= why(t) %></small><% } %></span></a>
             <% if (FIXED.includes(t.kind) && !t.done) { %>
             <div class="cal-acts">
@@ -53,11 +54,11 @@
   <div class="cal" role="group" aria-label="<%= monthName %>">
     <% wk.forEach((w) => { %><div class="cal-wd" aria-hidden="true"><%= w %></div><% }) %>
     <% grid.forEach((d) => { const list = days[d] || []; const out = d.slice(0, 7) !== mes; const own = list.filter((t) => FIXED.includes(t.kind) && !t.done); %>
-      <a aria-label="<%= longDay(d) %><%= own.length ? ': ' + own.map((t) => (t.time ? t.time + ' ' : '') + L(t.title)).join(', ') : '' %><%= list.length > own.length ? '. ' + (list.length - own.length === 1 ? tr('1 tarea', '1 task') : (list.length - own.length) + ' ' + tr('tareas', 'tasks')) : '' %><%= late(list) ? tr(', con tareas atrasadas', ', with overdue tasks') : '' %>" href="/admin/agenda?dia=<%= d %>#dia" class="cal-day<%= out ? ' is-out' : '' %><%= d === today ? ' is-today' : '' %><%= d === sel ? ' is-sel' : '' %><%= !isWorkday(d) ? ' is-off' : '' %><%= late(list) ? ' is-late' : '' %>"<%- d === sel ? ' aria-current="date"' : '' %>>
+      <a aria-label="<%= longDay(d) %><%= own.length ? ': ' + own.map((t) => (t.time ? clock(t.time) + ' ' : '') + L(t.title)).join(', ') : '' %><%= list.length > own.length ? '. ' + (list.length - own.length === 1 ? tr('1 tarea', '1 task') : (list.length - own.length) + ' ' + tr('tareas', 'tasks')) : '' %><%= late(list) ? tr(', con tareas atrasadas', ', with overdue tasks') : '' %>" href="/admin/agenda?dia=<%= d %>#dia" class="cal-day<%= out ? ' is-out' : '' %><%= d === today ? ' is-today' : '' %><%= d === sel ? ' is-sel' : '' %><%= !isWorkday(d) ? ' is-off' : '' %><%= late(list) ? ' is-late' : '' %>"<%- d === sel ? ' aria-current="date"' : '' %>>
         <span class="cal-n" aria-hidden="true"><%= Number(d.slice(8)) %></span>
         <% if (list.length) { %>
           <span class="cal-chips">
-            <% list.slice(0, 3).forEach((t) => { %><span class="cal-chip cal-<%= t.kind %><%= t.done ? ' is-done' : '' %>"><%= t.icon %><span class="cal-chip-t"> <%= t.time ? t.time + ' ' : '' %><%= t.who ? t.who.split(' · ')[0] : L(t.title) %></span></span><% }) %>
+            <% list.slice(0, 3).forEach((t) => { %><span class="cal-chip cal-<%= t.kind %><%= t.done ? ' is-done' : '' %>"><%= t.icon %><span class="cal-chip-t"> <%= t.time ? clock(t.time) + ' ' : '' %><%= t.who ? t.who.split(' · ')[0] : L(t.title) %></span></span><% }) %>
             <% if (list.length > 3) { %><span class="cal-more">+<%= list.length - 3 %></span><% } %>
           </span>
           <span class="cal-dots<%= own.length ? ' has-own' : '' %>" aria-hidden="true"><% if (own.length) { %><%= own[0].icon %><% } %><% if (list.length > 1 || !own.length) { %><b><%= list.length %></b><% } %></span>
@@ -98,7 +99,7 @@
     <% if (ahead.length) { %>
     <ul class="plan-list">
       <% ahead.forEach((t) => { %><li><a href="/admin/agenda?dia=<%= t.day %>#dia"><span aria-hidden="true"><%= t.icon %></span>
-        <span class="plan-t"><strong><%= L(t.title) %></strong><small><%= longDay(t.day) %><%= t.time ? ', ' + t.time : '' %> · <b><%= inDays(t.day) %></b></small><% if (t.who) { %><small><%= t.who %></small><% } %><% if (t.clash) { %><small class="cal-clash">⚠️ <%= CLASH %></small><% } %></span></a></li><% }) %>
+        <span class="plan-t"><strong><%= L(t.title) %></strong><small><%= longDay(t.day) %><%= t.time ? ', ' + clock(t.time) : '' %> · <b><%= inDays(t.day) %></b></small><% if (t.who) { %><small><%= t.who %></small><% } %><% if (t.clash) { %><small class="cal-clash">⚠️ <%= CLASH %></small><% } %></span></a></li><% }) %>
     </ul>
     <% } else { %><p class="empty"><%= tr('Ninguna audiencia, firma, consulta ni recordatorio con fecha.', 'No hearing, signing, consultation or reminder with a date.') %></p><% } %>
   </section>

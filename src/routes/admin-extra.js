@@ -8,6 +8,7 @@ const firm = require('../../config/firm');
 const sec = require('../security');
 const { get, all, run, now } = require('../db');
 const work = require('../workday');
+const { clock } = require('../clock');
 const { STATUSES } = require('../format');
 const { todayDR, offDays } = require('../slots');
 const typed = require('../typed');
@@ -100,6 +101,7 @@ function loadCases() {
     `SELECT c.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone,
             (SELECT ur.role FROM messages m JOIN users ur ON ur.id = m.author_id WHERE m.case_id = c.id ORDER BY m.id DESC LIMIT 1) AS last_msg_role,
             (SELECT MAX(m.id) FROM messages m WHERE m.case_id = c.id) AS last_msg_id,
+            (SELECT m.body FROM messages m WHERE m.case_id = c.id ORDER BY m.id DESC LIMIT 1) AS last_msg_body,
             (SELECT MIN(y.created_at) FROM messages y JOIN users yu ON yu.id = y.author_id WHERE y.case_id = c.id AND yu.role <> 'admin'
               AND y.id > MAX(COALESCE(c.msg_settled_id, 0), COALESCE((SELECT MAX(z.id) FROM messages z JOIN users zu ON zu.id = z.author_id WHERE z.case_id = c.id AND zu.role = 'admin'), 0))) AS waiting_since,
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
@@ -128,6 +130,7 @@ function loadCases() {
                 COALESCE((SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind IN ('status','note','shared','step_done','date_added','outside_filed','outside_back') AND e.auto IS NULL), '')) AS last_firm_at
        FROM cases c JOIN users u ON u.id = c.user_id`
   );
+  const leoFile = require('../leo-file');
   for (const c of rows) {
     const s = services.allById[c.service_id];
     c.service = s || null;
@@ -149,6 +152,7 @@ function loadCases() {
     // Opening the case is not an answer.
     c.waits_reply = Boolean(c.last_msg_role) && c.last_msg_role !== 'admin' && !(c.msg_settled_id >= c.last_msg_id);
     c.step = stepOf(c);
+    c.claim = c.step === 'done' ? null : leoFile.claimOf(c, s);
     c.news = newsOf(c, c.step);
     Object.assign(c, { turn: STEPS[c.step].turn, pri: STEPS[c.step].pri });
     c.days = daysSince(c.updated_at);
@@ -366,24 +370,54 @@ function openCount(userId) {
 // Cobros: the money side of every case in one place. Receipts to verify first, then balances owed,
 // then fees accepted and not paid yet, then what came in. Amounts always come from pay.plan.
 const monthOf = (iso) => new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 7);
+const eventAt = (c, kinds) => { const e = get(`SELECT created_at FROM case_events WHERE case_id = ? AND kind IN (${kinds.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 1`, c.id, ...kinds); return e ? e.created_at : null; };
+// The hired cases by where their money stands. Used by Cobros and by the figures on the Despacho, so both agree.
+function sortMoney(rows) {
+  const pay = require('../pay'), verify = [], owed = [], toRecord = [], waiting = [];
+  for (const c of rows) {
+    const p = pay.plan(c); c.plan = p;
+    if (p.state === 'reported') verify.push(c);
+    else if (p.phase === 'balance') { c.since = eventAt(c, ['recovered', 'status']) || c.updated_at; owed.push(c); }
+    else if (pay.over(c)) continue;   // closed: the client is not asked for it either
+    else if (p.phase === 'first') { c.since = c.quote_accepted_at; waiting.push(c); }
+    else if (p.advance && p.owed == null && ['completed', 'closed'].includes(c.status)) { c.since = c.updated_at; toRecord.push(c); }
+  }
+  return { verify, owed, toRecord, waiting };
+}
+// What came in: the latest confirmation of each payment that is still confirmed today.
+function collected(rows) {
+  const got = [];
+  for (const c of rows) {
+    const p = c.plan;
+    // Older records confirmed before the event log existed fall back to the case's last change.
+    if (c.payment_status === 'paid') { const at = eventAt(c, ['paid']) || c.updated_at; if (at) got.push({ c, at, amount: p.first, what: p.advance ? 'advance' : p.split ? 'first' : 'full' }); }
+    if (c.balance_status === 'paid' && p.balance) { const at = eventAt(c, ['balance_paid']); if (at) got.push({ c, at, amount: p.balance, what: 'balance' }); }
+  }
+  return got;
+}
+const addUp = (list) => { const t = {}; for (const [cur, n] of list) t[cur || 'DOP'] = (t[cur || 'DOP'] || 0) + n; return t; };
+// The lawyer's own figures for the Despacho: to verify, still to come in, and collected this month.
+function moneyNow(rows, userId) {
+  const mine = rows.filter((c) => c.quote_accepted_at && work.isMine(c, userId)), m = sortMoney(mine), month = monthOf(new Date().toISOString());
+  const consults = all(`SELECT k.pay_status, k.status, COALESCE(k.paid_at, k.receipt_at, k.starts_at) AS at, COALESCE(kc.lawyer_id, u.lawyer_id) AS lawyer_id
+     FROM consultations k JOIN users u ON u.id = k.user_id LEFT JOIN cases kc ON kc.id = k.case_id
+     WHERE (k.pay_status = 'reported' AND k.status = 'requested') OR (k.pay_status = 'paid' AND (k.status <> 'cancelled' OR k.credited_case_id IS NOT NULL))`).filter((k) => work.isMine(k, userId));
+  const paid = consults.filter((k) => k.pay_status === 'paid' && monthOf(k.at) === month).length;
+  return {
+    verify: m.verify.length + consults.filter((k) => k.pay_status === 'reported').length,
+    due: addUp([...m.owed, ...m.waiting].map((c) => [c.quote_currency, c.plan.due])), dueN: m.owed.length + m.waiting.length,
+    month: addUp([...collected(mine).filter((g) => monthOf(g.at) === month).map((g) => [g.c.quote_currency, g.amount]), ...(paid ? [['DOP', paid * firm.consultation.dop]] : [])]),
+  };
+}
 r.get('/cobros', (req, res) => {
-  const pay = require('../pay');
   const team = lawyers();
   const quien = team.length > 1 && req.query.quien !== 'todos' ? 'mios' : 'todos';
   const rows = loadCases().filter((c) => c.quote_accepted_at && (quien === 'todos' || work.isMine(c, req.user.id)));
   const receiptOf = (c) => get(
     `SELECT d.id, d.original_name, d.created_at FROM documents d JOIN users u ON u.id = d.uploader_id
       WHERE d.case_id = ? AND d.label = 'payment' AND u.role <> 'admin' AND d.removed_at IS NULL ORDER BY d.id DESC LIMIT 1`, c.id);
-  const eventAt = (c, kinds) => { const e = get(`SELECT created_at FROM case_events WHERE case_id = ? AND kind IN (${kinds.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 1`, c.id, ...kinds); return e ? e.created_at : null; };
-  const verify = [], owed = [], toRecord = [], waiting = [];
-  for (const c of rows) {
-    const p = pay.plan(c); c.plan = p;
-    if (p.state === 'reported') { c.receipt = receiptOf(c); c.since = (c.receipt && c.receipt.created_at) || c.updated_at; verify.push(c); }
-    else if (p.phase === 'balance') { c.since = eventAt(c, ['recovered', 'status']) || c.updated_at; owed.push(c); }
-    else if (pay.over(c)) continue;   // closed: the client is not asked for it either
-    else if (p.phase === 'first') { c.since = c.quote_accepted_at; waiting.push(c); }
-    else if (p.advance && p.owed == null && ['completed', 'closed'].includes(c.status)) { c.since = c.updated_at; toRecord.push(c); }
-  }
+  const { verify, owed, toRecord, waiting } = sortMoney(rows);
+  for (const c of verify) { c.receipt = receiptOf(c); c.since = (c.receipt && c.receipt.created_at) || c.updated_at; }
   // What the client said they transferred for this payment (Leo asks, src/leo-file.js), beside what is due
   for (const c of verify) {
     const f = get("SELECT value FROM case_facts WHERE case_id = ? AND key = '_paid_amount'", c.id);
@@ -398,13 +432,7 @@ r.get('/cobros', (req, res) => {
   // Collected: the latest confirmation of each payment that is still confirmed today.
   const months = [monthOf(new Date().toISOString())];
   { const d = new Date(Date.parse(months[0] + '-15T12:00:00Z')); d.setUTCMonth(d.getUTCMonth() - 1); months.push(d.toISOString().slice(0, 7)); }
-  const got = [];
-  for (const c of rows) {
-    const p = c.plan;
-    // Older records confirmed before the event log existed fall back to the case's last change.
-    if (c.payment_status === 'paid') { const at = eventAt(c, ['paid']) || c.updated_at; if (at) got.push({ c, at, amount: p.first, what: p.advance ? 'advance' : p.split ? 'first' : 'full' }); }
-    if (c.balance_status === 'paid' && p.balance) { const at = eventAt(c, ['balance_paid']); if (at) got.push({ c, at, amount: p.balance, what: 'balance' }); }
-  }
+  const got = collected(rows);
   got.sort((a, c) => c.at.localeCompare(a.at));
   // Consultations by the day their payment was confirmed; older records have only the receipt or the appointment.
   const paidConsults = all(`SELECT COALESCE(k.paid_at, k.receipt_at, k.starts_at) AS at, COALESCE(kc.lawyer_id, u.lawyer_id) AS lawyer_id ${CONSULT_FROM}
@@ -478,10 +506,10 @@ r.post('/plan/posponer', (req, res) => {
   const t = work.allTasks(leoInput(req.user.id)).find((x) => x.key === key);
   if (t && work.canMove(t)) {
     // "No es una fecha del caso": a day read from the client's words that is nothing of the sort never comes back.
-    const never = req.body.never === '1' && t.kind === 'date';
+    const never = req.body.never === '1' && ['date', 'claim'].includes(t.kind);
     const until = never ? work.NEVER : work.addWorkdays(today, 1, offDays());
     run('INSERT INTO task_snoozes (user_id, key, until_day) VALUES (?,?,?) ON CONFLICT (user_id, key) DO UPDATE SET until_day = excluded.until_day', req.user.id, key, until);
-    if (never) res.flash('ok', 'Listo: Leo no vuelve a preguntarle por ese día.', 'Done: Leo will not ask about that day again.');
+    if (never) res.flash('ok', t.kind === 'claim' ? 'Listo: Leo no vuelve a avisarle de ese plazo.' : 'Listo: Leo no vuelve a preguntarle por ese día.', t.kind === 'claim' ? 'Done: Leo will not warn you about that time limit again.' : 'Done: Leo will not ask about that day again.');
     else res.flash('ok', 'Listo: Leo se lo vuelve a poner en su próximo día de trabajo.', 'Done: Leo will put it back on your next working day.');
   }
   res.redirect('/admin#plan');
@@ -541,7 +569,7 @@ r.get('/agenda', (req, res) => {
     markClashes(days[d]);
   }
   // What has a day of its own in the next weeks: hearings, signings, consultations and the lawyer's reminders.
-  const ahead = Object.keys(days).filter((d) => d > today && d <= until).sort().flatMap((d) => days[d].filter((t) => FIXED.includes(t.kind) && !t.done).map((t) => ({ ...t, day: d })));
+  const ahead = Object.keys(days).filter((d) => d > today && d <= until).sort().flatMap((d) => days[d].filter((t) => (FIXED.includes(t.kind) || t.kind === 'claim') && !t.done).map((t) => ({ ...t, day: d })));
   const blocked = { ...Object.fromEntries([...offDays()].map((d) => [d, res.locals.tr('feriado oficial', 'public holiday')])),
     ...Object.fromEntries(all('SELECT date, note FROM blocked_days WHERE date BETWEEN ? AND ?', grid[0], grid[grid.length - 1]).map((x) => [x.date, x.note || ''])) };
   const ownBlock = Boolean(get('SELECT 1 AS x FROM blocked_days WHERE date = ?', sel));
@@ -571,9 +599,9 @@ function noted(res, due, time) {
   const dmy = due.split('-').reverse().join('/'), today = todayDR();
   const left = time ? (Date.parse(`${due}T${time}:00Z`) - firm.utcOffsetHours * 3600e3 - Date.now()) / 60e3 : null;
   if (due < today) return res.flash('warn', `Anotado para el ${dmy}, un día que ya pasó: queda como pendiente en su plan de hoy.`, `Noted for ${due}, a day that has passed: it stays to do in today's plan.`);
-  if (left != null && left <= 0) return res.flash('warn', `Anotado. Las ${time} de hoy ya pasaron: queda como pendiente en su plan.`, `Noted. ${time} today has passed: it stays to do in your plan.`);
+  if (left != null && left <= 0) return res.flash('warn', `Anotado. Las ${clock(time, 'es')} de hoy ya pasaron: queda como pendiente en su plan.`, `Noted. ${clock(time, 'en')} today has passed: it stays to do in your plan.`);
   const mail = left == null ? ['.', '.'] : left > 30 ? [' y le avisa por correo media hora antes.', ' and emails you half an hour before.'] : [' y le avisa por correo en unos minutos.', ' and emails you in a few minutes.'];
-  res.flash('ok', `Anotado para ${due === today ? 'hoy' : 'el ' + dmy}${time ? ' a las ' + time : ''}. Leo se lo pone en su plan${mail[0]}`, `Noted for ${due === today ? 'today' : due}${time ? ' at ' + time : ''}. Leo puts it in your plan${mail[1]}`);
+  res.flash('ok', `Anotado para ${due === today ? 'hoy' : 'el ' + dmy}${time ? ' a las ' + clock(time, 'es') : ''}. Leo se lo pone en su plan${mail[0]}`, `Noted for ${due === today ? 'today' : due}${time ? ' at ' + clock(time, 'en') : ''}. Leo puts it in your plan${mail[1]}`);
 }
 // From the agenda, the lawyer lands on the day the reminder is on.
 const agendaDay = (to, day) => (to.startsWith('/admin/agenda') ? `/admin/agenda?dia=${day}#dia` : to);
@@ -652,7 +680,7 @@ r.get('/', (req, res) => {
     backupDue: require('../backup').due(),
     leoUnseen: require('../leo-chats').unseenCount(),
     mail: require('../notify').mailStatus(),
-    title: res.locals.tr('Despacho', 'Firm office'), plan, team, canMove: work.canMove,
+    title: res.locals.tr('Despacho', 'Firm office'), plan, team, moneyNow: moneyNow(rows, req.user.id), canMove: work.canMove,
     replies: (() => { const t = replyTimes(); return { n: t.n, median: t.median == null ? null : hoursText(t.median, res.locals.tr) }; })(),
     waitingNow: conversations(req.user.id).filter((x) => x.waiting && x.mine).length,
     today: todayDR(), counts, consultations, ...viewHelpers(res),

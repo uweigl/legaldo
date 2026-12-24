@@ -14,6 +14,8 @@
 //   A time that passed .......... a reminder waits for "Hecho"; a consultation, to be marked held or cancelled
 //   Percentage case finished .... record the amount recovered, so the balance can be asked for
 //   NCF invoice asked for ....... within 2 working days
+//   Legal time to claim ....... (dismissals and unpaid wages, src/leo-file.js) three weeks before it ends, counted from
+//                                 the date the client gave, so the lawyer confirms it; in the last week it goes first
 //   Renewal noted on a case ..... offer it to the client 30 days before it expires (until started or removed); it is
 //                                 late only once it has expired
 //   Order of the day ............ consultations, money, answers and the lawyer's own reminders; then what is already
@@ -23,10 +25,12 @@
 const firm = require('../config/firm');
 const Mind = require('../public/js/leo-mind');
 const pay = require('./pay');
+const { clock } = require('./clock');
 
 const { KINDS } = require('./case-dates');
 const OFFICIAL = require('../config/feriados');
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
+const CLAIM_LEAD = 21;
 const RULES = {
   answerDays: 1,
   priceDays: 1,
@@ -79,6 +83,9 @@ function finishDay(c, blocked) {
   return span.workdays ? addWorkdays(from, span.workdays, blocked) : addDays(from, span.days);
 }
 
+// The client's own words on one line, so the task says what it is about; a voice note says it is one.
+const short = (t) => String(t || '').replace(/^\s*🎤\s*/, 'Nota de voz · ').replace(/\s+/g, ' ').trim().slice(0, 180);
+
 // ---------- tasks ----------
 // A task: { key, kind, icon, title, who, href, due, mins, pri, time?, caseId?, asap? }
 //   asap: in today's plan as soon as it appears (someone is waiting); `due` then only says when it becomes late.
@@ -98,6 +105,7 @@ function caseTasks(c, today, blocked) {
   const out = [];
   const who = `${c.client_name} · ${c.ref}`;
   const svc = c.service ? c.service.name : b(c.service_id, c.service_id);
+  const say = c.last_msg_body ? short(c.last_msg_body) : '', story = short(c.description);
   const href = (hash) => `/admin/casos/${c.id}${hash}`;
   const add = (t) => out.push({ caseId: c.id, who, svc, ...t });
   const lastClient = dayOf(c.updated_at) || today;
@@ -109,9 +117,9 @@ function caseTasks(c, today, blocked) {
     add({ key: `do:${c.id}`, kind: 'pay', asap: true, icon: '💳', title: c.balance_status === 'reported' ? b('Verifique el pago del saldo', 'Verify the balance payment') : b('Verifique el pago', 'Verify the payment'),
       href: href('#honorarios'), due: addWorkdays(c.receipt_at > (c.paid_at || '') ? dayOf(c.receipt_at) : lastClient, RULES.verifyDays, blocked), mins: 5, pri: 1 });
   } else if (c.step === 'reply') {
-    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(asked, RULES.answerDays, blocked), mins: 10, pri: 2 });
+    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), say, href: href('#mensajes'), due: addWorkdays(asked, RULES.answerDays, blocked), mins: 10, pri: 2 });
   } else if (c.step === 'price') {
-    add({ key: `do:${c.id}`, kind: 'price', asap: true, icon: '🧮', title: b('Envíe los honorarios', 'Send the fee'), href: href('#honorarios'), due: addWorkdays(dayOf(c.created_at), RULES.priceDays, blocked), mins: 10, pri: 3 });
+    add({ key: `do:${c.id}`, kind: 'price', asap: true, icon: '🧮', title: b('Envíe los honorarios', 'Send the fee'), say: story, href: href('#honorarios'), due: addWorkdays(dayOf(c.created_at), RULES.priceDays, blocked), mins: 10, pri: 3 });
   } else if (c.step === 'work') {
     const ready = dayOf(c.ready_at) || lastClient;
     const firmDay = dayOf(c.last_firm_at);
@@ -134,9 +142,9 @@ function caseTasks(c, today, blocked) {
     add({ key: `do:${c.id}`, kind: 'follow', icon: '🏛️', title: b(`Pregunte por el trámite en ${name}`, `Follow up on the filing at ${nameEn}`), href: href('#tramite'), due: addDays(from, office.FOLLOW_DAYS), mins: 15, pri: 4 });
   } else if (c.news === 'message' || c.waits_reply) {
     // The client wrote last, even on a finished case: that is an answer owed, not just an update to look at.
-    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(asked, RULES.answerDays, blocked), mins: 10, pri: 2 });
+    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), say, href: href('#mensajes'), due: addWorkdays(asked, RULES.answerDays, blocked), mins: 10, pri: 2 });
   } else if (c.news && c.turn !== 'done') {
-    add({ key: `do:${c.id}`, kind: 'seen', asap: true, icon: '👀', title: SEEN[c.news] || SEEN.other, href: href(''), due: today, mins: 3, pri: 4 });
+    add({ key: `do:${c.id}`, kind: 'seen', asap: true, icon: '👀', title: SEEN[c.news] || SEEN.other, say: c.news === 'created' ? story : '', href: href(''), due: today, mins: 3, pri: 4 });
   }
   // A finished percentage case whose amount was never recorded: without it nobody asks the client for the balance.
   if (['completed', 'closed'].includes(c.status) && c.advance_pct && c.payment_status === 'paid' && pay.plan(c).owed == null) {
@@ -149,6 +157,13 @@ function caseTasks(c, today, blocked) {
   }
   if (c.turn === 'client' && c.quiet) {
     add({ key: `nudge:${c.id}`, kind: 'nudge', icon: '✉️', title: b(`Escríbale: ${c.days} días sin movimiento`, `Write to them: ${c.days} days without activity`), href: href('#mensajes'), due: addDays(lastClient, RULES.quietDays), mins: 5, pri: 7, optional: true });
+  }
+  // The law's time limit to claim. A day the lawyer already noted on the case is settled; so is a case at a court.
+  if (c.claim && !['closed', 'completed'].includes(c.status) && !c.outside_at && !String(c.date_days || '').split(',').includes(c.claim.end)) {
+    const end = c.claim.end, lead = addDays(end, -CLAIM_LEAD), dmy = end.split('-').reverse().join('/'), gone = end < today;
+    add({ key: `claim:${c.id}:${end}`, kind: 'claim', icon: '⏰', title: gone ? b(`El plazo para reclamar venció el ${dmy}, según la fecha del cliente: revíselo`, `The time to claim ended on ${dmy}, from the client’s date: check it`)
+      : b(`El plazo para reclamar vence el ${dmy}, según la fecha del cliente: confírmelo`, `The time to claim ends on ${dmy}, from the client’s date: confirm it`),
+      href: href('#expediente'), due: lead > today ? lead : today, by: end, mins: 10, pri: diffDays(end, today) <= 7 ? 0 : 3, asap: lead <= today });
   }
   // A hearing, a deadline or an eviction the client wrote about: Leo puts it in the plan a week before, so it
   // is never found out late. Read from the client's words, as of the day they wrote them.
@@ -173,13 +188,13 @@ function consultationTasks(k, today, nowHM = '') {
   const at = `/admin/consultas#k-${k.id}`;
   if (k.status === 'requested' && (day < today || (day === today && nowHM && time <= nowHM))) {
     // Its hour came and nobody confirmed it: there is nothing left to confirm, there is a client to speak to.
-    const es = `la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, en = `the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`;
+    const es = `la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${clock(time, 'es')}`, en = `the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${clock(time, 'en')}`;
     return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '📅', title: k.pay_status === 'reported'
       ? b(`Pasó la hora de ${es} con el pago sin verificar: hable con el cliente`, `The time of ${en} passed with the payment not verified: speak to the client`)
       : b(`Pasó la hora de ${es} sin confirmarla: hable con el cliente`, `The time of ${en} passed without being confirmed: speak to the client`), who, href: at, due: day, mins: 10, pri: 0, asap: true }];
   }
-  if (k.status === 'requested' && k.pay_status === 'reported') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '💳', title: b(`Verifique el pago y confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Verify the payment and confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: at, due: today < day ? today : day, mins: 3, pri: 0, asap: true }];
-  if (k.status === 'requested') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '📅', title: b(`Confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: at, due: today < day ? today : day, mins: 2, pri: 0, asap: true }];
+  if (k.status === 'requested' && k.pay_status === 'reported') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '💳', title: b(`Verifique el pago y confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${clock(time, 'es')}`, `Verify the payment and confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${clock(time, 'en')}`), who, href: at, due: today < day ? today : day, mins: 3, pri: 0, asap: true }];
+  if (k.status === 'requested') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '📅', title: b(`Confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${clock(time, 'es')}`, `Confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${clock(time, 'en')}`), who, href: at, due: today < day ? today : day, mins: 2, pri: 0, asap: true }];
   if (k.status === 'confirmed') return [{ key: `call:${k.id}`, kind: 'call', icon: '📞', title: b('Consulta', 'Consultation'), who, href: at, due: day, mins: (firm.consultation && firm.consultation.minutes) || 30, pri: 0, time, timed: true }];
   return [];
 }
@@ -298,7 +313,7 @@ function planFor(input) {
 function calendar(input, from, to) {
   const days = {};
   for (const t of allTasks(input)) {
-    const d = t.timed || t.soft ? t.due : t.due < input.today ? input.today : t.due;
+    const d = t.kind === 'claim' && t.by > input.today ? t.by : t.timed || t.soft ? t.due : t.due < input.today ? input.today : t.due;
     if (d < from || d > to) continue;
     (days[d] = days[d] || []).push(t);
   }

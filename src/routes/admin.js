@@ -193,7 +193,7 @@ r.post('/casos/:id/recordar', anyCase, (req, res) => {
   if (out === 'sent') res.flash('ok', 'Leo le escribió al cliente para recordarle lo que falta.', 'Leo wrote to the client to remind them of what is missing.');
   else if (out === 'recent') res.flash('error', 'Leo ya le recordó hace menos de un día. Mejor no insistir todavía.', 'Leo reminded them less than a day ago. Better not to insist yet.');
   else res.flash('error', 'Al cliente no le falta nada por entregar.', 'The client has nothing left to deliver.');
-  res.redirect(`/admin/casos/${c.id}#expediente`);
+  res.redirect(req.body.back === 'cobros' ? '/admin/cobros' : `/admin/casos/${c.id}#expediente`);
 });
 
 // Ask the client for a document or a piece of information in one step: the case moves to "waiting on client"
@@ -759,7 +759,7 @@ r.post('/consultas/:id', (req, res) => {
       return res.redirect(here);
     }
     run(`UPDATE consultations SET status = 'confirmed', meeting_link = ? WHERE id = ?`, link, k.id);
-    notify(k.client_email, 'consult_confirmed');
+    notify(k.client_email, k.status === 'confirmed' ? 'consult_link' : 'consult_confirmed');   // confirmed already: only how to join changed
     if (k.status === 'confirmed') res.flash('ok', link ? 'Enlace actualizado. El cliente lo ve en su Oficina Digital y se le avisó por correo.' : 'Enlace quitado. Se avisó al cliente por correo.', link ? 'Link updated. The client sees it in their Digital Office and was notified by email.' : 'Link removed. The client was notified by email.');
     else if (link || k.mode !== 'video') res.flash('ok', `Consulta con ${k.client_name} confirmada. Se le avisó por correo.`, `Consultation with ${k.client_name} confirmed. They were notified by email.`);
     else res.flash('ok', `Consulta con ${k.client_name} confirmada y avisada por correo. Será en la sala de video de Juris: los dos entran desde aquí y desde su Oficina Digital.`, `Consultation with ${k.client_name} confirmed and notified by email. It takes place in the Juris video room: you join from here, they join from their Digital Office.`);
