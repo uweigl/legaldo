@@ -93,7 +93,7 @@ window.ldFind = (function () {
     const text = ' ' + plain(query) + ' ';
     if (text.length < 4) return null;   // one letter says nothing yet
     const toks = [...new Set(text.trim().split(' ').filter((w) => w && !STOP.has(w) && (w.length > 1 || /\d/.test(w))))]
-      .map((t) => [t].concat(ALSO[t] ? ALSO[t].split(' ') : []).map((x) => [x, sound(x)]));
+      .map((t) => [t].concat(Object.prototype.hasOwnProperty.call(ALSO, t) ? ALSO[t].split(' ') : []).map((x) => [x, sound(x)]));
     const out = [];
     let top = 0;
     items.forEach((x) => {
