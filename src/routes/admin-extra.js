@@ -99,6 +99,10 @@ function loadCases() {
     `SELECT c.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone,
             (SELECT ur.role FROM messages m JOIN users ur ON ur.id = m.author_id WHERE m.case_id = c.id ORDER BY m.id DESC LIMIT 1) AS last_msg_role,
             (SELECT MAX(m.id) FROM messages m WHERE m.case_id = c.id) AS last_msg_id,
+            (SELECT MIN(y.created_at) FROM messages y JOIN users yu ON yu.id = y.author_id WHERE y.case_id = c.id AND yu.role <> 'admin'
+              AND y.id > MAX(COALESCE(c.msg_settled_id, 0), COALESCE((SELECT MAX(z.id) FROM messages z JOIN users zu ON zu.id = z.author_id WHERE z.case_id = c.id AND zu.role = 'admin'), 0))) AS waiting_since,
+            (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
+              WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label = 'payment') AS receipt_at,
             (SELECT COUNT(*) FROM documents d WHERE d.case_id = c.id AND d.removed_at IS NULL AND d.sign_requested = 1 AND d.signed_at IS NULL) AS unsigned,
             (SELECT COUNT(DISTINCT d.label) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS req_done,
@@ -451,11 +455,17 @@ const timeParam = (s) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || '')) ? St
 r.post('/plan/posponer', (req, res) => {
   const key = String(req.body.key || '').slice(0, 60);
   const today = todayDR();
+  // "Traer a hoy": a task put off by mistake comes back at once.
+  if (req.body.hoy === '1') {
+    run('DELETE FROM task_snoozes WHERE user_id = ? AND key = ? AND until_day <> ?', req.user.id, key, work.NEVER);
+    res.flash('ok', 'Listo: está otra vez en su plan de hoy.', 'Done: it is back in today’s plan.');
+    return res.redirect('/admin#plan');
+  }
   const t = work.allTasks(leoInput(req.user.id)).find((x) => x.key === key);
-  if (t && !['pay', 'confirm', 'call', 'reply'].includes(t.kind)) {
+  if (t && work.canMove(t)) {
     // "No es una fecha del caso": a day read from the client's words that is nothing of the sort never comes back.
     const never = req.body.never === '1' && t.kind === 'date';
-    const until = never ? '9999-12-31' : work.addWorkdays(today, 1, offDays());
+    const until = never ? work.NEVER : work.addWorkdays(today, 1, offDays());
     run('INSERT INTO task_snoozes (user_id, key, until_day) VALUES (?,?,?) ON CONFLICT (user_id, key) DO UPDATE SET until_day = excluded.until_day', req.user.id, key, until);
     if (never) res.flash('ok', 'Listo: Leo no vuelve a preguntarle por ese día.', 'Done: Leo will not ask about that day again.');
     else res.flash('ok', 'Listo: Leo se lo vuelve a poner en su próximo día de trabajo.', 'Done: Leo will put it back on your next working day.');
@@ -565,7 +575,7 @@ r.get('/', (req, res) => {
     backupDue: require('../backup').due(),
     leoUnseen: require('../leo-chats').unseenCount(),
     mail: require('../notify').mailStatus(),
-    title: res.locals.tr('Despacho', 'Firm office'), plan, team,
+    title: res.locals.tr('Despacho', 'Firm office'), plan, team, canMove: work.canMove,
     replies: (() => { const t = replyTimes(); return { n: t.n, median: t.median == null ? null : hoursText(t.median, res.locals.tr) }; })(),
     waitingNow: conversations(req.user.id).filter((x) => x.waiting && x.mine).length,
     today: todayDR(), counts, consultations, ...viewHelpers(res),

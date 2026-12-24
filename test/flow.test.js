@@ -3470,7 +3470,7 @@ test('chats with Leo: the visitor’s turns reach the Despacho, lawyers are told
   const law = browser();
   await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
   let res = await law.get('/admin');
-  assert.match(await res.text(), /conversación con Leo tiene mensajes/);
+  assert.match(await res.text(), /chat con Leo sin leer/);
   res = await law.get('/admin/leo');
   assert.match(await res.text(), /Me despidieron sin pagarme/);
   res = await law.get('/admin/leo/' + chat.id);
@@ -3748,6 +3748,19 @@ test('each lawyer’s badge is their own plan, the case card agrees with the lis
     run('UPDATE users SET lawyer_id = NULL WHERE lawyer_id = ?', two);
     run('DELETE FROM users WHERE id = ?', two);
   }
+});
+
+test('Despacho: a task put off is listed with the day it returns and can be brought back to today', async () => {
+  const law = await lawyerIn(), me = get(`SELECT id FROM users WHERE email = 'lawyer@test.local'`).id;
+  run('INSERT INTO reminders (user_id, due_on, text, created_at) VALUES (?,?,?,?)', me, require('../src/case-dates').todayDR(), 'Copias certificadas', new Date().toISOString());
+  const id = get(`SELECT MAX(id) AS id FROM reminders WHERE user_id = ?`, me).id, key = 'rem:' + id;
+  const later = () => require('../src/workday').planFor(require('../src/routes/admin-extra').leoInput(me)).later.map((t) => t.key);
+  await law.post('/admin/plan/posponer', { key });
+  assert.ok(later().includes(key));
+  assert.match(await (await law.get('/admin')).text(), /Pospuestas[^]*Copias certificadas[^]*Traer a hoy/);
+  await law.post('/admin/plan/posponer', { key, hoy: '1' });
+  assert.ok(!later().includes(key));
+  run('DELETE FROM reminders WHERE id = ?', id);
 });
 
 test('Despacho: the way back to the plan survives a form; clients come by pages but are searched whole; a receipt on a closed case is still verified', async () => {

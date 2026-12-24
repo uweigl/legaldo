@@ -1,12 +1,19 @@
 <%# Leo's plan for the lawyer's day: today's agenda, the one thing to do now, the rest in order, and what is done. %>
 <% const p = plan;
    const left = p.main.length;
+   // First on the page: the appointment about to start, or else the first task of the list.
+   const first = p.next || p.main[0], rest = p.next ? p.main : p.main.slice(1);
+   const upcoming = p.agenda.filter((t) => !t.past);
    const doneN = p.done.length;
    const mins = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '');
    const tomorrowish = (d) => i18n.dateFormat(i18n.locale(lang), { weekday: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
    const due = (t) => t.due > p.today ? tr('Vence el ' + tomorrowish(t.due), 'Due ' + tomorrowish(t.due)) : t.late ? tr(t.late === 1 ? 'Atrasada 1 día' : 'Atrasada ' + t.late + ' días', t.late === 1 ? '1 day late' : t.late + ' days late') : tr('Para hoy', 'Due today');
    const go = (t) => { const [path, hash] = t.href.split('#'); return path + (path.includes('?') ? '&' : '?') + 'plan=1' + (hash ? '#' + hash : ''); };
-   const canMove = (t) => !['pay', 'confirm', 'call', 'reply'].includes(t.kind);
+   // The button says what it does.
+   const VERB = { pay: ['Ver el pago', 'See the payment'], reply: ['Leer y responder', 'Read and reply'], price: ['Poner los honorarios', 'Set the fee'], news: ['Escribir la novedad', 'Write the update'], seen: ['Verlo', 'See it'],
+     start: ['Abrir el expediente', 'Open the file'], confirm: ['Abrir la consulta', 'Open the consultation'], call: ['Abrir la consulta', 'Open the consultation'], case_date: ['Abrir el caso', 'Open the case'], rem: ['Abrir', 'Open'], invoice: ['Ver el pedido', 'See the request'] };
+   const verb = (t) => tr(...(VERB[t.kind] || ['Empezar', 'Start']));
+   const soonIn = (t) => t.inMin > 0 ? tr('En ' + t.inMin + ' min', 'In ' + t.inMin + ' min') : tr('Es la hora', 'It is time');
    const dayName = (d) => i18n.dateFormat(i18n.locale(lang), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
    const move = (t) => { %><form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><button class="link" type="submit" title="<%= tr('Pasarla a su próximo día de trabajo', 'Move it to your next working day') %>"><%= tr('Mañana', 'Tomorrow') %></button></form><% };
    const notDate = (t) => { %><form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><input type="hidden" name="never" value="1"><button class="link" type="submit" title="<%= tr('Leo no vuelve a preguntarle por ese día', 'Leo will not ask about that day again') %>"><%= tr('No es una fecha del caso', 'Not a date of the case') %></button></form><% };
@@ -21,37 +28,37 @@
     <% } %>
   </div>
 
-  <% const seenN = p.main.filter((t) => t.kind === 'seen').length; if (seenN > 1) { %>
-    <form method="post" action="/admin/novedades/vistas" class="plan-seen-all"><%- csrfField %><input type="hidden" name="next" value="/admin#plan">
-      <button class="btn btn-small btn-ghost" type="submit">👀 <%= tr('Marcar las ' + seenN + ' novedades como vistas', 'Mark the ' + seenN + ' updates as seen') %></button>
-      <a class="hint" href="/admin/casos?ver=novedades"><%= tr('Verlas en una lista', 'See them in a list') %></a>
-    </form>
-  <% } %>
-  <% if (p.agenda.length) { %>
+  <% const agenda = p.agenda.filter((t) => !p.next || t.key !== p.next.key); if (agenda.length) { %>
     <ol class="plan-agenda" aria-label="<%= tr('Agenda de hoy', 'Today’s agenda') %>">
-      <% p.agenda.forEach((t) => { %>
+      <% agenda.forEach((t) => { %>
         <li class="<%= t.past ? 'is-past' : '' %>"><a href="<%= go(t) %>"><time><%= t.time || tr('Hoy', 'Today') %></time> <span aria-hidden="true"><%= t.icon %></span> <span><%= L(t.title) %><% if (t.who) { %> · <%= t.who %><% } %></span><% if (t.past) { %> <span class="hint"><%= tr('ya pasó', 'time passed') %></span><% } %></a></li>
       <% }) %>
     </ol>
   <% } %>
 
-  <% if (left) { const t = p.main[0]; %>
+  <% if (first) { const t = first; %>
     <div class="plan-now">
-      <p class="plan-now-k"><%= tr('Ahora', 'Now') %> · <%= doneN + 1 %>/<%= p.total %></p>
+      <p class="plan-now-k"><% if (p.next) { %><%= soonIn(t) %> · <%= t.time %><% } else { %><%= tr('Ahora', 'Now') %> · <%= doneN + 1 %>/<%= p.total %><% } %></p>
       <h3><span aria-hidden="true"><%= t.icon %></span> <%= L(t.title) %></h3>
       <% if (t.who) { %><p class="plan-who"><%= t.who %><% if (t.svc) { %> · <%= L(t.svc) %><% } %></p><% } %>
-      <p class="plan-tags"><span class="plan-due<%= t.late ? ' is-late' : '' %>"><%= due(t) %></span> <span>⏱ <%= mins(t.mins) %></span></p>
+      <p class="plan-tags"><% if (!p.next) { %><span class="plan-due<%= t.late ? ' is-late' : '' %>"><%= due(t) %></span> <% } %><span>⏱ <%= mins(t.mins) %></span></p>
       <div class="plan-acts">
-        <a class="btn btn-xl" href="<%= go(t) %>"><%= t.kind === 'rem' ? tr('Abrir', 'Open') : tr('Empezar', 'Start') %> →</a>
+        <a class="btn btn-xl" href="<%= go(t) %>"><%= verb(t) %> →</a>
         <% if (t.kind === 'rem') doneBtn(t, true); %>
         <% if (canMove(t)) move(t); %>
         <% if (t.kind === 'date') notDate(t); %>
       </div>
     </div>
-    <% if (left > 1) { %>
+    <% if (rest.length) { %>
       <h3 class="plan-sub"><%= tr('Después', 'Then') %></h3>
+      <% const seenN = rest.filter((x) => x.kind === 'seen').length; if (seenN > 1) { %>
+        <form method="post" action="/admin/novedades/vistas" class="plan-seen-all"><%- csrfField %><input type="hidden" name="next" value="/admin#plan">
+          <button class="btn btn-small btn-ghost" type="submit">👀 <%= tr('Marcar todas las novedades como vistas', 'Mark all updates as seen') %></button>
+          <a class="hint" href="/admin/casos?ver=novedades"><%= tr('Verlas en una lista', 'See them in a list') %></a>
+        </form>
+      <% } %>
       <ol class="plan-list" start="2">
-        <% p.main.slice(1).forEach((t) => { %>
+        <% rest.forEach((t) => { %>
           <li>
             <a href="<%= go(t) %>"><span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %></span>
               <span class="plan-due<%= t.late ? ' is-late' : '' %>"><%= t.late ? due(t) : '⏱ ' + mins(t.mins) %></span></a>
@@ -62,8 +69,8 @@
     <% } %>
   <% } else { %>
     <div class="plan-now plan-clear">
-      <h3>🎉 <%= p.total ? tr('Terminó su plan de hoy', 'You finished today’s plan') : tr('Hoy no tiene tareas pendientes', 'No tasks for today') %></h3>
-      <p><%= p.extra.length ? tr('Si le queda tiempo, abajo tiene ' + p.extra.length + ' cosas opcionales. Si no, descanse: Leo le avisa cuando llegue algo.', 'If you have time, there are ' + p.extra.length + ' optional things below. If not, rest: Leo lets you know when something comes in.') : tr('Leo le avisa cuando llegue algo.', 'Leo lets you know when something comes in.') %></p>
+      <h3>🎉 <%= upcoming.length ? tr('Nada más por ahora', 'Nothing else for now') : p.total ? tr('Terminó su plan de hoy', 'You finished today’s plan') : tr('Hoy no tiene tareas pendientes', 'No tasks for today') %></h3>
+      <p><%= upcoming.length && upcoming[0].time ? tr('Lo próximo de hoy es a las ' + upcoming[0].time + '.', 'Next today is at ' + upcoming[0].time + '.') : p.extra.length ? tr('Si le queda tiempo, abajo tiene ' + p.extra.length + ' cosas opcionales. Si no, descanse: Leo le avisa cuando llegue algo.', 'If you have time, there are ' + p.extra.length + ' optional things below. If not, rest: Leo lets you know when something comes in.') : tr('Leo le avisa cuando llegue algo.', 'Leo lets you know when something comes in.') %></p>
     </div>
   <% } %>
 
@@ -73,6 +80,18 @@
       <ol class="plan-list">
         <% p.extra.forEach((t) => { %>
           <li><a href="<%= go(t) %>"><span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %></span><span class="plan-due"><%= mins(t.mins) %></span></a><% if (canMove(t)) move(t); %></li>
+        <% }) %>
+      </ol>
+    </details>
+  <% } %>
+
+  <% if (p.later.length) { %>
+    <details class="plan-fold">
+      <summary><%= tr('Pospuestas', 'Put off') %> <span class="count"><%= p.later.length %></span></summary>
+      <ol class="plan-list">
+        <% p.later.forEach((t) => { %>
+          <li><a href="<%= go(t) %>"><span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %></span><span class="plan-due"><%= tr('Vuelve el ', 'Back on ') + dayName(t.until) %></span></a>
+            <form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><input type="hidden" name="hoy" value="1"><button class="link" type="submit"><%= tr('Traer a hoy', 'Bring to today') %></button></form></li>
         <% }) %>
       </ol>
     </details>
@@ -89,8 +108,13 @@
 
   <div class="plan-foot">
     <% if (p.soon.length) { %>
-      <p class="plan-soon"><strong><%= tr('Próximos días', 'Coming up') %>:</strong>
-        <% p.soon.slice(0, 3).forEach((t, i) => { %><%= i ? ' · ' : ' ' %><%= dayName(t.due) %><%= t.time ? ' ' + t.time : '' %> <%= t.icon %> <%= t.who ? t.who.split(' · ')[0] : L(t.title) %><% }) %><% if (p.soon.length > 3) { %> · +<%= p.soon.length - 3 %><% } %></p>
+      <h3 class="plan-sub"><%= tr('Próximos días', 'Coming up') %></h3>
+      <ol class="plan-list plan-soon">
+        <% p.soon.slice(0, 4).forEach((t) => { %>
+          <li><a href="<%= t.href %>"><time datetime="<%= t.due %>"><%= dayName(t.due) %><% if (t.time) { %> <b><%= t.time %></b><% } %></time> <span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %></span></a></li>
+        <% }) %>
+      </ol>
+      <% if (p.soon.length > 4) { %><p class="hint"><%= tr('Y ' + (p.soon.length - 4) + ' más en la agenda.', 'And ' + (p.soon.length - 4) + ' more on the calendar.') %></p><% } %>
     <% } %>
     <p class="plan-links"><a href="/admin/agenda"><%= tr('Ver la agenda', 'Open the calendar') %> →</a></p>
     <details class="plan-fold plan-add">

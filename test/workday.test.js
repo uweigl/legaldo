@@ -158,3 +158,56 @@ test('money nobody asked for is a task: a finished percentage case without its a
   assert.deepEqual(inv(1), ['inv:9']);
   assert.deepEqual(inv(2), []);
 });
+
+test('putting off one task of a case never hides the client’s message or payment that comes after; what was put off stays in sight', () => {
+  const snoozed = new Map([['do:1', '2026-12-16']]);
+  const off = work.planFor(base({ snoozed, cases: [kase({ step: 'price' })] }));
+  assert.equal(off.main.length, 0);
+  assert.deepEqual(off.later.map((t) => [t.key, t.until]), [['do:1', '2026-12-16']]);
+  for (const step of ['reply', 'pay']) {
+    const p = work.planFor(base({ snoozed, cases: [kase({ step })] }));
+    assert.deepEqual(p.main.map((t) => t.kind), [step]);
+    assert.equal(p.later.length, 0);
+  }
+  const never = work.planFor(base({ snoozed: new Map([['date:1:2026-12-20', work.NEVER]]), cases: [kase({ step: 'hire', turn: 'client', status: 'quoted', description: 'Tengo una audiencia el 20 de diciembre de 2026.' })] }));
+  assert.equal(never.main.length + never.later.length, 0);
+});
+
+test('an answer is late from the client’s first unanswered message, not from the latest movement', () => {
+  const p = work.planFor(base({ cases: [kase({ step: 'reply', updated_at: '2026-12-15T13:00:00Z', waiting_since: '2026-12-09T13:00:00Z' })] }));
+  assert.equal(p.main[0].late, 5);   // Wednesday 9 + 1 working day = the 10th
+});
+
+test('the server reads how long a client has waited: from the first message after the firm’s last one or after "No necesita respuesta"', () => {
+  const office = require('../src/routes/admin-extra');
+  const law = get(`SELECT id FROM users WHERE email = 'l@test.local'`).id, cli = get(`SELECT id FROM users WHERE email = 'c@test.local'`).id;
+  const c = get(`SELECT id FROM cases WHERE ref = 'LD-9'`).id;
+  const say = (who, at) => run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', c, who, 'x', at).id;
+  const since = () => office.leoInput(law).cases.find((x) => x.id === c).waiting_since;
+  say(cli, '2026-12-01T10:00:00Z'); say(law, '2026-12-02T10:00:00Z');
+  assert.equal(since(), null);
+  const settled = say(cli, '2026-12-03T10:00:00Z'); say(cli, '2026-12-04T10:00:00Z');
+  assert.equal(since(), '2026-12-03T10:00:00Z');
+  run('UPDATE cases SET msg_settled_id = ? WHERE id = ?', settled, c);
+  assert.equal(since(), '2026-12-04T10:00:00Z');
+});
+
+test('the appointment about to start comes first, and one nobody confirmed in time is not asked to be confirmed', () => {
+  const call = (id, iso, o) => ({ id, status: 'confirmed', pay_status: 'paid', starts_at: iso, client_name: 'Luis', ...o });
+  const at = (nowHM) => work.planFor(base({ nowHM, consultations: [call(1, '2026-12-15T18:00:00Z')] })).next;   // 14:00 there
+  assert.equal(at('13:29'), null);
+  assert.equal(at('13:40').inMin, 20);
+  assert.equal(at('14:10').key, 'call:1');
+  assert.equal(at('14:30'), null);
+  const title = (iso) => work.planFor(base({ nowHM: '12:00', consultations: [call(2, iso, { status: 'requested' })] })).main[0].title.es;
+  assert.match(title('2026-12-14T14:00:00Z'), /Pasó la hora .*hable con el cliente/);
+  assert.match(title('2026-12-15T14:00:00Z'), /Pasó la hora/);
+  assert.match(title('2026-12-15T18:00:00Z'), /^Confirme la consulta/);
+});
+
+test('of the ordinary work, what is late goes first; a renewal is late only once it has expired', () => {
+  const p = work.planFor(base({ cases: [kase({ id: 1, step: 'price', created_at: '2026-12-15T12:00:00Z' }), kase({ id: 2, step: 'work', ready_at: '2026-12-01T12:00:00Z', last_firm_at: '' })],
+    renewals: [{ id: 1, case_id: 3, due_on: '2026-12-30', client_name: 'Ana', ref: 'LD-3', lawyer_id: 1 }] }));
+  assert.deepEqual(p.main.filter((t) => t.kind !== 'finish').map((t) => t.kind), ['start', 'price', 'renew']);
+  assert.equal(p.main.find((t) => t.kind === 'renew').late, 0);
+});
