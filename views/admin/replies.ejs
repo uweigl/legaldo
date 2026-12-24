@@ -14,7 +14,7 @@
       <option value=""><%= tr('Todos los clientes', 'All clients') %></option>
       <% REPLY_LANGS.forEach((l) => { %><option value="<%= l %>"><%= LN[l] %></option><% }) %>
     </select>
-    <p class="hint"><%= tr('Así cada cliente solo ve sugerencias en el idioma en que lee. Lo que usted escribe no se traduce.', 'That way each client only gets suggestions in the language they read. What you write is not translated.') %></p>
+    <p class="hint"><%= tr('Así solo le sugerimos respuestas en el idioma en que lee ese cliente. Lo que usted escribe no se traduce.', 'That way you are only offered replies in the language that client reads. What you write is not translated.') %></p>
     <div><button class="btn" type="submit"><%= tr('Guardar respuesta', 'Save reply') %></button></div>
   </form>
 
@@ -26,6 +26,15 @@
     <% savedReplies.forEach((x) => { %>
       <li class="panel">
         <p class="replies-body"><%= x.body %></p>
+        <details class="replies-edit"><summary><%= tr('Cambiar', 'Edit') %></summary>
+          <form method="post" action="/admin/respuestas/<%= x.id %>" class="stack" data-ask-unsaved>
+            <%- csrfField %>
+            <label for="rep-b<%= x.id %>"><%= tr('Texto', 'Text') %></label>
+            <textarea id="rep-b<%= x.id %>" name="body" rows="4" maxlength="1000" required><%= x.body %></textarea>
+            <label for="rep-l<%= x.id %>"><%= tr('Mostrarla para', 'Show it for') %></label>
+            <select id="rep-l<%= x.id %>" name="lang"><option value=""><%= tr('Todos los clientes', 'All clients') %></option><% REPLY_LANGS.forEach((l) => { %><option value="<%= l %>"<%= x.lang === l ? ' selected' : '' %>><%= LN[l] %></option><% }) %></select>
+            <div><button class="btn btn-small" type="submit"><%= tr('Guardar', 'Save') %></button></div>
+          </form></details>
         <p class="replies-meta"><span class="ux5-pill"><%= x.lang ? LN[x.lang] : tr('Todos los clientes', 'All clients') %></span>
           <form method="post" action="/admin/respuestas/<%= x.id %>/borrar" class="inline" data-confirm="<%= tr('¿Borrar esta respuesta guardada?', 'Delete this saved reply?') %>"><%- csrfField %><button class="link" type="submit" aria-label="<%= tr('Borrar esta respuesta', 'Delete this reply') %>">🗑 <%= tr('Borrar', 'Delete') %></button></form></p>
       </li>

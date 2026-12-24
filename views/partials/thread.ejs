@@ -1,5 +1,10 @@
 <section class="panel" id="mensajes">
-  <h2><%= user.role === 'admin' ? tr('Mensajes con el cliente', 'Messages with the client', 'Nachrichten mit dem Mandanten') : !c.quote_accepted_at ? tr('Mensajes con Juris', 'Messages with Juris', 'Nachrichten mit Juris') : tr('Mensajes con su abogado', 'Messages with your lawyer', 'Nachrichten mit Ihrer Anwältin oder Ihrem Anwalt') %></h2>
+  <h2><%= locals.inInbox ? tr('Conversación con ' + c.client_name, 'Conversation with ' + c.client_name) : user.role === 'admin' ? tr('Mensajes con el cliente', 'Messages with the client', 'Nachrichten mit dem Mandanten') : !c.quote_accepted_at ? tr('Mensajes con Juris', 'Messages with Juris', 'Nachrichten mit Juris') : tr('Mensajes con su abogado', 'Messages with your lawyer', 'Nachrichten mit Ihrer Anwältin oder Ihrem Anwalt') %></h2>
+  <%# Mensajes: after an answer, the next person who waits, inside the part of the page that opens in view %>
+  <% if (locals.inInbox && c.conv && !c.conv.waiting) { %>
+    <p class="inbox-next"><span><%= c.conv.last_role === 'admin' ? tr('Respondida.', 'Answered.') : tr('No espera respuesta.', 'Not waiting for a reply.') %></span>
+      <% if (nextWaiting) { %><a class="btn btn-small" href="<%= link({ c: nextWaiting.id }) %>#mensajes"><%= tr('Siguiente que espera', 'Next one waiting') %>: <%= nextWaiting.client_name %> →</a><% } else { %><a class="link" href="/admin/mensajes?ver=todas"><%= tr('Nadie más espera. Ver todas', 'Nobody else is waiting. See all') %></a><% } %></p>
+  <% } %>
   <% if (!c.messages.length) { %>
     <p class="empty"><%= tr('Aún no hay mensajes en este caso.', 'No messages on this case yet.', 'Zu diesem Fall gibt es noch keine Nachrichten.') %></p>
   <% } %>
@@ -29,20 +34,6 @@
            : [tr('¿Cómo va mi caso?', 'How is my case going?', 'Wie steht es um meinen Fall?'), tr('Tengo una pregunta: ', 'I have a question: ', 'Ich habe eine Frage: '), call];
          sugg.forEach((q) => { %><button type="button" class="chip"><%= q %></button><% }) %></p>
     <% } %>
-    <% if (user.role === 'admin') { const first = String(c.client_name || '').trim().split(/\s+/)[0];
-       // Written for the client, so in the client's language, whatever language the Despacho is shown in.
-       const cl = ['en', 'de'].includes(c.client_lang) ? c.client_lang : 'es'; const ct = (es, en, de) => (cl === 'de' ? de || en : cl === 'en' ? en : es);
-       const hi = first ? ct('Hola, ' + first + '. ', 'Hello, ' + first + '. ', 'Guten Tag. ') : '';
-       const ctx = !c.quote_amount ? ct('Recibí su caso y lo estoy revisando. Le envío los honorarios por esta Oficina Digital.', 'I received your case and I am reviewing it. I will send the fee through this Digital Office.', 'Ich habe Ihren Fall erhalten und prüfe ihn. Das Honorar sende ich Ihnen über dieses Digitale Büro.')
-         : !c.quote_accepted_at ? ct('Ya puede ver los honorarios en su Oficina Digital. Si tiene alguna duda antes de aceptar, con gusto se la aclaro.', 'You can now see the fee in your Digital Office. If you have any question before accepting, I am glad to clear it up.', 'Sie sehen das Honorar jetzt in Ihrem Digitalen Büro. Wenn Sie vor der Annahme Fragen haben, kläre ich sie gern.')
-         : c.payment_status === 'none' ? ct('Gracias por contratar. Complete en su Oficina Digital lo que le pide Leo; cuando esté todo, le indicamos cómo hacer el pago inicial.', 'Thank you for hiring us. Complete in your Digital Office what Leo asks for; once everything is in, we tell you how to make the starting payment.', 'Vielen Dank für Ihre Beauftragung. Ergänzen Sie in Ihrem Digitalen Büro, worum Leo Sie bittet; wenn alles vorliegt, sagen wir Ihnen, wie Sie die erste Zahlung leisten.')
-         : c.payment_status === 'reported' ? ct('Recibí su comprobante. Lo verifico y le confirmo por aquí.', 'I received your receipt. I will verify it and confirm here.', 'Ich habe Ihren Beleg erhalten. Ich prüfe ihn und bestätige es Ihnen hier.')
-         : ct('Su caso está en marcha. Le aviso por aquí de cada avance.', 'Your case is under way. I will tell you here about each step.', 'Ihr Fall ist in Bearbeitung. Ich informiere Sie hier über jeden Fortschritt.'); %>
-    <p class="quick-replies" hidden data-quick="#msg-body"><span><%= tr('Respuestas rápidas:', 'Quick replies:', 'Schnelle Antworten:') %></span>
-      <% [hi + ctx, hi + ct('Para avanzar necesito los documentos pendientes. Puede subirlos desde su Oficina Digital, en la sección Documentos.', 'To move forward I need the pending documents. You can upload them from your Digital Office, in the Documents section.', 'Um weiterzukommen, brauche ich die noch fehlenden Dokumente. Sie können sie in Ihrem Digitalen Büro im Bereich Dokumente hochladen.'), hi + ct('¿Podemos hablar por teléfono? Indíqueme un horario que le convenga.', 'Can we talk by phone? Tell me a time that suits you.', 'Können wir telefonieren? Nennen Sie mir eine Zeit, die Ihnen passt.'), ct('Recibido, gracias.', 'Received, thank you.', 'Erhalten, vielen Dank.')].forEach((q) => { %><button type="button" class="chip"><%= q %></button><% }) %>
-      <% (locals.savedReplies || []).filter((x) => !x.lang || x.lang === cl).forEach((x) => { %><button type="button" class="chip chip-own"><%= x.body.replace(/\{nombre\}/gi, first || '') %></button><% }) %>
-      <a class="chip-edit" href="/admin/respuestas">✏️ <%= tr('Mis respuestas', 'My replies') %></a></p>
-    <% } %>
     <% if (user.role !== 'admin') { %><p class="office-chip is-open"><i aria-hidden="true"></i><%= tr('Oficina digital abierta 24/7: su mensaje queda registrado al instante', 'Digital office open 24/7: your message is recorded instantly', 'Digitales Büro rund um die Uhr geöffnet: Ihre Nachricht wird sofort festgehalten') %></p><% } %>
     <div class="msg-send"><button class="btn btn-large" type="submit"><%= tr('Enviar mensaje', 'Send message', 'Nachricht senden') %> ➤</button>
       <div class="voice-rec" data-voice-rec hidden data-url="<%= base %>/nota-de-voz" data-max="<%= 300 %>"
@@ -61,5 +52,19 @@
         data-t-failed="<%= tr('No se pudo enviar. La nota sigue aquí guardada; toque «Enviar nota de voz» otra vez', 'It could not be sent. The note is still saved here; tap “Send voice note” again', 'Senden nicht möglich. Die Nachricht ist hier gespeichert; tippen Sie erneut auf „Sprachnachricht senden“') %>"
         data-t-max="<%= tr('Hasta 5 minutos', 'Up to 5 minutes', 'Bis zu 5 Minuten') %>"></div>
     </div>
+    <% if (user.role === 'admin') { /* after the send button: on a phone the suggestions would push it off the screen */ const first = String(c.client_name || '').trim().split(/\s+/)[0];
+       // Written for the client, so in the client's language, whatever language the Despacho is shown in.
+       const cl = ['en', 'de'].includes(c.client_lang) ? c.client_lang : 'es'; const ct = (es, en, de) => (cl === 'de' ? de || en : cl === 'en' ? en : es);
+       const hi = first ? ct('Hola, ' + first + '. ', 'Hello, ' + first + '. ', 'Guten Tag. ') : '';
+       const ctx = !c.quote_amount ? ct('Recibí su caso y lo estoy revisando. Le envío los honorarios por esta Oficina Digital.', 'I received your case and I am reviewing it. I will send the fee through this Digital Office.', 'Ich habe Ihren Fall erhalten und prüfe ihn. Das Honorar sende ich Ihnen über dieses Digitale Büro.')
+         : !c.quote_accepted_at ? ct('Ya puede ver los honorarios en su Oficina Digital. Si tiene alguna duda antes de aceptar, con gusto se la aclaro.', 'You can now see the fee in your Digital Office. If you have any question before accepting, I am glad to clear it up.', 'Sie sehen das Honorar jetzt in Ihrem Digitalen Büro. Wenn Sie vor der Annahme Fragen haben, kläre ich sie gern.')
+         : c.payment_status === 'none' ? ct('Gracias por contratar. Complete en su Oficina Digital lo que le pide Leo; cuando esté todo, le indicamos cómo hacer el pago inicial.', 'Thank you for hiring us. Complete in your Digital Office what Leo asks for; once everything is in, we tell you how to make the starting payment.', 'Vielen Dank für Ihre Beauftragung. Ergänzen Sie in Ihrem Digitalen Büro, worum Leo Sie bittet; wenn alles vorliegt, sagen wir Ihnen, wie Sie die erste Zahlung leisten.')
+         : c.payment_status === 'reported' ? ct('Recibí su comprobante. Lo verifico y le confirmo por aquí.', 'I received your receipt. I will verify it and confirm here.', 'Ich habe Ihren Beleg erhalten. Ich prüfe ihn und bestätige es Ihnen hier.')
+         : ct('Su caso está en marcha. Le aviso por aquí de cada avance.', 'Your case is under way. I will tell you here about each step.', 'Ihr Fall ist in Bearbeitung. Ich informiere Sie hier über jeden Fortschritt.'); %>
+    <p class="quick-replies" hidden data-quick="#msg-body"><span><%= tr('Respuestas rápidas:', 'Quick replies:', 'Schnelle Antworten:') %></span>
+      <% [hi + ctx, hi + ct('Para avanzar necesito los documentos pendientes. Puede subirlos desde su Oficina Digital, en la sección Documentos.', 'To move forward I need the pending documents. You can upload them from your Digital Office, in the Documents section.', 'Um weiterzukommen, brauche ich die noch fehlenden Dokumente. Sie können sie in Ihrem Digitalen Büro im Bereich Dokumente hochladen.'), hi + ct('¿Podemos hablar por teléfono? Indíqueme un horario que le convenga.', 'Can we talk by phone? Tell me a time that suits you.', 'Können wir telefonieren? Nennen Sie mir eine Zeit, die Ihnen passt.'), ct('Recibido, gracias.', 'Received, thank you.', 'Erhalten, vielen Dank.')].forEach((q) => { %><button type="button" class="chip"><%= q %></button><% }) %>
+      <% (locals.savedReplies || []).filter((x) => !x.lang || x.lang === cl).forEach((x) => { %><button type="button" class="chip chip-own"><span class="chip-t"><%= x.body.replace(/\{nombre\}/gi, first || '') %></span></button><% }) %>
+      <a class="chip-edit" href="/admin/respuestas">✏️ <%= tr('Mis respuestas', 'My replies') %></a></p>
+    <% } %>
   </form>
 </section>

@@ -11,21 +11,20 @@
       </nav>
       <form class="inbox-search" method="get" action="/admin/mensajes" role="search">
         <% if (ver === 'todas') { %><input type="hidden" name="ver" value="todas"><% } %>
-        <% if (quien === 'todos' && team.length > 1) { %><input type="hidden" name="quien" value="todos"><% } %>
         <label class="sr-only" for="inbox-q"><%= tr('Buscar por cliente, número de caso o texto', 'Search by client, case number or text') %></label>
         <input id="inbox-q" type="search" name="q" value="<%= q %>" autocomplete="off" enterkeyhint="search" placeholder="🔎 <%= tr('Cliente, caso o texto…', 'Client, case or text…') %>">
       </form>
       <% if (team.length > 1) { %>
         <p class="inbox-who"><%= tr('De', 'From') %>:
-          <a href="<%= link({ quien: '', c: sel ? sel.id : '' }) %>" <%- quien === 'mios' ? 'aria-current="true"' : '' %>><%= tr('mis clientes', 'my clients') %></a> ·
+          <a href="<%= link({ quien: 'mios', c: sel ? sel.id : '' }) %>" <%- quien === 'mios' ? 'aria-current="true"' : '' %>><%= tr('mis clientes', 'my clients') %></a> ·
           <a href="<%= link({ quien: 'todos', c: sel ? sel.id : '' }) %>" <%- quien === 'todos' ? 'aria-current="true"' : '' %>><%= tr('toda la firma', 'the whole firm') %></a></p>
       <% } %>
 
-      <% if (!rows.length) { %>
+      <% if (!rows.length && !fresh.length) { %>
         <div class="inbox-empty">
           <% if (q) { %>
             <p><%= tr('Ninguna conversación coincide con «' + q + '».', 'No conversation matches “' + q + '”.') %></p>
-            <p><a class="link" href="/admin/mensajes?ver=todas"><%= tr('Ver todas', 'See all') %></a></p>
+            <p><a class="link" href="/admin/mensajes?ver=todas"><%= tr('Ver todas', 'See all') %></a> · <a class="link" href="/admin/clientes?q=<%= encodeURIComponent(q) %>"><%= tr('Buscar en Clientes', 'Search in Clients') %></a></p>
           <% } else if (ver === 'esperan') { %>
             <p class="inbox-empty-big">🎉 <%= tr('Nadie espera respuesta.', 'Nobody is waiting for a reply.') %></p>
             <p><%= tr('Cuando un cliente le escriba, su mensaje aparece aquí primero.', 'When a client writes to you, the message shows up here first.') %></p>
@@ -44,26 +43,34 @@
                 <span class="inbox-item-top"><strong><%= x.client_name %></strong>
                   <span class="inbox-when <%= x.waiting && x.days >= 2 ? 'is-late' : '' %>"><%= x.waiting ? tr('espera', 'waiting') + ' · ' : '' %><%= agoDays(x.days) %></span></span>
                 <span class="inbox-case"><%= x.ref %> · <%= svc(x) %></span>
-                <span class="inbox-preview"><%= x.last_role === 'admin' ? tr('Usted: ', 'You: ') : '' %><%= x.last_body.slice(0, 160) %></span>
+                <span class="inbox-preview"><%= preview(x) %></span>
                 <% if (x.waiting) { %><span class="inbox-badge"><%= x.n_waiting === 1 ? tr('1 mensaje sin responder', '1 unanswered message') : tr(x.n_waiting + ' mensajes sin responder', x.n_waiting + ' unanswered messages') %></span><% } %>
               </span>
             </a>
           </li>
         <% }) %>
       </ul>
+      <% if (fresh.length) { %>
+        <h2 class="inbox-fresh"><%= tr('Aún sin mensajes: escriba usted primero', 'No messages yet: write first') %></h2>
+        <ul class="inbox-items">
+          <% fresh.forEach((x) => { %>
+            <li class="inbox-item<%= sel && sel.id === x.id ? ' is-sel' : '' %>"><a href="<%= link({ c: x.id }) %>#mensajes" <%- sel && sel.id === x.id ? 'aria-current="true"' : '' %>>
+              <span class="avatar avatar-<%= x.user_id % 4 %>" aria-hidden="true"><%= (x.client_name || '?').trim()[0].toUpperCase() %></span>
+              <span class="inbox-item-main"><strong><%= x.client_name %></strong><span class="inbox-case"><%= x.ref %> · <%= svc(x) %></span></span>
+            </a></li>
+          <% }) %>
+        </ul>
+      <% } %>
     </div>
 
     <div class="inbox-pane">
       <% if (sel) { const c = sel; const cl = ['en', 'de'].includes(c.client_lang) ? c.client_lang : 'es';
          const langName = { en: tr('inglés', 'English'), de: tr('alemán', 'German') }[cl] || tr('español', 'Spanish'); %>
         <p class="inbox-back"><a class="link" href="<%= link({}) %>">← <%= tr('Todas las conversaciones', 'All conversations') %></a></p>
-        <% if (nextWaiting && !(sel.conv && sel.conv.waiting)) { %>
-          <p class="inbox-next"><span><%= tr('Respondida.', 'Answered.') %></span> <a class="btn btn-small" href="<%= link({ c: nextWaiting.id }) %>#mensajes"><%= tr('Siguiente que espera', 'Next one waiting') %>: <%= nextWaiting.client_name %> →</a></p>
-        <% } %>
         <div class="inbox-head">
           <div>
             <h2><a href="/admin/clientes/<%= c.user_id %>"><%= c.client_name %></a></h2>
-            <p class="hint"><%= c.ref %> · <%= sel.conv ? svc(sel.conv) : c.service_id %> · <%= caseLabel(c) %></p>
+            <p class="hint"><%= c.ref %> · <%= svc(c) %> · <%= caseLabel(c) %></p>
           </div>
           <span class="inbox-acts">
             <% if (sel.conv && sel.conv.waiting) { %><form method="post" action="/admin/mensajes/<%= c.id %>/resuelto" class="inline"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Para un «gracias» u otro mensaje que no pide nada. Si el cliente vuelve a escribir, la conversación vuelve a esperar.', 'For a “thank you” or another message that asks for nothing. If the client writes again, the conversation waits again.') %>">✓ <%= tr('No necesita respuesta', 'Needs no reply') %></button></form><% } %>
@@ -73,7 +80,8 @@
         </div>
         <p class="ux6-writeto">✍️ <%= tr('Le escribe a', 'You are writing to') %> <strong><%= c.client_name %></strong> · <%= tr('lee en', 'reads in') %> <strong><%= langName %></strong>.
           <%= tr('Le llega también un aviso por correo, sin el texto.', 'They also get an email notice, without the text.') %></p>
-        <%- include('../partials/thread', { base, c, backTo }) %>
+        <% if (c.firm_note) { %><details class="inbox-note"><summary>🔒 <%= tr('Nota de la firma sobre el cliente', 'Firm note about the client') %></summary><p><%= c.firm_note %></p><p><a class="link" href="/admin/clientes/<%= c.user_id %>#nota"><%= tr('Cambiarla', 'Change it') %></a></p></details><% } %>
+        <%- include('../partials/thread', { base, c, backTo, inInbox: true }) %>
         <details class="inbox-file c6-fold">
           <summary>📎 <%= tr('Enviar un documento a ' + c.client_name, 'Send a document to ' + c.client_name) %></summary>
           <form method="post" action="/admin/casos/<%= c.id %>/documentos" enctype="multipart/form-data" class="stack">

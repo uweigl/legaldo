@@ -1783,7 +1783,7 @@ test('the lawyer’s Mensajes inbox lists who waits for a reply, answers from th
   // A saved reply, with the client's first name filled in, under the conversation's message box.
   await law.post('/admin/respuestas', { body: 'Hola, {nombre}. RESPUESTA-GUARDADA.', lang: '' });
   html = await (await law.get(`/admin/mensajes?c=${id}`)).text();
-  assert.match(html, /class="chip chip-own">Hola, Ana\. RESPUESTA-GUARDADA\.</);
+  assert.match(html, /class="chip chip-own"><span class="chip-t">Hola, Ana\. RESPUESTA-GUARDADA\.</);
   assert.match(html, /name="back" value="mensajes"/);
 
   const res = await law.post(`/admin/casos/${id}/mensajes`, { body: 'RESPUESTA-DESDE-BANDEJA', back: 'mensajes' });
@@ -3440,6 +3440,50 @@ test('a lawyer opens an account for a client who called; the client accepts the 
   // An email that already has an account is not taken over.
   await law.post('/admin/clientes/nuevo', { name: 'Otra Persona', email: 'rosa-llamo@test.local' });
   assert.equal(get("SELECT name FROM users WHERE email = 'rosa-llamo@test.local'").name, 'Rosa Llamada');
+});
+
+test('Despacho: finding a client and answering: phone numbers as written, any message, first message, edited replies, a repeated phone', async () => {
+  const law = await lawyerIn();
+  const c = browser();
+  const id = Number((await c.post('/empezar', intake('busca-cliente@test.local'))).headers.get('location').split('#')[0].split('/').pop());
+  const uid = get('SELECT user_id FROM cases WHERE id = ?', id).user_id;
+  run("UPDATE users SET name = 'Zoila Buscada', phone = '+1 809 555 7431' WHERE id = ?", uid);
+  const inbox = async (q) => (await law.get('/admin/mensajes?ver=todas&q=' + encodeURIComponent(q))).text();
+  // No messages yet: the lawyer can still find them and write first.
+  assert.match(await inbox('zoila'), /Aún sin mensajes[\s\S]*Zoila Buscada/);
+  for (const q of ['(809) 555-7431', '809-555-7431', '18095557431', '555 7431']) {
+    const html = await (await law.get('/admin/clientes?q=' + encodeURIComponent(q))).text();
+    assert.ok(html.includes(`<a href="/admin/clientes/${uid}">Zoila Buscada</a>`), q);
+    assert.match(await inbox(q), /Zoila Buscada/, q);
+  }
+  // Words of an older message, not only the last one.
+  await c.post(`/portal/casos/${id}/mensajes`, { body: 'Mi hermana guarda el ACORDEÓN de la herencia.' });
+  await c.post(`/portal/casos/${id}/mensajes`, { body: 'Y otra cosa más.' });
+  assert.match(await inbox('acordeon'), /inbox-preview">[^<]*ACORDEÓN/);
+  assert.match(await (await law.get('/admin/clientes?q=zoila')).text(), /2 mensajes sin responder/);
+  // "No necesita respuesta" stays on the conversation; the next message is counted alone.
+  assert.equal((await law.post(`/admin/mensajes/${id}/resuelto`)).headers.get('location'), `/admin/mensajes?c=${id}#mensajes`);
+  assert.match(await (await law.get(`/admin/mensajes?c=${id}`)).text(), /No espera respuesta\./);
+  await c.post(`/portal/casos/${id}/mensajes`, { body: 'Una pregunta nueva.' });
+  assert.match(await inbox('zoila'), />1 mensaje sin responder</);
+  // A saved reply is corrected in place, by its author only.
+  await law.post('/admin/respuestas', { body: 'Texto con un eror.', lang: '' });
+  const rep = get("SELECT id, user_id FROM saved_replies WHERE body = 'Texto con un eror.'");
+  await c.post('/admin/respuestas/' + rep.id, { body: 'No es mía' });
+  await law.post('/admin/respuestas/' + rep.id, { body: '' });
+  assert.equal(get('SELECT body FROM saved_replies WHERE id = ?', rep.id).body, 'Texto con un eror.');
+  await law.post('/admin/respuestas/' + rep.id, { body: 'Texto sin error.', lang: 'de' });
+  assert.deepEqual({ ...get('SELECT body, lang FROM saved_replies WHERE id = ?', rep.id) }, { body: 'Texto sin error.', lang: 'de' });
+  // The same phone: asked once, created on the second try.
+  const v = { name: 'Zoilo Hermano', email: 'zoilo@test.local', phone: '809-555-7431', lang: 'es' };
+  await law.post('/admin/clientes/nuevo', v);
+  assert.equal(get("SELECT 1 AS x FROM users WHERE email = 'zoilo@test.local'"), undefined);
+  assert.match(await (await law.get('/admin/clientes')).text(), new RegExp(`name="twin_ok" value="${uid}"`));
+  await law.post('/admin/clientes/nuevo', { ...v, twin_ok: String(uid) });
+  assert.ok(get("SELECT 1 AS x FROM users WHERE email = 'zoilo@test.local'"));
+  // A case sent back keeps its words.
+  await law.post(`/admin/clientes/${uid}/caso`, { service_id: '', description: 'Quiere vender un solar en Baní.' });
+  assert.match(await (await law.get('/admin/clientes/' + uid)).text(), /id="nuevo-caso" open[\s\S]*Quiere vender un solar en Baní\.<\/textarea>/);
 });
 
 test('chats with Leo: the visitor’s turns reach the Despacho, lawyers are told once without the words, and a lawyer can join', async () => {
