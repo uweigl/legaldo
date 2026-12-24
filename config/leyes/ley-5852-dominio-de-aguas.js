@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Sigue vigente. La Ley núm. 64-00 de Medio Ambiente (2000) modificó su artículo 4 y pasó al Ministerio de Medio Ambiente las concesiones y permisos de aguas subterráneas. A diciembre de 2026 una nueva Ley de Aguas seguía pendiente de aprobación definitiva en el Congreso.',
-      en: 'Still in force. Environment Law 64-00 (2000) amended its article 4 and moved groundwater concessions and permits to the Ministry of Environment. As of December 2026 a new Water Law was still awaiting final approval in Congress.',
+      es: 'Sigue vigente. La Ley núm. 64-00 de Medio Ambiente (2000) modificó su artículo 4 y pasó al Ministerio de Medio Ambiente las concesiones y permisos de aguas subterráneas. La Ley 487 de 1969 sustituyó la parte de los pozos (artículos 21 al 26) y la Ley 126-80 escribió de nuevo el artículo 70, sobre la cuota parte. A diciembre de 2026 una nueva Ley de Aguas seguía pendiente de aprobación definitiva en el Congreso.',
+      en: 'Still in force. Environment Law 64-00 (2000) amended its article 4 and moved groundwater concessions and permits to the Ministry of Environment. Law 487 of 1969 replaced the part on wells (articles 21 to 26) and Law 126-80 rewrote article 70, on the share of land given for irrigation. As of December 2026 a new Water Law was still awaiting final approval in Congress.',
     },
   },
   topic: 'campo',
@@ -158,7 +158,7 @@ module.exports = {
     },
   ],
   services: ['agro', 'ambiental', 'servidumbre', 'due-diligence-terreno'],
-  related: ['ley-64-00-medio-ambiente', 'ley-5879-reforma-agraria', 'ley-108-05-registro-inmobiliario', 'constitucion-dominicana', 'ley-202-04-areas-protegidas'],
+  related: ['ley-64-00-medio-ambiente', 'ley-5879-reforma-agraria', 'ley-108-05-registro-inmobiliario', 'constitucion-dominicana', 'ley-202-04-areas-protegidas', 'ley-487-pozos-y-aguas-subterraneas', 'ley-126-80-cuota-parte'],
   sources: [
     { name: 'Registro Inmobiliario: Ley núm. 64-00 General sobre Medio Ambiente y Recursos Naturales, arts. 126 a 135, 195 y 196 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_64-00.pdf' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Constitución de la República Dominicana 2024, art. 15 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
@@ -171,5 +171,5 @@ module.exports = {
     { name: 'Biblioteca del Congreso Nacional: Ley núm. 5852 sobre Dominio de Aguas Terrestres y Distribución de Aguas Públicas (Colección de Leyes de 1962, páginas 172 a 206, PDF)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf' },
   ],
   checked: '2026-12-23',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 172–206 del tomo), sin las modificaciones posteriores', en: 'original 1962 text (pages 172–206 of the volume), without later changes' }, ocr: true, page: 175 },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 172–206 del tomo), sin las modificaciones posteriores: hoy los artículos 21 al 26 y el 70 están en las Leyes 487 y 126-80', en: 'original 1962 text (pages 172–206 of the volume), without later changes: today articles 21 to 26 and 70 are in Laws 487 and 126-80' }, ocr: true, page: 175 },
 };
