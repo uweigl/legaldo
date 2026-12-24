@@ -38,6 +38,9 @@ const ERAS = [
       en: 'In a single year the country gets the codes that great-grandparents will live by: the civil code, the one for lawsuits, the one for crimes. In 1920, with the United States military in power, it is the land’s turn: the State starts to guarantee its title.',
       de: 'In einem einzigen Jahr erhält das Land die Gesetzbücher, mit denen die Urgroßeltern leben werden: für das Zivilrecht, für die Prozesse, für die Straftaten. 1920, unter der Militärregierung der Vereinigten Staaten, ist der Boden an der Reihe: Der Staat beginnt, seinen Titel zu garantieren.',
     },
+    windows: [
+      { clip: '1884-vela', year: 1884, law: 'ley-74-25-codigo-penal', es: 'Luz de vela, tinta y papel. El 20 de agosto de 1884 nace el Código Penal que el país usará por más de un siglo.', en: 'Candlelight, ink and paper. On 20 August 1884 the Penal Code is born, and the country will use it for more than a century.', de: 'Kerzenlicht, Tinte und Papier. Am 20. August 1884 entsteht das Strafgesetzbuch, das im Land über ein Jahrhundert lang gilt.' },
+    ],
     moments: [
       { law: 'codigo-civil', year: 1884, big: true, es: 'El código que todavía lo acompaña', en: 'The code that is still with you', de: 'Das Gesetzbuch, das Sie bis heute begleitet' },
       { law: 'ley-74-25-codigo-penal', year: 1884, es: 'Más de un siglo de Código Penal', en: 'More than a century of Penal Code', de: 'Mehr als ein Jahrhundert Strafgesetzbuch' },
@@ -60,6 +63,7 @@ const ERAS = [
     stamp: { text: 'en Ciudad Trujillo […] años 112 de la Independencia, 93 de la Restauración y 26 de la Era de Trujillo', law: 'ley-4314-depositos-de-alquiler', year: 1955 },
     windows: [
       { clip: '1951-cana', year: 1951, law: 'ley-16-92-codigo-de-trabajo', es: 'La caña está alta y el machete espera. Ese año el país aprueba su primer Código de Trabajo.', en: 'The cane stands tall and the machete waits. That year the country passes its first Labour Code.', de: 'Das Zuckerrohr steht hoch, die Machete wartet. In diesem Jahr verabschiedet das Land sein erstes Arbeitsgesetzbuch.' },
+      { clip: '1959-radio', year: 1959, law: 'ley-85-25-alquileres', es: 'Un radio en el colmado, café colado y casas de madera. Las reglas de alquiler de 1959 durarán hasta 2025: siga la aguja.', en: 'A radio at the corner shop, fresh coffee and wooden houses. The rent rules of 1959 will last until 2025: follow the needle.', de: 'Ein Radio im Colmado, frischer Kaffee und Holzhäuser. Die Mietregeln von 1959 gelten bis 2025: Folgen Sie der Nadel.' },
     ],
     moments: [
       { law: 'ley-985-filiacion', year: 1945, big: true, es: 'Dos hijos, dos medidas', en: 'Two children, two measures', de: 'Zwei Kinder, zwei Maße' },
@@ -81,6 +85,9 @@ const ERAS = [
       en: 'Dawn over the smallholdings. In a single year one law hands State land to farming families, another builds homes for those with little, and a third is born to forbid censorship before printing.',
       de: 'Morgenlicht über den Feldern. In einem einzigen Jahr verteilt ein Gesetz Staatsland an Bauernfamilien, ein anderes baut Häuser für Menschen mit wenig Geld, und ein drittes verbietet die Vorzensur.',
     },
+    windows: [
+      { clip: '1966-luces', year: 1966, law: 'constitucion-dominicana', es: 'La vela, la lámpara, el bombillo: cambia la luz y el país vuelve a escribir su Constitución. La de 1966 no se toca hasta 1994.', en: 'The candle, the lamp, the light bulb: the light changes and the country writes its Constitution again. The one of 1966 is not touched until 1994.', de: 'Kerze, Lampe, Glühbirne: Das Licht wechselt, und das Land schreibt seine Verfassung neu. Die von 1966 bleibt bis 1994 unverändert.' },
+    ],
     moments: [
       { law: 'ley-5879-reforma-agraria', year: 1962, big: true, es: 'Tierra para las familias del campo', en: 'Land for farming families', de: 'Land für Bauernfamilien' },
       { law: 'ley-6132-expresion-del-pensamiento', year: 1962, es: 'Publicar sin pedir permiso', en: 'Publishing without asking permission', de: 'Veröffentlichen ohne Erlaubnis' },
@@ -147,6 +154,9 @@ const ERAS = [
       en: 'A new Constitution opens the doors: the country defines itself as a Social and Democratic State under the Rule of Law. Three years later a law says it plainly: a person is no longer a subject.',
       de: 'Eine neue Verfassung öffnet die Türen: Das Land versteht sich als sozialer und demokratischer Rechtsstaat. Drei Jahre später sagt es ein Gesetz ganz offen: Der Mensch ist kein Untertan mehr.',
     },
+    windows: [
+      { clip: '2010-galeria', year: 2010, law: 'constitucion-dominicana', es: 'Una galería, una mecedora y la puerta de la casa. El 26 de enero de 2010 una nueva Constitución define al país como un Estado Social y Democrático de Derecho.', en: 'A porch, a rocking chair and the front door. On 26 January 2010 a new Constitution defines the country as a social and democratic State under the rule of law.', de: 'Eine Veranda, ein Schaukelstuhl und die Haustür. Am 26. Januar 2010 bestimmt eine neue Verfassung das Land als sozialen und demokratischen Rechtsstaat.' },
+    ],
     moments: [
       { law: 'constitucion-dominicana', year: 2010, big: true, es: 'Una Constitución nueva', en: 'A new Constitution', de: 'Eine neue Verfassung' },
       { law: 'ley-137-11-tribunal-constitucional', year: 2011, es: 'Un tribunal para sus derechos', en: 'A court for your rights', de: 'Ein Gericht für Ihre Rechte' },
@@ -168,6 +178,9 @@ const ERAS = [
       en: 'Nobody under 18 can marry. Renting gets a new law. The Penal Code of 1884 bows out and a new one comes in. You did not read this part of history in a book: you are living it.',
       de: 'Niemand unter 18 darf heiraten. Für die Miete gibt es ein neues Gesetz. Das Strafgesetzbuch von 1884 verabschiedet sich, ein neues kommt. Diesen Teil der Geschichte haben Sie nicht aus einem Buch: Sie erleben ihn.',
     },
+    windows: [
+      { clip: '2025-penal', year: 2025, law: 'ley-74-25-codigo-penal', es: 'El libro viejo se aparta y llega el nuevo. En 2025 la Ley 74-25 reemplaza el Código Penal de 1884.', en: 'The old book moves aside and the new one arrives. In 2025 Law 74-25 replaces the Penal Code of 1884.', de: 'Das alte Buch rückt zur Seite, das neue kommt. 2025 ersetzt die Ley 74-25 das Strafgesetzbuch von 1884.' },
+    ],
     moments: [
       { law: 'ley-1-21-matrimonio-infantil', year: 2021, big: true, es: 'Primero, crecer', en: 'Growing up comes first', de: 'Erst einmal erwachsen werden' },
       { law: 'ley-225-20-residuos-solidos', year: 2020, es: 'La basura tiene ley', en: 'Rubbish gets a law', de: 'Ein Gesetz für den Müll' },
