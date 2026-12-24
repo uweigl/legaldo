@@ -850,7 +850,7 @@ module.exports = {
   'es-legal-tener-piezas-tainas-en-la-casa': { svc: 'consulta-inicial' },
   'puedo-usar-un-detector-de-metales-en-la-playa': { svc: null },
   'me-pagan-si-entrego-una-pieza-taina': { svc: null },
-  'que-permiso-necesito-para-arreglar-una-casa-en-la-ciudad-colonial': { svc: 'construccion' },
+  'puedo-tumbar-una-casa-antigua-para-construir-otra': { art: ['11'], svc: 'licencia-construccion', part: 'Mi casa es antigua' },
   // ley-340-09-fuegos-artificiales
   'son-legales-los-fuegos-artificiales-en-republica-dominicana': { svc: 'espectaculos-permisos' },
   'puedo-traer-fuegos-artificiales-en-la-maleta': { svc: null },
@@ -874,4 +874,42 @@ module.exports = {
   'puede-un-colmado-tener-una-tragamonedas': { svc: 'licencias' },
   'abrieron-una-banca-al-lado-de-la-escuela-es-legal': { svc: 'municipal' },
   'me-negaron-o-cancelaron-la-licencia-de-la-banca-puedo-reclamar': { svc: 'recurso-administrativo' },
+  // ley-5933-arrendamiento-rural
+  'vale-un-contrato-de-arriendo-de-finca-hecho-de-palabra': { art: ['1'], svc: 'contrato' },
+  'quien-aprueba-el-arrendamiento-de-un-terreno-agricola': { art: ['1'], svc: 'agro' },
+  'me-pueden-embargar-la-finca-por-una-deuda-si-vivo-de-la-agricultura': { art: ['7'], svc: 'levantamiento-embargo' },
+  'perdi-la-cosecha-y-no-puedo-pagar-el-prestamo-que-hago': { art: ['7'], svc: 'deudas', part: '¿Y si no cumplo' },
+  'sembrar-a-medias-necesita-contrato': { art: ['2', '1'], svc: 'contrato' },
+  // ley-487-pozos-y-aguas-subterraneas
+  'necesito-permiso-para-hacer-un-pozo-en-el-patio-de-mi-casa': { art: ['3', '12'], svc: 'ambiental' },
+  'que-hago-si-el-pozo-del-vecino-me-dejo-sin-agua': { art: ['20'], svc: 'vecinos' },
+  'puedo-vender-agua-de-mi-pozo': { art: ['6', '7'], svc: 'licencias', part: '¿Pozo ordinario' },
+  'cuanto-tarda-el-permiso-para-un-pozo': { art: ['7'], svc: 'ambiental', part: 'El permiso, paso' },
+  'el-dueno-del-terreno-me-puede-impedir-llegar-a-mi-pozo': { art: ['22'], svc: 'servidumbre' },
+  // ley-492-ciudad-colonial
+  'puedo-remodelar-mi-casa-en-la-zona-colonial': { art: ['9', '14'], svc: 'licencia-construccion' },
+  'como-se-si-mi-casa-es-monumento-nacional': { art: ['7', '25'], svc: 'compraventa', part: '¿Qué lugares cuida' },
+  'que-beneficios-tiene-restaurar-una-casa-colonial': { art: [], svc: 'construccion' },
+  'puedo-sacar-del-pais-un-mueble-antiguo-de-mi-familia': { art: ['21', '36'], svc: 'aduanas' },
+  'el-estado-me-puede-quitar-una-casa-historica': { art: ['15', '16'], svc: 'expropiacion' },
+  // ley-632-arboles-en-cabeceras-de-rios
+  'a-que-distancia-de-un-nacimiento-de-agua-se-puede-cortar-un-arbol': { art: ['1'], svc: 'ambiental' },
+  'puedo-cortar-arboles-en-mi-propia-finca-si-ahi-nace-un-arroyo': { art: ['1'], svc: 'ambiental', part: '¿Y si el terreno' },
+  'donde-denuncio-que-estan-cortando-arboles-junto-a-un-rio': { svc: 'ambiental-litigio' },
+  'me-pueden-quitar-el-camion-por-cargar-madera-cortada-en-la-cabecera-de-un-rio': { art: ['2'], svc: 'defensa-penal' },
+  // ley-458-ropa-usada
+  'es-legal-importar-pacas-de-ropa-usada-a-republica-dominicana': { art: ['1'], svc: 'aduanas', part: '¿Qué no puede entrar' },
+  'puedo-llevar-ropa-usada-en-la-maleta-a-republica-dominicana': { art: ['2'], svc: null },
+  'puedo-enviar-ropa-usada-como-donacion-a-una-iglesia-o-fundacion': { art: ['1'], svc: 'aduanas', part: '¿Por qué se prohibió' },
+  'aduanas-me-retuvo-ropa-usada-que-hago': { art: ['3'], svc: 'mercancia-retenida', part: '¿Qué hace Aduanas' },
+  // ley-126-80-cuota-parte (all its rules stand in article 1)
+  'que-es-la-cuota-parte-en-una-finca-con-riego': { art: ['1'], svc: 'agro', part: '¿Cuánto hay que' },
+  'el-estado-me-puede-quitar-tierra-por-hacer-un-canal': { art: ['1'], svc: 'expropiacion', part: 'Los pasos que' },
+  'puedo-vender-mi-finca-si-van-a-construir-un-canal-de-riego': { art: ['1'], svc: 'venta-bienes', part: 'Los pasos que' },
+  'voy-a-comprar-una-finca-con-riego-que-papel-pido': { art: [], svc: 'due-diligence-terreno', part: 'Limpiar el canal' },
+  // ley-250-84-fondo-hoteleros
+  'que-es-el-fondo-de-hoteleros-y-gastronomicos-que-me-descuentan': { art: ['2', '1'], svc: 'laboral' },
+  'tengo-un-restaurante-pequeno-debo-aportar-al-fondo-de-los-empleados': { art: ['1'], svc: 'auditoria-laboral' },
+  'tengo-derecho-a-una-pension-por-trabajar-en-un-hotel': { art: ['3', '10'], svc: 'pension-afp', part: '¿Para qué sirve' },
+  'que-pasa-con-la-pension-de-un-camarero-si-muere': { art: ['12'], svc: 'pension-afp', part: '¿Para qué sirve' },
 };
