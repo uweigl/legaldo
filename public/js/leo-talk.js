@@ -48,6 +48,7 @@
   var library = function () {
     return docs || (docs = Promise.all([getJSON('/leo.json'), LG === 'de' && DE ? getJSON('/leo.json?hl=en').catch(function () { return null; }) : null]).then(function (r) {
       // on the German site: the English entries are matched, the German entry at the same place is shown
+      r = r.map(function (x) { return x && Mind.openLibrary(x); });
       if (!r[1] || r[1].length !== r[0].length) return r[0];
       return r[1].map(function (d, i) { d._show = r[0][i]; return d; });
     }).catch(function () { return []; }));

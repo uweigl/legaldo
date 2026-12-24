@@ -498,6 +498,19 @@
   var terms = function (text) { return norm(text).replace(/\b(no (tengo|tiene|tienen|tenemos|cuento con)|me faltan?|le faltan?|i (do not|don't|dont) have)\b/g, ' falta ').split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOPW[w]; }).map(function (w) { w = bare(w); return stem(SYN[w] || w); }); };
   // Words that say what kind of answer is wanted (how much, how long, when) count for less than what it is about
   var WEAK = {}; 'when how where who como cuando donde quien cuanto cuanta cuantos cuantas cuesta tarda tiempo pasa toca tocan dias meses anos semanas existe hacen saber decir sirve mejor long much many'.split(' ').forEach(function (w) { WEAK[stem(SYN[w] || w)] = 1; });
+  // /leo.json as it was before src/leo-library.js pack() made it lighter: one entry per way of asking
+  function openLibrary(list) {
+    var out = [];
+    list.forEach(function (d) {
+      if (d.lw) {
+        if (d.q === undefined) d.q = d.a.slice(0, d.a.length - d.k.length - 3);   // "… (Ley 16-92 · Código de Trabajo)"
+        if (!d.l) d.l = [{ u: d.u.split('#')[0], t: d.k }];
+      }
+      if (Array.isArray(d.q)) d.q.forEach(function (q) { out.push(Object.assign({}, d, { q: q })); });
+      else out.push(d);
+    });
+    return out;
+  }
   function rank(query, docs) {
     var qt = terms(query), uniq = {}; qt.forEach(function (w) { uniq[w] = 1; }); qt = Object.keys(uniq);
     if (!qt.length || !docs || !docs.length) return null;
@@ -696,5 +709,5 @@
     };
   }
 
-  return { mentions: mentions, worldOf: worldOf, conflicts: conflicts, ROLE_NAME: ROLE_NAME, PURPOSE_NAME: PURPOSE_NAME, EVENT_NAME: EVENT_NAME, analyze: analyze, understand: understand, understandAs: understandAs, readAnswer: readAnswer, factsOf: factsOf, values: values, describe: describe, calculator: calculator, rank: rank, norm: norm, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
+  return { mentions: mentions, worldOf: worldOf, conflicts: conflicts, ROLE_NAME: ROLE_NAME, PURPOSE_NAME: PURPOSE_NAME, EVENT_NAME: EVENT_NAME, analyze: analyze, understand: understand, understandAs: understandAs, readAnswer: readAnswer, factsOf: factsOf, values: values, describe: describe, calculator: calculator, rank: rank, openLibrary: openLibrary, norm: norm, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
 });

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { rank } = require('../public/js/leo-mind');
-const { build, ALSO } = require('../src/leo-library');
+const { rank, openLibrary } = require('../public/js/leo-mind');
+const { build, pack, ALSO } = require('../src/leo-library');
 const faq = require('../config/faq');
 const T = require('../src/tools');
 
@@ -119,4 +119,45 @@ test("leo's library: company types compared from the formation tool, and the fir
   assert.strictEqual(top(es, '¿SRL o EIRL?').id, 'w:tipos-empresa');
   assert.strictEqual(top(es, '¿El precio incluye los impuestos?').id, 'p:precio-y-tasas');
   assert.strictEqual(top(en, 'When does the lawyer start working?').id, 'p:cuando-empieza');
+});
+
+test('/leo.json goes out lighter and opens to the very same list', () => {
+  for (const lang of ['es', 'en', 'de']) {
+    const docs = JSON.parse(JSON.stringify(build((o) => (o && typeof o === 'object' ? o[lang] || o.en : o)))), wire = JSON.stringify(pack(docs));
+    assert.ok(wire.length < JSON.stringify(docs).length * 0.8, lang);
+    assert.deepStrictEqual(openLibrary(JSON.parse(wire)), docs, lang);
+  }
+});
+
+test("how the site works today: each question gets its own answer, in the firm's pre-hire wording", () => {
+  const cases = [
+    ['¿puedo subir mis papeles antes de enviar el caso?', 'papeles'], ['¿se puede pagar en dos partes?', 'cuotas'], ['¿cómo creo una cuenta de empresa?', 'empresa'],
+    ['¿mi mamá puede ver mi caso?', 'confianza'], ['¿cómo agendo una cita?', 'consulta-agendar'], ['¿puedo cambiar la cita?', 'consulta-cambiar'], ['¿la consulta se descuenta?', 'consulta-descuento'],
+    ['¿qué es la biblioteca?', 'biblioteca'], ['¿qué son las cifras oficiales?', 'cifras'], ['¿dónde hay respuestas a preguntas legales?', 'respuestas'], ['¿cuál es el sueldo mínimo?', 'salario-minimo'],
+    ['olvidé la contraseña', 'entrar'], ['¿dan comprobante fiscal?', 'factura'], ['¿quién lee lo que escribo aquí?', 'chat-leo'], ['¿cómo retiro mi caso?', 'cancelar'], ['¿cuándo empieza a trabajar el abogado?', 'cuando-empieza'],
+  ];
+  for (const [q, id] of cases) { const r = rank(q, main(es)); assert.ok(r && r.sure && r.doc.id === 'p:' + id, q + ' → ' + (r && (r.doc.id || r.doc.q))); }
+  for (const [q, id] of [['Can my wife see my case?', 'confianza'], ['How do I reschedule my consultation?', 'consulta-cambiar'], ['Can my company have an account?', 'empresa'], ['Is the library free?', 'biblioteca']]) assert.strictEqual(rank(q, main(en)).doc.id, 'p:' + id, q);
+  const P = require('../config/leo-process'), qs = P.flatMap((p) => p.q);
+  assert.strictEqual(new Set(qs).size, qs.length, 'no question has two answers');
+  for (const p of P) {
+    for (const l of ['es', 'en', 'de']) assert.ok(p.a[l] && p.a[l].length < 620, p.id + ' ' + l);
+    assert.doesNotMatch(p.a.es + p.a.en + p.a.de, /\bsu abogad[oa]|\byour lawyer|\bIhre?n? Anw[aä]lt/i, p.id);
+  }
+  // the minimum wage is the one of Cifras oficiales
+  const large = require('../config/cifras').WAGE.rows[0].dop.toLocaleString('en-US');
+  assert.ok(P.find((p) => p.id === 'salario-minimo').a.es.includes(large));
+});
+
+test('a client asking inside the case gets how the office works, in German too, and legal questions stay with the lawyer', () => {
+  const { replyTo, intentOf } = require('../src/leo-reply');
+  const c = { id: 5, status: 'in_progress', quote_accepted_at: 'x', quote_amount: 100, quote_currency: 'DOP', payment_status: 'paid', steps: [], dates: [] };
+  const f = { step: { kind: 'wait' }, pay: { state: 'paid' }, missing: [], docs: { items: [] } };
+  const say = (t) => (replyTo(c, f, null, t) || {});
+  assert.match(say('¿Puede mi hermana ver mi caso?').es, /Solo si usted la invita/);
+  assert.match(say('Can I get an invoice?').en, /My payments/);
+  assert.match(say('Kann ich meine Beratung verschieben?').de, /andere freie Uhrzeit/);
+  for (const q of ['Can I sell the house?', 'Kann ich meinen Chef verklagen?', '¿Puedo vender la casa?']) assert.match(say(q).en, /question for your lawyer/, q);
+  assert.strictEqual(replyTo(c, f, null, '¿Firmo el contrato con mi hermana?'), null);
+  for (const [q, i] of [['Wann ist es fertig?', 'when'], ['Welche Dokumente brauchen Sie?', 'docs'], ['Wie bezahle ich?', 'pay'], ['Gibt es Neuigkeiten?', 'status'], ['Vielen Dank!', 'thanks'], ['Kann ich mit der Anwältin sprechen?', 'call']]) assert.strictEqual(intentOf(q).intent, i, q);
 });
