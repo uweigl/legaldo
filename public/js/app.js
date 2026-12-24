@@ -733,8 +733,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Uploads: tap or drop a file and it sends itself
-  const okExt = /\.(pdf|jpe?g|png|webp|heic|docx?|xlsx?)$/i;
+  // Uploads: tap or drop a file and it sends itself. The file is held in memory until our server says it has it, so a
+  // connection that drops asks for one tap ("Intentar de nuevo"), never for the photo again.
+  const okExt = /\.(pdf|jpe?g|jfif|png|webp|hei[cf]|docx?|xlsx?)$/i;
+  const EXT_OF = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/heic': '.heic', 'image/heif': '.heif', 'application/pdf': '.pdf', 'application/msword': '.doc', 'application/vnd.ms-excel': '.xls',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx' };
+  // The whole file, read now: one still in the cloud, or erased by the camera app, is noticed here and not halfway up
+  const readFile = (f, how) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r[how](f); });
+  // Any photo this browser can open, as a JPEG of up to 3000 pixels. Only where the browser keeps a photo upright.
+  const asJpeg = async (blob) => {
+    if (!window.CSS || !CSS.supports || !CSS.supports('image-orientation', 'from-image')) return null;
+    const im = new Image(), up = new Promise((ok, no) => { im.onload = ok; im.onerror = no; });
+    im.src = await readFile(blob, 'readAsDataURL');   // (blob: pictures are outside the page's rules)
+    await up;
+    const k = Math.min(1, 3000 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
+    return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
+  };
+  let sending = 0;
+  addEventListener('beforeunload', (e) => { if (sending) { e.preventDefault(); e.returnValue = ''; } });
   document.querySelectorAll('form[data-drop]').forEach((form) => {
     const input = form.querySelector('input[type=file]');
     const title = form.querySelector('.drop-title');
@@ -742,36 +760,77 @@ document.addEventListener('DOMContentLoaded', () => {
     const mb = Number(form.dataset.max || 15), max = mb * 1024 * 1024;
     // The form's own list of types decides (a receipt takes a photo or PDF; case documents also Word and Excel)
     const exts = (input.accept || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
-    const typeOk = (n) => (exts.length ? exts.some((x) => n.toLowerCase().endsWith(x)) : okExt.test(n));
+    const typeOk = (n) => okExt.test(n) && (!exts.length || /\.(jpe?g|jfif|png|webp|hei[cf])$/i.test(n) || exts.some((x) => n.toLowerCase().endsWith(x)));
     const office = exts.includes('.docx');
+    // The client's side: photos may be made lighter and, for documents, several go in one after another
+    const path = new URL(form.action, location.href).pathname, client = path.startsWith('/portal/'), many = client && /\/documentos$/.test(path);
+    if (client && exts.length) input.accept += ',image/*';   // some Android phones offer the camera only for this
+    input.multiple = many;
     const icon = form.querySelector('.drop-icon'), icon0 = icon.textContent, title0 = title.textContent;
-    const fail = (msg) => {
-      form.classList.remove('busy');
+    let queue = [], total = 0, xhr = null, watch = 0, offline = false;
+    const retry = document.createElement('button');
+    retry.type = 'button'; retry.className = 'btn drop-again'; retry.hidden = true;
+    retry.textContent = '↻ ' + ldT('Intentar de nuevo', 'Try again', 'Noch einmal versuchen');
+    error.after(retry);
+    const rest = () => {
+      form.classList.remove('busy'); sending = Math.max(0, sending - 1); clearInterval(watch); xhr = null;
       icon.textContent = icon0; title.textContent = title0; input.value = '';
       const bar = form.querySelector('.drop-progress'); if (bar) bar.remove();
-      error.textContent = msg; error.hidden = false;
+    };
+    // again: the files stay here and one tap sends them; without it the person chooses another
+    const fail = (msg, again) => {
+      rest(); if (!again) queue = [];
+      error.textContent = msg; error.hidden = false; retry.hidden = !again;
       snd('error');
+    };
+    const dropped = () => {
+      offline = true;
+      const left = queue.length > 1 ? ldT('Sus ' + queue.length + ' archivos siguen aquí', 'Your ' + queue.length + ' files are still here', 'Ihre ' + queue.length + ' Dateien sind noch da') : ldT('Su archivo sigue aquí', 'Your file is still here', 'Ihre Datei ist noch da');
+      fail(ldT('No hay buena conexión y todavía no llegó. ', 'The connection is poor and it has not arrived yet. ', 'Die Verbindung ist schlecht, es ist noch nicht angekommen. ') + left + ldT(': no cierre esta página. Cuando vuelva el internet, toque «Intentar de nuevo».', ': do not close this page. When the internet is back, tap “Try again”.', ': Schließen Sie diese Seite nicht. Wenn das Internet wieder da ist, tippen Sie auf „Noch einmal versuchen“.'), true);
     };
     // Send with a progress bar; the server answers with the page to open next (its message waits there)
     const upload = () => {
-      if (!window.FormData || !window.XMLHttpRequest) return form.submit();
-      const bar = document.createElement('span');
-      bar.className = 'drop-progress'; bar.setAttribute('aria-hidden', 'true');
-      bar.innerHTML = '<progress max="100" value="0"></progress><small>0%</small>';
-      title.parentNode.appendChild(bar);
-      const x = new XMLHttpRequest();
+      const f = queue[0], last = queue.length === 1, n = total - queue.length + 1;
+      offline = false;
+      icon.textContent = '⏳';
+      const name = f.name.length > 40 ? f.name.slice(0, 30) + '…' + f.name.slice(-8) : f.name;
+      title.textContent = ldT('Subiendo ', 'Uploading ', 'Wird hochgeladen: ') + (total > 1 ? n + ldT(' de ', ' of ', ' von ') + total + ': ' : '') + name;
+      let bar = form.querySelector('.drop-progress');
+      if (!bar) {
+        bar = document.createElement('span');
+        bar.className = 'drop-progress'; bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = '<progress max="100" value="0"></progress><small>0%</small>';
+        title.parentNode.appendChild(bar);
+      }
+      bar.firstChild.value = 0; bar.lastChild.textContent = '0%';
+      const data = new FormData();
+      form.querySelectorAll('input:not([type=file]), select, textarea').forEach((i) => { if (i.name && !i.disabled && (!/^(checkbox|radio)$/.test(i.type) || i.checked)) data.append(i.name, i.value); });
+      if (!last) data.append('espera', '1');   // more to come: answered with a plain "received"
+      else if (total > 1) data.append('varios', String(total));
+      data.append('file', f.blob, f.name);
+      const x = xhr = new XMLHttpRequest();
       x.open('POST', form.action);
       x.setRequestHeader('X-Upload', '1');
+      // A line that is open but moves nothing for a minute is as good as cut (a phone may wait for ever)
+      let moved = Date.now();
+      clearInterval(watch);
+      watch = setInterval(() => { if (xhr === x && Date.now() - moved > 60000) { x.onabort = dropped; x.abort(); } }, 5000);
       x.upload.addEventListener('progress', (e) => {
+        moved = Date.now();
         if (!e.lengthComputable) return;
         const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
         bar.firstChild.value = pct; bar.lastChild.textContent = pct + '%';
-        if (pct === 100) title.textContent = ldT('Guardándolo de forma segura…', 'Saving it safely…', 'Wird sicher gespeichert…');
+        if (pct === 100 && last) title.textContent = ldT('Guardándolo de forma segura…', 'Saving it safely…', 'Wird sicher gespeichert…');
       });
-      x.addEventListener('load', () => {
-        let to = null;
-        try { to = JSON.parse(x.responseText).to; } catch { /* not our answer */ }
-        if (x.status >= 200 && x.status < 300 && to) {
+      x.addEventListener('load', async () => {
+        let re = {};
+        try { re = JSON.parse(x.responseText) || {}; } catch { /* not our answer */ }
+        const ok = x.status >= 200 && x.status < 300, to = re.to;
+        if (ok && !last && re.ok) { f.sent(); queue.shift(); return upload(); }
+        if (ok && to) {
+          clearInterval(watch);
+          await Promise.race([f.sent(), new Promise((go) => setTimeout(go, 500))]);
+          sending = 0;
           if (window.LegalSound) window.LegalSound.next();
           const u = new URL(to, location.href);
           // Uploaded from the documents list: come back to it, at the next missing document
@@ -780,40 +839,79 @@ document.addEventListener('DOMContentLoaded', () => {
           else location.assign(u.href);
           return;
         }
-        fail(x.status === 403
-          ? ldT('La página llevaba mucho tiempo abierta y el archivo no se guardó. Recargue la página e inténtelo de nuevo.', 'The page had been open for a long time, so the file was not saved. Reload the page and try again.', 'Die Seite war lange geöffnet, daher wurde die Datei nicht gespeichert. Laden Sie die Seite neu und versuchen Sie es noch einmal.')
-          : ldT('El archivo no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.', 'The file was not saved. Please try again; if it happens again, send your lawyer a message.', 'Die Datei wurde nicht gespeichert. Bitte versuchen Sie es noch einmal; falls es wieder passiert, schreiben Sie Ihrer Anwältin oder Ihrem Anwalt eine Nachricht.'));
+        if (x.status === 403) return fail(ldT('La página llevaba mucho tiempo abierta y el archivo no se guardó. Recargue la página e inténtelo de nuevo.', 'The page had been open for a long time, so the file was not saved. Reload the page and try again.', 'Die Seite war lange geöffnet, daher wurde die Datei nicht gespeichert. Laden Sie die Seite neu und versuchen Sie es noch einmal.'));
+        fail(client
+          ? ldT('El archivo no se guardó. Toque «Intentar de nuevo»; si se repite, escríbanos por mensaje.', 'The file was not saved. Tap “Try again”; if it happens again, send us a message.', 'Die Datei wurde nicht gespeichert. Tippen Sie auf „Noch einmal versuchen“; falls es wieder passiert, schreiben Sie uns eine Nachricht.')
+          : ldT('El archivo no se guardó. Inténtelo de nuevo.', 'The file was not saved. Please try again.', 'Die Datei wurde nicht gespeichert. Bitte versuchen Sie es noch einmal.'), true);
       });
-      x.addEventListener('error', () => fail(ldT('Se cortó la conexión y el archivo no se guardó. Revise su internet e inténtelo de nuevo.', 'The connection dropped and the file was not saved. Check your internet and try again.', 'Die Verbindung wurde unterbrochen und die Datei nicht gespeichert. Prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.')));
-      x.send(new FormData(form));
+      x.addEventListener('error', dropped);
+      x.send(data);
     };
-    const send = () => {
-      const f = input.files[0];
-      if (!f) return;
-      const bad = !typeOk(f.name)
-        ? ldT('Ese tipo de archivo no se acepta aquí. Use una foto o un PDF' + (office ? ', o un Word o Excel.' : '.'), 'That file type is not accepted here. Use a photo or a PDF' + (office ? ', or a Word or Excel file.' : '.'), 'Dieser Dateityp wird hier nicht angenommen. Verwenden Sie ein Foto oder ein PDF' + (office ? ' oder eine Word- oder Excel-Datei.' : '.'))
-        : f.size > max ? ldT('Ese archivo pasa de ' + mb + ' MB. Pruebe con una foto más pequeña o un PDF.', 'That file is over ' + mb + ' MB. Try a smaller photo or a PDF.', 'Diese Datei ist größer als ' + mb + ' MB. Versuchen Sie es mit einem kleineren Foto oder einem PDF.') : '';
+    const begin = () => { error.hidden = retry.hidden = true; if (!form.classList.contains('busy')) { sending++; form.classList.add('busy'); } };
+    retry.addEventListener('click', () => { if (!queue.length || form.classList.contains('busy')) return; begin(); title.focus(); upload(); });
+    // Back online with a file still here: it goes by itself
+    addEventListener('online', () => { if (offline && queue.length && !retry.hidden) retry.click(); });
+    // One chosen file, ready to send: read, named, and a photo made lighter when that helps it arrive.
+    // An error with .say is told to the person.
+    const no = (say) => Object.assign(new Error(say), { say });
+    const ready = async (f) => {
+      let name = f.name || 'foto';
+      if (!/\.[a-z0-9]{2,5}$/i.test(name) && EXT_OF[f.type]) name += EXT_OF[f.type];   // Android can hand over a photo with no ending
+      // Every phone photo is called "image.jpg": it takes the name of the paper it is for, or the day
+      if (client && /^(image|photo|foto)?[\d _-]*\.\w+$/i.test(name)) {
+        const what = form.closest('.md-need, .req'), label = what && what.querySelector('h3, .md-t strong, strong');
+        const base = label && label.textContent.replace(/[—–].*$/, '').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60);
+        name = (base || 'foto-' + new Date().toISOString().slice(0, 10)) + (total > 1 ? '-' + (queue.length + 1) : '') + /\.\w+$/.exec(name)[0].toLowerCase();
+      }
+      const photo = /^image\//.test(f.type) || /\.(jpe?g|jfif|png|webp|hei[cf]|gif|bmp|avif|tiff?)$/i.test(name);
+      const q = '«' + name + '»: ';
+      const bad = () => no((total > 1 ? q : '') + ldT('ese tipo de archivo no se acepta aquí. Use una foto o un PDF' + (office ? ', o un Word o Excel.' : '.'), 'that file type is not accepted here. Use a photo or a PDF' + (office ? ', or a Word or Excel file.' : '.'), 'Dieser Dateityp wird hier nicht angenommen. Verwenden Sie ein Foto oder ein PDF' + (office ? ' oder eine Word- oder Excel-Datei.' : '.')));
+      if (!typeOk(name) && !(client && photo)) throw bad();
+      let blob;
+      try { blob = f.size > 60 * 1024 * 1024 ? f : new Blob([await readFile(f, 'readAsArrayBuffer')], { type: f.type }); } catch { blob = null; }
+      if (!blob || !blob.size) throw no((total > 1 ? q : '') + ldT('no pudimos abrir ese archivo. Si está en la nube (Drive, iCloud), descárguelo primero a su teléfono y elíjalo de nuevo.', 'we could not open that file. If it is in the cloud (Drive, iCloud), download it to your phone first and choose it again.', 'Wir konnten diese Datei nicht öffnen. Wenn sie in der Cloud liegt (Drive, iCloud), laden Sie sie zuerst auf Ihr Handy und wählen Sie sie erneut.'));
+      const send = { name, blob, sent: () => form.dispatchEvent(new CustomEvent('drop:sent', { detail: { name, wait: (p) => { send.wait = p; } } })) && send.wait };
+      if (client && photo) {
+        // A paper of the list goes lighter from 2.5 MB. Any other photo may be proof: it goes untouched, with its date, if it fits.
+        const listed = form.querySelector('[name=slot]') || !many, odd = !/\.(jpe?g|jfif|png|webp)$/i.test(name);
+        if (odd || blob.size > (listed ? 2.5 * 1024 * 1024 : max)) {
+          let j = null; try { j = await asJpeg(blob); } catch { /* not a photo this browser opens: it goes as it is */ }
+          if (j && (odd || j.size < blob.size)) { send.blob = j; send.name = name.replace(/\.[a-z0-9]{2,5}$/i, '') + '.jpg'; }
+        }
+        if (!typeOk(send.name)) throw bad();
+      }
+      if (send.blob.size > max) throw no((total > 1 ? q : '') + (photo
+        ? ldT('esa foto pasa de ' + mb + ' MB. Tómela otra vez con la cámara, desde esta página.', 'that photo is over ' + mb + ' MB. Take it again with the camera, from this page.', 'Dieses Foto ist größer als ' + mb + ' MB. Nehmen Sie es noch einmal mit der Kamera auf, direkt von dieser Seite.')
+        : ldT('ese archivo pasa de ' + mb + ' MB. Súbalo en dos partes, o tome fotos de las páginas.', 'that file is over ' + mb + ' MB. Upload it in two parts, or take photos of the pages.', 'Diese Datei ist größer als ' + mb + ' MB. Laden Sie sie in zwei Teilen hoch oder fotografieren Sie die Seiten.')));
+      return send;
+    };
+    const send = async (files) => {
+      files = Array.from(files || []); if (!many) files = files.slice(0, 1);
+      if (!files.length || form.classList.contains('busy')) return;
       const guide = (form.closest('.panel') || document).querySelector('[data-lia-guide]');
-      if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; if (!liaLine(guide, 'badfile')) snd('error'); return; }
-      error.hidden = true;
       // Sharing with a client is announced by email, so the lawyer confirms the file first
-      if (form.dataset.confirmUpload && !window.confirm(form.dataset.confirmUpload.replace('{f}', f.name))) { input.value = ''; return; }
-      form.classList.add('busy');
-      icon.textContent = '⏳';
-      title.textContent = ldT('Subiendo ', 'Uploading ', 'Wird hochgeladen: ') + f.name + '…';
-      liaLine(guide, 'uploading', f.name);
+      if (form.dataset.confirmUpload && !window.confirm(form.dataset.confirmUpload.replace('{f}', files[0].name))) { input.value = ''; return; }
+      queue = []; total = files.length; begin();
+      icon.textContent = '⏳'; title.textContent = ldT('Preparando…', 'Getting it ready…', 'Wird vorbereitet…');
+      try {
+        for (const f of files) queue.push(await ready(f));
+      } catch (e) {
+        const msg = e.say || ldT('No pudimos abrir ese archivo. Elija otro.', 'We could not open that file. Choose another.', 'Wir konnten diese Datei nicht öffnen. Wählen Sie eine andere.');
+        rest(); queue = [];
+        error.textContent = total > 1 ? msg + ldT(' No se subió ninguno: elija los demás otra vez.', ' None was uploaded: choose the others again.', ' Es wurde keine hochgeladen: Wählen Sie die anderen erneut.') : msg[0].toUpperCase() + msg.slice(1);
+        error.hidden = false; if (!liaLine(guide, 'badfile')) snd('error');
+        return;
+      }
+      liaLine(guide, 'uploading', queue[0].name);
       upload();
     };
-    input.addEventListener('change', send);
+    title.tabIndex = -1;
+    input.addEventListener('change', () => send(input.files));
+    // While one goes up the keyboard cannot open the box again (the mouse already cannot)
+    input.addEventListener('click', (e) => { if (form.classList.contains('busy')) e.preventDefault(); });
     ['dragenter', 'dragover'].forEach((t) => form.addEventListener(t, (e) => { e.preventDefault(); form.classList.add('over'); const g = (form.closest('.panel') || document).querySelector('[data-lia-guide]'); if (g && g._key !== 'over') liaLine(g, 'over'); }));
     ['dragleave', 'drop'].forEach((t) => form.addEventListener(t, (e) => { e.preventDefault(); form.classList.remove('over'); }));
-    form.addEventListener('drop', (e) => {
-      if (!e.dataTransfer || !e.dataTransfer.files.length) return;
-      const dt = new DataTransfer();
-      dt.items.add(e.dataTransfer.files[0]);
-      input.files = dt.files;
-      send();
-    });
+    form.addEventListener('drop', (e) => { if (e.dataTransfer) send(e.dataTransfer.files); });
   });
 
   // A link to share (Recomendar): one tap selects all of it
@@ -4525,7 +4623,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
 // over the blurred page, one page at a time, drawn by our own server (/portal/archivos/:id/vista, src/previews.js).
 // Turn pages with the arrows, the keyboard or a swipe; rotate; tap the page to zoom; download the file.
 (function () {
-  var doc = document, T = window.ldT, box, img, stage, nameEl, countEl, prev, next, dl, state = null, back = null;
+  var doc = document, T = window.ldT, box, img, stage, nameEl, countEl, prev, next, dl, state = null, back = null, inHistory = false;
   var btn = function (cls, label, text) { var b = doc.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.title = label; b.textContent = text; return b; };
   var build = function () {
     box = doc.createElement('div'); box.className = 'dv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.hidden = true;
@@ -4600,13 +4698,16 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     dl.href = '/portal/archivos/' + state.id;
     box.hidden = false; doc.documentElement.classList.add('dv-open');
     go(1);
+    try { history.pushState({ dv: 1 }, ''); inHistory = true; } catch (e) { /* none */ }   // the phone's Back button closes it, instead of leaving the page
     box.querySelector('.dv-x').focus();
   };
   var close = function () {
     if (!state) return;
+    if (inHistory) { inHistory = false; history.back(); }
     state = null; box.hidden = true; img.removeAttribute('src'); doc.documentElement.classList.remove('dv-open');
-    if (back && back.focus) back.focus();
+    if (back && back.focus) back.focus({ preventScroll: true });
   };
+  addEventListener('popstate', function () { if (state && inHistory) { inHistory = false; close(); } });
   doc.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-dv]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;

@@ -1,6 +1,7 @@
 // Page pictures of uploaded documents, for the small previews and the full-screen viewer.
 // Everything is drawn on our own server from the stored file; nothing goes to a third party.
-//   Photos (jpg, png, webp): the photo itself.
+//   Photos (jpg, png, webp): the photo itself; a heavy jpg gets a small copy for the list, drawn by pdftoppm from a
+//   one-page PDF around it (a list of ten phone photos was 40 MB on a slow line).
 //   PDFs: each page drawn by pdftoppm (poppler-utils) when the server has it; without it, the page photos
 //   taken straight out of a PDF made of one JPEG per page (what the document scanner and most phone apps
 //   make). Any other PDF gets no preview: the list shows its icon and the download stays.
@@ -11,7 +12,7 @@ const { execFile, execFileSync } = require('node:child_process');
 const { DATA_DIR, UPLOAD_DIR } = require('./db');
 
 const DIR = path.join(DATA_DIR, 'previews');
-const IMAGES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+const IMAGES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.jfif': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const SIZES = { thumb: 240, page: 1600 };
 const MAX_PAGES = 200;
 
@@ -95,11 +96,68 @@ function next() {
   }
 }
 
+// The size, colours and turn of a JPEG, from its header: { w, h, n, turn } or null.
+function readJpeg(b) {
+  if (b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) return null;
+  let turn = 0;
+  for (let i = 2; i + 9 < b.length;) {
+    if (b[i] !== 0xff) return null;
+    const m = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (m === 0xff) { i++; continue; }
+    if (len < 2) return null;
+    if (m === 0xe1 && b.toString('latin1', i + 4, i + 10) === 'Exif\0\0') {   // which way up the phone held it
+      try {
+        const t = i + 10, le = b[t] === 0x49, u16 = (o) => (le ? b.readUInt16LE(t + o) : b.readUInt16BE(t + o)), u32 = (o) => (le ? b.readUInt32LE(t + o) : b.readUInt32BE(t + o));
+        const dir = u32(4);
+        for (let k = 0, c = u16(dir); k < c; k++) if (u16(dir + 2 + 12 * k) === 0x0112) turn = { 3: 180, 6: 90, 8: 270 }[u16(dir + 10 + 12 * k)] || 0;
+      } catch { /* a broken header: as it lies */ }
+    }
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7), n: b[i + 9], turn };
+    i += 2 + len;
+  }
+  return null;
+}
+// A PDF of one page that is that photo
+function photoPdf(b, j) {
+  const parts = [], offs = []; let len = 0;
+  const put = (x) => { const y = Buffer.isBuffer(x) ? x : Buffer.from(x, 'latin1'); parts.push(y); len += y.length; };
+  const obj = (x) => { offs.push(len); put(`${offs.length} 0 obj\n${x}\nendobj\n`); };
+  const k = 1000 / Math.max(j.w, j.h), w = Math.max(1, Math.round(j.w * k)), h = Math.max(1, Math.round(j.h * k)), draw = `q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
+  put('%PDF-1.4\n');
+  obj('<< /Type /Catalog /Pages 2 0 R >>');
+  obj('<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+  obj(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Rotate ${j.turn} /Resources << /XObject << /I 5 0 R >> >> /Contents 4 0 R >>`);
+  obj(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
+  offs.push(len);
+  put(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /${j.n === 1 ? 'DeviceGray' : 'DeviceRGB'} /BitsPerComponent 8 /Filter /DCTDecode /Length ${b.length} >>\nstream\n`);
+  put(b); put('\nendstream\nendobj\n');
+  const at = len;
+  put(`xref\n0 6\n0000000000 65535 f \n${offs.map((o) => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${at}\n%%EOF\n`);
+  return Buffer.concat(parts);
+}
+// A small copy of a heavy photo; the photo itself when it is light already or cannot be drawn
+function photoThumb(doc, e, file, cb) {
+  const whole = { file, type: IMAGES[e] };
+  if (IMAGES[e] !== 'image/jpeg' || !hasPoppler() || fs.statSync(file).size < 120 * 1024) return cb(whole);
+  const out = path.join(DIR, `${path.basename(doc.stored_name)}-1-${SIZES.thumb}.jpg`);
+  if (fs.existsSync(out)) return cb({ file: out, type: 'image/jpeg' });
+  fs.mkdirSync(DIR, { recursive: true });
+  draw(out, (pic) => cb(pic || whole), (prefix, done) => {
+    const pdf = prefix + '.pdf', end = (err) => fs.rm(pdf, { force: true }, () => done(err));
+    try {
+      const b = fs.readFileSync(file), j = readJpeg(b);
+      if (!j || !j.w || !j.h || (j.n !== 1 && j.n !== 3)) return done(new Error('not a photo we can draw'));
+      fs.writeFileSync(pdf, photoPdf(b, j));
+    } catch (err) { return end(err); }
+    execFile('pdftoppm', ['-singlefile', '-jpeg', '-jpegopt', 'quality=78', '-scale-to', String(SIZES.thumb), pdf, prefix], { timeout: 20000 }, end);
+  });
+}
+
 // The picture of one page: calls back with { file, type } or null.
 function page(doc, n, size, cb) {
   if (!doc.stored_name) return cb(null);
   const e = ext(doc), file = source(doc);
-  if (IMAGES[e]) return cb(fs.existsSync(file) ? { file, type: IMAGES[e] } : null);
+  if (IMAGES[e]) return !fs.existsSync(file) ? cb(null) : size === 'thumb' ? photoThumb(doc, e, file, cb) : cb({ file, type: IMAGES[e] });
   const i = info(doc);
   if (!i.can || !(n >= 1 && n <= i.pages)) return cb(null);
   fs.mkdirSync(DIR, { recursive: true });

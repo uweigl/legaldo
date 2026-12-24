@@ -246,7 +246,7 @@ r.get('/documentos', (req, res) => {
     if (items.length) missing.push({ c, items });
   }
   const docs = myCases.length ? all(
-    `SELECT d.id, d.case_id, d.original_name, d.stored_name, d.label, d.size, d.created_at, d.sign_requested, d.signed_at, u.role AS uploader_role
+    `SELECT d.id, d.case_id, d.original_name, d.stored_name, d.label, d.size, d.created_at, d.sign_requested, d.signed_at, d.uploader_id, u.role AS uploader_role
        FROM documents d JOIN users u ON u.id = d.uploader_id
       WHERE d.case_id IN (${myCases.map(() => '?').join(',')}) AND d.removed_at IS NULL AND d.label IS NOT 'voice' ORDER BY d.id DESC`,
     ...myCases.map((c) => c.id)
@@ -473,6 +473,7 @@ function handleUpload(req, res, label, hash = '#documentos', page = null) {
     // Say which rule the file broke, so the client knows what to change.
     const tooBig = req.uploadError && req.uploadError.code === 'LIMIT_FILE_SIZE';
     if (tooBig) res.flash('error', `Ese archivo pasa de ${cases.MAX_FILE_MB} MB y no se guardó. Pruebe con una foto más pequeña o un PDF.`, `That file is over ${cases.MAX_FILE_MB} MB and was not saved. Try a smaller photo or a PDF.`, `Diese Datei ist größer als ${cases.MAX_FILE_MB} MB und wurde nicht gespeichert. Versuchen Sie es mit einem kleineren Foto oder einem PDF.`);
+    else if (req.uploadError && req.uploadError.code === 'EMPTY') res.flash('error', 'Ese archivo llegó vacío y no se guardó. Si está en la nube (Drive, iCloud), descárguelo primero a su teléfono y súbalo de nuevo.', 'That file arrived empty and was not saved. If it is in the cloud (Drive, iCloud), download it to your phone first and upload it again.', 'Diese Datei kam leer an und wurde nicht gespeichert. Wenn sie in der Cloud liegt (Drive, iCloud), laden Sie sie zuerst auf Ihr Handy und dann erneut hoch.');
     else if (req.uploadError) res.flash('error', 'No pudimos recibir el archivo y no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.', 'We could not receive the file and it was not saved. Please try again; if it happens again, send your lawyer a message.', 'Wir konnten die Datei nicht empfangen, sie wurde nicht gespeichert. Bitte versuchen Sie es erneut; wenn es wieder passiert, schreiben Sie Ihrer Anwältin oder Ihrem Anwalt eine Nachricht.');
     else res.flash('error', `Ese tipo de archivo no se acepta y no se guardó. Use una foto, PDF, Word o Excel de hasta ${cases.MAX_FILE_MB} MB.`, `That file type is not accepted and was not saved. Use a photo, PDF, Word or Excel file up to ${cases.MAX_FILE_MB} MB.`, `Dieser Dateityp wird nicht angenommen, die Datei wurde nicht gespeichert. Verwenden Sie ein Foto, eine PDF-, Word- oder Excel-Datei bis ${cases.MAX_FILE_MB} MB.`);
     return res.redirect(back);
@@ -500,7 +501,13 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   // Tell the client how much of the list is left, so the next move is obvious.
   const left = label ? checklistFor(cases.loadCase(req.case.id)).filter(stillOpen).length : null;
   const more = { es: ' Si son varias páginas o archivos, añada los demás en «Documentos».', en: ' If there are several pages or files, add the others under “Documents”.', de: ' Wenn es mehrere Seiten oder Dateien sind, fügen Sie die anderen unter „Dokumente“ hinzu.' };
-  if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado en su caso.', 'Got it! Your document is saved in your case.', 'Erhalten! Ihr Dokument ist in Ihrem Fall gespeichert.');
+  // Several chosen at once (public/js/app.js sends them one by one; this is the last): say how many arrived
+  const many = Math.min(99, Math.floor(Number(req.body && req.body.varios)) || 0);
+  if (many > 1) {
+    const to = left === null ? ['', '', ''] : left === 0 ? [' Ya entregó todos los documentos de la lista.', ' You have delivered every document on the list.', ' Sie haben jedes Dokument der Liste geliefert.']
+      : [` ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, ` ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`, ` ${left === 1 ? '1 Dokument fehlt' : left + ' Dokumente fehlen'} noch auf der Liste.`];
+    res.flash('ok', `¡Recibidos! Sus ${many} archivos quedaron guardados en su caso.${to[0]}`, `Got them! Your ${many} files are saved in your case.${to[1]}`, `Erhalten! Ihre ${many} Dateien sind in Ihrem Fall gespeichert.${to[2]}`);
+  } else if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado en su caso.', 'Got it! Your document is saved in your case.', 'Erhalten! Ihr Dokument ist in Ihrem Fall gespeichert.');
   else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista.' + more.es, 'Got it! You have delivered every document on the list.' + more.en, 'Erhalten! Sie haben jedes Dokument der Liste geliefert.' + more.de);
   else res.flash('ok', `¡Recibido! Su documento quedó guardado en su caso. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.${more.es}`, `Got it! Your document is saved in your case. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.${more.en}`, `Erhalten! Ihr Dokument ist in Ihrem Fall gespeichert. ${left === 1 ? '1 Dokument fehlt' : left + ' Dokumente fehlen'} noch auf der Liste.${more.de}`);
   // A tiny photo is kept, but Leo asks the client to look at it: the lawyer needs to read it.
@@ -562,6 +569,7 @@ r.post('/compartidos/:id/documentos', sharedCase, cases.receiveFile, (req, res) 
   const slot = Number(req.body && req.body.slot);
   const label = String((req.body && req.body.slot) || '').trim() !== '' && cases.hasSlot(c, slot) ? `req:${slot}` : null;
   if (handleUpload(req, res, label, '#documentos', `/portal/compartidos/${c.id}`) !== null) return;
+  if (req.body && req.body.espera) return res.json({ ok: true });   // more files follow: one notice for all, with the last
   cases.addEvent(c.id, 'share_uploaded', { body: req.share.name });
   const owner = get('SELECT email FROM users WHERE id = ?', c.user_id);
   if (owner) notify(owner.email, 'share_uploaded', { ref: c.ref, caseId: c.id });
@@ -580,6 +588,7 @@ r.post('/casos/:id/documentos/:docId/quitar', ownCase, (req, res) => {
     run('UPDATE cases SET unread_admin = unread_admin + 1 WHERE id = ?', req.case.id);
     res.flash('ok', 'Listo: quitamos ese archivo. Si se equivocó de documento, suba el correcto cuando quiera.', 'Done: that file is removed. If it was the wrong document, upload the right one whenever you like.', 'Erledigt: Die Datei ist entfernt. Wenn es das falsche Dokument war, laden Sie das richtige hoch, wann Sie möchten.');
   } else res.flash('error', 'Ese archivo no se puede quitar desde aquí. Escríbale a su abogado si necesita cambiarlo.', 'That file cannot be removed here. Write to your lawyer if you need to change it.', 'Diese Datei kann hier nicht entfernt werden. Schreiben Sie Ihrer Anwältin oder Ihrem Anwalt, wenn Sie sie ändern müssen.');
+  if (req.body && req.body.back === 'documentos') return res.redirect('/portal/documentos');
   res.redirect(`/portal/casos/${req.case.id}#documentos`);
 });
 
@@ -765,7 +774,7 @@ function signable(req, res, next) {
   next();
 }
 const AUDIO = { '.webm': 'audio/webm', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg' };
-const VIEWABLE = { '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+const VIEWABLE = { '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.jfif': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const viewKind = (name) => { const t = VIEWABLE[path.extname(name || '').toLowerCase()]; return !t ? null : t === 'application/pdf' ? 'pdf' : 'img'; };
 const signView = (req, res, status, errors) =>
   res.status(status).render('portal/sign', { title: res.locals.tr('Firmar documento', 'Sign document', 'Dokument unterschreiben'), c: req.case, d: req.doc, errors, kind: viewKind(req.doc.original_name) });

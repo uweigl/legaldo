@@ -943,12 +943,18 @@
     box.append(top, stage, bar);
     document.body.append(box); document.documentElement.classList.add('scan-open');
     close.focus();
+    // The phone's Back button closes the scanner, instead of leaving the page (a "no" to losing the pages keeps it open)
+    let inHistory = false;
+    const onBack = () => { if (!inHistory) return; inHistory = false; quit(); if (box.isConnected) enter(); };
+    const enter = () => { try { history.pushState({ scan: 1 }, ''); inHistory = true; } catch (e) { /* none */ } };
+    const leave = () => { removeEventListener('popstate', onBack); if (inHistory) { inHistory = false; history.back(); } };
+    enter(); addEventListener('popstate', onBack);
 
     const stop = () => { clearInterval(timer); timer = 0; if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } };
     const quit = () => {
       if (pages.length && !window.confirm(T('¿Cerrar sin subir las páginas escaneadas? Se borran de este teléfono.', 'Close without uploading the scanned pages? They are deleted from this phone.', 'Ohne Hochladen der gescannten Seiten schließen? Sie werden von diesem Handy gelöscht.'))) return;
       if (pages.length) forget();
-      stop(); box.remove(); document.documentElement.classList.remove('scan-open'); if (lastFocus && lastFocus.focus) lastFocus.focus();
+      leave(); stop(); box.remove(); document.documentElement.classList.remove('scan-open'); if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
     close.addEventListener('click', quit);
     box.addEventListener('keydown', (e) => { if (e.key === 'Escape') quit(); });
@@ -1369,7 +1375,10 @@
         if (pdf.size > max) { say.textContent = T('El PDF pasa del tamaño permitido. Quite algunas páginas y súbalas en un segundo PDF.', 'The PDF is over the size limit. Remove some pages and upload them in a second PDF.', 'Das PDF ist zu groß. Entfernen Sie einige Seiten und laden Sie sie in einem zweiten PDF hoch.'); return; }
         const file = new File([pdf], baseName + ' - ' + T('escaneado', 'scanned', 'gescannt') + '.pdf', { type: 'application/pdf' });
         const dt = new DataTransfer(); dt.items.add(file); input.files = dt.files;
-        forget(); pages.length = 0; stop(); box.remove(); document.documentElement.classList.remove('scan-open');
+        stop(); box.remove(); document.documentElement.classList.remove('scan-open');
+        // the pages stay on this phone until the firm's server has them (app.js says so)
+        form.addEventListener('drop:sent', function gone(e) { if (e.detail.name !== file.name) return; form.removeEventListener('drop:sent', gone); clearTimeout(saveT); e.detail.wait(window.indexedDB ? drafts.del(key) : null); });
+        leave();
         const d = form.closest('details'); if (d) d.open = true;
         input.dispatchEvent(new Event('change', { bubbles: true }));
       });

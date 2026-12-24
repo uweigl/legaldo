@@ -9,7 +9,8 @@ const ADDED = require('../config/docs-added');
 const { get, all, run, now, UPLOAD_DIR } = require('./db');
 const { notify } = require('./notify');
 
-const ALLOWED_EXT = new Set(['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.doc', '.docx', '.xls', '.xlsx', '.webm', '.ogg', '.m4a', '.mp3']);
+const ALLOWED_EXT = new Set(['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.jfif', '.doc', '.docx', '.xls', '.xlsx', '.webm', '.ogg', '.m4a', '.mp3']);
+const EXT_OF = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/heic': '.heic', 'image/heif': '.heif', 'application/pdf': '.pdf' };
 // Voice notes recorded in the conversation (public/js/app.js): what the browser's recorder makes.
 const VOICE_EXT = new Set(['.webm', '.ogg', '.m4a', '.mp3']);
 const VOICE_MAX_SECONDS = 300;
@@ -21,13 +22,19 @@ const upload = multer({
     filename: (req, file, cb) => cb(null, crypto.randomBytes(16).toString('hex')),
   }),
   limits: { fileSize: MAX_FILE_MB * 1024 * 1024, files: 1 },
-  fileFilter: (req, file, cb) => cb(null, ALLOWED_EXT.has(path.extname(file.originalname).toLowerCase())),
+  fileFilter: (req, file, cb) => {
+    // Some Android phones hand over a photo or a PDF with no ending in its name: the type gives it one
+    if (!path.extname(file.originalname) && EXT_OF[file.mimetype]) file.originalname += EXT_OF[file.mimetype];
+    cb(null, ALLOWED_EXT.has(path.extname(file.originalname).toLowerCase()));
+  },
 }).single('file');
 
 // Runs multer and never throws: the route decides how to report problems.
 function receiveFile(req, res, next) {
   upload(req, res, (err) => {
     if (err) req.uploadError = err;
+    // Nothing inside (a file still in the cloud): not a document, and the person must know
+    else if (req.file && !req.file.size) { discardFile(req); req.file = undefined; req.uploadError = { code: 'EMPTY' }; }
     next();
   });
 }

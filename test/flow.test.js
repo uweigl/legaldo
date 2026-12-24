@@ -1683,6 +1683,29 @@ test('a form sent from a page open too long offers the way back to that page, no
   assert.match(await other.text(), /href="\/portal">/);
 });
 
+test('uploads from phones: several at once, a photo with no ending, an empty file, and taking one back from Mis documentos', async () => {
+  const b = browser();
+  const url = (await b.post('/empezar', intake('telefono@test.local'))).headers.get('location'), id = url.split('/').pop();
+  const send = async (name, body, type, fields = {}) => {
+    const fd = new FormData(); fd.set('_csrf', b.jar.csrf); for (const k in fields) fd.set(k, fields[k]); fd.set('file', new Blob([body], { type }), name);
+    const res = await fetch(base + url + '/documentos', { method: 'POST', body: fd, redirect: 'manual', headers: { cookie: Object.entries(b.jar).map(([k, v]) => `${k}=${v}`).join('; '), 'x-upload': '1' } });
+    const c = res.headers.getSetCookie().filter((x) => x.startsWith('flash=')).pop();
+    return { json: await res.json(), flash: c ? decodeURIComponent(c) : '' };
+  };
+  assert.deepEqual((await send('frente.jpg', 'uno', 'image/jpeg', { slot: '0', espera: '1' })).json, { ok: true });
+  const last = await send('reverso.jpg', 'dos'.repeat(9000), 'image/jpeg', { slot: '0', varios: '2', back: 'documentos' });
+  assert.match(last.flash, /Sus 2 archivos quedaron guardados/);
+  assert.equal(last.json.to, '/portal/documentos#faltan');
+  await send('image', 'tres', 'image/jpeg');                                   // Android: no ending, only a type
+  assert.match((await send('nube.pdf', '', 'application/pdf')).flash, /llegó vacío/);
+  const names = require('../src/db').all('SELECT original_name AS n FROM documents WHERE case_id = ? ORDER BY id', id).map((d) => d.n);
+  assert.deepEqual(names, ['frente.jpg', 'reverso.jpg', 'image.jpg']);
+  const html = await (await b.get('/portal/documentos')).text(), rm = html.match(/action="(\/portal\/casos\/\d+\/documentos\/\d+\/quitar)"/);
+  assert.ok(rm, 'a file can be taken back from Mis documentos');
+  assert.equal((await b.post(rm[1], { back: 'documentos' })).headers.get('location'), '/portal/documentos');
+  assert.equal(get('SELECT COUNT(*) AS n FROM documents WHERE case_id = ? AND removed_at IS NULL', id).n, 2);
+});
+
 test('Mis documentos lists what is missing, with its upload box, and what the client delivered', async () => {
   const c = browser();
   const caseUrl = (await c.post('/empezar', intake('misdocs@test.local'))).headers.get('location');

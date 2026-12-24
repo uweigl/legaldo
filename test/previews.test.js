@@ -70,3 +70,24 @@ test('a page asked for many times is drawn once, two pages at a time, and never 
     assert.equal(await pageOf(d, 9), null, 'a failed page is not kept');
   } finally { process.env.PATH = was; process.env.PREVIEWS_POPPLER = 'off'; fs.rmSync(bin, { recursive: true, force: true }); }
 });
+
+test('a heavy photo gets a small copy for the list, turned as it was held; the viewer keeps the photo itself', async () => {
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'poppler-')), was = process.env.PATH, kept = path.join(bin, 'seen.pdf');
+  // A stand-in for pdftoppm that keeps the PDF it was given; the last two arguments are the file and the name to write
+  fs.writeFileSync(path.join(bin, 'pdftoppm'), `#!/bin/sh\n[ "$1" = "-v" ] && exit 0\nfor a; do pdf="$out"; out="$a"; done\ncp "$pdf" "${kept}"\nprintf small > "$out.jpg"\n`, { mode: 0o755 });
+  process.env.PATH = bin + path.delimiter + was;
+  const poppler = process.env.PREVIEWS_POPPLER;
+  delete process.env.PREVIEWS_POPPLER;
+  try {
+    const exif = Buffer.from('ffe10022457869660000' + '4d4d002a00000008' + '0001' + '011200030000000100060000' + '00000000', 'hex');
+    const sof = Buffer.from('ffc0001108' + '0bb8' + '0fa0' + '03' + '012200021101031101', 'hex');   // 3000 high, 4000 wide, colour
+    const d = store('cedula.jpg', Buffer.concat([Buffer.from([0xff, 0xd8]), exif, sof, Buffer.alloc(200 * 1024, 7), Buffer.from([0xff, 0xd9])]));
+    const small = await new Promise((ok) => pv.page(d, 1, 'thumb', ok));
+    assert.equal(fs.readFileSync(small.file, 'utf8'), 'small');
+    assert.match(fs.readFileSync(kept, 'latin1'), /\/MediaBox \[0 0 1000 750\] \/Rotate 90 [\s\S]*\/Width 4000 \/Height 3000 \/ColorSpace \/DeviceRGB/);
+    assert.ok(!fs.readdirSync(path.dirname(small.file)).some((f) => f.endsWith('.pdf')), 'the working PDF is gone');
+    assert.equal((await pageOf(d, 1)).file, path.join(UPLOAD_DIR, d.stored_name));
+    const odd = store('rara.jpg', Buffer.alloc(200 * 1024, 7));   // not really a photo: sent as it is
+    assert.equal((await new Promise((ok) => pv.page(odd, 1, 'thumb', ok))).file, path.join(UPLOAD_DIR, odd.stored_name));
+  } finally { process.env.PATH = was; if (poppler) process.env.PREVIEWS_POPPLER = poppler; }
+});
