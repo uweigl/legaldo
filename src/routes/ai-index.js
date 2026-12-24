@@ -15,12 +15,13 @@ const r = express.Router();
 // A reader that asks for Markdown (Accept: text/markdown, as some AI assistants do; no browser does) gets the page's own
 // Markdown copy at the same address.
 r.use((req, res, next) => {
+  if (/^\/(leyes|servicios|respuestas|guias|cifras)\b.*\.(md|txt)$/.test(req.path)) res.vary(['Cookie', 'Accept-Language']);   // the language, where no ?hl= fixes it
   const m = req.method === 'GET' && /^\/(leyes|servicios|respuestas|guias|cifras)(?:\/([a-z0-9-]+))?$/.exec(req.path);
   if (!m) return next();
   const has = m[1] === 'cifras' ? !m[2] : m[2] && { leyes: () => require('../../config/leyes').byId[m[2]], servicios: () => m[2] !== 'otro' && (services.byId[m[2]] || {}).area, respuestas: () => require('../answers').bySlug[m[2]], guias: () => guides.find((g) => g.id === m[2]) }[m[1]]();
   if (!has) return next();
   res.vary('Accept');
-  if (/\btext\/markdown\b/i.test(req.get('accept') || '')) req.url = req.url.replace(/^[^?]+/, (p) => p + '.md');
+  if (/\btext\/markdown\b/i.test(req.get('accept') || '')) { res.vary(['Cookie', 'Accept-Language']); req.url = req.url.replace(/^[^?]+/, (p) => p + '.md'); }
   next();
 });
 const num = (n) => Number(n).toLocaleString('en-US');

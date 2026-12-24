@@ -62,7 +62,7 @@ function places() {
 // Every indexable public page. `lastmod` is given only where a real content date is stored; `langs` only for a page that
 // is indexed in fewer languages than the site has (a law's official text: Spanish).
 function entries() {
-  const published = tpl.listTemplates({ publishedOnly: true });
+  const published = tpl.listTemplates({ publishedOnly: true }), first = tpl.firstOf(published);
   return [
     '/',
     '/servicios',
@@ -82,7 +82,7 @@ function entries() {
     ...T.questionPages().filter((x) => x.index).map((x) => x.path),
     // The template library is only listed once something is published in it.
     ...(published.length ? ['/plantillas'] : []),
-    ...published.map((t) => ({ path: `/plantillas/${t.id}`, lastmod: t.updated_at })),
+    ...published.filter((t) => first[t.id] === t.id).map((t) => ({ path: `/plantillas/${t.id}`, lastmod: t.updated_at })),
     '/verificar',
     '/empezar',
     '/empezar/varios',

@@ -119,7 +119,7 @@ function serviceMarkdown(s, lang) {
   if (legal && legal.text) out.push(`## ${tr('El trámite', 'The procedure', 'Das Verfahren')}`, '', legal.text, '');
   if (guides.length) out.push(`## ${tr('Guías', 'Guides', 'Ratgeber')}`, '', ...guides.map((g) => `- ${L(g.title)}: ${BASE_URL}/guias/${g.id}.md${hl}`), '');
   else if (legal && legal.u) out.push(`${tr('Más en la guía', 'More in the guide', 'Mehr im Ratgeber')}: ${legal.t}, ${BASE_URL}${legal.u}${hl}`, '');
-  if (laws.length) out.push(`## ${tr('Las leyes detrás de este servicio', 'The laws behind this service', 'Die Gesetze hinter dieser Leistung')}`, '', ...laws.map((l) => `- ${L(l.short)}: ${BASE_URL}/leyes/${l.id}.md${hl}`), '');
+  if (laws.length && !booking) out.push(`## ${tr('Las leyes detrás de este servicio', 'The laws behind this service', 'Die Gesetze hinter dieser Leistung')}`, '', ...laws.map((l) => `- ${L(l.short)}: ${BASE_URL}/leyes/${l.id}.md${hl}`), '');
   return out.join('\n');
 }
 

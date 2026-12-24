@@ -253,6 +253,19 @@ function saveState(id, { published, body }, userId) {
 
 const docTitle = (def, values) => [def.title.es, def.nameField && values[def.nameField]].filter(Boolean).join(' · ').slice(0, 200);
 
+// Some templates are the same document under another name (81 proposals, 26 quotations): only the heading changes. In
+// search they count as one page, the first of them: `firstOf` gives, for each published id, the id of that one. A body
+// a lawyer edits stops being the same, and that page stands on its own again.
+function firstOf(list = listTemplates({ publishedOnly: true })) {
+  const seen = new Map(), out = {};
+  for (const t of list) {
+    const k = String(t.body || '').replace(/^\s*#[^\n]*\n/, '') + JSON.stringify([t.sections, t.signatures]);
+    if (!seen.has(k)) seen.set(k, t.id);
+    out[t.id] = seen.get(k);
+  }
+  return out;
+}
+
 module.exports = {
   categories,
   defs,
@@ -265,6 +278,7 @@ module.exports = {
   parseMoney,
   getTemplate,
   listTemplates,
+  firstOf,
   anyPublished,
   saveState,
   docTitle,

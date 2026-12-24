@@ -208,6 +208,11 @@ const DESCRIPTIONS = {
     'Write to the firm, book a consultation by video, phone or WhatsApp, or start your case online. We serve clients in any country from the Dominican Republic.',
     'Schreiben Sie der Kanzlei, vereinbaren Sie eine Beratung per Video, Telefon oder WhatsApp oder beginnen Sie Ihren Fall online. Aus jedem Land.'
   ),
+  '/consulta': b(
+    `Hable ${firm.consultation.minutes} minutos con un abogado de Juris por video, WhatsApp o teléfono: RD$${firm.consultation.dop.toLocaleString('en-US')}. Vea los horarios libres; se descuenta si contrata en ${firm.consultation.creditDays} días.`,
+    `Talk to a Juris lawyer for ${firm.consultation.minutes} minutes by video, WhatsApp or phone: RD$${firm.consultation.dop.toLocaleString('en-US')}. See the open times; it is credited if you hire within ${firm.consultation.creditDays} days.`,
+    `${firm.consultation.minutes} Minuten Beratung per Video, WhatsApp oder Telefon: RD$${firm.consultation.dop.toLocaleString('en-US')}. Freie Termine sofort sichtbar; wird bei Beauftragung innerhalb von ${firm.consultation.creditDays} Tagen angerechnet.`
+  ),
   '/verificar': b(
     'Compruebe que un documento firmado en la plataforma es auténtico: pegue su huella digital y sepa si ese archivo exacto fue firmado aquí y cuándo.',
     'Check that a document signed on the platform is authentic: paste its fingerprint to see whether that exact file was signed here, and when.',

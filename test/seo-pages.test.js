@@ -92,6 +92,18 @@ test('Markdown copies: in three languages, pointing at their page, found from it
   assert.match(await (await get('/servicios/divorcio.md?hl=de')).text(), /Veröffentlichtes Honorar: RD\$/);
 });
 
+test('a template that is another one under a new name counts as one page in search', async () => {
+  const tpl = require('../src/templates');
+  const ids = ['propuesta-comercial', 'propuesta-servicios', 'no-competencia'];
+  for (const id of ids) tpl.saveState(id, { published: true, body: null }, null);
+  const canon = async (id) => /rel="canonical" href="[^"]*\/plantillas\/([^"]*)"/.exec(await (await get('/plantillas/' + id)).text())[1];
+  const xml = await (await get('/sitemap-plantillas-es.xml')).text(), first = tpl.firstOf();
+  assert.equal(first[ids[1]], first[ids[0]]);
+  assert.equal(await canon(ids[1]), first[ids[0]]);
+  assert.equal(await canon(ids[2]), ids[2]);
+  assert.ok(xml.includes(`/plantillas/${first[ids[0]]}<`) && !xml.includes('/plantillas/propuesta-servicios<') && xml.includes('/plantillas/no-competencia<'));
+});
+
 test('no two questions of the library share a title in any language', () => {
   const { full } = require('../src/routes/answers'), { list } = require('../src/answers');
   for (const lg of ['es', 'en', 'de']) {
