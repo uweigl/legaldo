@@ -3747,3 +3747,30 @@ test('Leo tells a client where their case stands, only to them, and his question
   await other.post('/empezar', intake('leo-otro@test.local'));
   assert.ok((await (await other.get('/portal/leo.json')).json()).cases.every((c) => c.id !== j.cases[0].id));
 });
+
+test('a message or voice note sent twice with the same key (its answer was lost on a bad line) is kept and announced once', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('dos-veces@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const { outbox } = require('../src/notify');
+  const n = () => get('SELECT COUNT(*) AS n FROM messages WHERE case_id = ?', id).n;
+  const notices = () => outbox.filter((m) => m.key === 'new_message').length;
+  const had = n(), told = notices();
+  for (let i = 0; i < 2; i++) assert.equal((await c.post(`${caseUrl}/mensajes`, { body: 'Una sola vez', key: 'abc12345-x' })).headers.get('location'), `${caseUrl}#mensajes`);
+  assert.equal(n(), had + 1); assert.equal(notices(), told + 1);
+  // Another key, or none (no scripts), is another message, even with the same words
+  await c.post(`${caseUrl}/mensajes`, { body: 'Una sola vez', key: 'abc12345-y' });
+  await c.post(`${caseUrl}/mensajes`, { body: 'Una sola vez' });
+  await c.post(`${caseUrl}/mensajes`, { body: 'Una sola vez' });
+  assert.equal(n(), had + 4);
+  // The key is the sender's own: the lawyer's message with the same one still goes in, once
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  for (let i = 0; i < 2; i++) await law.post(`/admin/casos/${id}/mensajes`, { body: 'Respuesta', key: 'abc12345-x' });
+  assert.equal(n(), had + 5);
+  const docs = () => get('SELECT COUNT(*) AS n FROM documents WHERE case_id = ?', id).n, files = docs();
+  const rev = async () => (await (await c.get(`${caseUrl}/mensajes.json?after=0`)).json()).rev, before = await rev();
+  for (let i = 0; i < 2; i++) assert.equal((await c.upload(`${caseUrl}/nota-de-voz`, 'nota.webm', 'webm', { fields: { secs: '5', key: 'voz-12345678' } })).status, 200);
+  assert.equal(n(), had + 6); assert.equal(docs(), files + 1);
+  assert.equal(await rev(), before); // a voice note is a message, not "news on this case"
+});
