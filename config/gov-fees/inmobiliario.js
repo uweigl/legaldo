@@ -1,6 +1,7 @@
 // What the State and third parties charge on top of the firm's fee: real estate (see README.md here).
 // Verified December 2026 against the official texts: Registro Inmobiliario procedure sheets (ri.gob.do), the tax laws
 // as published by the DGII (Leyes 173-07 and 30-26) and the notary tariff in article 66 of Law 140-15.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const RI = 'https://ri.gob.do/wp-content/uploads/Tramites/';
 const DGII_LAWS = 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/';
@@ -61,18 +62,22 @@ const stampBar = (s, extra = {}) => ({ what: b('Cargo de la Ley 3-2019 (Colegio 
 const transferStamps = (s) => [stampTitle(s), stampLien(s), stampNotary(s), stampBar(s)];
 const mensuras = (s, per = PER_PARCEL) => ({ what: b('Tasa de Mensuras Catastrales', 'Cadastral Survey fee', 'Gebühr der Mensuras Catastrales (Katastervermessung)'), by: 'Mensuras Catastrales', kind: 'state', dop: 1000, per, src: s });
 
-const notaryNote = b('Los honorarios del notario que legaliza el contrato siguen la escala del artículo 66 de la Ley 140-15 y dependen del precio.',
-  'The fee of the notary who legalizes the contract follows the scale in article 66 of Law 140-15 and depends on the price.', 'Das Honorar des Notars, der den Vertrag beglaubigt, richtet sich nach der Staffel in Artikel 66 der Ley 140-15 und hängt vom Preis ab.');
+const join = (...xs) => ({ es: xs.map((x) => x.es).join(' '), en: xs.map((x) => x.en).join(' '), de: xs.map((x) => x.de).join(' ') });
+const notary = require('./_notary');
+const notaryNote = notary.NOTE;
 const gainsNote = b('Si usted vende, puede deber además impuesto sobre la ganancia de capital (10 % de la ganancia si es persona física, según la Ley 30-26).',
   'If you are the seller, capital gains tax may also be due (10% of the gain for individuals, under Law 30-26).', 'Sind Sie der Verkäufer, kann zusätzlich Veräußerungsgewinnsteuer anfallen (10% des Gewinns für natürliche Personen, nach der Ley 30-26).');
 const surveyorNote = b('El agrimensor es un profesional privado: cotiza según el tamaño, la ubicación y el número de parcelas. También se paga la publicación en un periódico de la fecha de los trabajos de campo, según la tarifa del diario.',
   'The surveyor is a private professional who quotes by size, location and number of parcels. The newspaper notice of the field-work date is also paid, at the newspaper’s rate.', 'Der Vermesser ist ein freiberuflicher Fachmann, der nach Größe, Lage und Zahl der Parzellen anbietet. Bezahlt wird auch die Zeitungsanzeige mit dem Termin der Feldarbeiten, zum Tarif der Zeitung.');
 
-const sale = [transferTax, cert, ...transferStamps(src.sale)];
+const BY_PRICE = b('según el precio', 'by the price', 'je nach Preis');
+const notaryDeed = (what, per = BY_PRICE, extra = {}) => notary.row(what, per, extra);
+const saleDeed = notaryDeed(b('Honorarios del notario por el contrato de venta', 'Notary’s fee for the sale contract', 'Notarhonorar für den Kaufvertrag'));
+const sale = [transferTax, cert, saleDeed, ...transferStamps(src.sale)];
 
 const mortgageTax = [
-  { what: b('Impuesto por inscripción de hipoteca', 'Mortgage registration tax', 'Steuer auf die Eintragung der Hypothek'), by: 'DGII', kind: 'state', pct: 2, of: b('el monto de la hipoteca', 'the mortgage amount', 'des Hypothekenbetrags'), when: b('si se inscribe en 2026', 'if registered in 2026', 'bei Eintragung im Jahr 2026'), src: src.mortgageTax },
-  { what: b('Impuesto por inscripción de hipoteca', 'Mortgage registration tax', 'Steuer auf die Eintragung der Hypothek'), by: 'DGII', kind: 'state', pct: 1, of: b('el monto de la hipoteca', 'the mortgage amount', 'des Hypothekenbetrags'), when: b('si se inscribe desde 2027 (Ley 30-26, art. 59)', 'if registered from 2027 (Law 30-26, art. 59)', 'bei Eintragung ab 2027 (Ley 30-26, Art. 59)'), src: src.law3026 },
+  { what: b('Impuesto por inscripción de hipoteca', 'Mortgage registration tax', 'Steuer auf die Eintragung der Hypothek'), by: 'DGII', kind: 'state', pct: 2, of: b('el monto de la hipoteca', 'the mortgage amount', 'des Hypothekenbetrags'), when: b('si se inscribe en 2026', 'if registered in 2026', 'bei Eintragung im Jahr 2026'), until: '2026-12-31', src: src.mortgageTax },
+  { what: b('Impuesto por inscripción de hipoteca', 'Mortgage registration tax', 'Steuer auf die Eintragung der Hypothek'), by: 'DGII', kind: 'state', pct: 1, of: b('el monto de la hipoteca', 'the mortgage amount', 'des Hypothekenbetrags'), when: b('si se inscribe en 2027; desde 2028 ya no se paga (Ley 30-26, art. 59)', 'if registered in 2027; from 2028 it is no longer paid (Law 30-26, art. 59)', 'bei Eintragung im Jahr 2027; ab 2028 entfällt sie (Ley 30-26, Art. 59)'), until: '2027-12-31', src: src.law3026 },
 ];
 const mortgageRegistry = [
   { what: b('Certificación de registro de acreedor', 'Creditor registration certificate', 'Bescheinigung über die Eintragung des Gläubigers'), by: 'Registro de Títulos', kind: 'state', dop: 1000, per: b('por cada acreedor', 'per creditor', 'pro Gläubiger'), src: src.mortgage },
@@ -135,15 +140,15 @@ module.exports = {
     'Before money is handed over, the property certificate is requested. If the signatures are legalized by a notary, the fee follows the Law 140-15 scale by price. On the final sale, the 3% transfer tax and Registry charges are paid.', 'Bevor Geld übergeben wird, wird die Bescheinigung über die Immobilie beantragt. Werden die Unterschriften notariell beglaubigt, richtet sich das Honorar nach der Staffel der Ley 140-15 je nach Preis. Beim endgültigen Kauf werden die Übertragungssteuer von 3% und die Registerabgaben bezahlt.') },
   compraventa: { checked, items: sale, note: { es: notaryNote.es + ' ' + gainsNote.es, en: notaryNote.en + ' ' + gainsNote.en, de: notaryNote.de + ' ' + gainsNote.de } },
   'compra-extranjeros': { checked, items: sale, note: notaryNote },
-  'venta-no-transferida': { checked, items: sale,
+  'venta-no-transferida': { checked, items: sale.filter((x) => x !== saleDeed),
     note: b('Si el impuesto no se pagó en los seis meses siguientes a la venta, la DGII cobra además recargos e intereses.', 'If the tax was not paid within six months of the sale, the DGII also charges surcharges and interest.', 'Wurde die Steuer nicht innerhalb von sechs Monaten nach dem Verkauf gezahlt, erhebt die DGII zusätzlich Zuschläge und Zinsen.') },
   'inmueble-hipotecado-venta': { checked, items: [...sale, cancelMortgage, cancelDeed], note: notaryNote },
   'constancia-anotada-compra': { checked, items: [...sale, { ...mensuras(src.deslinde), when: b('cuando se haga el deslinde', 'when the plot is surveyed (deslinde)', 'wenn das Grundstück vermessen wird (deslinde)') }],
     note: { es: notaryNote.es + ' ' + surveyorNote.es, en: notaryNote.en + ' ' + surveyorNote.en, de: notaryNote.de + ' ' + surveyorNote.de } },
   'permuta-aporte-terreno': { checked, items: [
     { ...transferTax, of: b('el valor de cada inmueble que cambia de dueño', 'the value of each property that changes hands', 'des Werts jeder Immobilie, die den Eigentümer wechselt') },
-    cert, ...transferStamps(src.swap)],
-    note: b('Si el terreno se cambia por apartamentos aún por construir, cada traspaso paga cuando se registra.', 'If the land is swapped for flats not yet built, each transfer pays when it is registered.', 'Wird das Land gegen noch nicht gebaute Wohnungen getauscht, zahlt jede Übertragung bei ihrer Eintragung.') },
+    cert, notaryDeed(b('Honorarios del notario por el contrato de permuta', 'Notary’s fee for the swap contract', 'Notarhonorar für den Tauschvertrag'), b('según el valor envuelto', 'by the value involved', 'je nach betroffenem Wert')), ...transferStamps(src.swap)],
+    note: join(notary.NOTE, b('Si el terreno se cambia por apartamentos aún por construir, cada traspaso paga cuando se registra.', 'If the land is swapped for flats not yet built, each transfer pays when it is registered.', 'Wird das Land gegen noch nicht gebaute Wohnungen getauscht, zahlt jede Übertragung bei ihrer Eintragung.')) },
   'ganancia-capital-inmueble': { checked, items: [
     { what: b('Impuesto sobre la ganancia de capital', 'Capital gains tax', 'Veräußerungsgewinnsteuer'), by: 'DGII', kind: 'state', pct: 10, of: b('la ganancia (precio de venta menos costo ajustado)', 'the gain (sale price minus adjusted cost)', 'des Gewinns (Verkaufspreis abzüglich angepasster Kosten)'), when: b('si vende una persona física (Ley 30-26)', 'if the seller is an individual (Law 30-26)', 'wenn der Verkäufer eine natürliche Person ist (Ley 30-26)'), src: src.law3026 },
     { what: b('Impuesto sobre la renta de la empresa', 'Corporate income tax', 'Körperschaftsteuer'), by: 'DGII', kind: 'state', pct: 27, of: b('la ganancia, dentro de su renta neta', 'the gain, as part of its net income', 'des Gewinns, als Teil des Nettoeinkommens'), when: b('si vende una empresa', 'if the seller is a company', 'wenn der Verkäufer ein Unternehmen ist'), src: src.law3026 },
@@ -151,14 +156,17 @@ module.exports = {
   'donacion-inmueble': { checked, items: [
     { what: b('Impuesto sobre donaciones', 'Gift tax', 'Schenkungsteuer'), by: 'DGII', kind: 'state', pct: 3, of: PROPERTY_VALUE, when: b('a hijos o nietos, entre esposos o entre hermanos (Ley 30-26, art. 57)', 'to children or grandchildren, between spouses or between siblings (Law 30-26, art. 57)', 'an Kinder oder Enkel, zwischen Ehegatten oder zwischen Geschwistern (Ley 30-26, Art. 57)'), src: src.law3026 },
     { what: b('Impuesto sobre donaciones', 'Gift tax', 'Schenkungsteuer'), by: 'DGII', kind: 'state', pct: 27, of: PROPERTY_VALUE, when: b('a otras personas', 'to anyone else', 'an alle anderen'), src: src.donation },
+    notaryDeed(b('Honorarios del notario por el acto de donación', 'Notary’s fee for the gift deed', 'Notarhonorar für den Schenkungsvertrag'), b('según el valor de lo donado', 'by the value of the gift', 'je nach Wert der Schenkung')),
     ...transferStamps(src.donationSheet),
-  ] },
+  ], note: join(b('Una donación que no pasa del mínimo exento anual del impuesto sobre la renta no paga impuesto (Ley 30-26, art. 56); si dona varias veces a la misma persona, cuenta la suma del año.', 'A gift that does not exceed the yearly income tax exemption pays no tax (Law 30-26, art. 56); if you give to the same person several times, the year’s total counts.', 'Eine Schenkung, die den jährlichen Freibetrag der Einkommensteuer nicht übersteigt, ist steuerfrei (Ley 30-26, Art. 56); bei mehreren Schenkungen an dieselbe Person zählt die Jahressumme.'), notary.NOTE, b('El 3 % reducido es solo del impuesto: el notario cobra la misma escala en toda donación.', 'The reduced 3% is only for the tax: the notary charges the same scale on every gift.', 'Die ermäßigten 3% gelten nur für die Steuer: Der Notar berechnet bei jeder Schenkung dieselbe Staffel.')) },
   'aporte-inmueble-sociedad': { checked, items: [cert, riFee(src.inKind, b('Tasa del Registro por el aporte', 'Registry fee for the contribution', 'Registergebühr für die Einbringung')), stampTitle(src.inKind), stampNotary(src.inKind), stampBar(src.inKind)],
     note: b('El Registro pide además el pago del impuesto de la DGII sobre la operación o su exención; cuánto es depende de cómo se haga el traspaso y se lo calculamos antes.',
       'The Registry also asks for the DGII tax on the transaction, or its exemption; the amount depends on how the transfer is made and we work it out beforehand.', 'Das Register verlangt zudem die Steuer der DGII auf den Vorgang oder deren Befreiung; der Betrag hängt von der Art der Übertragung ab, und wir berechnen ihn vorab.') },
-  hipoteca: { checked, items: [...mortgageTax, ...mortgageRegistry,
+  hipoteca: { checked, items: [...mortgageTax,
+    notaryDeed(b('Honorarios del notario por el contrato de hipoteca', 'Notary’s fee for the mortgage contract', 'Notarhonorar für den Hypothekenvertrag'), b('según el monto', 'by the amount', 'je nach Betrag')),
+    ...mortgageRegistry,
     { ...cancelMortgage, when: b('si se cancela una hipoteca pagada', 'if a paid-off mortgage is cancelled', 'wenn eine abbezahlte Hypothek gelöscht wird') }],
-    note: b('Las hipotecas por préstamos de bancos y entidades financieras de hasta RD$1 millón (monto que se ajusta por inflación) no pagan el impuesto.', 'Mortgages for loans from banks and financial institutions up to RD$1 million (an amount adjusted for inflation) do not pay the tax.', 'Hypotheken für Darlehen von Banken und Finanzinstituten bis RD$1 Million (inflationsbereinigter Betrag) sind von der Steuer befreit.') },
+    note: join(notary.NOTE, b('Las hipotecas por préstamos de bancos y entidades financieras de hasta RD$1 millón (monto que se ajusta por inflación) no pagan el impuesto.', 'Mortgages for loans from banks and financial institutions up to RD$1 million (an amount adjusted for inflation) do not pay the tax.', 'Hypotheken für Darlehen von Banken und Finanzinstituten bis RD$1 Million (inflationsbereinigter Betrag) sind von der Steuer befreit.')) },
   'limpieza-titulo': { checked, items: [riFee(src.cancel, b('Cancelación de cada carga en el Registro', 'Cancellation of each charge at the Registry', 'Löschung jeder Belastung im Register'), { per: b('por carga', 'per charge', 'pro Belastung') }), stampNotary(src.cancel), stampBar(src.cancel), cancelDeed] },
   'ejecucion-hipotecaria': { checked, items: [
     riFee(src.seizure, b('Inscripción del embargo en el Registro', 'Registration of the seizure at the Registry', 'Eintragung der Pfändung im Register')),
@@ -267,11 +275,9 @@ module.exports = {
     { what: b('Solicitud de reconsideración ante el Registro de Títulos', 'Request for reconsideration at the Title Registry', 'Antrag auf Überprüfung beim Registro de Títulos'), by: 'Registro de Títulos', kind: 'state', dop: 0, when: b('si se pide al Registro que reconsidere su decisión', 'if the Registry is asked to reconsider its decision', 'wenn das Register um Überprüfung seiner Entscheidung gebeten wird'), src: more.reconsideration },
   ], note: b('Si solo hay que subsanar y volver a depositar, se pagan las tasas del trámite original que falten. Si el caso sigue ante el Tribunal Superior de Tierras, se pagan los sellos de la instancia.',
     'If the file only needs correcting and refiling, any missing fees of the original procedure are paid. If the case goes on to the Higher Land Court, the filing stamps are paid.', 'Muss die Akte nur berichtigt und erneut eingereicht werden, werden fehlende Gebühren des ursprünglichen Verfahrens bezahlt. Geht der Fall weiter an das Tribunal Superior de Tierras, werden die Einreichungsstempel bezahlt.') },
-  // Sale of a house without a land title: only the notary's legalisation is a fixed sum (Ley 140-15, art. 66).
-  'compraventa-mejora': { checked, items: [{ what: b('Legalización de firmas del notario', 'Notary’s certification of signatures', 'Beglaubigung der Unterschriften durch den Notar'), by: 'Notario', kind: 'third', dop: 2000,
-    per: b('como mínimo (tarifa legal)', 'minimum (legal tariff)', 'mindestens (gesetzlicher Tarif)'),
-    src: { t: 'Ley 140-15 del Notariado, art. 66 (texto publicado por la DGII)', u: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' } }],
-    note: b('Si el terreno es del Estado o del ayuntamiento, sus cartas o contratos tienen su propia tarifa, que le confirmamos antes de pagar.', 'If the land belongs to the State or the town council, their letters or leases carry their own fee, which we confirm before you pay.', 'Gehört das Land dem Staat oder der Gemeinde, haben deren Schreiben oder Verträge eine eigene Gebühr, die wir Ihnen vor der Zahlung bestätigen.') },
+  // Sale of a house without a land title: the contract has a price, so the notary's scale applies (Ley 140-15, art. 66, párrafo I).
+  'compraventa-mejora': { checked, items: [saleDeed],
+    note: join(notary.NOTE, b('Si el terreno es del Estado o del ayuntamiento, sus cartas o contratos tienen su propia tarifa, que le confirmamos antes de pagar.', 'If the land belongs to the State or the town council, their letters or leases carry their own fee, which we confirm before you pay.', 'Gehört das Land dem Staat oder der Gemeinde, haben deren Schreiben oder Verträge eine eigene Gebühr, die wir Ihnen vor der Zahlung bestätigen.')) },
   mejoras: { checked, items: [
     riFee(more.improvement, b('Inscripción de la mejora', 'Registering the improvement', 'Eintragung der Bebauung'), { when: IF_IMPROVEMENT }),
     stampLien(more.improvement, { when: IF_IMPROVEMENT }),

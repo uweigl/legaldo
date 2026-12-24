@@ -1,5 +1,5 @@
 // Contratos y cobros: what the State and third parties charge on top of the fee (see README.md here).
-// Verified 2026-12 against the official texts: Ley 140-15 art. 66 (poderjudicial.gob.do), the DGII documents, the
+// Verified 2026-12 against the official texts: Ley 140-15 art. 66 (the DGII’s copy), the DGII documents, the
 // Registro Inmobiliario procedure sheets, the Mercantile Registry tariff (Cámara de Comercio de Santo Domingo), ONAPI's
 // fee table, Pro Consumidor's contest registration page and the Ministry of Finance raffle service page.
 // Acts served by an alguacil list only the RD$50 Bar Association stamp (Law 3-19): the alguacil's own fee has no
@@ -7,11 +7,12 @@
 // Left out on purpose (no sourced amount yet): garantia-mobiliaria (the Ley 45-20 registry fee could not be opened).
 // The PGR legalisation and the MIREX apostille were removed: their official pages (pgr.gob.do, servicios360.mirex.gob.do)
 // could not be opened to confirm the amount.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const C = '2026-12';
 
 const SRC = {
-  notary: { t: 'Ley 140-15 del Notariado, art. 66: tarifa de honorarios de los notarios', u: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_ley_notariado.pdf' },
+  notary: require('./_notary').src,
   traspaso: { t: 'DGII: requisitos y costo del traspaso de vehículos de motor y motocicletas', u: 'https://dgii.gov.do/servicios/Documents/Veh%C3%ADculos%20de%20motor/TRA-VHM-VehiculosMotor-Traspaso-VHM-Motocicletas.pdf' },
   stamp: { t: 'Registro Inmobiliario, ficha «Embargo inmobiliario ordinario»: Ley 3-2019 (Colegio de Abogados), RD$50 por acto de alguacil', u: 'https://ri.gob.do/wp-content/uploads/Tramites/DNRT/EMBARGO_INMOBILIARIO_ORDINARIO.pdf' },
   cancel: { t: 'Registro Inmobiliario, ficha «Cancelación de hipoteca convencional» (tasa por servicio, Ley 140-15 y Ley 3-2019)', u: 'https://ri.gob.do/wp-content/uploads/Tramites/DNRT/CANCELACION_DE_HIPOTECA_CONVENCIONAL.pdf' },
@@ -25,9 +26,10 @@ const SRC = {
   donation: { t: 'DGII, Impuesto sobre Donaciones: 27 % del valor donado', u: 'https://dgii.gov.do/cicloContribuyente/obligacionesTributarias/principalesImpuestos/Paginas/impuestosDonaciones.aspx' },
   dgiiCert: { t: 'DGII: instructivo de certificaciones por la Oficina Virtual (RD$300 cada una)', u: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/contribuyentes/oficinaVirtual/Documents/Instructivo%20solicitud%20de%20certificaciones%20a%20trav%C3%A9s%20de%20la%20OFV.pdf' },
 };
-const SCALE = b('El notario cobra por la escala de la Ley 140-15 según el monto: RD$3,000 hasta RD$100,000; RD$5,000 hasta RD$200,000; RD$10,000 hasta RD$500,000; RD$20,000 hasta RD$1.5 millones; RD$25,000 hasta RD$3 millones; RD$30,000 hasta RD$5 millones; RD$40,000 hasta RD$10 millones, y sigue subiendo por tramos. Se lo decimos exacto antes de firmar.',
-  'The notary charges on the Law 140-15 scale by amount: RD$3,000 up to RD$100,000; RD$5,000 up to RD$200,000; RD$10,000 up to RD$500,000; RD$20,000 up to RD$1.5 million; RD$25,000 up to RD$3 million; RD$30,000 up to RD$5 million; RD$40,000 up to RD$10 million, and it keeps rising by bands. We tell you the exact figure before signing.', 'Der Notar berechnet nach der Staffel der Ley 140-15 je nach Betrag: RD$3,000 bis RD$100,000; RD$5,000 bis RD$200,000; RD$10,000 bis RD$500,000; RD$20,000 bis RD$1.5 Millionen; RD$25,000 bis RD$3 Millionen; RD$30,000 bis RD$5 Millionen; RD$40,000 bis RD$10 Millionen, und so weiter in Stufen. Den genauen Betrag nennen wir Ihnen vor der Unterschrift.');
-const NOTARY_SCALE = (what, per) => ({ what, by: 'Notario', kind: 'third', dop: [3000, 40000], per, src: SRC.notary });
+const notary = require('./_notary');
+const SCALE = notary.NOTE;
+const UP_TO = b(' (hasta RD$10 millones)', ' (up to RD$10 million)', ' (bis RD$10 Millionen)');
+const NOTARY_SCALE = (what, per) => notary.row(what, b(per.es + UP_TO.es, per.en + UP_TO.en, per.de + UP_TO.de), { max: 40000 });
 
 const DRAFT = b('Es redacción, revisión o negociación de un documento privado: no se registra ni paga tasas al Estado.', 'It is drafting, review or negotiation of a private document: it is not registered and pays no government fees.', 'Es geht um Entwurf, Prüfung oder Verhandlung eines privaten Dokuments: Es wird nicht eingetragen, und es fallen keine staatlichen Gebühren an.');
 const DRAFT_NOTARY = b('Es un documento privado que no se registra. Si además quiere que un notario legalice las firmas, el notario cobra aparte según la Ley 140-15 y se lo decimos antes.',
@@ -50,7 +52,7 @@ const IF_SHARES = b('si se emiten acciones o cuotas nuevas y se inscribe el camb
 const shares = (when = IF_SHARES) => [
   { what: b('Inscripción de la modificación en el Registro Mercantil', 'Filing the change at the Mercantile Registry', 'Eintragung der Änderung im Registro Mercantil'), by: 'Cámara de Comercio', kind: 'state', dop: [800, 30800], per: b('según el capital social', 'by share capital', 'je nach Stammkapital'), when, src: SRC.camara },
   { what: b('Impuesto por aumento de capital', 'Capital increase tax', 'Steuer auf Kapitalerhöhung'), by: 'DGII', kind: 'state', pct: 1, of: b('lo que aumenta el capital autorizado', 'the increase in authorised capital', 'der Erhöhung des genehmigten Kapitals'), min: 1000,
-    when: b('si se aumenta el capital y se registra en 2026; desde 2027 ya no se paga (Ley 30-26)', 'if capital is increased and filed in 2026; from 2027 it is no longer paid (Law 30-26)', 'wenn das Kapital erhöht und 2026 eingetragen wird; ab 2027 entfällt sie (Ley 30-26)'), src: SRC.capitalTax },
+    when: b('si se aumenta el capital y se registra en 2026; desde 2027 ya no se paga (Ley 30-26)', 'if capital is increased and filed in 2026; from 2027 it is no longer paid (Law 30-26)', 'wenn das Kapital erhöht und 2026 eingetragen wird; ab 2027 entfällt sie (Ley 30-26)'), until: '2026-12-31', src: SRC.capitalTax },
   { what: b('Contribución al Colegio de Abogados (Ley 3-19)', 'Bar Association contribution (Law 3-19)', 'Beitrag an das Colegio de Abogados (Ley 3-19)'), by: 'Colegio de Abogados', kind: 'state', dop: 50, per: b('por cada documento que se deposita', 'per document filed', 'pro eingereichtem Dokument'), when, src: SRC.colegio },
 ];
 const SHARES_NOTE = b('Si el aumento de capital hace pasar la empresa a otro tramo, la Cámara cobra la diferencia entre la tarifa de constitución del nuevo capital y la del capital actual; si no cambia de tramo, cobra la tarifa de modificación. Si solo se firman contratos (SAFE, notas convertibles, opciones) y no se emiten acciones todavía, no hay tasas.',

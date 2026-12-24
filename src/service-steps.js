@@ -113,7 +113,7 @@ function govShort(s, tr, L) {
   const e = govFees.get(s.id);
   if (!e) return null;
   if (e.none) return tr('No hay tasas del Estado ni gastos de terceros.', 'There are no government or third-party costs.', 'Es fallen keine staatlichen Gebühren und keine Kosten Dritter an.');
-  const total = govFees.fixedTotal(e), k = e.items.length;
+  const total = govFees.fixedTotal(e), k = e.items.filter((it) => govFees.live(it)).length;
   if (total === 0) return tr('El trámite ante el Estado no tiene costo.', 'The State does not charge for it.', 'Der Staat erhebt dafür keine Gebühr.');
   if (total != null) return tr(`Aparte, al Estado y a terceros: RD$${num(total)}${s.price && s.price.dop ? `; en total, RD$${num(s.price.dop + total)}` : ''}. Pregúnteme por las tasas y se las detallo.`,
     `Separately, to the State and third parties: RD$${num(total)}${s.price && s.price.dop ? `; RD$${num(s.price.dop + total)} in all` : ''}. Ask me about the fees and I will list them.`,

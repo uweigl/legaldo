@@ -1,17 +1,18 @@
 // Documentos y trámites a distancia: what the State and third parties charge on top of the fee (see README.md here).
-// Verified 2026-12 against the official texts: JCE Resolución 9-2025 (jce.gob.do), Ley 140-15 art. 66 (poderjudicial.gob.do)
+// Verified 2026-12 against the official texts: JCE Resolución 9-2025 (jce.gob.do), Ley 140-15 art. 66 (the DGII’s copy)
 // and the DGII certificates instructions.
 // Removed because their official pages could not be opened to confirm the amount: the MIREX apostille
 // (servicios360.mirex.gob.do is not reachable), the PGR legalisation and police certificate (pgr.gob.do blocks
 // automated clients), the Migración minor's travel permit (migracion.gob.do blocks them) and the INTRANT licence
-// (intrant.gob.do is not reachable). So apostilla, antecedentes, guarda-emigracion-menor and licencia-conducir have
+// (intrant.gob.do is not reachable; licencia-conducir shows only the DGII's part). So apostilla, antecedentes and guarda-emigracion-menor have
 // no entry; where they are one part of a service, the note says they are paid apart.
 // Left out on purpose (no sourced amount yet): consular fees abroad, translators and interpreters
 // (no official tariff), MESCYT fees, and services whose costs depend on the errand:
-// traduccion, interprete, titulos-academicos, titulo-extranjero-exequatur, gestion-oficina, retorno,
+// traduccion, interprete, titulo-extranjero-exequatur,
 // copias-expedientes, licencia-extranjera, firma-desde-exterior, emergencia-extranjero, no-objecion-estudios,
 // pension-demandado-exterior, cementerio-exhumacion. Court cases (exequatur and others) list only the sourced
 // Bar stamp per alguacil act, as in reclamos.js.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const C = '2026-12';
 
@@ -19,11 +20,14 @@ const SRC = {
   acta: { t: 'JCE: servicios y requisitos del Registro Civil (acta RD$600)', u: 'https://jce.gob.do/Servicios-y-Requisitos-Registro-Civil' },
   jce: { t: 'JCE: Resolución 9-2025 sobre las tasas de sus servicios, modificada por la 14-2025', u: 'https://jce.gob.do/portaltransparencia/Repositorio/Actas-y-resoluciones-del-Pleno?EntryId=31945&Command=Core_Download' },
   jceExt: { t: 'JCE: tasas de las oficinas en el exterior (2025)', u: 'https://jce.gob.do/Portals/0/TasasServiciosOSE2025.pdf' },
-  notary: { t: 'Ley 140-15 del Notariado, art. 66: tarifa de honorarios de los notarios', u: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_ley_notariado.pdf' },
+  notary: require('./_notary').src,
 };
 
 const ABROAD_NOTE = b('Si el documento se va a usar en otro país, la legalización en la Procuraduría (cuando aplica) y la apostilla de MIREX se pagan aparte por documento; le confirmamos su tarifa vigente antes de pagar.',
   'If the document will be used abroad, the Attorney General’s legalisation (when it applies) and the MIREX apostille are paid separately per document; we confirm their current fee before you pay.', 'Soll das Dokument im Ausland verwendet werden, werden die Legalisation bei der Procuraduría General (wenn sie nötig ist) und die Apostille des MIREX pro Dokument gesondert bezahlt; ihre aktuelle Gebühr bestätigen wir, bevor Sie zahlen.');
+const MINERD_LEGAL = 'https://ministeriodeeducacion.gob.do/servicios/padres-y-alumnos/legalizacion-de-documentos-escolares-certificaciones-y-diplomas-a-partir-del-ano-2016';
+const VEHICLE_TAX = require('./operar')['importacion-vehiculo'].items[0];
+const REG_COPY = require('./reclamos')['vehiculo-tramites'].items[0];
 const NOTARY = { what: b('Honorario del notario (mínimo legal)', 'Notary fee (legal minimum)', 'Notarhonorar (gesetzliches Minimum)'), by: 'Notario', kind: 'third', dop: 2000, src: SRC.notary };
 const ACTA = (when) => ({ what: b('Acta del estado civil', 'Civil registry certificate', 'Personenstandsurkunde'), by: 'JCE', kind: 'state', dop: 600, per: b('por acta', 'per certificate', 'pro Urkunde'), when, src: SRC.acta });
 const NOTARY_MIN = b('RD$2,000 es el mínimo que fija la Ley 140-15 para un acto o una legalización de firmas sin montos.', 'RD$2,000 is the minimum Law 140-15 sets for an act or signature certification with no amounts.', 'RD$2,000 ist das Minimum, das die Ley 140-15 für einen Akt oder eine Unterschriftsbeglaubigung ohne Beträge festlegt.');
@@ -135,4 +139,15 @@ module.exports = {
     { what: b('Certificación del estado jurídico de un inmueble', 'Certificate of a property’s legal status', 'Bescheinigung über die Rechtslage einer Immobilie'), by: 'Registro de Títulos', kind: 'state', dop: 1000, per: b('por inmueble', 'per property', 'pro Immobilie'), when: b('si hay que confirmar un inmueble', 'if a property must be confirmed', 'wenn eine Immobilie bestätigt werden muss'), src: SRC.title },
     { what: b('Certificación del Registro Mercantil', 'Mercantile Registry certificate', 'Bescheinigung des Registro Mercantil'), by: 'Cámara de Comercio', kind: 'state', dop: 1000, per: b('por empresa', 'per company', 'pro Unternehmen'), when: b('si hay que confirmar una empresa', 'if a company must be confirmed', 'wenn ein Unternehmen bestätigt werden muss'), src: SRC.camara },
   ] },
+  // Added 2026-12-23
+  'titulos-academicos': { checked: C, items: [
+    { what: b('Legalización de documentos escolares (desde 2016)', 'Legalisation of school documents (from 2016)', 'Beglaubigung von Schuldokumenten (ab 2016)'), by: 'Ministerio de Educación', kind: 'state', dop: 0, when: b('si son certificaciones o diplomas de primaria o secundaria', 'for primary or secondary certificates or diplomas', 'bei Zeugnissen oder Diplomen der Grund- oder Sekundarschule'), src: { t: 'Ministerio de Educación: legalización de documentos escolares, certificaciones y diplomas a partir de 2016 (gratuito)', u: MINERD_LEGAL } },
+  ], note: b('Los títulos universitarios los legaliza el Ministerio de Educación Superior (MESCyT); si cobra una tasa, se la confirmamos antes de pagar. ' + ABROAD_NOTE.es, 'University degrees are legalised by the Ministry of Higher Education (MESCyT); if it charges a fee, we confirm it before you pay. ' + ABROAD_NOTE.en, 'Hochschulabschlüsse beglaubigt das Hochschulministerium (MESCyT); fällt dafür eine Gebühr an, bestätigen wir sie, bevor Sie zahlen. ' + ABROAD_NOTE.de) },
+  'gestion-oficina': { checked: C, items: [ACTA(b('si el trámite es pedir un acta', 'if the errand is to request a certificate', 'wenn es darum geht, eine Urkunde zu beantragen'))],
+    note: b('Lo que se paga depende de la oficina y del trámite; le damos el monto exacto antes de ir.', 'What is paid depends on the office and the procedure; we give you the exact amount before going.', 'Was zu zahlen ist, hängt von der Behörde und dem Vorgang ab; wir nennen Ihnen den genauen Betrag, bevor wir hingehen.') },
+  'licencia-conducir': { checked: C, items: [
+    { ...REG_COPY, when: b('si pide un duplicado de la matrícula del vehículo', 'if you need a duplicate of the vehicle registration', 'wenn Sie ein Duplikat der Fahrzeugzulassung brauchen') },
+  ], note: b('Las tasas de la licencia de conducir las cobra el INTRANT y se pagan aparte; se las confirmamos antes de pagar.', 'Driving licence fees are charged by INTRANT and paid separately; we confirm them before you pay.', 'Die Gebühren für den Führerschein erhebt das INTRANT; sie werden gesondert bezahlt, und wir bestätigen sie, bevor Sie zahlen.') },
+  retorno: { checked: C, items: [{ ...VEHICLE_TAX, when: b('si trae un vehículo', 'if you bring a vehicle', 'wenn Sie ein Fahrzeug mitbringen') }],
+    note: b('Quien regresa a vivir al país puede tener derecho a facilidades en Aduanas para su mudanza y su vehículo, si cumple los requisitos. Los aranceles dependen de lo que traiga; se los calculamos antes de embarcar.', 'People returning to live in the country may qualify for customs relief on their household goods and vehicle if they meet the requirements. Duties depend on what you bring; we work them out before you ship.', 'Wer zurückkehrt, um im Land zu leben, kann beim Zoll Erleichterungen für Umzugsgut und Fahrzeug erhalten, wenn die Voraussetzungen erfüllt sind. Die Abgaben hängen davon ab, was Sie mitbringen; wir berechnen sie vor der Verschiffung.') },
 };

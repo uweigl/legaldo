@@ -4,10 +4,10 @@
 // (migracion.gob.do blocks automated access), so residencies, permits and other DGM fees are left out until
 // they are checked there; those services keep the general note. Services added 2026-12 that depend on the
 // DGM show only the JCE fees and say in their note that the Migración fees are paid apart.
-// Left out (their main fees are the DGM's or a consulate's and could not be confirmed): residencia-temporal,
-// permiso-trabajo, recurso-migratorio, visa-negocios, deportacion, certificacion-migratoria,
-// cambio-categoria-migratoria, permiso-reentrada, trabajadores-temporeros, residencia-religiosos-voluntarios,
+// Left out (their main fees are the DGM's or a consulate's and could not be confirmed): recurso-migratorio, visa-negocios, deportacion, certificacion-migratoria,
+// cambio-categoria-migratoria, permiso-reentrada, trabajadores-temporeros,
 // visa-turista-invitacion, venezolanos-normalizacion, renuncia-recuperacion-nacionalidad, detencion-migratoria.
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 
 const SRC = {
@@ -22,9 +22,15 @@ const acta = { what: b('Acta del estado civil', 'Civil registry certificate', 'P
 const join = (...xs) => ({ es: xs.map((x) => x.es).join(' '), en: xs.map((x) => x.en).join(' '), de: xs.map((x) => x.de || x.en).join(' ') });
 const none = (es, en, de) => ({ checked: '2026-12', none: true, why: b(es, en, de) });
 
+// Checked on mt.gob.do, 2026-12-23
+const MT = (slug, t) => ({ t: 'Ministerio de Trabajo: ' + t, u: 'https://mt.gob.do/servicios/' + slug + '/' });
+const workCert = { what: b('Certificación del Ministerio de Trabajo para la visa de trabajo', 'Ministry of Labour certificate for the work visa', 'Bescheinigung des Arbeitsministeriums für das Arbeitsvisum'), by: 'Ministerio de Trabajo', kind: 'state', dop: 0, when: b('si se pide una visa de trabajo', 'if a work visa is requested', 'wenn ein Arbeitsvisum beantragt wird'), src: MT('certificaciones-para-los-fines-de-obtener-el-visado-para-trabajar-en-la-republica-dominicana', 'certificaciones para obtener el visado de trabajo (gratuito)') };
+const workContract = { what: b('Registro del contrato de trabajo del extranjero', 'Registering the foreigner’s employment contract', 'Registrierung des Arbeitsvertrags der ausländischen Person'), by: 'Ministerio de Trabajo', kind: 'state', dop: 0, when: b('al registrar el contrato', 'when the contract is registered', 'bei der Registrierung des Vertrags'), src: MT('registro-de-contrato-de-trabajo-de-extranjero', 'registro de contrato de trabajo de extranjero (gratuito)') };
 const DGM = b('Las tasas de la Dirección General de Migración (y del consulado, si hay visa) se pagan aparte; se las confirmamos antes de pagar.',
   'The Dirección General de Migración fees (and the consulate’s, if there is a visa) are paid separately; we confirm them before you pay.', 'Die Gebühren der Dirección General de Migración (und des Konsulats, wenn es ein Visum gibt) werden gesondert bezahlt; wir bestätigen sie, bevor Sie zahlen.');
 const firstCedula = (dop, when) => ({ what: b('Primera cédula de extranjero', 'First foreign resident ID card', 'Erster Ausländerausweis (cédula de extranjero)'), by: 'JCE', kind: 'state', dop, when, src: SRC.cedula });
+const tempCedula = firstCedula(5000, b('al recibir la residencia; dura un año', 'once residency is granted; it lasts one year', 'sobald der Aufenthalt erteilt ist; gültig für ein Jahr'));
+const tempRenewal = { what: b('Renovación de la cédula de extranjero', 'Foreign resident ID card renewal', 'Erneuerung des Ausländerausweises'), by: 'JCE', kind: 'state', dop: 5000, when: b('cada vez que renueva la residencia temporal', 'each time the temporary residency is renewed', 'bei jeder Verlängerung des befristeten Aufenthalts'), src: SRC.cedula };
 const ABROAD = b('La apostilla de MIREX y las traducciones se pagan aparte; le confirmamos su tarifa antes de pagar.', 'The MIREX apostille and translations are paid separately; we confirm their fee before you pay.', 'Die Apostille des MIREX und Übersetzungen werden gesondert bezahlt; ihre Gebühr bestätigen wir, bevor Sie zahlen.');
 
 module.exports = {
@@ -32,9 +38,11 @@ module.exports = {
     checked: '2026-12',
     items: [
       { what: b('Naturalización: revisión, solicitud, examen y juramentación', 'Naturalization: review, application, exam and oath', 'Einbürgerung: Prüfung, Antrag, Prüfung der Kenntnisse und Eid'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 29200, per: b('por persona', 'per person', 'pro Person'), src: SRC.mip },
+      { what: b('Cédula de dominicano, al dejar la de extranjero', 'Dominican ID card, replacing the foreign resident one', 'Dominikanischer Personalausweis anstelle des Ausländerausweises'), by: 'JCE', kind: 'state', dop: 5000, when: b('después de juramentarse, si tenía cédula de extranjero', 'after the oath, if you had a foreign resident ID card', 'nach dem Eid, wenn Sie einen Ausländerausweis hatten'), src: SRC.res },
+      { what: b('Transcripción del acta de nacimiento por naturalización', 'Transcription of the birth certificate after naturalization', 'Übertragung der Geburtsurkunde nach der Einbürgerung'), by: 'JCE', kind: 'state', dop: 6000, when: b('cuando se inscribe su nacimiento en el Registro Civil dominicano', 'when your birth is entered in the Dominican civil registry', 'wenn Ihre Geburt im dominikanischen Personenstandsregister eingetragen wird'), src: SRC.res },
     ],
-    note: b('Es la misma tasa para la naturalización ordinaria, por matrimonio y privilegiada, y se paga una sola vez, al iniciar. La nueva cédula y el pasaporte dominicano tienen sus propias tasas.',
-      'The fee is the same for ordinary, marriage-based and privileged naturalization, and it is paid once, at the start. The new ID card and the Dominican passport have their own fees.', 'Die Gebühr ist für die ordentliche, die eheliche und die privilegierte Einbürgerung gleich und wird einmal zu Beginn gezahlt. Der neue Ausweis und der dominikanische Reisepass haben eigene Gebühren.'),
+    note: b('Es la misma tasa para la naturalización ordinaria, por matrimonio y privilegiada, y se paga una sola vez, al iniciar. El pasaporte dominicano tiene su propia tasa.',
+      'The fee is the same for ordinary, marriage-based and privileged naturalization, and it is paid once, at the start. The Dominican passport has its own fee.', 'Die Gebühr ist für die ordentliche, die eheliche und die privilegierte Einbürgerung gleich und wird einmal zu Beginn gezahlt. Der dominikanische Reisepass hat eine eigene Gebühr.'),
   },
 
   'nacionalidad-descendencia': {
@@ -50,11 +58,12 @@ module.exports = {
   'matrimonio-extranjero': {
     checked: '2026-12',
     items: [
-      { what: b('Celebración del matrimonio con extranjero', 'Marriage ceremony with a foreigner', 'Trauung mit einem Ausländer'), by: 'JCE', kind: 'state', dop: [8000, 25000], src: SRC.jce },
+      { what: b('Celebración del matrimonio con extranjero', 'Marriage ceremony with a foreigner', 'Trauung mit einem Ausländer'), by: 'JCE', kind: 'state', dop: [8000, 25000], when: b('si se casan aquí', 'if you marry here', 'wenn Sie hier heiraten'), src: SRC.jce },
+      { what: b('Transcripción del matrimonio celebrado en el exterior', 'Transcription of a marriage held abroad', 'Übertragung einer im Ausland geschlossenen Ehe'), by: 'JCE', kind: 'state', dop: 4000, when: b('si ya se casaron fuera del país', 'if you already married outside the country', 'wenn Sie bereits im Ausland geheiratet haben'), src: SRC.jce },
       acta,
     ],
-    note: b('La tasa depende del lugar y de si el extranjero es residente legal: RD$8,000 en la oficialía con un extranjero residente, hasta RD$25,000 entre dos extranjeros no residentes. Los documentos extranjeros se apostillan y traducen en su país. Si se casaron en el exterior, la transcripción en la JCE tiene su propia tasa.',
-      'The fee depends on the place and on whether the foreigner is a legal resident: RD$8,000 at the registry office with a resident foreigner, up to RD$25,000 between two non-resident foreigners. Foreign documents are apostilled and translated in their country. If you married abroad, the JCE transcription has its own fee.', 'Die Gebühr hängt vom Ort ab und davon, ob der Ausländer rechtmäßig ansässig ist: RD$8,000 im Standesamt mit einem ansässigen Ausländer, bis zu RD$25,000 zwischen zwei nicht ansässigen Ausländern. Ausländische Dokumente werden in ihrem Land apostilliert und übersetzt. Haben Sie im Ausland geheiratet, hat die Übertragung bei der JCE eine eigene Gebühr.'),
+    note: b('La tasa depende del lugar y de si el extranjero es residente legal: RD$8,000 en la oficialía con un extranjero residente, hasta RD$25,000 entre dos extranjeros no residentes. Los documentos extranjeros se apostillan y traducen en su país. Si ya se casaron en el exterior, no se paga la celebración, sino la transcripción.',
+      'The fee depends on the place and on whether the foreigner is a legal resident: RD$8,000 at the registry office with a resident foreigner, up to RD$25,000 between two non-resident foreigners. Foreign documents are apostilled and translated in their country. If you already married abroad, you pay the transcription instead of the ceremony.', 'Die Gebühr hängt vom Ort ab und davon, ob der Ausländer rechtmäßig ansässig ist: RD$8,000 im Standesamt mit einem ansässigen Ausländer, bis zu RD$25,000 zwischen zwei nicht ansässigen Ausländern. Ausländische Dokumente werden in ihrem Land apostilliert und übersetzt. Haben Sie bereits im Ausland geheiratet, zahlen Sie statt der Trauung die Übertragung.'),
   },
 
   'cedula-extranjero': {
@@ -98,4 +107,9 @@ module.exports = {
     note: b('El certificado de no antecedentes penales lo expide la Procuraduría con su propia tasa, que le confirmamos antes de pagar.', 'The police clearance certificate is issued by the Attorney General’s Office with its own fee, which we confirm before you pay.', 'Das Führungszeugnis stellt die Procuraduría General mit eigener Gebühr aus, die wir bestätigen, bevor Sie zahlen.') },
   'visas-otros-paises': { checked: '2026-12', items: [{ ...acta, when: b('por cada acta que pida el consulado', 'for each certificate the consulate asks for', 'für jede Urkunde, die das Konsulat verlangt') }],
     note: join(b('La tasa de la visa la fija y la cobra el consulado del país de destino.', 'The visa fee is set and charged by the destination country’s consulate.', 'Die Visumgebühr legt das Konsulat des Ziellandes fest und erhebt sie.'), ABROAD) },
+  // Added 2026-12-23: the parts with an official amount; the note names the Migración and consulate fees.
+  'residencia-temporal': { checked: '2026-12', items: [tempCedula, tempRenewal], note: DGM },
+  'residencia-religiosos-voluntarios': { checked: '2026-12', items: [tempCedula, tempRenewal], note: DGM },
+  'permiso-trabajo': { checked: '2026-12', items: [workCert, workContract, { ...tempCedula, when: b('si el empleado recibe una residencia temporal', 'if the employee is granted temporary residency', 'wenn die beschäftigte Person einen befristeten Aufenthalt erhält') }], note: DGM },
+  'personal-extranjero-8020': { checked: '2026-12', items: [workCert, workContract], note: join(b('La asesoría sobre la proporción no tiene tasas del Estado.', 'Advice on the ratio carries no state fees.', 'Die Beratung zum Verhältnis ist frei von staatlichen Gebühren.'), DGM) },
 };

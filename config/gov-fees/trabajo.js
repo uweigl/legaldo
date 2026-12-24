@@ -7,6 +7,7 @@
 // own fee has no official tariff, so it is explained in a note, not listed with an amount.
 // Left out on purpose (no sourced amount yet): public servants' cases, which go before the MAP and the administrative
 // court (servidor-publico, carrera-administrativa, docentes-salud-publica).
+// Every source linked here was opened again on 2026-12-23 and its amounts match.
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const C = '2026-12';
 
