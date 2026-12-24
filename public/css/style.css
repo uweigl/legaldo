@@ -5754,10 +5754,13 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .voice-rec .btn { min-height: 44px; }
 .voice-rec .voice-state { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .voice-rec.is-rec .voice-state { color: var(--coral); font-weight: 600; }
+.voice-rec .voice-state:empty { display: none; }
 .voice-rec.is-rec .voice-stop { background: var(--coral); border-color: var(--coral); color: #fff; }
 .voice-rec .voice-drop { min-height: 44px; }
 .msg-voice { margin: .25rem 0 0; display: grid; gap: .35rem; }
 .msg-voice-t { font-weight: 600; font-size: .92em; }
+.msg-voice-dl { margin: 0; }
+.msg-voice-dl a { display: inline-block; padding: .3rem 0; }
 .msg-voice audio { width: 100%; max-width: 22rem; height: 40px; }
 @media (prefers-reduced-motion: no-preference) { .voice-rec.is-rec .voice-state::first-letter { animation: rec-blink 1s steps(2) infinite; } }
 @keyframes rec-blink { 50% { opacity: .2; } }

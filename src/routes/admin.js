@@ -536,7 +536,7 @@ r.post('/casos/:id/mensajes', anyCase, (req, res) => {
   const since = (get(`SELECT MAX(m.created_at) AS t FROM messages m JOIN users u ON u.id = m.author_id WHERE m.case_id = ? AND u.role = 'admin'`, req.case.id) || {}).t || '';
   const other = get(`SELECT 1 AS x FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND u.role <> 'admin' AND d.created_at > ?
                      UNION SELECT 1 FROM case_events e WHERE e.case_id = ? AND e.kind IN ('accepted','signed','payment_reported','balance_reported','client_removed') AND e.created_at > ?`, req.case.id, since, req.case.id, since);
-  const sent = cases.addMessage(req.case, req.user, req.body.body);
+  const sent = cases.sentBefore(req.case, req.user, req.body.key) || cases.addMessage(req.case, req.user, req.body.body, req.body.key);
   if (!sent) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
   else if (!other) cases.markRead(req.case, req.user);
   // Sent from the inbox: stay there, on the same conversation, ready for the next one.
@@ -551,7 +551,8 @@ r.post('/casos/:id/mensajes', anyCase, (req, res) => {
 r.post('/casos/:id/nota-de-voz', anyCase, cases.receiveFile, (req, res) => {
   if (!sec.csrfValid(req)) { cases.discardFile(req); return res.status(403).json({ ok: false }); }
   if (req.uploadError || !cases.isVoiceFile(req.file)) { cases.discardFile(req); return res.status(400).json({ ok: false }); }
-  cases.addVoice(req.case, req.user, req.file, req.body.secs);
+  if (cases.sentBefore(req.case, req.user, req.body.key)) { cases.discardFile(req); return res.json({ ok: true }); }
+  cases.addVoice(req.case, req.user, req.file, req.body.secs, req.body.key);
   res.json({ ok: true });
 });
 

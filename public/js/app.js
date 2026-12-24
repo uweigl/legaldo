@@ -410,6 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
       liaSet(guideLive, 'ok', ta.dataset.draftSay);
       const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost btn-small draft-clear'; b.textContent = ta.dataset.draftClear;
       b.addEventListener('click', () => { store.del(key); ta.value = ''; ta.dispatchEvent(new Event('input', { bubbles: true })); b.remove(); ta.focus(); });
+      ta.addEventListener('input', () => { if (!ta.value) b.remove(); });   // sent or emptied: nothing left to clear
       ta.after(b);
       // Back from a message that bounced: open its tab and put the cursor in the box
       if (bounced === key) {
@@ -423,10 +424,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (document.readyState === 'complete') setTimeout(open, 50); else addEventListener('load', () => setTimeout(open, 50));
       }
     }
-    ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => (ta.value.trim() ? store.set(key, { v: ta.value, t: Date.now() }) : store.del(key)), 500); });
+    const keep = () => { clearTimeout(timer); timer = 0; if (ta.value.trim()) store.set(key, { v: ta.value, t: Date.now() }); else store.del(key); };
+    ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(keep, 500); });
+    // Leaving right after the last letter (a call, another app, a closed tab) keeps that letter too
+    const leaving = () => { if (timer) keep(); };
+    addEventListener('pagehide', leaving); document.addEventListener('visibilitychange', () => { if (document.hidden) leaving(); });
     // A message draft is done once it has arrived: on submit it is only marked, and the next page clears it,
     // unless that page is the "open too long" error, where the client goes back and finds the text again
-    if ('draftSent' in ta.dataset && ta.form) ta.form.addEventListener('submit', () => { clearTimeout(timer); if (!ta.value.trim()) return; store.set(key, { v: ta.value, t: Date.now() }); try { sessionStorage.setItem('ld-draft-sent', JSON.stringify({ k: key, v: ta.value })); } catch (x) {} });
+    if ('draftSent' in ta.dataset && ta.form) ta.form.addEventListener('submit', () => { clearTimeout(timer); timer = 0; if (!ta.value.trim()) return; store.set(key, { v: ta.value, t: Date.now() }); try { sessionStorage.setItem('ld-draft-sent', JSON.stringify({ k: key, v: ta.value })); } catch (x) {} });
     // The draft is kept through sign-in or an error; it is cleared once the case exists (see below)
     if (ta.value.trim()) store.set(key, { v: ta.value, t: Date.now() });
     const lastSvc = store.get('ld-last-service'), radios = document.querySelectorAll('input[name="service"]');
@@ -1410,7 +1415,7 @@ document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
   if (!list || !window.fetch) return;
   const form = list.parentNode.querySelector('form'), box = form && form.querySelector('textarea'), send = form && form.querySelector('button[type=submit]');
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  let last = Number(list.dataset.last) || 0, rev = null, busy = false, pill = null, wait = 12000;
+  let last = Number(list.dataset.last) || 0, rev = null, busy = null, pill = null, wait = 12000, held = null;
   const live = el('p', 'live-dot'); live.append(el('i'), document.createTextNode(list.dataset.live)); list.before(live);
   const seen = () => { const r = list.getBoundingClientRect(); return r.bottom > 80 && r.bottom < innerHeight + 40; };
   const add = (m) => {
@@ -1420,7 +1425,7 @@ document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
     const meta = el('p', 'msg-meta'); meta.append(el('strong', '', m.who), document.createTextNode(' · ' + m.when));
     if (m.voice) {
       const vp = el('p', 'msg-voice'), au = document.createElement('audio');
-      au.controls = true; au.preload = 'none'; au.src = m.voice;
+      au.controls = true; au.preload = 'none'; au.src = m.voice; au.setAttribute('aria-label', (list.dataset.voiceLabel || '') + ' · ' + m.who);
       vp.append(el('span', 'msg-voice-t', '🎤 ' + (list.dataset.voiceLabel || '') + ' · ' + String(m.body).replace(/^🎤\s*/, '')), au);
       li.append(meta, vp);
     } else li.append(meta, el('p', 'msg-body', m.body));
@@ -1450,33 +1455,62 @@ document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
     (document.querySelector('.next') || document.getElementById('expediente') || list.parentNode).before(p);   // it stays under the header while scrolling (style.css)
     snd('arrive');
   };
+  // A request that hangs on a bad connection counts as failed, so the page can say so and try again
+  const timed = (url, opt, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(url, Object.assign({ signal: c.signal }, opt)).finally(() => clearTimeout(t)); };
   const poll = () => {
-    if (busy || document.hidden) return Promise.resolve();
-    busy = true;
-    return fetch(list.dataset.thread + '?after=' + last, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    if (busy) return busy;
+    if (document.hidden) return Promise.resolve();
+    busy = timed(list.dataset.thread + '?after=' + last, { credentials: 'same-origin', headers: { Accept: 'application/json' } }, 20000)
       .then((r) => { if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw 0; return r.json(); })
-      .then((j) => { j.messages.forEach(add); receipt(j.seen); if (rev !== null && j.rev !== rev) news(); rev = j.rev; live.classList.remove('off'); wait = 12000; })
-      .catch(() => { live.classList.add('off'); wait = Math.min(wait * 2, 120000); })
-      .then(() => { busy = false; });
+      .then((j) => { j.messages.forEach(add); receipt(j.seen); if (rev !== null && j.rev !== rev) news(); rev = j.rev; live.classList.remove('off'); wait = 12000; if (held) setTimeout(held.again, 0); })
+      .catch(() => { live.classList.add('off'); wait = Math.min(wait * 2, 120000); if (held) { clearTimeout(held.timer); held.timer = setTimeout(poll, 15000); } })
+      .then(() => { busy = null; });
+    return busy;
   };
+  const fresh = () => (busy || Promise.resolve()).then(poll);   // a check already under way may have left before our message
   const loop = () => setTimeout(() => poll().then(loop), wait);
   poll().then(loop);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  addEventListener('online', poll);
+  list.addEventListener('ld:check', fresh);   // a voice note was sent (below)
   addEventListener('scroll', () => { if (pill && seen()) { pill.remove(); pill = null; } }, { passive: true });
 
-  // Sending keeps the reader on the page. Without a connection, or once the session ended, the text stays: the browser
-  // would show its own error page, or lose the message at the sign-in page. Any other failure is sent the ordinary way.
+  // Sending keeps the reader on the page. A message that could not go stays in the box and goes by itself once the
+  // connection is back (unless the person changes it); its key makes a repeated send one message. Once the session
+  // ended, the text waits for the sign-in. An error page of ours (a form open too long) is shown the ordinary way.
   if (form && box && send) {
+    const inbox = !!form.querySelector('input[name="back"][value="mensajes"]');
+    const keyIn = el('input'); keyIn.type = 'hidden'; keyIn.name = 'key'; form.append(keyIn);
+    const tryId = 'ld-msg-try-' + box.dataset.draft, label = send.textContent;
+    const newKey = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+    const keyFor = (v) => {   // the same text tried again keeps its key, also after a reload
+      let t = null; try { t = JSON.parse(sessionStorage.getItem(tryId) || 'null'); } catch (x) {}
+      if (!t || t.v !== v) t = { v, k: newKey() };
+      try { sessionStorage.setItem(tryId, JSON.stringify(t)); } catch (x) {}
+      return t.k;
+    };
+    const unsent = () => { try { sessionStorage.removeItem('ld-draft-sent'); } catch (x) {} };
+    const ready = () => { send.disabled = false; send.textContent = label; send.classList.remove('is-busy'); form._sent = false; };   // the next one can go at once
+    const unhold = () => { if (!held) return; clearTimeout(held.timer); held.note.remove(); held = null; };
+    const hold = (v) => {
+      unsent();
+      if (!held) {
+        const note = el('p', 'msg-held', list.dataset.offline); note.setAttribute('role', 'alert'); form.querySelector('.msg-send').before(note);
+        held = { v, note, tries: 0, again: () => { if (held && !send.disabled && box.value === held.v && held.tries <= 6 && !document.hidden) form.requestSubmit(); } };
+      }
+      clearTimeout(held.timer); held.timer = setTimeout(poll, Math.min(5000 * 2 ** held.tries, 60000)); held.tries++;
+    };
+    box.addEventListener('input', () => { if (held && box.value !== held.v) unhold(); });
     form.addEventListener('submit', (e) => {
       if (e.defaultPrevented || !box.value.trim()) return;
+      const v = box.value; keyIn.value = keyFor(v);
       // From the Despacho inbox the page reloads, so the list of who is waiting updates too.
-      if (form.querySelector('input[name="back"][value="mensajes"]')) return;
+      if (inbox) { if (navigator.onLine === false) { e.preventDefault(); setTimeout(() => { ready(); hold(v); }, 0); } return; }
       e.preventDefault();
-      const label = send.textContent; send.disabled = true; send.textContent = list.dataset.sending;
-      const old = form.querySelector('.msg-held'); if (old) old.remove();
-      const ready = () => { send.disabled = false; send.textContent = label; send.classList.remove('is-busy'); form._sent = false; };   // the next one can go at once
-      const unsent = () => { try { sessionStorage.removeItem('ld-draft-sent'); } catch (x) {} };
-      fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })
+      const body = new URLSearchParams(new FormData(form)), hadFocus = document.activeElement === send;
+      send.disabled = true; send.textContent = list.dataset.sending;
+      const back = () => { ready(); if (hadFocus && (document.activeElement === document.body || !document.activeElement)) send.focus({ preventScroll: true }); };
+      timed(form.action, { method: 'POST', body, credentials: 'same-origin' }, 30000)
         .then((r) => {
           if (r.redirected && new URL(r.url).pathname === '/ingresar') {
             unsent(); try { sessionStorage.setItem('ld-draft-bounced', 'ld-draft-' + box.dataset.draft); } catch (x) {}
@@ -1484,14 +1518,16 @@ document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
             return new Promise(() => {});
           }
           if (!r.ok) throw r;
-          box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); return poll();
+          unhold(); try { sessionStorage.removeItem(tryId); } catch (x) {}
+          // What was typed while the message was on its way is the next message: it stays
+          box.value = box.value.startsWith(v) ? box.value.slice(v.length).trimStart() : box.value;
+          box.dispatchEvent(new Event('input', { bubbles: true })); return fresh();
         })
-        .then(() => { ready(); const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); snd('sent'); })
+        .then(() => { back(); const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); snd('sent'); })
         .catch((why) => {
-          ready();
-          if (why && why.status) return form.submit();
-          unsent();
-          const p = el('p', 'msg-held', list.dataset.offline); p.setAttribute('role', 'alert'); send.after(p);
+          back();
+          if (why && why.status && why.status < 500) return form.submit();
+          hold(v);
         });
     });
     // Enter with Ctrl or ⌘ sends
@@ -1852,7 +1888,7 @@ try {
   var fit = function (stick) {
     if (list.children.length < LONG) return;
     var first = !list.classList.contains('thread-long');
-    list.classList.add('thread-long');
+    list.classList.add('thread-long'); list.tabIndex = 0;   // the keyboard can scroll it
     if (first && list.dataset.ux3Earlier) {
       hint = document.createElement('p'); hint.className = 'thread-hint'; hint.textContent = list.dataset.ux3Earlier;
       list.before(hint);
@@ -4147,7 +4183,7 @@ try {
 // Signing out clears unsent message drafts on this device (a shared computer keeps nothing private)
 document.addEventListener('submit', (e) => {
   if (e.defaultPrevented || !/\/salir$/.test(e.target.getAttribute('action') || '')) return;
-  try { indexedDB.deleteDatabase('juris-papeles'); } catch (x) { /* none kept (papers.js) */ }
+  try { indexedDB.deleteDatabase('juris-papeles'); indexedDB.deleteDatabase('juris-voz'); } catch (x) { /* none kept (papers.js) */ }
   try { Object.keys(localStorage).filter((k) => k.startsWith('ld-draft-msg-')).forEach((k) => localStorage.removeItem(k)); } catch (x) { /* storage off */ }
 }); // bubble phase: after the ask-first handler, and skipped when the person says no
 
@@ -4452,64 +4488,127 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
 
 
 // Voice notes in a case conversation (views/partials/thread.ejs): record with the phone's or computer's microphone,
-// then send. Only shown where the browser can record. The recording stays in this page until it is sent: it
-// is not played back here (the page's security rules allow no in-memory media), and "Borrar" throws it away.
+// then send. Only shown where the browser can record. The recording is not played back here (the page's security
+// rules allow no in-memory media). Until it is sent it is kept on this device only (IndexedDB "juris-voz", up to a
+// week, every few seconds while recording), so a call, a closed tab or a new sign-in does not lose it; "Borrar",
+// sending it and signing out delete it.
 (function () {
+  // A note this browser cannot play (some older iPhones and the .webm format): offer the file instead
+  document.addEventListener('error', function (e) {
+    var au = e.target, box = au && au.tagName === 'AUDIO' && au.closest('.msg-voice'), ol = au && au.closest && au.closest('[data-thread]');
+    if (!box || !ol || !ol.dataset.voiceNoplay || !navigator.onLine || box.querySelector('.msg-voice-dl')) return;
+    var p = document.createElement('span'), a = document.createElement('a');
+    p.className = 'msg-voice-dl hint'; p.setAttribute('role', 'status'); a.href = au.getAttribute('src').split('?')[0]; a.textContent = ol.dataset.voiceDl;
+    p.append(ol.dataset.voiceNoplay + ' ', a); box.append(p);
+  }, true);
+
   var box = document.querySelector('[data-voice-rec]');
   if (!box || !window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.fetch) return;
   var t = function (k) { return box.getAttribute('data-t-' + k) || ''; };
-  var TYPES = [['audio/webm;codecs=opus', '.webm'], ['audio/webm', '.webm'], ['audio/mp4', '.m4a'], ['audio/ogg;codecs=opus', '.ogg']];
+  // First the format every phone plays; the others where the browser cannot record it
+  var TYPES = [['audio/mp4;codecs=mp4a.40.2', '.m4a'], ['audio/webm;codecs=opus', '.webm'], ['audio/webm', '.webm'], ['audio/mp4', '.m4a'], ['audio/ogg;codecs=opus', '.ogg']];
   var pick = TYPES.filter(function (x) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x[0]); })[0];
   if (!pick) return;
   var max = Number(box.dataset.max) || 300, form = box.closest('form'), csrf = form && form.querySelector('input[name=_csrf]');
-  var rec = null, stream = null, chunks = [], started = 0, timer = 0, blob = null, secs = 0;
+  var rec = null, stream = null, chunks = [], started = 0, timer = 0, note = null, asking = false;   // note: { blob, secs, ext, key, t }
   var mmss = function (n) { n = Math.max(0, Math.round(n)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
   var btn = function (cls, label) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; return b; };
+
+  // The unsent note on this device, one per conversation
+  var id = box.dataset.url;
+  var db = function (fn) {
+    return new Promise(function (ok) {
+      if (!window.indexedDB) return ok(null);
+      try {
+        var r = indexedDB.open('juris-voz', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('n'); };
+        r.onerror = r.onblocked = function () { ok(null); };
+        r.onsuccess = function () {
+          var d = r.result, got = null, done = function () { d.close(); ok(got); };
+          try { var tx = d.transaction('n', 'readwrite'), q = fn(tx.objectStore('n')); tx.oncomplete = function () { got = q.result; done(); }; tx.onerror = tx.onabort = done; } catch (e) { done(); }
+        };
+      } catch (e) { ok(null); }
+    });
+  };
+  var keep = function (n) { return db(function (s) { return s.put(n, id); }); };
+  var forget = function () { note = null; return db(function (s) { return s.delete(id); }); };
+
   var startB = btn('btn btn-ghost voice-start', '🎤 ' + t('start'));
   startB.setAttribute('aria-describedby', 'voice-max');
-  var state = document.createElement('p'); state.className = 'voice-state'; state.setAttribute('aria-live', 'polite');
+  // The running clock is for the eye only: read aloud, it would talk over the recording twice a second
+  var clock = document.createElement('p'); clock.className = 'voice-state voice-clock'; clock.setAttribute('aria-hidden', 'true');
+  var state = document.createElement('p'); state.className = 'voice-state'; state.setAttribute('role', 'status');
   var hint = document.createElement('span'); hint.className = 'voice-max sr-only'; hint.id = 'voice-max'; hint.textContent = t('max');
   var stopB = btn('btn voice-stop', '■ ' + t('stop')), sendB = btn('btn voice-send', '➤ ' + t('send')), dropB = btn('link voice-drop', t('drop'));
-  var show = function (mode) {
-    startB.hidden = mode !== 'idle'; stopB.hidden = mode !== 'rec'; sendB.hidden = dropB.hidden = mode !== 'ready';
+  var show = function (mode, words) {
+    startB.hidden = mode !== 'idle'; stopB.hidden = clock.hidden = mode !== 'rec'; sendB.hidden = dropB.hidden = mode !== 'ready';
     box.classList.toggle('is-rec', mode === 'rec');
-    if (mode === 'idle') state.textContent = '';
+    state.classList.toggle('sr-only', mode === 'rec');
+    state.textContent = words || '';
   };
-  box.append(startB, state, stopB, sendB, dropB, hint);
+  var showReady = function (words) { show('ready', '🎤 ' + (words || t('ready')) + ' · ' + mmss(note.secs)); };
+  box.append(startB, clock, state, stopB, sendB, dropB, hint);
   box.hidden = false; show('idle');
+  db(function (s) { return s.get(id); }).then(function (n) {
+    if (!n || !n.blob || !n.blob.size || note || rec || asking) return;
+    if (Date.now() - n.t > 7 * 864e5) { forget(); return; }
+    note = n; showReady(t('kept'));
+  });
+
   var release = function () { if (stream) stream.getTracks().forEach(function (tr) { tr.stop(); }); stream = null; clearInterval(timer); };
   var stop = function () { if (rec && rec.state !== 'inactive') rec.stop(); };
+  var soFar = function () { note.blob = new Blob(chunks, { type: pick[0].split(';')[0] }); note.secs = Math.min(max, (Date.now() - started) / 1000); };
   startB.addEventListener('click', function () {
+    if (asking || rec) return;
+    asking = true; state.textContent = '';
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
-      stream = s; chunks = []; blob = null;
+      asking = false; stream = s; chunks = [];
       rec = new MediaRecorder(s, { mimeType: pick[0] });
-      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = function () {
-        secs = Math.min(max, (Date.now() - started) / 1000); release();
-        blob = new Blob(chunks, { type: pick[0].split(';')[0] });
-        if (!blob.size || secs < 0.5) { show('idle'); return; }
-        state.textContent = '🎤 ' + t('ready') + ' · ' + mmss(secs); show('ready'); sendB.focus();
+      note = { blob: null, secs: 0, ext: pick[1], key: 'v' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12), t: Date.now() };
+      rec.ondataavailable = function (e) { if (!e.data || !e.data.size || !note) return; chunks.push(e.data); if (chunks.length % 5 === 0) { soFar(); keep(note); } };
+      rec.onstop = function () {   // the button, five minutes, or the microphone taken away by a phone call
+        rec = null; release(); soFar();
+        if (!note.blob.size || note.secs < 0.5) { forget(); show('idle'); startB.focus(); return; }
+        keep(note); showReady(); sendB.focus();
       };
-      rec.start(1000); started = Date.now(); show('rec'); stopB.focus();
-      var tick = function () { var n = (Date.now() - started) / 1000; state.textContent = '● ' + t('rec') + ' ' + mmss(n) + ' / ' + mmss(max); if (n >= max) stop(); };
+      rec.start(1000); started = Date.now(); show('rec', t('rec')); stopB.focus();
+      var tick = function () { var n = (Date.now() - started) / 1000; clock.textContent = '● ' + t('rec') + ' ' + mmss(n) + ' / ' + mmss(max); if (n >= max) stop(); };
       tick(); timer = setInterval(tick, 500);
-    }).catch(function () { state.textContent = t('denied'); });
+    }).catch(function (e) {
+      asking = false; rec = null; note = null; release();
+      var n = e && e.name; show('idle', t(n === 'NotFoundError' ? 'nomic' : n === 'NotReadableError' || n === 'AbortError' ? 'busy' : 'denied'));
+    });
   });
   stopB.addEventListener('click', stop);
-  dropB.addEventListener('click', function () { blob = null; show('idle'); startB.focus(); });
+  dropB.addEventListener('click', function () { forget(); show('idle'); startB.focus(); });
   sendB.addEventListener('click', function () {
-    if (!blob) return;
+    if (!note || sendB.disabled) return;
     var fd = new FormData();
     fd.append('_csrf', csrf ? csrf.value : '');
-    fd.append('secs', String(Math.round(secs)));
-    fd.append('file', blob, 'nota-de-voz-' + new Date().toISOString().slice(0, 16).replace(/\D/g, '') + pick[1]);
-    sendB.disabled = true; state.textContent = t('sending');
-    fetch(box.dataset.url, { method: 'POST', body: fd, credentials: 'same-origin', headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function () { blob = null; sendB.disabled = false; if (window.LegalSound) window.LegalSound.next('sent'); location.hash = 'mensajes'; location.reload(); })
-      .catch(function () { sendB.disabled = false; state.textContent = t('failed'); });
+    fd.append('secs', String(Math.round(note.secs)));
+    fd.append('key', note.key);
+    fd.append('file', note.blob, 'nota-de-voz-' + new Date(note.t).toISOString().slice(0, 16).replace(/\D/g, '') + note.ext);
+    sendB.disabled = dropB.disabled = true; state.textContent = t('sending');
+    var c = new AbortController(), late = setTimeout(function () { c.abort(); }, 180000);   // a slow phone line still gets five minutes of sound through
+    fetch(id, { method: 'POST', body: fd, credentials: 'same-origin', signal: c.signal, headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (r.redirected && new URL(r.url).pathname === '/ingresar') { location.assign('/ingresar?next=' + encodeURIComponent(location.pathname + location.search + '#mensajes')); return new Promise(function () {}); }
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+      .then(function () {
+        forget(); show('idle', t('sent')); startB.focus({ preventScroll: true });
+        if (window.LegalSound) window.LegalSound.play('sent');
+        // From the Despacho inbox the page reloads, so the list of who is waiting updates too
+        if (form.querySelector('input[name="back"][value="mensajes"]')) return location.reload();
+        document.querySelector('[data-thread]').dispatchEvent(new Event('ld:check'));
+      })
+      .catch(function () { showReady(t('failed')); })
+      .then(function () { clearTimeout(late); var lost = document.activeElement === document.body; sendB.disabled = dropB.disabled = false; if (lost && !sendB.hidden) sendB.focus({ preventScroll: true }); });
   });
-  addEventListener('pagehide', function () { stop(); release(); });
+  // Leaving while recording: ask first where the browser can, and keep what was said so far
+  addEventListener('beforeunload', function (e) { if (rec) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('pagehide', function () { if (rec) { soFar(); keep(note); } stop(); release(); });
 })();
 
 // A link to a section folded in <details> (the state costs on a service page) opens it

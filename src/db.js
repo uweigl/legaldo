@@ -546,6 +546,7 @@ addColumn('consultations', 'credited_case_id', 'INTEGER REFERENCES cases(id)');
 addColumn('cases', 'consult_credit', 'INTEGER');
 addColumn('cases', 'consult_credit_id', 'INTEGER REFERENCES consultations(id)');
 addColumn('call_rooms', 'declined_at', 'TEXT');
+addColumn('messages', 'send_key', 'TEXT');   // made by the sender's browser: the same send tried twice is one message
 addColumn('call_rooms', 'talk_seconds', 'INTEGER');
 // "En trámite" (src/outside.js): the outside office holding the case's file, since when, and its file number.
 addColumn('cases', 'outside_at', 'TEXT');

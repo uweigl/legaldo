@@ -173,10 +173,18 @@ function loadCase(id) {
   return c;
 }
 
-function addMessage(c, author, body) {
+// On a bad connection a message can arrive while its answer gets lost; the browser then sends it again with the same
+// key. Returns the message that key already made, so it is neither stored nor announced twice.
+const sendKey = (key) => (/^[\w-]{8,64}$/.test(String(key || '')) ? String(key) : null);
+function sentBefore(c, author, key) {
+  const k = sendKey(key), m = k && get('SELECT id FROM messages WHERE case_id = ? AND author_id = ? AND send_key = ?', c.id, author.id, k);
+  return m ? m.id : null;
+}
+
+function addMessage(c, author, body, key) {
   const text = String(body || '').trim().slice(0, 5000);
   if (!text) return false;
-  const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', c.id, author.id, text, now());
+  const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at, send_key) VALUES (?,?,?,?,?)', c.id, author.id, text, now(), sendKey(key));
   const col = author.role === 'admin' ? 'unread_client' : 'unread_admin';
   run(`UPDATE cases SET ${col} = ${col} + 1, updated_at = ? WHERE id = ?`, now(), c.id);
   notify(author.role === 'admin' ? c.client_email : lawyerEmail(c), 'new_message', { ref: c.ref, caseId: c.id });
@@ -185,11 +193,11 @@ function addMessage(c, author, body) {
 
 // A voice note in the conversation: the audio goes with the case's documents, the message points at it and reads
 // "🎤 m:ss" wherever only text fits (lists, previews, the data export). Leo does not answer it: he reads text only.
-function addVoice(c, author, file, seconds) {
+function addVoice(c, author, file, seconds, key) {
   const secs = Math.max(1, Math.min(VOICE_MAX_SECONDS, Math.round(Number(seconds) || 0)));
   addDocument(c, author, file, 'voice');
   const doc = get('SELECT id FROM documents WHERE case_id = ? AND stored_name = ?', c.id, file.filename);
-  const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at, doc_id) VALUES (?,?,?,?,?)', c.id, author.id, `🎤 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, now(), doc.id);
+  const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at, doc_id, send_key) VALUES (?,?,?,?,?,?)', c.id, author.id, `🎤 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, now(), doc.id, sendKey(key));
   // addDocument counted one unread item already; the note is one message, not two.
   notify(author.role === 'admin' ? c.client_email : lawyerEmail(c), 'new_message', { ref: c.ref, caseId: c.id });
   return id;
@@ -265,8 +273,8 @@ function threadJson(req, res) {
   }));
   if (messages.some((m) => !m.mine)) markRead(c, req.user);
   const rc = receipt(c, req.user);
-  const docs = get('SELECT COUNT(*) AS n, COALESCE(SUM(signed_at IS NOT NULL), 0) AS s FROM documents WHERE case_id = ? AND removed_at IS NULL', c.id);
+  const docs = get('SELECT COUNT(*) AS n, COALESCE(SUM(signed_at IS NOT NULL), 0) AS s FROM documents WHERE case_id = ? AND removed_at IS NULL AND label IS NOT ?', c.id, 'voice');   // a voice note is a message, not news
   res.set('Cache-Control', 'no-store').json({ messages, seen: rc && { id: rc.id, seen: rc.seen, when: rc.at ? res.locals.fmtDateTime(rc.at) : '' }, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s, (c.events.find((e) => e.kind === 'status' || e.kind === 'note') || {}).id].join('|') });
 }
 
-module.exports = { changeService, docsFor, checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail, lawyerEmail, settleRequest };
+module.exports = { changeService, docsFor, checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, sentBefore, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail, lawyerEmail, settleRequest };
