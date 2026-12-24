@@ -103,3 +103,24 @@ test('every work and claims service says what to bring, in three languages', () 
   const said = st.stepsFor('prestaciones-reclamo', ...en).steps.join(' ');
   assert.match(said, /: ID or passport/);
 });
+
+test('contracts, trademark and consultation services say what to bring, and what the official pages ask for', () => {
+  const mine = services.list.filter((s) => ['contratos', 'pi', 'planes'].includes(s.area));
+  // A consultation starts with a conversation: no paper is asked for first.
+  assert.deepEqual(mine.filter((s) => !s.docs.length).map((s) => s.id).sort(), ['consulta-inicial', 'consulta-urgente']);
+  for (const s of mine) {
+    assert.ok(s.docs.length <= 5, s.id + ' asks for ' + s.docs.length);
+    for (const l of ['es', 'en', 'de']) {
+      assert.ok(s.docs.every((d) => d && d[l]), s.id + ' ' + l);
+      assert.equal(new Set(s.docs.map((d) => d[l])).size, s.docs.length, s.id + ' repeats a paper in ' + l);
+    }
+    // "if …" in one language is "if …" in the others: Leo does not hold a case back for these.
+    for (const d of s.docs) if (/, si /.test(d.es)) { assert.match(d.en, /, (if|with your|noting) ?/, s.id + ': ' + d.en); assert.match(d.de, /, (falls|wenn)|falls /, s.id + ': ' + d.de); }
+  }
+  const say = (id) => [services.byId[id].summary.es, ...services.byId[id].docs.map((d) => d.es)].join(' ');
+  assert.match(say('derecho-autor'), /cada autor.*cedió sus derechos/);           // ONDA, requisitos
+  assert.match(say('lema-rotulo'), /marca que acompaña/);                         // ONAPI: a slogan goes with a mark
+  assert.match(say('marca-gestion'), /seis meses antes hasta seis después.*usa la marca/);  // Ley 20-00, art. 83
+  assert.match(say('marca-cancelacion'), /tres años/);                            // Ley 20-00, art. 93
+  assert.match(say('sorteos'), /21 días.*Ley 86-26/);                             // Pro Consumidor; Ley 86-26, art. 112
+});
