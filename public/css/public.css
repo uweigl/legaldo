@@ -1479,7 +1479,7 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 /* To-do: the first item carries the explanation and a real button */
 .pd .pd-todo { margin: 0; scroll-margin-top: 5rem; }
 .pd .pd-todo-list a { align-items: center; min-height: 64px; }
-.pd .pd-todo-list .todo-n { color: #fff; }
+.pd .pd-todo-list .todo-n { color: var(--coral-dark); }
 .pd .pd-todo-list .todo-t { gap: 0.1rem; }
 .pd .pd-todo-list .badge-new { margin-left: 0.2rem; font-size: 0.78rem; vertical-align: middle; }
 .pd .pd-why { display: block; margin-top: 0.35rem; color: #3b3a38; font-size: 0.98rem; line-height: 1.45; overflow-wrap: anywhere; }
@@ -1527,6 +1527,9 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .pd .pd-done > summary::-webkit-details-marker { display: none; }
 .pd .pd-done > summary { list-style: none; }
 .pd .pd-done .pd-list { margin-top: 0.5rem; }
+.pd details.pd-rest { border: 0; padding: 0; margin: 0.6rem 0 0; background: none; box-shadow: none; }
+.pd .pd-rest > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 0; color: var(--teal); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.pd .pd-rest .pd-list { margin-top: 0.5rem; }
 .pd #en-nuestras-manos, .pd #consultas, .pd #documentos { scroll-margin-top: 5rem; }
 @media (max-width: 640px) {
   .pd .pd-row { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: 0.8rem 0.85rem; }
@@ -4126,8 +4129,10 @@ main:has(> .cta:last-child) { padding-bottom: 0; }
 .pd .pd-short a::after { content: '→'; margin-left: auto; color: var(--muted); }
 .pd .pd-short-foot { margin: 0.6rem 0 0; font-size: 0.86rem; color: var(--muted); }
 /* Phones have the same shortcuts in the tab bar at the bottom of the screen. */
+/* On phones the bar below already has the new case and the papers: the list keeps the rest (payments, search…). */
 @media (max-width: 640px) {
-  .pd .pd-short { display: none; }
+  .pd .pd-short .pd-short-tab { display: none; }
+  .pd .pd-short .pd-short-tab + li:not(.pd-short-tab) { border-top: 0; }
 }
 /* Wide screens: less empty space between the last section and the landscape above the footer. */
 @media (min-width: 761px) {
@@ -4522,7 +4527,7 @@ html.is-app .pd-appcard { display: none; }
 .pd .pd-quick-drop { margin: 0.6rem 0 0.2rem; }
 .pd .pd-quick-drop .drop-zone { padding: 0.8rem 0.8rem; }
 .pd .pd-quick-drop .drop-title { overflow-wrap: anywhere; }
-.pd .pd-msg { border-left: 4px solid var(--brass, #b08d57); }
+.pd .pd-msg { margin-top: 1.4rem; border-left: 4px solid var(--brass, #b08d57); }
 .pd .pd-msg h2 { margin: 0.1rem 0 0.4rem; overflow-wrap: anywhere; }
 .pd .pd-msg-body { margin: 0 0 0.4rem; padding: 0.7rem 0.9rem; background: var(--sand); border-radius: 12px; white-space: pre-line; overflow-wrap: anywhere; }
 .pd .pd-msg-when { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.7rem; }
