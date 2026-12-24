@@ -135,6 +135,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 - **Leo's finder**: to make a service findable add everyday phrasings to `config/service-phrases.json`, not longer summaries (these weigh little on purpose). `test/fixtures-leo-gold-es2.json` and `-de2.json` are held out: read only their score, never tune on them.
 - **State fees** (`config/gov-fees/`): `until: 'YYYY-MM-DD'` is the last day a tax is charged; its row hides itself after. The notary's legal scale is in `_notary.js` (`row`, `NOTE`). An entry with only `dop: 0` shows "Sin costo": give the rows a `when` if another fee is not known.
 - **History windows** (`windows` in `config/law-eras.js`): short silent clips from the law videos behind wooden shutters; each rests on a `history` line of its law.
+- **Client dashboard**: it says "Usted está al día" only when no case, unpaid consultation or lawyer's message is waiting; an unpaid consultation is always the first task.
 
 ## Languages: Spanish, English, German
 
