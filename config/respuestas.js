@@ -785,4 +785,18 @@ module.exports = {
   'cuantas-cuotas-tengo-que-deber-para-que-me-incauten-el-motor': { part: 'Me atrasé' },
   // ley-19-01-defensor-del-pueblo
   'puedo-quejarme-por-un-familiar-que-no-puede-ir': { art: ['19'] },
+  // ley-61-13-voluntariado
+  'me-pueden-tener-trabajando-como-voluntario-sin-pagarme': { art: ['6'], svc: 'falso-independiente', part: '¿Me llaman' },
+  'a-un-voluntario-le-pagan-el-pasaje-y-la-comida': { art: ['9'], svc: null, part: '¿Quién paga' },
+  'me-accidente-haciendo-un-voluntariado-quien-paga-el-medico': { art: ['9'], svc: 'accidente-empleador', part: '¿Y si me lastimo' },
+  'hay-que-firmar-un-contrato-para-ser-voluntario-en-una-fundacion': { art: ['11', '12'], svc: 'asfl', part: '¿Qué debe' },
+  'la-organizacion-me-tiene-que-dar-una-carta-por-mis-horas-de-voluntariado': { art: ['9'], svc: null, part: null },
+  'necesito-permiso-del-ayuntamiento-para-limpiar-o-pintar-un-parque-con': { art: ['17'], svc: null, part: 'Tengo' },
+  // ley-21-18-estados-de-excepcion
+  'quien-puede-declarar-estado-de-emergencia-en-republica-dominicana': { art: ['18', '20'], svc: null, part: '¿Quién la declara' },
+  'me-pueden-meter-preso-por-salir-en-un-toque-de-queda': { art: ['11'], svc: 'habeas-corpus', part: '¿Qué me pueden' },
+  'que-derechos-no-se-pueden-suspender-en-un-estado-de-emergencia': { art: ['11'], svc: 'amparo', part: '¿Qué no' },
+  'cuanto-tiempo-puede-durar-un-estado-de-emergencia-en-el-pais': { art: ['21', '28'], svc: null, part: '¿Cuánto dura' },
+  'puede-la-policia-entrar-a-mi-casa-sin-orden-durante-una-emergencia-nacional': { art: ['11', '12'], svc: 'abuso-policial', part: '¿Qué me pueden' },
+  'me-pueden-cerrar-el-negocio-por-un-estado-de-emergencia': { art: ['10', '16'], svc: 'responsabilidad-estado', part: null },
 };
