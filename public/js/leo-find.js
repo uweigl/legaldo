@@ -22,6 +22,9 @@
     'necesito favor senor senora abogado abogada abogados licenciado licenciada caso pasa paso ' +
     'a about after again all am an and any are as at be because been before being but by can could did do does doing for from get got had has have having he her here him his how i if in into is it its just me more my myself need no not now of on once only or other our out over please really same she should so some such than that the their them then there these they this those through to too under until up very want was we were what when where which while who why will with would you your').split(' ').forEach(function (w) { STOP[w] = 1; });
   Object.keys(STOP).forEach(function (w) { STOP[sound0(w)] = 1; });
+  // plain tables without inherited names, so "constructor" is a word like any other
+  var table = function (o) { return Object.assign(Object.create(null), o); };
+  STOP = table(STOP);
 
   function sound0(w) { return w.replace(/qu(?=[ei])/g, 'k').replace(/c(?=[ei])/g, 's').replace(/z/g, 's').replace(/c/g, 'k').replace(/q/g, 'k').replace(/v/g, 'b').replace(/ll/g, 'y').replace(/(^|[^c])h/g, '$1').replace(/(.)\1/g, '$1'); }
 
@@ -53,6 +56,15 @@
     afuera: 'exterior', fuera: 'exterior', abroad: 'exterior', nueva: '', york: 'exterior', usa: 'exterior', espana: 'exterior',
     policia: 'policia', cedula: 'cedula', pasaporte: 'pasaporte', acta: 'acta',
     banco: 'banco', tarjeta: 'tarjeta credito', marca: 'marca', trademark: 'marca', will: 'testamento', testament: 'testamento',
+    // said in the street
+    cuartos: 'dinero', chelitos: 'dinero', cheles: 'dinero', plata: 'dinero', cuerno: 'divorcio infidelidad', cuernos: 'divorcio infidelidad', infiel: 'divorcio infidelidad', golpes: 'violencia pega', golpeo: 'violencia pega', golpea: 'violencia pega', trompadas: 'violencia pega',
+    prenada: 'embarazada', embarazo: 'embarazada', chamaco: 'menor hijos', chamaca: 'menor hijos', carajito: 'menor hijos', carajita: 'menor hijos', chamaquito: 'menor hijos', bebe: 'menor hijos', mami: 'madre', papi: 'padre', suegra: 'suegra familiar', suegro: 'suegro familiar', viejos: 'padres mayores', concubina: 'pareja', concubino: 'pareja', novia: 'pareja', novio: 'pareja',
+    guachiman: 'vigilante seguridad', wachiman: 'vigilante seguridad', chiripeo: 'trabajo', chiripa: 'trabajo', patrono: 'empleador', encargado: 'empleador supervisor', encargada: 'empleador supervisor', turno: 'horario',
+    moto: 'motocicleta vehiculo', pasola: 'motocicleta vehiculo', camion: 'vehiculo camion', camioneta: 'vehiculo', patana: 'camion vehiculo', placa: 'placa matricula vehiculo', amet: 'transito multa', digesett: 'transito multa', intrant: 'transito licencia', canodromo: 'transito retenido',
+    edesur: 'electricidad luz factura', edenorte: 'electricidad luz factura', edeeste: 'electricidad luz factura', luz: 'electricidad luz', caasd: 'agua factura', datacredito: 'buro credito', edes: 'electricidad luz',
+    najayo: 'preso carcel', rafey: 'preso carcel', preventiva: 'preso coercion', trancaron: 'detenido penal', trancado: 'detenido penal', apresaron: 'detenido penal', fiscalia: 'fiscalia penal', tiguere: 'estafa', tumbo: 'estafa', robaron: 'robo',
+    cerca: 'cerca lindero', empalizada: 'lindero', goteras: 'filtracion', gotera: 'filtracion', moho: 'filtracion humedad', bulla: 'ruido vecino', teteo: 'ruido vecino', apartaestudio: 'inmueble', finquita: 'terreno', tierra: 'terreno', tierras: 'terreno',
+    suplidor: 'proveedor', mercancia: 'mercancia importacion', contenedor: 'mercancia aduanas', contenedores: 'mercancia aduanas', tiendita: 'negocio', tienda: 'negocio tienda', comedor: 'restaurante', cafeteria: 'restaurante', fritura: 'comida negocio', empanadas: 'comida negocio', dgii: 'dgii impuestos', eeuu: 'exterior', madrid: 'exterior', boston: 'exterior', miami: 'exterior', italia: 'exterior', suiza: 'exterior', jubilada: 'pensionado', jubilado: 'pensionado',
     san: 'san', aseguradora: 'seguro', insurance: 'seguro', seguro: 'seguro'
   };
 
@@ -228,11 +240,23 @@
     return w.length > 6 ? w.slice(0, 6) : w;
   };
 
+  // The root of a Spanish word, whatever the person, the tense or the pronoun tied to it ("vendi", "vendieron",
+  // "venderlos" -> "bend"); works on the sound form. Short words stay as they are ("casa" is not "casar").
+  var root = function (w) {
+    if (/\d/.test(w)) return w;
+    w = w.replace(/(ar|er|ir|ando|iendo|yendo)(?:me|te|se|nos)?(?:lo|la|le|los|las|les)?$/, '$1');
+    var r = w.replace(/s$/, '').replace(/(?:asion|amiento|imiento|mente)$/, '');
+    if (r.length < 5) return stem(r);
+    r = r.replace(/(?:aron|ieron|yeron|aban|ando|iendo|yendo|ian|aba|ado|ada|ido|ida|ar|er|ir|an|en|io|ia|ie|a|e|i|o)$/, '');
+    return r.length < 3 ? stem(w) : r.slice(0, 6);
+  };
+
   // How a Spanish word sounds: qu/k/c(a,o,u), c(e,i)/s/z, b/v, ll/y, silent h are one ("kiero" = "quiero", "oras" = "horas")
   var sound = function (w) {
     return w.replace(/qu(?=[ei])/g, 'k').replace(/c(?=[ei])/g, 's').replace(/z/g, 's').replace(/c/g, 'k').replace(/q/g, 'k')
       .replace(/v/g, 'b').replace(/ll/g, 'y').replace(/(^|[^c])h/g, '$1').replace(/(.)\1/g, '$1');
   };
+  SAME = table(SAME); EN = table(EN);
   var SOUND_SAME = null;
   // English words that a Spanish stop word or the Spanish sound rules would drop ("son" = "they are", "hand" sounds like "and");
   // kept only when the message reads as English
@@ -245,14 +269,14 @@
     'got=get gotten=get went=go gone=go made=make built=build owed=owe sent=send spent=spend broke=break broken=break hit=hit ' +
     'married=marry divorced=divorce fired=fire hired=hire signed=sign moved=move lived=live living=live died=die dying=die buying=buy selling=sell ' +
     'renting=rent rented=rent leaving=leave taking=take paying=pay owes=owe dies=die').split(' ').forEach(function (p) { var kv = p.split('='); EN_BASE[kv[0]] = kv[1]; });
-  var english = function (words) {
+  var leaning = function (words) {
     var e = 0, s = 0;
     words.forEach(function (w) { if (EN_FN[w]) e++; if (ES_FN[w]) s++; });
-    return e > s;
+    return e - s;
   };
   var terms = function (text) {
-    if (!SOUND_SAME) { SOUND_SAME = {}; Object.keys(SAME).forEach(function (k) { SOUND_SAME[sound(k)] = SAME[k]; }); }
-    var out = [], words = plain(text).split(' '), en = english(words);
+    if (!SOUND_SAME) { SOUND_SAME = table(); Object.keys(SAME).forEach(function (k) { SOUND_SAME[sound(k)] = SAME[k]; }); }
+    var out = [], words = plain(text).split(' '), lean = leaning(words), en = lean > 0, es = lean < 0, cut = en ? stem : root;
     words.forEach(function (w) {
       var keep = en && EN_KEEP[w];
       if (!w || (STOP[w] && !keep) || (w.length < 3 && !/\d/.test(w))) return;
@@ -260,18 +284,19 @@
       if (en) w = EN_BASE[w] || (w.length > 5 ? w.replace(/(?:ing|ied|ed)$/, function (x) { return x === 'ied' ? 'y' : ''; }) : w);
       var sw = keep ? w : sound(w);
       if (STOP[sw] && !keep) return;
-      out.push(stem(sw));
-      var same = (SAME[w0] || SAME[w] || SOUND_SAME[sw] || '') + (EN[w0] || EN[w] ? ' ' + (EN[w0] || EN[w]) : '');
-      if (same) same.split(' ').forEach(function (x) { if (x) out.push(stem(sound(x))); });
+      out.push(cut(sw));
+      var same = (SAME[w0] || SAME[w] || SOUND_SAME[sw] || '') + (!es && (EN[w0] || EN[w]) ? ' ' + (EN[w0] || EN[w]) : '');
+      if (same) same.split(' ').forEach(function (x) { if (x) out.push(root(sound(x))); });
     });
     return out;
   };
 
   var count = function (list) { var m = {}; list.forEach(function (t) { m[t] = (m[t] || 0) + 1; }); return m; };
 
-  // Field weights and BM25 constants
-  // Field weights: the everyday phrases (Spanish and English, config/service-phrases.json) weigh most, then the name
-  var FIELDS = [['t', 2], ['p', 3], ['s', 1.2], ['w', 0.3]], K1 = 1.2, B = 0.6;
+  // Field weights and BM25 constants: the everyday phrases (Spanish and English, config/service-phrases.json) weigh most,
+  // then the name. The summaries and what is built from them (s, w) weigh little and do not count for how rare a word is:
+  // a longer summary on one service must not move the answers of the others.
+  var FIELDS = [['t', 2], ['p', 3], ['s', 0.6], ['w', 0.15]], RARE = { t: 1, p: 1 }, K1 = 1.2, B = 0.6;
 
   function build(items, phrases) {
     phrases = phrases || {};
@@ -286,7 +311,7 @@
     FIELDS.forEach(function (fw) { avg[fw[0]] = 0; });
     docs.forEach(function (d) {
       var seen = {};
-      FIELDS.forEach(function (fw) { avg[fw[0]] += d.len[fw[0]]; Object.keys(d.tf[fw[0]]).forEach(function (t) { seen[t] = 1; }); });
+      FIELDS.forEach(function (fw) { avg[fw[0]] += d.len[fw[0]]; if (RARE[fw[0]]) Object.keys(d.tf[fw[0]]).forEach(function (t) { seen[t] = 1; }); });
       Object.keys(seen).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
     });
     FIELDS.forEach(function (fw) { avg[fw[0]] = avg[fw[0]] / Math.max(1, docs.length) || 1; });

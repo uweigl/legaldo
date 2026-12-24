@@ -9,7 +9,7 @@
   var T = form.dataset, ta = form.querySelector('textarea'), hidden = form.querySelector('[name=service]'), row = form.querySelector('[data-st-found]'), opts = form.querySelector('[data-st-opts]'), chips = [].slice.call(form.querySelectorAll('[data-st-chip]'));
   var chosen = form.querySelector('[data-st-chosen]'), finder = null, asked = null, needs = {}, timer = 0, own = false, turn = 0;
   // The plain service of each matter goes before its special cases when the words fit both about as well
-  var PLAIN = { 'prestaciones-reclamo': 1, sucesion: 1, divorcio: 1, srl: 1, cobro: 1, 'residencia-temporal': 1, deslinde: 1, marca: 1, desalojo: 1 };
+  var PLAIN = { 'prestaciones-reclamo': 1, sucesion: 1, divorcio: 1, srl: 1, cobro: 1, 'residencia-temporal': 1, deslinde: 1, marca: 1, desalojo: 1, testamento: 1 };
   var sound = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   // own: the visitor tapped it themselves; a service the text suggested gives way when the text changes

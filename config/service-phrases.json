@@ -39,6 +39,12 @@
   "my agent signed things without my permission"
  ],
  "abuso-policial": [
+  "la policía le dio un tiro a mi hermano",
+  "un policía mató a mi hijo",
+  "la policía me golpeó y me soltó sin decirme nada",
+  "entraron a mi casa sin orden",
+  "un guardia le dio golpes a mi hijo",
+  "me pararon y me golpearon los policías",
   "la policía me golpeó",
   "allanaron mi casa sin orden",
   "un agente me quitó dinero",
@@ -79,6 +85,8 @@
   "the public information office doesn't answer"
  ],
  "accidente-electrico": [
+  "se fue la luz y se me quemaron los equipos",
+  "un cable de la luz me dio corriente",
   "un cable de alta tensión mató a mi familiar",
   "un alto voltaje me quemó los electrodomésticos",
   "se incendió mi casa por un cable",
@@ -99,6 +107,8 @@
   "my son got electrocuted in the street"
  ],
  "accidente-empleador": [
+  "un empleado mío se cortó en el taller, qué hago como dueño",
+  "se me lastimó un trabajador",
   "un empleado se accidentó en la empresa",
   "me están demandando por un accidente de trabajo",
   "cómo reporto un accidente laboral",
@@ -119,6 +129,8 @@
   "my employee had an accident on the way to work"
  ],
  "accidente-sin-seguro": [
+  "me chocó uno sin seguro y no quiere pagar",
+  "me chocaron y se dieron a la fuga",
   "me chocaron y se dio a la fuga",
   "el que me chocó no tiene seguro",
   "me atropelló un motorista",
@@ -141,6 +153,13 @@
   "who do I claim from if the driver has nothing"
  ],
  "accidente-trabajo": [
+  "me corté un dedo con una máquina en la fábrica",
+  "perdí un dedo trabajando",
+  "me caí de un andamio en la obra",
+  "me quemé en el trabajo",
+  "me rompí la mano trabajando y el jefe no quiere saber",
+  "me lastimé cargando peso en el almacén",
+  "me golpeé descargando un camión y no me pagaron el médico",
   "me accidenté en el trabajo y la empresa no me responde",
   "me caí en la obra y tengo una fractura",
   "tuve un accidente yendo al trabajo en el motor",
@@ -161,6 +180,12 @@
   "I was left with a permanent injury from a work accident"
  ],
  "accidente-transito": [
+  "me chocaron el carro",
+  "un camión le dio a mi casa",
+  "choqué y no sé qué hacer",
+  "me dieron por detrás en la autopista",
+  "una guagua me atropelló y me partió una pierna",
+  "me chocaron en un parqueo",
   "me chocaron el carro y el otro no quiere pagar",
   "tuve un accidente en la jeepeta y hay heridos",
   "me atropellaron cruzando la calle y quiero reclamar",
@@ -223,6 +248,9 @@
   "can a lawyer join me in an online meeting"
  ],
  "acoso-cobradores": [
+  "los de cobros me llaman al trabajo a cada rato",
+  "me tienen harto llamándome por una deuda",
+  "llaman a mi familia por lo que debo",
   "me llaman todo el día para cobrarme",
   "llaman a mi trabajo y a mi familia",
   "me cobran una deuda que no es mía",
@@ -263,6 +291,8 @@
   "they call me in the middle of the night to collect"
  ],
  "acoso-escolar": [
+  "a mi hijo le pegan en la escuela",
+  "expulsaron a mi hija del colegio",
   "le hacen bullying a mi hijo en el colegio",
   "expulsaron a mi hija injustamente",
   "el colegio no hace nada con el acoso",
@@ -285,6 +315,11 @@
   "how do I report bullying to the Ministry of Education"
  ],
  "acoso-laboral": [
+  "mi jefe me tocó y me amenaza con botarme si hablo",
+  "el supervisor se me insinúa y me pone la mano",
+  "el encargado me acosa en el trabajo",
+  "el encargado me manda fotos y mensajes sucios",
+  "mi jefe me insulta y me grita",
   "mi jefe me acosa y me hace la vida imposible",
   "mi supervisor me tira indirectas sexuales en la oficina",
   "me discriminan en el trabajo por mi color",
@@ -365,6 +400,7 @@
   "I want the house condition recorded before I rent it out"
  ],
  "actas": [
+  "necesito el acta de la asamblea para el banco",
   "el banco me pide un acta para abrir la cuenta",
   "necesito una resolución de la empresa para pedir un préstamo",
   "acta para darle poder a alguien que firme por la compañía",
@@ -385,6 +421,11 @@
   "the notary wants company minutes to sign the contract"
  ],
  "actas-civil": [
+  "en mi acta aparecen como padres los que no son",
+  "el apellido está mal escrito en mi acta",
+  "el nombre de mi papá salió mal en mi acta de nacimiento",
+  "se comieron una letra de mi nombre",
+  "el nombre de mi papá está mal en mi acta",
   "mi acta de nacimiento tiene un error en la fecha",
   "necesito un acta de nacimiento apostillada para Estados Unidos",
   "mi apellido salió mal escrito en el acta",
@@ -427,6 +468,8 @@
   "how do I get a bailiff to deliver a document"
  ],
  "actualizacion-mensura": [
+  "el terreno mide menos de lo que dice el título",
+  "quiero saber por dónde van los límites de mi solar",
   "mi terreno mide menos de lo que dice el título",
   "quiero saber dónde están mis linderos",
   "el plano no coincide con el terreno",
@@ -447,6 +490,7 @@
   "my farm has more tareas than the title says"
  ],
  "acuerdo-acreedores": [
+  "mi negocio debe mucho y no puedo pagar",
   "mi empresa no puede pagar a los suplidores",
   "renegociar el préstamo de la empresa con el banco",
   "evitar la quiebra del negocio",
@@ -467,6 +511,8 @@
   "the bank is threatening to seize my business collateral"
  ],
  "acuerdo-salida": [
+  "me quiero ir del trabajo pero que me den algo",
+  "quiero negociar mi salida para que no me vaya con las manos vacías",
   "me ofrecen un acuerdo para que me vaya de la empresa",
   "quiero irme del trabajo pero que me paguen algo",
   "cuánto debo pedir para aceptar salir del empleo",
@@ -509,6 +555,9 @@
   "we live apart and want a written agreement"
  ],
  "acuerdo-socios": [
+  "vamos a abrir un negocio entre varios y queremos dejar las reglas claras",
+  "mi hermano y yo tenemos un negocio a medias y nada firmado",
+  "tenemos un negocio entre dos y nunca hicimos papeles",
   "quiero un papel firmado con mi socio por si nos peleamos",
   "qué pasa si mi socio se quiere salir del negocio",
   "mi socio no pone dinero y quiere la misma parte",
@@ -608,6 +657,7 @@
   "how do I protect my property if someone else is managing it"
  ],
  "administracion-condominio": [
+  "soy presidente de la junta del condominio y los vecinos no pagan",
   "soy presidente de la junta del condominio y necesito asesoría",
   "un propietario no paga las cuotas de mantenimiento",
   "cómo convocamos una asamblea válida",
@@ -628,6 +678,8 @@
   "there's a fight between the board and the owners"
  ],
  "adolescente-penal": [
+  "mi hijo menor está preso",
+  "cogieron a mi hijo de 15 años con otros muchachos",
   "detuvieron a mi hijo menor de edad",
   "acusan a mi hijo de 16 años",
   "mi hijo está en un centro de menores",
@@ -668,6 +720,7 @@
   "as a parent I need to know what to do about my son's case"
  ],
  "adopcion": [
+  "queremos adoptar un niño",
   "quiero adoptar un niño",
   "cómo adopto en República Dominicana",
   "cuáles son los requisitos para adoptar en CONANI",
@@ -731,6 +784,8 @@
   "requirements to adopt while living abroad"
  ],
  "aduanas": [
+  "quiero traer mercancía de China para vender",
+  "qué necesito para importar",
   "tengo mercancía retenida en aduanas",
   "Aduanas me cobró de más por la importación",
   "cómo clasifico un producto para importar",
@@ -751,6 +806,7 @@
   "import permit for regulated merchandise"
  ],
  "adultos-mayores": [
+  "a mi abuelo lo maltratan los que lo cuidan",
   "mi hermano le está sacando el dinero a mi mamá",
   "mi papá tiene 85 años y lo están engañando",
   "le hicieron firmar a mi abuela un traspaso",
@@ -771,6 +827,8 @@
   "how do I protect my elderly parents from abuse"
  ],
  "aerolineas": [
+  "me perdieron la maleta",
+  "me cancelaron el vuelo",
   "me cancelaron el vuelo y no me devuelven el dinero",
   "la aerolínea me perdió la maleta",
   "la agencia de viajes no me dio el paquete que pagué",
@@ -789,6 +847,9 @@
   "how do I file a complaint against an airline at the JAC"
  ],
  "agresion-sexual": [
+  "abusaron de mi hija",
+  "me violaron y quiero denunciarlo",
+  "un hombre mayor anda con una niña",
   "fui víctima de una violación",
   "me están acosando sexualmente",
   "abusaron de mí y no sé qué hacer",
@@ -811,6 +872,7 @@
   "how do I report a sexual assault"
  ],
  "agro": [
+  "tengo una finca y quiero contratos con los que me compran la cosecha",
   "quiero arrendar una finca para sembrar",
   "contrato con el comprador de mi cosecha",
   "tengo tierras y quiero alquilarlas para cultivo",
@@ -911,6 +973,8 @@
   "register alcoholic drinks with the DGII"
  ],
  "alimentos-embarazo": [
+  "estoy embarazada y él me dejó",
+  "me dejó con la barriga y no quiere saber del bebé",
   "estoy embarazada y el padre no ayuda",
   "quién paga el parto",
   "manutención durante el embarazo",
@@ -933,6 +997,7 @@
   "how do I make the father pay for my C-section"
  ],
  "alimentos-padres": [
+  "tengo 70 años y mis hijos no me ayudan",
   "mis hermanos no ayudan con mamá",
   "mi papá me demandó por manutención",
   "mi esposo me dejó sin dinero",
@@ -955,6 +1020,8 @@
   "my elderly dad has nothing to live on and my siblings won't chip in"
  ],
  "alquiler": [
+  "quiero alquilar mi casa con un contrato bien hecho",
+  "un contrato de alquiler para mi apartamento",
   "voy a alquilar mi apartamento y necesito un contrato bien hecho",
   "quiero un contrato de alquiler para un local comercial",
   "cuántos meses de depósito puedo pedirle al inquilino",
@@ -1014,6 +1081,8 @@
   "my tenant wants to buy the house paying little by little"
  ],
  "alquiler-vacacional": [
+  "quiero poner mi casa en Airbnb",
+  "alquilar por noches mi apartamento de la playa",
   "quiero alquilar mi apartamento por Airbnb",
   "tengo una villa en Punta Cana y la quiero rentar por días",
   "qué impuestos pago por alquilar en Airbnb",
@@ -1054,6 +1123,8 @@
   "getting permits for an apartment tower"
  ],
  "ambiental-litigio": [
+  "la fábrica de al lado echa humo y la gente se está enfermando",
+  "pusieron una antena cerca de mi casa y nos hace daño",
   "una fábrica está contaminando el río de mi comunidad",
   "el ruido de una planta no nos deja dormir",
   "una construcción está tumbando árboles sin permiso",
@@ -1072,6 +1143,8 @@
   "a mine is ruining the water in our village"
  ],
  "amenazas-acoso": [
+  "un hombre me persigue y me amenaza",
+  "el vecino me amenazó con un machete",
   "me están amenazando de muerte",
   "una persona me persigue y me acosa",
   "quiero una orden de alejamiento contra un vecino",
@@ -1110,6 +1183,7 @@
   "a company is violating my fundamental rights"
  ],
  "amparo-salud": [
+  "necesito una medicina muy cara y el seguro no la cubre",
   "no me entregan el medicamento de alto costo",
   "el hospital no quiere operar a mi madre",
   "necesito un tratamiento urgente y me lo niegan",
@@ -1130,6 +1204,8 @@
   "amparo to get medical treatment"
  ],
  "animales-mascotas": [
+  "me mordió un perro en la calle",
+  "me envenenaron al perro",
   "el perro del vecino mordió a mi hijo",
   "quiero denunciar maltrato animal",
   "mi expareja se quedó con mi perro",
@@ -1154,6 +1230,7 @@
   "the vet let my pet die"
  ],
  "antecedentes": [
+  "me piden el papel de buena conducta",
   "necesito el certificado de no antecedentes penales",
   "vivo fuera y me piden el récord policial dominicano",
   "buena conducta apostillada para la residencia",
@@ -1234,6 +1311,7 @@
   "an executive paid an official to win a contract"
  ],
  "apelacion": [
+  "perdí el caso y no estoy de acuerdo con el juez",
   "perdí el juicio y quiero apelar",
   "la sentencia me salió en contra, qué puedo hacer",
   "cuánto tiempo tengo para apelar una sentencia",
@@ -1252,6 +1330,7 @@
   "the appeals court upheld the ruling and I want to keep going"
  ],
  "apellidos": [
+  "quiero quitarme el apellido de mi papá",
   "quiero ponerle mi apellido primero a mi hijo",
   "mi hijo tiene el apellido del papá y quiero quitárselo",
   "cambiar el orden de los apellidos",
@@ -1292,6 +1371,8 @@
   "the company is closing and I want to keep the property"
  ],
  "apostilla": [
+  "necesito un acta apostillada para España",
+  "un acta con el sello para usarla en otro país",
   "necesito apostillar mi acta de nacimiento para usarla fuera",
   "cómo apostillo un documento en la Cancillería",
   "quiero apostillar mi sentencia de divorcio para España",
@@ -1346,6 +1427,7 @@
   "the other side won't comply with the award"
  ],
  "ars-reclamo": [
+  "el seguro médico no me quiere cubrir la operación",
   "la ARS no me quiere cubrir la operación",
   "me negaron la autorización de un procedimiento",
   "la ARS no cubre el medicamento que me mandó el médico",
@@ -1565,6 +1647,9 @@
   "what does my company have registered"
  ],
  "ausencia": [
+  "mi papá se perdió hace años y no sabemos si está vivo",
+  "un familiar desaparecido hace mucho tiempo, cómo lo declaran",
+  "salió de la casa y no volvió, nadie sabe de él",
   "mi esposo desapareció hace años",
   "no hay acta de defunción porque nunca apareció",
   "cómo vendo si el dueño está desaparecido",
@@ -1649,6 +1734,8 @@
   "license for online betting"
  ],
  "banco-reclamo": [
+  "me sacaron dinero de la cuenta sin permiso",
+  "el banco me cobra cosas que no pedí",
   "la remesa que me mandaron no llegó",
   "la remesadora no me paga el envío",
   "me hicieron cargos en la tarjeta que yo no hice",
@@ -1692,6 +1779,7 @@
   "update the beneficial owner after selling shares"
  ],
  "beneficiarios": [
+  "quiero cambiar el beneficiario de mi seguro",
   "mi ex sigue como beneficiaria del seguro",
   "a quién le toca mi AFP si muero",
   "cuenta mancomunada",
@@ -1712,6 +1800,7 @@
   "my policy still lists my mom who already passed away"
  ],
  "bien-de-familia": [
+  "mi casa salió como bien de familia y no la puedo vender",
   "mi título dice bien de familia y no puedo vender",
   "quiero proteger mi casa de embargos",
   "levantar el bien de familia",
@@ -1731,6 +1820,7 @@
   "my INVI house has that restriction and I want to sell it"
  ],
  "bienes-a-nombre-tercero": [
+  "mandé el dinero para comprar una casa y mi hermano la puso a su nombre",
   "la casa que pagué está a nombre de mi hermana",
   "mandé remesas para comprar un solar y no está a mi nombre",
   "mi ex puso el carro a su nombre",
@@ -1753,6 +1843,8 @@
   "the person with the house in their name won't give it back"
  ],
  "bienes-embargados-tercero": [
+  "me quieren embargar por una deuda que no es mía",
+  "se llevaron mis muebles por una deuda de mi hijo",
   "embargaron mis muebles por una deuda de mi inquilino",
   "se llevaron mi vehículo por una deuda de mi hermano",
   "embargaron cosas que no son del deudor",
@@ -1773,6 +1865,8 @@
   "how do I prove the seized things are mine"
  ],
  "bienes-fallecido": [
+  "murió mi hermano y tenía un seguro de vida",
+  "cómo cobro el seguro de vida de mi mamá",
   "mi papá murió y tenía dinero en el banco",
   "cómo cobro el seguro de vida de mi esposo",
   "la AFP de mi mamá fallecida, cómo la reclamo",
@@ -1793,6 +1887,7 @@
   "collect the pension fund of a relative who died"
  ],
  "bienes-incautados": [
+  "la fiscalía tiene mi carro y no me lo devuelve",
   "la fiscalía tiene mi vehículo retenido",
   "incautaron mi casa por un caso de otra persona",
   "cómo recupero el dinero que me ocuparon",
@@ -1833,6 +1928,7 @@
   "how do I manage what my granddaughter inherited"
  ],
  "bienes-union-libre": [
+  "nos dejamos después de años viviendo juntos y él se quedó con todo",
   "vivimos juntos 15 años y la casa está a su nombre",
   "qué me toca si no estábamos casados",
   "mi pareja me dejó sin nada",
@@ -1855,6 +1951,11 @@
   "how do I prove I contributed in a common law relationship"
  ],
  "bonificacion": [
+  "trabajo muchas horas y me pagan lo mismo",
+  "me hacen trabajar feriados y domingos sin pagarme doble",
+  "no me pagan las horas nocturnas",
+  "me quitaron los incentivos y las comisiones",
+  "no me pagan los incentivos que me gané",
   "no me han pagado la bonificación de este año",
   "la empresa tuvo ganancias y no repartió el bono",
   "me deben las comisiones de ventas",
@@ -1875,6 +1976,8 @@
   "they never give me the 10 percent profit share"
  ],
  "buro-credito": [
+  "salgo en Data Crédito por algo que ya pagué",
+  "no me dan préstamo por el Data Crédito",
   "ya pagué la deuda y sigo saliendo mal en el buró",
   "aparezco en Data Crédito con una deuda que no es mía",
   "quiero limpiar mi historial de crédito",
@@ -1972,6 +2075,8 @@
   "I sell IPTV and got a legal claim"
  ],
  "cambio-abogado": [
+  "mi abogado no me coge el teléfono y el caso está parado",
+  "el abogado me dejó el caso tirado",
   "mi abogado no me responde",
   "no sé en qué está mi caso",
   "quiero cambiar de abogado",
@@ -2014,6 +2119,9 @@
   "I switched companies and my residency was through the old one"
  ],
  "cambio-condiciones": [
+  "me cambiaron el horario sin avisarme",
+  "me rebajaron el sueldo",
+  "me pusieron a hacer otro trabajo",
   "me bajaron el sueldo",
   "me quieren trasladar a otra provincia",
   "me cambiaron el horario sin avisar",
@@ -2036,6 +2144,10 @@
   "they cut my hours and my pay"
  ],
  "cambio-guarda": [
+  "la mamá no me deja ver a mis hijos",
+  "él no me deja ver a los niños desde que nos dejamos",
+  "me quieren quitar a mis hijos",
+  "él quiere quedarse con los niños",
   "la mamá no me deja ver a mi hijo",
   "quiero la guarda de mi hija",
   "el papá no cumple con las visitas",
@@ -2160,6 +2272,9 @@
   "the institution won't pay my performance bonus"
  ],
  "carta-saldo": [
+  "ya pagué todo el préstamo y no me devuelven el pagaré",
+  "terminé de pagar y no me dan el papel de que no debo nada",
+  "saldé la deuda y el prestamista se quedó con el papel que firmé",
   "pagué y no me dan la carta de saldo",
   "terminé de pagar y el vehículo sigue con oposición",
   "necesito un descargo de la deuda",
@@ -2182,6 +2297,8 @@
   "the lender closed and I have no payoff letter"
  ],
  "cartas-laborales": [
+  "quiero botar a un empleado y hacerlo bien",
+  "cómo cancelo a un empleado que falta mucho",
   "quiero despedir a un empleado y calcular sus prestaciones",
   "necesito una carta de amonestación para un empleado que llega tarde",
   "cómo hago un desahucio correctamente como empleador",
@@ -2244,6 +2361,8 @@
   "I want to set up a small lending company properly"
  ],
  "caso-pendiente-exterior": [
+  "tengo un caso abierto en RD y vivo afuera, si voy me agarran",
+  "me salió una orden de arresto y estoy en Nueva York",
   "quiero saber si tengo una orden de arresto en RD",
   "tengo un caso viejo y quiero viajar al país",
   "me declararon en rebeldía",
@@ -2284,6 +2403,9 @@
   "fix my details on my foreigner cédula"
  ],
  "cedula-pasaporte": [
+  "vivo fuera y se me venció la cédula",
+  "estoy en España y necesito renovar mi cédula",
+  "se me venció el pasaporte dominicano y vivo afuera",
   "vivo fuera y nunca saqué la cédula",
   "mi acta de nacimiento tiene un error y no puedo sacar el pasaporte",
   "cómo renuevo mi pasaporte dominicano desde el exterior",
@@ -2304,6 +2426,8 @@
   "passport for my minor child from the United States"
  ],
  "cedula-problemas": [
+  "me dicen que mi cédula está cancelada",
+  "otra persona tiene mi mismo número de cédula",
   "la JCE no me quiere dar la cédula",
   "mi cédula aparece cancelada",
   "mi cédula tiene el nombre mal",
@@ -2539,6 +2663,8 @@
   "I want the company to own what the developer built"
  ],
  "cheque-sin-fondos": [
+  "me pagaron con un cheque sin fondos",
+  "el cheque no tenía dinero",
   "me dieron un cheque sin fondos",
   "el banco me devolvió un cheque",
   "me denunciaron por un cheque sin fondos",
@@ -2581,6 +2707,8 @@
   "I want to be in good standing with taxes and workers"
  ],
  "ciberseguridad": [
+  "entraron al sistema de la empresa y robaron los datos de los clientes",
+  "nos hackearon la base de datos del negocio",
   "nos hackearon y se robaron datos de clientes",
   "virus secuestró los archivos de la empresa",
   "se filtró la base de datos de clientes",
@@ -2601,6 +2729,8 @@
   "what do I do in the first hours of a cyberattack"
  ],
  "cierre-empresa-trabajadores": [
+  "la empresa quebró y no nos pagaron",
+  "cerraron la fábrica y nos dejaron en la calle",
   "cerraron el negocio y no nos liquidaron",
   "el dueño se fue del país",
   "la empresa cambió de nombre para no pagarnos",
@@ -2643,6 +2773,8 @@
   "I'm not freelancing anymore and want to close my RNC"
  ],
  "cirugia-estetica": [
+  "me hice una lipo y me puse mala",
+  "me operé los senos y quedé mal",
   "me hice una cirugía plástica y quedé mal",
   "mi familiar murió en una cirugía estética",
   "el cirujano no me responde",
@@ -2725,6 +2857,12 @@
   "dispute with a prospect's father"
  ],
  "cobro": [
+  "hice un trabajo y el cliente no me paga",
+  "me deben unos cuartos y no me contestan",
+  "presté dinero y no me lo devuelven",
+  "vendí algo a pagos y dejaron de pagarme",
+  "un cliente me debe una factura hace meses",
+  "no me pagan una factura",
   "un cliente me debe y no me quiere pagar, quiero mandarle una carta de abogado",
   "me deben dinero y quiero intimarlo antes de demandar",
   "carta de cobro firmada por abogado",
@@ -2865,6 +3003,8 @@
   "open a service station"
  ],
  "comercio-electronico": [
+  "voy a vender ropa por internet",
+  "quiero poner una tienda en línea",
   "quiero vender por internet con pago en línea",
   "términos y condiciones para mi tienda en línea",
   "contrato con la pasarela de pagos",
@@ -2995,6 +3135,8 @@
   "check the vehicle history before paying"
  ],
  "comprador-incumplido": [
+  "vendí el solar y el comprador no me paga el resto",
+  "el que me compró dejó de pagarme",
   "vendí a plazos y no me pagan",
   "el comprador no completó el pago",
   "quiero anular la venta por falta de pago",
@@ -3015,6 +3157,7 @@
   "how do I cancel a sale contract if the buyer doesn't pay"
  ],
  "compras-internet": [
+  "compré por Instagram y nunca me mandaron nada",
   "compré por internet y no me llegó",
   "el courier perdió mi paquete",
   "la tienda en línea no me devuelve el dinero",
@@ -3053,6 +3196,11 @@
   "how do I file a claim with the courier for a damaged shipment"
  ],
  "compraventa": [
+  "quiero comprar un apartamento",
+  "quiero comprar una casa",
+  "me vendieron el apartamento y no me entregan el título",
+  "quiero vender mi casa, qué papeles hacen falta",
+  "voy a vender un apartamento y quiero hacerlo con abogado",
   "ya acordé el precio de la casa y necesito el contrato de venta",
   "cómo hago para pasar el título a mi nombre después de comprar",
   "vendí mi apartamento y el comprador quiere hacer el traspaso",
@@ -3093,6 +3241,8 @@
   "amendment to our contract with the city council"
  ],
  "condominio": [
+  "quiero ponerle reglas al edificio",
+  "quiero dividir mi edificio en apartamentos con título cada uno",
   "construí un edificio y quiero venderlo por apartamentos",
   "necesito el reglamento de condominio para mi torre",
   "cómo constituyo un condominio para separar los títulos",
@@ -3113,6 +3263,8 @@
   "I want to split my building into units with separate titles"
  ],
  "confidencialidad": [
+  "me piden firmar que no voy a hablar de la información de la empresa",
+  "quiero que nadie cuente lo que le voy a enseñar de mi idea",
   "necesito un acuerdo de confidencialidad antes de enseñar mi idea a un inversionista",
   "quiero que mis empleados firmen que no van a divulgar información",
   "voy a negociar con otra empresa y no quiero que me copien",
@@ -3257,6 +3409,9 @@
   "I'm adding a second floor and want everything in writing"
  ],
  "construccion-defectuosa": [
+  "le pagué a un maestro constructor y no terminó la obra",
+  "no me entregan el apartamento que compré en planos",
+  "la casa nueva salió con grietas",
   "la constructora no me ha entregado el apartamento",
   "me entregaron el apartamento con grietas y filtraciones",
   "pagué el apartamento y la entrega lleva dos años de atraso",
@@ -3337,6 +3492,10 @@
   "I need to talk to a lawyer immediately"
  ],
  "consumidor": [
+  "compré un aparato que no sirve y no me dan garantía",
+  "la nevera nueva se dañó y la tienda no responde",
+  "me vendieron un celular dañado",
+  "compré un inversor y se dañó a los pocos días",
   "compré una nevera y se dañó a la semana y no me la cambian",
   "la tienda no me quiere devolver el dinero de un producto malo",
   "me vendieron un celular defectuoso y no respetan la garantía",
@@ -3415,6 +3574,8 @@
   "the DGII reassessed my ITBIS"
  ],
  "contrato": [
+  "quiero que un abogado me lea un contrato antes de firmarlo",
+  "necesito un contrato bien hecho",
   "necesito que me redacten un contrato de servicios con un cliente",
   "quiero que un abogado revise un contrato antes de firmarlo",
   "me mandaron un contrato comercial y no entiendo las cláusulas",
@@ -3475,6 +3636,8 @@
   "the publisher doesn't pay me"
  ],
  "contrato-empleado": [
+  "me van a dar un contrato de trabajo y no lo entiendo",
+  "llevo meses en período de prueba",
   "me ofrecieron un trabajo y quiero revisar el contrato",
   "me van a contratar y el contrato tiene cláusulas raras",
   "qué debo negociar antes de firmar mi contrato de trabajo",
@@ -3495,6 +3658,7 @@
   "they want me to sign a contract with lots of penalties"
  ],
  "contrato-tecnologia": [
+  "el que me hizo la página no me la entrega",
   "voy a contratar a alguien para desarrollar una app",
   "quiero que el código sea mío cuando termine el programador",
   "contrato de licencia de software para mis clientes",
@@ -3515,6 +3679,8 @@
   "IT maintenance contract"
  ],
  "contratos-estado": [
+  "le trabajé al ayuntamiento y no me pagan",
+  "el Estado me debe unas facturas",
   "el Estado me debe cubicaciones",
   "le vendí a una institución pública y no me pagan",
   "tengo libramientos atrasados en una institución pública",
@@ -3555,6 +3721,7 @@
   "contract templates for my agency"
  ],
  "convalidacion-estudios": [
+  "mi hijo estudió afuera y lo quiero inscribir aquí",
   "mi hijo estudió en Estados Unidos y lo quiero inscribir aquí",
   "convalidar el bachillerato",
   "no me aceptan las notas de fuera",
@@ -3577,6 +3744,7 @@
   "equivalence of foreign school studies in the Dominican Republic"
  ],
  "convenio-seguridad-social": [
+  "tengo pensión de España y de aquí, puedo cobrar las dos",
   "coticé en España y en RD, cómo junto los años",
   "vivo fuera y quiero reclamar mi pensión dominicana",
   "certificación de cotizaciones para el seguro social de otro país",
@@ -3653,6 +3821,7 @@
   "do I get my late partner's pension if we were not married"
  ],
  "conyuge-sobreviviente": [
+  "si me muero, mi mujer se queda con la casa",
   "murió mi esposo y sus hijos quieren sacarme de la casa",
   "vivíamos juntos sin casarnos",
   "qué me toca como viuda",
@@ -3732,6 +3901,7 @@
   "how do I file a complaint with IDECOOP against a cooperative"
  ],
  "copias-expedientes": [
+  "necesito una copia de mi sentencia de divorcio",
   "necesito una copia de una sentencia de hace años",
   "busco el expediente de un caso viejo de mi papá",
   "copia certificada de mi divorcio de los años 90",
@@ -3872,6 +4042,8 @@
   "they say the money went to the Central Bank as abandoned"
  ],
  "cuenta-suspendida": [
+  "me tumbaron el canal de YouTube",
+  "me bloquearon la página de Facebook del negocio",
   "me cerraron la cuenta de Instagram del negocio",
   "me quitaron la monetización",
   "suspendieron mi cuenta de vendedor",
@@ -4011,6 +4183,9 @@
   "I was elected city councilor and need to declare"
  ],
  "declaracion-tardia": [
+  "mi hijo no está declarado",
+  "soy adulto y no tengo acta de nacimiento",
+  "la niña nació en la casa y nunca se declaró",
   "mi hijo nunca fue declarado",
   "tengo 30 años y nunca me declararon",
   "cómo declaro a un niño que ya tiene 8 años",
@@ -4051,6 +4226,9 @@
   "unfair competition from cheap foreign products"
  ],
  "defensa-demanda": [
+  "me demandó una financiera por algo que ya pagué",
+  "me demandaron por una deuda",
+  "me llegó un papel del tribunal",
   "me llegó un alguacil con un papel de una demanda",
   "me demandaron y no sé qué hacer",
   "me notificaron una intimación de pago",
@@ -4091,6 +4269,8 @@
   "they want to make me pay back money they say I stole"
  ],
  "defensa-infraccion-pi": [
+  "me mandaron una carta que mi negocio usa la marca de otro",
+  "me dicen que mi logo es de otra empresa",
   "me mandaron una carta por usar una marca",
   "me acusan de copiar un diseño",
   "me reclaman por usar una foto",
@@ -4110,6 +4290,11 @@
   "they accuse me of using someone else's trademark"
  ],
  "defensa-penal": [
+  "me citaron a la fiscalía",
+  "me están acusando de algo que no hice",
+  "tengo juicio y necesito abogado penal",
+  "a mi hijo le pusieron droga la policía",
+  "me salió una orden de arresto",
   "me acusan de un delito y necesito un abogado penal",
   "tengo audiencia de medida de coerción",
   "me van a llevar a juicio de fondo",
@@ -4168,6 +4353,7 @@
   "settle with an angry customer"
  ],
  "defuncion-exterior": [
+  "mi papá murió afuera y tengo que registrarlo aquí",
   "mi papá murió en Estados Unidos y tiene casas aquí",
   "cómo registro en RD una defunción ocurrida fuera",
   "necesito transcribir el acta de defunción extranjera",
@@ -4188,6 +4374,7 @@
   "report here the death of a relative abroad"
  ],
  "defuncion-tardia": [
+  "enterramos a mi abuela y nunca sacamos el acta de defunción",
   "mi abuelo murió y nunca lo declararon",
   "no existe acta de defunción",
   "necesito acta de defunción de hace muchos años",
@@ -4230,6 +4417,9 @@
   "an accountant got me into a tax problem"
  ],
  "delitos-digitales": [
+  "me hackearon la cuenta y piden dinero en mi nombre",
+  "me enamoró por internet y me sacó dinero",
+  "me robaron el Facebook",
   "me hackearon el Instagram y piden dinero",
   "me robaron el WhatsApp y le escriben a mis contactos",
   "alguien hizo un perfil falso con mis fotos",
@@ -4248,6 +4438,7 @@
   "how do I report an online crime"
  ],
  "demanda-civil": [
+  "quiero demandar a uno que me hizo un daño",
   "quiero demandar a alguien que no cumplió el contrato",
   "me deben un dinero y quiero cobrarlo en el tribunal",
   "un cliente de mi negocio no me paga las facturas",
@@ -4266,6 +4457,9 @@
   "how much does it cost to sue someone over a debt"
  ],
  "demanda-laboral": [
+  "ya fui al Ministerio de Trabajo y no resolvieron",
+  "quiero llevar a la empresa a juicio",
+  "la empresa no llegó a acuerdo y la quiero demandar",
   "quiero demandar a la empresa en el tribunal laboral",
   "un empleado me demandó y necesito que me representen",
   "me llegó una demanda laboral de un extrabajador",
@@ -4286,6 +4480,8 @@
   "I own a business and I'm being sued for firing someone"
  ],
  "demandado-pension": [
+  "me quieren meter preso por la pensión",
+  "me están cobrando pensión y no puedo pagarla",
   "me metieron preso por la manutención",
   "no puedo pagar la pensión que me pusieron",
   "quiero que me rebajen la pensión",
@@ -4328,6 +4524,8 @@
   "they want child support for a kid I'm not sure is mine"
  ],
  "denuncia-ministerio-trabajo": [
+  "el patrono me retiene la cédula",
+  "nos pagan menos del sueldo mínimo",
   "quiero denunciar a mi empleador",
   "cómo pido una inspección de trabajo",
   "en mi trabajo no cumplen la ley",
@@ -4348,6 +4546,10 @@
   "they make me work without safety equipment"
  ],
  "dependientes-seguro": [
+  "quiero meter a mi mamá en mi seguro médico",
+  "cómo pongo a mis hijos en mi ARS",
+  "meter a mi papá en el seguro familiar de salud",
+  "incluir a mi pareja en el seguro del trabajo",
   "no me dejan incluir a mi pareja en el seguro",
   "quiero poner a mi mamá en mi ARS",
   "mi hijastro como dependiente",
@@ -4370,6 +4572,8 @@
   "how do I add my wife to my health insurance"
  ],
  "deportacion": [
+  "no me dejaron entrar al país",
+  "me devolvieron en el aeropuerto",
   "tengo una orden de deportación",
   "me quieren deportar de República Dominicana",
   "tengo impedimento de salida del país",
@@ -4390,6 +4594,7 @@
   "I have a travel ban for a debt and need to travel"
  ],
  "deportados-reinsercion": [
+  "estuve preso en Estados Unidos y me mandaron para acá sin papeles",
   "me deportaron de Estados Unidos y no tengo cédula",
   "tengo ficha por deportado",
   "no me dan el papel de buena conducta por la deportación",
@@ -4430,6 +4635,11 @@
   "a baseball academy wants a percentage of the signing bonus"
  ],
  "derecho-autor": [
+  "grabé una canción y otro artista me la copió",
+  "me copiaron la pista de un tema mío",
+  "escribí algo y quiero que quede registrado a mi nombre",
+  "me robaron un diseño que hice",
+  "hice un diseño y me lo copiaron",
   "quiero registrar mi canción",
   "cómo protejo mi libro antes de publicarlo",
   "registrar un software en la ONDA",
@@ -4526,6 +4736,7 @@
   "take a case to the Inter American Court"
  ],
  "desacuerdo-padres": [
+  "su mamá quiere cambiarlo de colegio y yo no estoy de acuerdo",
   "el padre no autoriza la operación de mi hijo",
   "no nos ponemos de acuerdo con el colegio",
   "quién decide el tratamiento del niño",
@@ -4548,6 +4759,11 @@
   "who decides when separated parents can't agree"
  ],
  "desalojo": [
+  "le alquilé la casa a alguien que no paga ni se va",
+  "quiero que me desocupen la casa que alquilé",
+  "mi inquilino daña la casa y hace ruido",
+  "tengo un inquilino problemático que amenaza a los demás",
+  "quiero sacar a un inquilino",
   "el inquilino no me paga hace tres meses",
   "quiero sacar al inquilino de mi casa porque no paga",
   "cómo desalojo a alguien que me debe varios meses de alquiler",
@@ -4588,6 +4804,8 @@
   "I need to get a title for land that never had one"
  ],
  "despido-revision": [
+  "dicen que renuncié y yo no he renunciado",
+  "me hicieron firmar una renuncia sin saber",
   "me quieren hacer firmar un descargo y no sé si está bien",
   "me dieron una liquidación y quiero saber si el cálculo es correcto",
   "me desahuciaron, me están pagando lo justo",
@@ -4671,6 +4889,8 @@
   "how do I pay off the TSS debt"
  ],
  "deudas": [
+  "debo mucho dinero y no sé qué hacer",
+  "no puedo pagar lo que debo",
   "debo mucho en tarjetas y no puedo pagar",
   "quiero llegar a un acuerdo de pago con el banco",
   "el banco me cobra intereses que no entiendo",
@@ -4709,6 +4929,7 @@
   "my accountant left and I don't know where I stand"
  ],
  "difamacion-injuria": [
+  "están hablando mentiras de mí en internet",
   "me difamaron en la radio",
   "andan diciendo mentiras de mí",
   "me pusieron una querella por difamación",
@@ -4729,6 +4950,7 @@
   "someone insulted me in a WhatsApp audio"
  ],
  "discapacidad": [
+  "mi hijo es especial y no me lo aceptan en la escuela",
   "mi hijo tiene autismo y la escuela no lo acepta",
   "mi hija tiene discapacidad y no la contratan",
   "qué derechos tiene una persona con discapacidad",
@@ -4749,6 +4971,8 @@
   "I was fired because of my disability"
  ],
  "disolucion": [
+  "tengo una compañía que no uso y la quiero cerrar",
+  "quiero cerrar mi SRL",
   "quiero cerrar mi empresa",
   "la compañía no tiene actividad y queremos disolverla",
   "cómo doy de baja la sociedad en la DGII",
@@ -4827,6 +5051,9 @@
   "minutes to distribute profits"
  ],
  "divorcio": [
+  "quiero divorciarme",
+  "me quiero divorciar, qué hago",
+  "quiero dejar a mi esposo y él está de acuerdo",
   "mi esposo y yo nos queremos divorciar de mutuo acuerdo",
   "cuánto cuesta un divorcio de común acuerdo",
   "estamos de acuerdo en divorciarnos, cómo lo hacemos rápido",
@@ -4850,6 +5077,10 @@
   "we agree to divorce, how do we do it fast"
  ],
  "divorcio-contencioso": [
+  "mi esposo no me quiere firmar el divorcio",
+  "estamos separados hace años y ella no firma",
+  "me engañó con otra y me quiero divorciar",
+  "no quiere darme nada si nos divorciamos",
   "mi esposo no me quiere dar el divorcio",
   "quiero divorciarme y ella no quiere firmar nada",
   "mi mujer me dejó y no quiere arreglar el divorcio",
@@ -4870,6 +5101,8 @@
   "divorce for incompatibility without his signature"
  ],
  "divorcio-conyuge-ausente": [
+  "no sé dónde está mi esposo y me quiero divorciar",
+  "mi mujer se fue hace años y no he sabido más de ella",
   "no sé dónde vive mi esposo",
   "mi esposa se fue del país hace años",
   "quiero divorciarme y no lo encuentro",
@@ -4997,6 +5230,7 @@
   "I want to apply for my teacher pension"
  ],
  "documento-extranjero": [
+  "tengo un papel de Estados Unidos y lo necesito válido aquí",
   "tengo un acta de Estados Unidos y la necesito usar aquí",
   "qué hago para que un documento de España valga en República Dominicana",
   "mi poder viene de fuera, necesita apostilla",
@@ -5057,6 +5291,9 @@
   "split my assets before I die"
  ],
  "donacion-inmueble": [
+  "mi mamá quiere pasarme la casa en vida",
+  "quiero pasarle la casa a mis hijos antes de morirme",
+  "mi papá me quiere dar el solar ahora que está vivo",
   "quiero pasarle la casa a mis hijos en vida",
   "mi mamá quiere donarme el terreno donde vivo",
   "cómo pongo el apartamento a nombre de mi esposa",
@@ -5117,6 +5354,9 @@
   "they want to sell me a big farm, what should I check"
  ],
  "due-diligence-terreno": [
+  "quiero comprar un terreno y que no me engañen",
+  "vivo afuera y me ofrecen un solar, cómo sé que es bueno",
+  "me ofrecen un terreno muy barato y desconfío",
   "quiero comprar un solar para construir",
   "puedo construir un edificio en este terreno",
   "verificar el uso de suelo antes de comprar",
@@ -5137,6 +5377,7 @@
   "what should I check besides the title before buying to build"
  ],
  "duplicado-titulo": [
+  "se dañó el título con el agua",
   "se me perdió el título de la casa",
   "el título se mojó y no se lee",
   "me robaron la cartera con el certificado de título",
@@ -5157,6 +5398,8 @@
   "I need another original certificate to sell"
  ],
  "educacion": [
+  "queremos abrir un colegio, qué pide el MINERD",
+  "voy a montar una escuelita y necesito la autorización del Ministerio de Educación",
   "quiero abrir un colegio",
   "reconocimiento del MINERD para mi escuela",
   "contrato con los padres por las mensualidades",
@@ -5177,6 +5420,8 @@
   "MESCYT authorization for a university"
  ],
  "educacion-reclamo": [
+  "la universidad no me entrega el título",
+  "el colegio no me da las notas por deber",
   "el colegio no me quiere dar las notas de mi hijo",
   "la universidad me retiene el título por una deuda",
   "expulsaron a mi hija del colegio injustamente",
@@ -5233,6 +5478,8 @@
   "how much cash can I bring in without declaring"
  ],
  "eirl": [
+  "quiero montar una empresa yo solo, sin socios",
+  "compañía de una sola persona, qué me conviene",
   "quiero una empresa solo mía sin socios",
   "soy dueño único y no quiero arriesgar mi casa por el negocio",
   "cómo abro una empresa individual de responsabilidad limitada",
@@ -5253,6 +5500,7 @@
   "I heard an EIRL protects me if the business gets into debt"
  ],
  "ejecucion": [
+  "gané el caso y no me han pagado",
   "gané el caso pero no me pagan",
   "tengo una sentencia a mi favor y quiero cobrar",
   "cómo embargo los bienes del que perdió el juicio",
@@ -5293,6 +5541,10 @@
   "ending a contract with the government"
  ],
  "ejecucion-hipotecaria": [
+  "me van a quitar la casa por estar atrasado con la asociación",
+  "debo cuotas de la casa y el banco la va a subastar",
+  "estoy atrasado en la hipoteca y tengo miedo de perder la casa",
+  "el banco me quitó la casa y todavía me cobra",
   "el banco me va a quitar la casa porque me atrasé",
   "me llegó un mandamiento de pago por la hipoteca",
   "me van a rematar la casa",
@@ -5313,6 +5565,9 @@
   "I want to negotiate with the bank so I don't lose my house"
  ],
  "ejecucion-pena": [
+  "mi hermano ya cumplió la mitad de la condena, puede salir",
+  "está preso y le toca la libertad condicional",
+  "cumplió media pena y quiere el permiso",
   "mi familiar ya cumplió la mitad de la pena",
   "quiero pedir libertad condicional",
   "traslado de un preso a otra cárcel",
@@ -5373,6 +5628,9 @@
   "permission for a minor to open a bank account"
  ],
  "embargo-conservatorio": [
+  "que no pueda vender la casa mientras dura la demanda",
+  "antes de que esconda sus bienes quiero trabárselos",
+  "me debe y está vendiendo todo para no pagarme",
   "mi deudor está vendiendo sus bienes",
   "quiero embargar la cuenta de quien me debe",
   "cómo aseguro que me paguen mientras dura el juicio",
@@ -5413,6 +5671,7 @@
   "garnishment of an employee's wages"
  ],
  "empleador": [
+  "cómo meto a mis empleados en la TSS",
   "voy a contratar mi primer empleado",
   "cómo inscribo la empresa en la TSS",
   "tengo que registrar la empresa en el Ministerio de Trabajo",
@@ -5452,6 +5711,13 @@
   "what does a foreign company owe employees here"
  ],
  "empleador-no-paga-tss": [
+  "trabajo sin seguro y me pagan por la izquierda",
+  "me pagan en efectivo y no estoy en la TSS",
+  "trabajo sin seguro ni papeles",
+  "me descuentan la TSS y no la pagan",
+  "no aparezco en la TSS aunque trabajo hace años",
+  "llevo un año trabajando y no me ponen en nómina",
+  "no me suben a planilla",
   "no tengo seguro médico en mi trabajo",
   "me descuentan la AFP pero no la pagan",
   "mi empleador nunca me puso en la TSS",
@@ -5552,6 +5818,8 @@
   "solar panels on my factory roof"
  ],
  "enfermedad-licencia-medica": [
+  "me botaron por estar enfermo",
+  "me enfermé y el jefe no acepta la licencia",
   "me despidieron estando de licencia médica",
   "no me pagan la licencia",
   "tengo una enfermedad y no puedo hacer el mismo trabajo",
@@ -5572,6 +5840,7 @@
   "the doctor gave me rest and the company won't accept it"
  ],
  "entidad-intervenida": [
+  "la cooperativa cerró con mis ahorros",
   "la cooperativa no me entrega mis ahorros",
   "el banco donde tenía mi dinero fue intervenido",
   "cómo reclamo mi certificado financiero",
@@ -5692,6 +5961,12 @@
   "the job will last a year in DR, do we need an RNC"
  ],
  "estafa-abuso-confianza": [
+  "le di dinero a uno para un negocio y se lo cogió",
+  "me tumbaron unos cuartos",
+  "un tigre me engañó y se llevó mi dinero",
+  "un mecánico se desapareció con mi carro",
+  "me vendieron algo que no existía",
+  "me estafaron por internet",
   "me estafaron con la venta de un solar",
   "le di dinero a alguien para un negocio y desapareció",
   "me vendieron algo que no era suyo",
@@ -5732,6 +6007,8 @@
   "they sold me the same apartment as someone else"
  ],
  "estafa-visas": [
+  "pagué por una visa y el tipo desapareció",
+  "me ofreció una visa americana, le di el dinero y se perdió",
   "pagué por una visa de trabajo y nunca salió",
   "una agencia me ofrece trabajo en Canadá",
   "me estafaron con un viaje",
@@ -5833,6 +6110,7 @@
   "I'm a foreign lawyer and want to practice in the country"
  ],
  "expediente-clinico": [
+  "no me quieren dar el expediente médico",
   "la clínica no me entrega mi expediente",
   "quiero copia de mi historia clínica",
   "no me dejan sacar a mi familiar de la clínica",
@@ -5935,6 +6213,7 @@
   "my brother is being held to be extradited"
  ],
  "fabrica-alimentos": [
+  "hago dulces y quiero venderlos en supermercados",
   "quiero poner una planta de agua",
   "permisos para una panadería industrial",
   "fábrica de embutidos o de jugos",
@@ -5977,6 +6256,8 @@
   "I want to get paid now on my 90 day invoices"
  ],
  "falsificacion-firma": [
+  "firmé un papel en blanco y lo llenaron con otra cosa",
+  "me hicieron firmar una hoja en blanco",
   "falsificaron mi firma",
   "vendieron mi propiedad con un poder falso",
   "apareció un contrato que nunca firmé",
@@ -5997,6 +6278,9 @@
   "my signature is on a promissory note I never signed"
  ],
  "falso-independiente": [
+  "me renuevan el contrato cada tres meses hace años",
+  "llevo años facturando como contratista y tengo horario",
+  "me pagan por honorarios pero trabajo como empleado fijo",
   "me pagan por factura pero cumplo horario",
   "trabajo sin contrato",
   "me tienen como independiente para no darme prestaciones",
@@ -6019,6 +6303,8 @@
   "they ended my services contract after five years"
  ],
  "familiar-detenido": [
+  "mi primo está preso y no tiene abogado",
+  "agarraron a mi hermano y no sé en qué destacamento está",
   "se llevaron preso a mi esposo",
   "arrestaron a mi hermano y no sé dónde está",
   "necesito un abogado para una medida de coerción",
@@ -6079,6 +6365,7 @@
   "register a pharmaceutical lab"
  ],
  "fe-de-vida": [
+  "mi mamá cobra pensión de afuera y le piden prueba de que está viva",
   "cobro una pensión de Estados Unidos y vivo en RD",
   "me piden la fe de vida para seguir cobrando",
   "necesito un certificado de vida para el seguro social",
@@ -6099,6 +6386,7 @@
   "life letter signed before a notary"
  ],
  "fiador-alquiler": [
+  "firmé de garante en un alquiler y no me dejan salir",
   "firmé como fiador y me están cobrando",
   "quiero dejar de ser garante de un alquiler",
   "cobrarle al fiador del inquilino",
@@ -6119,6 +6407,9 @@
   "they're seizing my stuff for rent that isn't mine"
  ],
  "fiador-garante": [
+  "firmé de garante y ahora me cobran",
+  "quiero quitarme de fiador",
+  "me pusieron de garante y ya no quiero serlo",
   "fui garante de un préstamo y ahora me cobran a mí",
   "cómo dejo de ser fiador",
   "pagué la deuda de mi hermano y no me devuelve",
@@ -6181,6 +6472,7 @@
   "they want to call my on demand guarantee"
  ],
  "fideicomiso": [
+  "quiero que la finca se quede en la familia y no se venda",
   "quiero hacer un fideicomiso para mis bienes",
   "cómo funciona un fideicomiso en República Dominicana",
   "fideicomiso para que mis hijos no vendan las propiedades",
@@ -6263,6 +6555,8 @@
   "trust for my grandchildren's education"
  ],
  "filtraciones": [
+  "se me mete el agua de la casa de al lado",
+  "tengo humedad y goteras por culpa del vecino",
   "tengo una filtración del apartamento de arriba",
   "el vecino me dañó la pared",
   "me reclaman por una filtración",
@@ -6305,6 +6599,7 @@
   "financing to buy machinery"
  ],
  "firma-desde-exterior": [
+  "vivo afuera y tengo que firmar unos papeles allá",
   "tengo que firmar una venta y no puedo viajar",
   "puedo firmar ante un notario de aquí",
   "cómo firmo un documento para RD desde fuera",
@@ -6369,6 +6664,8 @@
   "they assessed me on their own and the amount is crazy"
  ],
  "fiscalizacion-dgii": [
+  "me llegó una notificación de la DGII",
+  "Impuestos Internos dice que mis números no cuadran",
   "la DGII me está auditando",
   "me llegó un requerimiento de información",
   "citación de fiscalización",
@@ -6409,6 +6706,8 @@
   "Stripe is holding my customers payments"
  ],
  "formalizacion-negocio": [
+  "vendo comida en la calle y quiero hacerlo legal",
+  "tengo mi negocito sin papeles y quiero ponerlo en regla",
   "tengo un negocio informal y quiero ponerlo legal",
   "cómo formalizo mi colmado",
   "vendo por Instagram y no tengo RNC",
@@ -6451,6 +6750,7 @@
   "I bought a franchise and the contract seems unfair"
  ],
  "franquicia-expansion": [
+  "quiero que otros monten mi mismo negocio con mi receta",
   "quiero convertir mi restaurante en franquicia",
   "cómo vendo franquicias de mi negocio",
   "manual de franquicia para mi marca",
@@ -6471,6 +6771,7 @@
   "grow my salon with franchises"
  ],
  "fraude-electrico": [
+  "la compañía de luz dice que me robo la energía",
   "me acusan de fraude eléctrico",
   "me pusieron una multa por el medidor",
   "la EDE me cobra una energía que no consumí",
@@ -6491,6 +6792,8 @@
   "defend myself against the power company"
  ],
  "fraude-empleado": [
+  "un empleado me está robando",
+  "la cajera se está llevando el dinero",
   "un empleado me robó",
   "descubrí un desfalco en caja",
   "mi contable desvió dinero",
@@ -6511,6 +6814,8 @@
   "embezzlement at my company"
  ],
  "fraude-inversiones": [
+  "puse dinero en algo que me prometía el doble y no me pagan",
+  "metí mis ahorros en una pirámide",
   "invertí en una empresa que no me devuelve el dinero",
   "caí en una pirámide",
   "me prometieron intereses y desaparecieron",
@@ -6547,6 +6852,8 @@
   "I lost my savings in a fake investment app"
  ],
  "freelance-exterior": [
+  "trabajo de diseño para una empresa de Miami",
+  "me pagan por PayPal desde Estados Unidos",
   "trabajo remoto para una empresa de Estados Unidos desde aquí",
   "cobro en dólares de un cliente de fuera, cómo facturo",
   "tengo que pagar impuestos aquí si me pagan desde el exterior",
@@ -6688,6 +6995,7 @@
   "contract with a surrogate mother"
  ],
  "gestion-oficina": [
+  "necesito que alguien me saque un papel en una oficina del gobierno",
   "no puedo viajar y necesito que alguien haga un trámite por mí",
   "vivo fuera y necesito gestionar un papel en una oficina de RD",
   "quiero darles un poder para que hagan una diligencia en mi nombre",
@@ -6750,6 +7058,8 @@
   "court permission for my daughter to emigrate"
  ],
  "guarda-familiar": [
+  "la abuela tiene a los niños y quiere los papeles",
+  "estoy criando a mi sobrino porque los padres no lo cuidan",
   "crío a mi nieto y los padres viven fuera",
   "necesito un papel de guarda para el colegio",
   "mi sobrino vive conmigo",
@@ -6792,6 +7102,7 @@
   "rules for the daycare"
  ],
  "habeas-corpus": [
+  "lo tienen preso hace días y no lo llevan al juez",
   "tienen a mi hijo preso sin orden",
   "lleva días detenido y no lo presentan al juez",
   "detención ilegal",
@@ -6812,6 +7123,7 @@
   "how do I file a habeas corpus"
  ],
  "habilitacion-salud": [
+  "quiero abrir una farmacia",
   "quiero abrir un consultorio médico",
   "cómo habilito una farmacia",
   "permisos de Salud Pública para una clínica",
@@ -6872,6 +7184,7 @@
   "what happens to my PayPal account if I die"
  ],
  "herencia-empresa": [
+  "mi papá murió y tenía un negocio, quién lo maneja ahora",
   "mi papá murió y tenía una empresa",
   "quién se queda con las acciones de mi difunto esposo",
   "cómo sigue el negocio familiar si muere el dueño",
@@ -6892,6 +7205,14 @@
   "succession of the family business"
  ],
  "hijos": [
+  "el papá de mi hija no le pasa ni un peso",
+  "hace meses que el papá no manda nada para el niño",
+  "cuánto me toca pasarles a mis hijos si me separo",
+  "no me ayuda con los gastos de la niña",
+  "quiero ponerle la pensión al papá de mis hijos",
+  "se fue y me dejó sola con los muchachos",
+  "yo le paso dinero al niño pero no me dan recibo",
+  "mi marido se fue con otra y no da para los niños",
   "el papá de mi hijo no le pasa nada",
   "quiero ponerle la manutención al papá de la niña",
   "cómo pongo una pensión alimenticia",
@@ -6974,6 +7295,8 @@
   "asset holding company for the kids and grandkids"
  ],
  "hoteles": [
+  "quiero comprar un hotelito en la playa",
+  "comprar un hotel pequeño con un socio",
   "quiero comprar un hotel pequeño en la costa",
   "contrato de administración con una cadena hotelera",
   "licencia de Turismo para operar mi hotel",
@@ -7055,6 +7378,7 @@
   "incorporate a religious organization or nonprofit"
  ],
  "imagenes-intimas": [
+  "me piden dinero para no publicar mis videos",
   "publicaron fotos íntimas mías",
   "me amenazan con difundir un video",
   "mi expareja compartió mis fotos",
@@ -7074,6 +7398,7 @@
   "someone recorded me in an intimate moment without permission"
  ],
  "impedimento-salida-menor": [
+  "tengo miedo de que se lleve a mi hijo del país",
   "temo que se lleven a mi hijo del país",
   "quiero poner un impedimento de salida",
   "mi hijo tiene impedimento de salida",
@@ -7116,6 +7441,7 @@
   "taxes on an imported vehicle"
  ],
  "impuesto-sucesoral": [
+  "cuánto hay que pagarle a la DGII por la herencia",
   "cuánto se paga de impuesto por heredar una casa",
   "la DGII me pide la declaración sucesoral",
   "tengo que pagar impuestos por una herencia",
@@ -7180,6 +7506,7 @@
   "I live off my investments and want to live here with tax benefits"
  ],
  "impuestos-personales": [
+  "me llegó el impuesto de la casa muy alto",
   "me llegó el cobro del IPI de mi casa",
   "tengo que pagar impuesto por mi apartamento",
   "tengo deudas con la DGII a mi nombre",
@@ -7200,6 +7527,8 @@
   "paying tax on rent from my house"
  ],
  "impugnacion-testamento": [
+  "mi hermana vendió la casa de mamá sin decirnos nada",
+  "dejó todo a uno solo y a los demás nada",
   "mi papá hizo un testamento y me dejó fuera",
   "creo que el testamento es falso",
   "mi tío obligó a mi abuela a firmar un testamento",
@@ -7320,6 +7649,8 @@
   "they accuse me of breaching a contract with the government"
  ],
  "inmueble-hipotecado-venta": [
+  "la casa todavía se le debe al banco y la quiero vender",
+  "me venden un apartamento con hipoteca",
   "quiero vender mi casa y todavía debo al banco",
   "comprar un apartamento que tiene hipoteca",
   "traspasar mi préstamo hipotecario",
@@ -7339,6 +7670,7 @@
   "I want the buyer to take over my loan"
  ],
  "inmueble-pareja": [
+  "mi pareja y yo compramos una casa y nos dejamos",
   "la casa está solo a nombre de mi esposo",
   "compramos juntos y no estamos casados",
   "necesito la firma de mi esposa para vender",
@@ -7359,6 +7691,15 @@
   "my husband put the house in his mother's name"
  ],
  "inquilino": [
+  "el dueño me quiere sacar antes de que se acabe el contrato",
+  "el dueño me subió el alquiler",
+  "el dueño de la casa no arregla el techo que gotea",
+  "me cortaron el agua y la luz para que me vaya",
+  "murió el dueño de la casa donde vivo alquilado y los hijos me quieren sacar",
+  "vivo alquilado y me quieren sacar",
+  "pago mi alquiler y me quieren botar de la casa",
+  "me dieron pocos días para mudarme",
+  "me dan una semana para salir de la casa alquilada",
   "el casero me quiere sacar sin razón",
   "no me quieren devolver el depósito",
   "el dueño me subió el alquiler el doble",
@@ -7378,6 +7719,7 @@
   "they changed the locks on the store I rent"
  ],
  "inspeccion-trabajo": [
+  "vino un inspector de trabajo a mi negocio",
   "vino un inspector de trabajo a la empresa",
   "el Ministerio de Trabajo me levantó un acta",
   "me pusieron una multa por un empleado no inscrito",
@@ -7419,6 +7761,8 @@
   "the judge wants an interpreter for a foreign witness"
  ],
  "invasion": [
+  "se metieron en mi solar",
+  "se metió uno en mi terreno y dice que es suyo",
   "se metieron en mi terreno y construyeron",
   "invadieron mi finca mientras estaba fuera",
   "unos paracaidistas se apropiaron de mi solar",
@@ -7581,6 +7925,8 @@
   "discrimination complaint at my company"
  ],
  "laboral": [
+  "voy a contratar a una persona y quiero hacerle el contrato",
+  "un contrato para un empleado nuevo",
   "voy a contratar a mi primer empleado y necesito el contrato de trabajo",
   "quiero un contrato para una persona que trabaja por su cuenta, sin ser empleado",
   "contrato de trabajo por tiempo determinado para una temporada",
@@ -7601,6 +7947,7 @@
   "contract for a consultant I pay by fee"
  ],
  "lavado": [
+  "me dicen que mi negocio tiene que reportar lavado",
   "soy inmobiliaria y me exigen manual de prevención de lavado",
   "necesito un oficial de cumplimiento para mi empresa",
   "cómo hago la debida diligencia de mis clientes",
@@ -7701,6 +8048,9 @@
   "my shop sign is unique and I want to register it"
  ],
  "levantamiento-embargo": [
+  "me embargaron el sueldo",
+  "vinieron a llevarse mis muebles por una deuda",
+  "me embargaron la cuenta de nómina",
   "me embargaron la cuenta del banco",
   "me están reteniendo el sueldo por un embargo",
   "quiero levantar una oposición sobre mi casa",
@@ -7759,6 +8109,7 @@
   "I want my corporate records in order"
  ],
  "licencia-armas": [
+  "se me venció la licencia de mi arma",
   "renovar la licencia de mi arma",
   "heredé un arma y quiero ponerla a mi nombre",
   "me retuvieron el arma",
@@ -7815,6 +8166,7 @@
   "driving record for another country"
  ],
  "licencia-extranjera": [
+  "puedo manejar aquí con mi licencia de otro país",
   "puedo manejar con mi licencia de Nueva York",
   "cambiar mi licencia extranjera por una dominicana",
   "me multaron por conducir con licencia de otro país",
@@ -7835,6 +8187,10 @@
   "driver's license exchange for foreigners"
  ],
  "licencias": [
+  "qué me piden para abrir un salón de belleza o una barbería",
+  "qué papeles lleva poner una tienda",
+  "quiero abrir un gimnasio, qué permisos hacen falta",
+  "voy a poner una peluquería y no sé qué permiso sacar",
   "qué permisos necesito para abrir mi negocio",
   "me pidieron el uso de suelo del ayuntamiento",
   "cómo saco la licencia de operación de mi local",
@@ -7913,6 +8269,10 @@
   "my title has a builder's lien that was already paid"
  ],
  "litigio-pi": [
+  "están vendiendo falsificaciones de mi marca en la calle",
+  "venden ropa y tenis falsos con mi logo",
+  "otro negocio usa el mismo nombre que el mío",
+  "me copiaron el logo del negocio",
   "están vendiendo imitaciones de mi producto",
   "otra empresa usa mi marca",
   "copiaron mi diseño y lo venden",
@@ -7933,6 +8293,10 @@
   "I want fake merchandise pulled from stores"
  ],
  "litis-tierras": [
+  "un familiar puso el terreno de la familia a su nombre",
+  "aparecieron con un título encima de mi solar",
+  "hay dos títulos del mismo terreno",
+  "alguien sacó título de una tierra que es mía",
   "alguien se metió en mi terreno y dice que es suyo",
   "vendieron mi solar dos veces",
   "hay dos títulos para el mismo terreno",
@@ -8053,6 +8417,7 @@
   "organic certification mark"
  ],
  "marca-gestion": [
+  "otro registró mi marca antes que yo",
   "se me va a vencer el registro de la marca",
   "vendí la marca y hay que pasarla a nombre del comprador",
   "otro solicitó una marca parecida a la mía, cómo me opongo",
@@ -8173,6 +8538,7 @@
   "can I use my customer list for advertising"
  ],
  "maternidad": [
+  "estoy embarazada y me botaron",
   "me botaron estando embarazada",
   "no me quieren dar la licencia de maternidad",
   "me despidieron cuando volví de dar a luz",
@@ -8193,6 +8559,8 @@
   "they didn't pay my maternity benefit"
  ],
  "matrimonio-civil": [
+  "nos queremos casar, qué papeles llevamos",
+  "me voy a casar por la ley",
   "nos queremos casar por lo civil",
   "qué papeles necesito para casarme",
   "cuánto cuesta casarse en la oficialía",
@@ -8213,6 +8581,9 @@
   "I want to get married and I'm divorced, what do they need"
  ],
  "matrimonio-extranjero": [
+  "me casé en otro país y quiero que valga aquí",
+  "me casé en Cuba, tengo que registrarlo aquí",
+  "vivo fuera y me quiero casar en RD con mi novio dominicano",
   "me quiero casar con una extranjera en RD",
   "me casé en Estados Unidos y quiero registrar el matrimonio aquí",
   "transcribir mi matrimonio de España en la Junta",
@@ -8254,6 +8625,7 @@
   "civil wedding with only one of us present"
  ],
  "matrimonio-religioso": [
+  "nos casó el pastor y nunca lo registramos",
   "me casé por la iglesia y no aparece en la JCE",
   "el matrimonio religioso vale como civil",
   "transcribir matrimonio canónico",
@@ -8276,6 +8648,7 @@
   "I need my church marriage certificate for some paperwork"
  ],
  "mediacion": [
+  "no quiero ir a tribunal, quiero arreglarlo hablando",
   "quiero resolver un conflicto sin ir a los tribunales",
   "queremos un mediador para llegar a un acuerdo",
   "el contrato dice que vamos a arbitraje, qué hago",
@@ -8336,6 +8709,7 @@
   "how do I stop imports of copies"
  ],
  "medidas-provisionales-divorcio": [
+  "me voy de la casa y quiero que el juez decida lo de los niños mientras tanto",
   "me quiere sacar de la casa",
   "está vendiendo todo antes del divorcio",
   "quién se queda con los niños mientras tanto",
@@ -8378,6 +8752,7 @@
   "I got sued for something we said on the show"
  ],
  "mejoras": [
+  "construí mi casa en un terreno que no es mío",
   "mi título dice solar y ya hay una casa",
   "construí en el terreno de mi suegra",
   "quiero registrar la mejora",
@@ -8398,6 +8773,7 @@
   "I have a building on someone else's land, what are my rights"
  ],
  "menores-redes": [
+  "suben fotos de mis hijos a internet sin mi permiso",
   "publicaron fotos de mi hija sin permiso",
   "están acosando a mi hijo por redes",
   "difundieron un video de un menor",
@@ -8440,6 +8816,8 @@
   "collateral for a project financing"
  ],
  "mercancia-retenida": [
+  "tengo un contenedor trancado en Aduanas",
+  "Aduanas no me suelta la mercancía",
   "me retuvieron la mercancía en aduanas",
   "aduanas me puso una multa",
   "me subieron el valor de lo que importé",
@@ -8482,6 +8860,7 @@
   "mine gold or larimar on my land"
  ],
  "misma-persona": [
+  "en la cédula tengo un nombre y en el acta otro",
   "en mi pasaporte americano tengo un solo apellido",
   "mi nombre no coincide en el acta y la residencia",
   "me piden probar que soy la misma persona",
@@ -8504,6 +8883,9 @@
   "they're asking for a same person affidavit"
  ],
  "modificacion": [
+  "quiero cambiar el gerente de mi SRL",
+  "cambiar la dirección de la compañía",
+  "meter a mi esposa de socia",
   "quiero cambiar el gerente de la empresa",
   "mi socio me va a vender sus cuotas",
   "cambiar el nombre de la compañía",
@@ -8544,6 +8926,8 @@
   "they want to change the use of the common area"
  ],
  "muerte-por-accidente": [
+  "mi hijo murió en un choque",
+  "mataron a mi hermano en un accidente",
   "mataron a mi hijo en un accidente",
   "mi esposo murió en el trabajo",
   "quién responde por la muerte de mi madre",
@@ -8602,6 +8986,12 @@
   "the life insurance from his job is nowhere to be found"
  ],
  "multas-transito": [
+  "la AMET me quitó el carro",
+  "la DIGESETT se llevó mi motor",
+  "tengo el carro retenido en el canódromo",
+  "se llevaron mi carro en una grúa",
+  "me pusieron una multa y no era yo",
+  "tengo multas viejas y no puedo renovar la licencia",
   "me pusieron una multa de tránsito injusta",
   "la DIGESETT me retuvo el carro",
   "tengo multas que no son mías en mi placa",
@@ -8620,6 +9010,7 @@
   "I got fined for something I didn't do"
  ],
  "municipal": [
+  "el ayuntamiento me cerró el local",
   "el ayuntamiento me cerró el negocio",
   "me cobran arbitrios municipales muy altos",
   "no me dan el permiso de uso de suelo",
@@ -8716,6 +9107,8 @@
   "my son was born here and has no birth certificate"
  ],
  "nacionalidad": [
+  "llevo años con residencia y quiero el pasaporte dominicano",
+  "quiero hacerme dominicano",
   "soy extranjero y quiero hacerme dominicano",
   "llevo años casado con dominicana, puedo naturalizarme",
   "cómo saco la nacionalidad dominicana",
@@ -8736,6 +9129,8 @@
   "my husband is a foreigner and wants to become Dominican"
  ],
  "nacionalidad-descendencia": [
+  "mi hijo nació afuera y quiero sacarle la nacionalidad dominicana",
+  "mi hijo nació en otro país y ahora vivimos aquí, cómo lo declaro",
   "mi hijo nació en Nueva York y quiero que sea dominicano",
   "cómo saco el pasaporte dominicano para mi hija nacida en España",
   "transcribir el acta de nacimiento americana de mi hijo",
@@ -8756,6 +9151,8 @@
   "my dad is Dominican and I was born in Boston"
  ],
  "ncf": [
+  "los clientes me piden comprobante y no tengo",
+  "quiero dar facturas con valor fiscal",
   "cómo saco comprobantes fiscales para facturar",
   "un cliente me pide factura con valor fiscal",
   "me tengo que pasar a facturación electrónica",
@@ -8776,6 +9173,10 @@
   "what do I need to issue tax credit invoices"
  ],
  "negligencia-medica": [
+  "mi mamá se cayó en el hospital y nadie la atendió",
+  "me dieron una medicina equivocada",
+  "me operaron mal",
+  "mi bebé quedó mal por un parto mal atendido",
   "el médico se equivocó en la operación de mi mamá",
   "le dieron un medicamento equivocado a mi hijo en la clínica",
   "mi papá murió por mala atención en el hospital",
@@ -8858,6 +9259,9 @@
   "how do I request the no objection letter at the embassy"
  ],
  "nombre-comercial": [
+  "quiero ponerle nombre a mi negocio y registrarlo",
+  "cómo aparto el nombre de mi tienda para que nadie lo coja",
+  "tengo un nombre pensado para el negocio, dónde lo registro",
   "quiero saber si el nombre de mi negocio está disponible",
   "cómo registro el nombre de mi negocio en ONAPI",
   "me gusta un nombre para la empresa, quiero que nadie más lo use",
@@ -8878,6 +9282,7 @@
   "they rejected my trade name because it looked like another one"
  ],
  "notarial": [
+  "mi mamá está en cama y necesita que un notario vaya a la casa",
   "necesito legalizar la firma de un notario",
   "un documento notarial que tiene que ir a la Procuraduría",
   "quiero un acto auténtico ante notario",
@@ -8920,6 +9325,8 @@
   "witnesses to prove who I am"
  ],
  "nulidad-acta": [
+  "mis abuelos me declararon como hijo de ellos",
+  "en mi acta salen mis abuelos como padres",
   "tengo dos actas de nacimiento",
   "me declararon dos veces",
   "el libro está deteriorado y no aparece mi acta",
@@ -8981,6 +9388,8 @@
   "the Environment Ministry stopped my project"
  ],
  "obra-vecina": [
+  "el vecino está construyendo y me rajó la pared",
+  "la construcción de al lado me agrietó la casa",
   "la construcción de al lado agrietó mi casa",
   "están construyendo una torre al lado sin permiso",
   "un vecino quiere paralizar mi obra",
@@ -9021,6 +9430,8 @@
   "I want to get paid for the piece Public Works took"
  ],
  "ocupante-sin-contrato": [
+  "un familiar vive en mi casa sin pagar y no se quiere ir",
+  "dejé a alguien cuidando la casa y ahora no sale",
   "mi hermano no quiere salir de mi casa",
   "le presté la casa y no me la devuelve",
   "el cuidador se quedó con la finca",
@@ -9143,6 +9554,8 @@
   "outsource the cleaning service"
  ],
  "pagare": [
+  "le voy a prestar dinero a un primo y quiero que me firme",
+  "quiero prestar unos cuartos con papel firmado",
   "le voy a prestar dinero a un amigo y quiero un pagaré notarial",
   "cómo me aseguro de que me paguen un préstamo que voy a hacer",
   "quiero hacer un contrato de préstamo con mi cuñado",
@@ -9263,6 +9676,7 @@
   "we want it in writing who gets what"
  ],
  "particion-divorcio": [
+  "nos divorciamos y no hemos dividido la casa",
   "ya estamos divorciados y no nos ponemos de acuerdo con la casa",
   "cómo repartimos los bienes después del divorcio",
   "mi ex se quedó con todo después del divorcio",
@@ -9303,6 +9717,11 @@
   "we want to divide the farm in equal parts"
  ],
  "particion-judicial": [
+  "se murió la vieja y los hermanos estamos peleando por la casa",
+  "los hermanos no se ponen de acuerdo con la herencia",
+  "mi hermano se quedó con todo lo de papá y no reparte",
+  "mi hermano vive en la casa que nos dejaron y no quiere salir",
+  "mis primos vendieron las tierras del abuelo sin contar con nosotros",
   "mi hermano no quiere repartir la herencia",
   "un heredero no firma",
   "demanda en partición",
@@ -9363,6 +9782,7 @@
   "I want to take apprentices at my shop"
  ],
  "patente": [
+  "inventé una máquina y quiero protegerla",
   "inventé un aparato y quiero patentarlo",
   "cómo patento un invento en República Dominicana",
   "quiero proteger el diseño de un producto",
@@ -9403,6 +9823,11 @@
   "filing a US patent from the DR"
  ],
  "paternidad": [
+  "mi hija no tiene el apellido de su papá",
+  "quiero reconocer a mi hijo",
+  "quiero hacer una prueba de ADN",
+  "dicen que es hijo mío y no creo",
+  "no quiere saber del niño ni darle el apellido",
   "el papá no quiere reconocer a mi hijo",
   "quiero una prueba de ADN para el papá de mi hijo",
   "demanda de paternidad cómo se hace",
@@ -9466,6 +9891,9 @@
   "defense for executives in a criminal case"
  ],
  "pension-afp": [
+  "ya tengo la edad y no me dan la pensión",
+  "mi papá trabajó toda la vida y no tiene pensión",
+  "quiero sacar la pensión de mi viejo",
   "me negaron la pensión por discapacidad",
   "la AFP no me quiere pagar la pensión",
   "cumplí la edad y no me han dado la pensión",
@@ -9508,6 +9936,8 @@
   "I have a travel ban and my flight is coming up"
  ],
  "pension-exterior": [
+  "el papá de mis hijos vive en Estados Unidos y no manda nada",
+  "cómo le cobro la pensión al que está en Nueva York",
   "el papá de mi hijo vive en Estados Unidos y no pasa nada",
   "cómo cobro la manutención si el padre está en España",
   "el padre se fue del país para no pagar la pensión",
@@ -9548,6 +9978,8 @@
   "I want a government disability pension"
  ],
  "permiso-judicial-menor": [
+  "el papá no aparece para firmar el permiso de viaje",
+  "no me quiere firmar los papeles del niño para la visa",
   "el papá no quiere firmar el permiso de salida",
   "no encuentro al padre para sacar el pasaporte",
   "necesito autorización del juez para viajar con mi hijo",
@@ -9590,6 +10022,8 @@
   "I left because of the pandemic and everything expired"
  ],
  "permiso-trabajo": [
+  "quiero traer un empleado de otro país para mi negocio",
+  "quiero traer un cocinero extranjero",
   "mi empresa quiere contratar a un ingeniero extranjero",
   "necesito permiso de trabajo para un empleado venezolano",
   "soy extranjero y me ofrecieron trabajo en RD",
@@ -9630,6 +10064,7 @@
   "I need clearances for my documentary"
  ],
  "permuta-aporte-terreno": [
+  "pongo el solar y otro construye los apartamentos",
   "un constructor me ofrece apartamentos por mi solar",
   "quiero cambiar mi casa por otra",
   "aportar mi terreno a un proyecto",
@@ -9650,6 +10085,9 @@
   "land for apartments swap contract"
  ],
  "persona-fisica": [
+  "vendo en la calle y quiero estar legal con Impuestos Internos",
+  "vendo comida por mi cuenta y quiero pagar mis impuestos",
+  "me busco la vida solo y quiero ponerme en regla con la DGII",
   "quiero facturar con comprobante fiscal a mi nombre sin abrir empresa",
   "soy independiente y un cliente me pide factura con NCF",
   "cómo me registro en la DGII como persona física",
@@ -9792,6 +10230,7 @@
   "I don't want my kids fighting over my care"
  ],
  "plataformas-intermediacion": [
+  "quiero hacer una app para entregar comida",
   "quiero lanzar una app de delivery",
   "contrato con los repartidores de mi plataforma",
   "responsabilidad de un marketplace",
@@ -9812,6 +10251,9 @@
   "what permits does my delivery app need"
  ],
  "poder": [
+  "quiero que mi hija pueda firmar por mí",
+  "un papel para que otro haga mis diligencias",
+  "estoy enfermo y quiero que mi hijo firme por mí en el banco",
   "necesito un poder para que mi hermano venda mi casa",
   "vivo en Nueva York y necesito dar un poder para RD",
   "cómo hago un poder en el consulado dominicano",
@@ -9932,6 +10374,8 @@
   "the company's minutes aren't up to date and I want to sell"
  ],
  "prescripcion-deuda": [
+  "me cobran una deuda viejísima",
+  "una deuda de hace muchos años que aparece ahora",
   "me están cobrando una deuda de hace muchos años",
   "cuándo prescribe una deuda",
   "tengo un pagaré viejo y quiero cobrarlo",
@@ -9994,6 +10438,10 @@
   "what evidence do I need to keep for my claim"
  ],
  "prestaciones-reclamo": [
+  "me botaron del trabajo",
+  "me botaron del trabajo sin pagarme",
+  "me cancelaron y no me han dado mi liquidación",
+  "me botó el dueño del colmado después de años sin darme nada",
   "me botaron y no me quieren pagar las prestaciones",
   "me cancelaron después de ocho años y no me dieron nada",
   "cuánto me toca de prestaciones si me despidieron",
@@ -10014,6 +10462,9 @@
   "they fired me for no reason and I want what I'm owed"
  ],
  "prestamistas-usura": [
+  "el prestamista me quitó la tarjeta de cobro",
+  "los intereses del préstamo no bajan nunca",
+  "pago y pago y la deuda sigue igual",
   "el prestamista se quedó con mi tarjeta de cobro",
   "pago intereses y la deuda nunca baja",
   "firmé un pagaré en blanco",
@@ -10114,6 +10565,8 @@
   "I want to be paid for the time I was locked up"
  ],
  "privacidad-trabajo": [
+  "me revisan el celular en el trabajo",
+  "pusieron cámaras hasta en el baño",
   "me piden prueba de embarazo",
   "puedo revisar el correo de mis empleados",
   "me exigen el polígrafo",
@@ -10157,6 +10610,8 @@
   "renew my plant's industrial classification"
  ],
  "promesa-venta": [
+  "di un adelanto para una casa y el dueño ya no quiere vender",
+  "firmé para comprar, di el inicial y se echó para atrás",
   "voy a separar un apartamento en planos y me dieron un contrato",
   "quiero revisar la promesa de venta antes de dar la separación",
   "la constructora me pide firmar un contrato de reserva",
@@ -10197,6 +10652,9 @@
   "they use the tips to pay our salary"
  ],
  "proteccion-bienes-conyuge": [
+  "mi mujer cogió préstamos y me quieren cobrar a mí",
+  "mi esposo debe y me van a embargar mis cosas",
+  "las deudas de mi marido, tengo que pagarlas yo",
   "mi esposo está endeudando todo",
   "respondo yo por las deudas de mi esposa",
   "mi marido puso los bienes a nombre de otro",
@@ -10239,6 +10697,10 @@
   "a government measure ruined my investment"
  ],
  "proteccion-menores": [
+  "le pegan mucho a un niño y quiero avisar",
+  "los niños los dejan solos y pasan hambre",
+  "mi hija de 15 se fue con un hombre mayor",
+  "una menor vive con un adulto",
   "están maltratando a un niño",
   "abusaron de mi hija",
   "CONANI se llevó a mi hijo",
@@ -10402,6 +10864,7 @@
   "documents for a divorce in New York"
  ],
  "publicidad-imagen": [
+  "usaron mi foto en un anuncio sin preguntarme",
   "usaron mi foto en un anuncio sin permiso",
   "una marca está usando mi imagen",
   "publicaron mi foto sin mi autorización",
@@ -10422,6 +10885,8 @@
   "I want to go after the store that put my photo in its ad"
  ],
  "punto-comercial": [
+  "compré un negocio con clientela y salió con deudas",
+  "me venden un salón montado",
   "quiero comprar un negocio que ya funciona",
   "vendo mi punto comercial",
   "traspaso de un colmado",
@@ -10464,6 +10929,7 @@
   "buy a business with the inventory and permits"
  ],
  "queja-funcionarios": [
+  "un funcionario me pidió dinero para resolverme",
   "un funcionario me pidió dinero",
   "quiero quejarme de un juez",
   "denunciar corrupción en una institución",
@@ -10484,6 +10950,8 @@
   "file a complaint with the Judicial Council"
  ],
  "querella": [
+  "quiero poner una denuncia",
+  "me dieron una golpiza y quiero denunciar",
   "quiero poner una denuncia en la fiscalía",
   "cómo pongo una querella contra una persona",
   "me robaron y quiero denunciarlo formalmente",
@@ -10564,6 +11032,8 @@
   "the architect charged me and the plans came out wrong"
  ],
  "reconocimiento-deuda": [
+  "quiero que me firme que me debe y cómo me va a pagar",
+  "me va a pagar en cuotas y quiero un papel",
   "quiero que mi deudor firme lo que me debe",
   "hacer un acuerdo de pago por escrito",
   "presté dinero de palabra y quiero documentarlo",
@@ -10639,6 +11109,9 @@
   "a superintendency sanctioned me and I disagree"
  ],
  "recurso-migratorio": [
+  "vine de turista y me quedé más tiempo",
+  "se me venció el sello de turista",
+  "entré legal y se me pasó el tiempo",
   "me quedé más tiempo de lo permitido como turista",
   "cuánto pago por pasarme de los días de estadía",
   "Migración me negó la residencia",
@@ -10677,6 +11150,8 @@
   "can a foreign company move here without liquidating it"
  ],
  "reduccion-personal": [
+  "tengo que sacar varios empleados porque no hay ventas",
+  "quiero reducir el personal sin meterme en problemas",
   "tengo que despedir a varios empleados",
   "voy a cerrar una sucursal",
   "cuánto me cuesta liquidar mi personal",
@@ -10877,6 +11352,9 @@
   "industrial registration for my furniture workshop"
  ],
  "registro-sanitario": [
+  "hago jabones y cremas en mi casa y los quiero vender en tiendas",
+  "qué permiso necesita un producto casero para venderse en farmacias",
+  "hago champú artesanal y quiero sacarle el registro de Salud Pública",
   "quiero vender una salsa que hago y me piden registro sanitario",
   "cómo saco el registro sanitario de un cosmético",
   "voy a importar suplementos, necesitan registro",
@@ -10897,6 +11375,8 @@
   "my product's sanitary registration expired"
  ],
  "regularizacion": [
+  "mi compañía está parada y debe asambleas y registro mercantil",
+  "tengo la empresa vencida en la Cámara de Comercio",
   "tengo el registro mercantil vencido hace años",
   "la empresa estuvo parada y ahora quiero reactivarla",
   "no hemos hecho asambleas desde que abrimos",
@@ -10917,6 +11397,9 @@
   "I inherited a company that isn't up to date"
  ],
  "regularizacion-fiscal": [
+  "hace años que no declaro impuestos",
+  "debo declaraciones y no me dan la certificación de la DGII",
+  "me quieren cerrar la compañía por no declarar",
   "tengo años sin declarar",
   "mi RNC aparece con omisiones",
   "declaré mal y quiero corregirlo",
@@ -10958,6 +11441,7 @@
   "digital wallet, what regulations apply"
  ],
  "relocalizacion": [
+  "nos queremos mudar para República Dominicana, qué hacemos primero",
   "quiero retirarme en República Dominicana",
   "nos mudamos a RD y no sabemos por dónde empezar",
   "qué necesito para vivir en el país",
@@ -11002,6 +11486,7 @@
   "remove a guardian who isn't taking care of my grandmother"
  ],
  "rent-car": [
+  "alquilé un carro y me cobran de más",
   "el rent car me cobró daños que no hice",
   "no me devuelven el depósito del carro alquilado",
   "contrato para mi negocio de alquiler de vehículos",
@@ -11084,6 +11569,8 @@
   "recover my lost nationality"
  ],
  "repatriacion-restos": [
+  "mi mamá murió en Nueva York y la queremos enterrar aquí",
+  "traer el cuerpo de un familiar que murió afuera",
   "mi familiar murió fuera y queremos traerlo a RD",
   "trámites para repatriar un cuerpo",
   "murió mi papá aquí y vivo fuera, qué hago",
@@ -11130,6 +11617,7 @@
   "limited power of attorney for a representative in the DR"
  ],
  "rescision-compra": [
+  "la constructora me subió el precio después de firmar",
   "quiero que me devuelvan el inicial",
   "ya no quiero comprar el apartamento",
   "la constructora no me devuelve la separación",
@@ -11150,6 +11638,7 @@
   "the bank didn't approve my loan and I want my deposit back"
  ],
  "reserva-hereditaria": [
+  "mi papá le vendió todo a un solo hijo antes de morir",
   "mi papá le pasó todo a un solo hijo antes de morir",
   "venta simulada para dejarnos sin herencia",
   "lo puso todo a nombre de la nueva esposa",
@@ -11192,6 +11681,7 @@
   "I spend six months here and six in Miami, where do I pay taxes"
  ],
  "residencia-inversion": [
+  "soy jubilado y me quiero ir a vivir a la playa en RD",
   "soy pensionado de Canadá y me quiero retirar en RD",
   "residencia por inversión comprando un apartamento",
   "cuánto hay que invertir para la residencia dominicana",
@@ -11274,6 +11764,8 @@
   "I want permanent residency"
  ],
  "residencia-temporal": [
+  "soy extranjero y quiero vivir aquí legal",
+  "quiero sacar la residencia dominicana",
   "soy extranjero y quiero vivir en República Dominicana",
   "cómo saco la residencia temporal",
   "qué piden en Migración para la residencia",
@@ -11294,6 +11786,8 @@
   "requirements for the residency visa at the consulate"
  ],
  "responsabilidad-civil": [
+  "un perro me mordió y el dueño no paga el médico",
+  "me caí en una tienda y nadie responde",
   "me caí en un supermercado por el piso mojado",
   "un producto que compré me causó una lesión",
   "se me cayó un letrero encima en un comercio",
@@ -11312,6 +11806,8 @@
   "who pays if I get hurt on someone else's property"
  ],
  "responsabilidad-estado": [
+  "me caí en un hoyo de la calle",
+  "me caí en una alcantarilla sin tapa",
   "caí en un hoyo de la calle",
   "un vehículo del gobierno chocó el mío",
   "quiero demandar a un hospital público",
@@ -11372,6 +11868,14 @@
   "I'm a director and the company did something illegal"
  ],
  "restaurantes-bares": [
+  "Salud Pública me cerró la cafetería",
+  "me clausuraron el restaurante por una inspección sanitaria",
+  "quiero poner un comedor, qué permisos lleva",
+  "qué permisos lleva un food truck",
+  "quiero abrir un bar",
+  "quiero vender bebidas alcohólicas en mi negocio",
+  "qué permiso lleva un drink",
+  "quiero poner un colmado, qué hace falta",
   "qué permisos necesito para abrir un restaurante",
   "me cerraron el bar por ruido",
   "licencia para vender alcohol",
@@ -11392,6 +11896,7 @@
   "opening a coffee shop, what permits do I need"
  ],
  "restitucion-menores": [
+  "se llevó a mis hijos a otro país sin mi permiso",
   "el papá se llevó a mi hijo a Estados Unidos sin mi permiso",
   "mi ex se fue con la niña a España y no la devuelve",
   "se llevaron a mi hijo a otro país, cómo lo recupero",
@@ -11455,6 +11960,7 @@
   "I want someone to review a hospital bill I don't understand"
  ],
  "retencion-menor-local": [
+  "se llevó a mi hijo y no me lo quiere devolver",
   "el papá se llevó a mi hijo y no me lo entrega",
   "no me devuelven a mi hija después de la visita",
   "se llevaron al niño para otra provincia",
@@ -11477,6 +11983,7 @@
   "how do I get back my son that his father is keeping"
  ],
  "retiro-contenido": [
+  "subieron mis fotos a otra página sin permiso",
   "subieron mi video sin permiso",
   "están vendiendo mi curso pirateado",
   "copiaron las fotos de mi tienda",
@@ -11497,6 +12004,8 @@
   "a website is using my texts"
  ],
  "retiro-ficha": [
+  "tengo una ficha y no me dan trabajo",
+  "quiero que me quiten la ficha de la policía",
   "tengo ficha y no consigo trabajo",
   "me salió un récord por un caso que ya cerró",
   "necesito el papel de buena conducta y me sale algo",
@@ -11535,6 +12044,7 @@
   "the AFP keeps putting obstacles to give me my money"
  ],
  "retorno": [
+  "me mudo para allá con mis muebles y mi carro",
   "vuelvo a vivir a República Dominicana después de años fuera",
   "puedo traer mi carro sin pagar impuestos al regresar",
   "quiero traer la mudanza de Estados Unidos libre de impuestos",
@@ -11577,6 +12087,11 @@
   "I'm against them taking my daughter to live abroad"
  ],
  "reunificacion": [
+  "me casé con una dominicana y quiero la residencia",
+  "estoy casado con un dominicano y quiero mis papeles",
+  "mi esposa es extranjera y quiero traerla a vivir aquí",
+  "mi esposo es haitiano y quiero sacarle la residencia",
+  "mi esposa es de otro país y quiero que viva aquí legal",
   "soy residente y quiero traer a mi esposa y mis hijos",
   "mi esposo es extranjero y quiere residencia por ser casado conmigo",
   "residencia para mis hijos que vienen de fuera",
@@ -11597,6 +12112,11 @@
   "my kids aren't Dominican and they live with me"
  ],
  "revision-coercion": [
+  "mi esposo lleva un año preso sin juicio",
+  "tiene meses en preventiva y no le hacen juicio",
+  "está preso en La Victoria esperando audiencia",
+  "lleva más de un año preso y no hay sentencia",
+  "lleva meses en la cárcel de Azua y no lo suben al juez",
   "mi familiar lleva meses en prisión preventiva",
   "quiero que le cambien la medida de coerción",
   "cómo recupero la fianza que pagué",
@@ -11657,6 +12177,10 @@
   "how do you reopen a closed criminal case"
  ],
  "revision-pension": [
+  "ya le paso pensión y ella me pide más",
+  "la mamá de mi hijo quiere que le pase más dinero",
+  "ya no puedo pagar la pensión que me pusieron",
+  "gano menos que antes y la pensión es muy alta",
   "quiero que me suban la pensión de mi hijo",
   "me quedé sin trabajo y no puedo pagar la pensión",
   "la pensión ya no alcanza",
@@ -11701,6 +12225,7 @@
   "loan from a private lender, what should I look out for"
  ],
  "revocacion-donacion": [
+  "le hicieron firmar la casa a mi abuela sin que supiera",
   "le doné la casa a mi hijo y ahora me quiere sacar",
   "quiero anular una donación",
   "no cumplió lo que prometió al recibir",
@@ -11721,6 +12246,7 @@
   "can I take back a gift for ingratitude"
  ],
  "revocacion-poder": [
+  "le quiero quitar el poder que le di",
   "quiero quitarle el poder a mi hermano",
   "mi apoderado está vendiendo sin avisarme",
   "cancelar un poder",
@@ -11761,6 +12287,8 @@
   "how do I register the company in the national taxpayer registry"
  ],
  "robo-recuperacion": [
+  "se metieron en mi casa y se llevaron todo",
+  "entraron los ladrones a mi negocio",
   "me robaron el carro",
   "apareció mi vehículo y no me lo entregan",
   "necesito la certificación del robo para el seguro",
@@ -11801,6 +12329,12 @@
   "filming a music video on the street"
  ],
  "salarios-atrasados": [
+  "no me pagaron en el trabajo",
+  "en mi trabajo no me pagan el sueldo",
+  "no me pagan hace dos meses",
+  "el patrón me debe varias quincenas",
+  "renuncié y no me pagaron vacaciones ni regalía",
+  "no me dieron el doble sueldo",
   "tengo dos meses sin cobrar",
   "no me pagaron la regalía",
   "me descuentan del sueldo los faltantes",
@@ -11823,6 +12357,8 @@
   "I haven't had vacation in two years and they won't pay it"
  ],
  "salida-socios": [
+  "mi socio se va y nunca firmamos nada",
+  "quiero separarme de mi socio",
   "quiero separarme de mi socio y repartir el negocio",
   "teníamos un negocio de palabra y ahora nos peleamos",
   "cómo valoramos la parte del socio que se va",
@@ -11863,6 +12399,8 @@
   "they're offering me immunity to cooperate"
  ],
  "salud-mental": [
+  "mi hijo está en las drogas y no sé qué hacer",
+  "mi hermana está mal de la mente y anda en la calle",
   "mi hijo adulto no quiere tratarse",
   "internaron a mi hermano contra su voluntad",
   "mi familiar tiene esquizofrenia y firma cualquier cosa",
@@ -11947,6 +12485,7 @@
   "company with lots of shareholders and a board of directors"
  ],
  "segunda-opinion": [
+  "ya tengo abogado pero quiero que otro lo revise",
   "ya tengo abogado pero quiero otra opinión",
   "quiero que otro abogado revise lo que me dijo el mío",
   "me van a hacer firmar un contrato y quiero que lo revisen",
@@ -11985,6 +12524,8 @@
   "registering security staff"
  ],
  "seguridad-salud-trabajo": [
+  "en el trabajo no hay extintores y hay cables pelados",
+  "nos ponen a trabajar sin casco ni guantes",
   "me piden el programa de seguridad y salud",
   "hubo un accidente en mi empresa",
   "certificación de seguridad para un contrato",
@@ -12005,6 +12546,7 @@
   "accidents at the construction site"
  ],
  "seguro-reclamo": [
+  "el seguro del carro no me quiere pagar",
   "la aseguradora me negó el reclamo del carro",
   "el seguro no me quiere pagar el incendio del negocio",
   "el seguro me pagó mucho menos de lo que vale el daño",
@@ -12063,6 +12605,8 @@
   "set up an insurance company"
  ],
  "sentencia-en-defecto": [
+  "el juez falló sin yo estar",
+  "me condenaron a pagar y nunca me citaron",
   "me condenaron y nunca me notificaron",
   "salió una sentencia en mi contra y no sabía del caso",
   "una sentencia de otros afecta mi propiedad",
@@ -12085,6 +12629,11 @@
   "I want to cancel a judgment because the bailiff never served me"
  ],
  "servicios-publicos": [
+  "Edesur me mandó una factura muy alta",
+  "Edeeste me cobra una luz que no gasto",
+  "me llegó la luz carísima",
+  "el agua no llega y la factura sí",
+  "me cortaron la luz y yo pagué",
   "me llegó una factura de luz altísima",
   "la EDE me cortó la luz sin deberle",
   "la compañía de teléfono me cobra un servicio que cancelé",
@@ -12105,6 +12654,8 @@
   "the phone company won't let me cancel my contract"
  ],
  "servidor-publico": [
+  "trabajaba en el ayuntamiento y me sacaron",
+  "me quitaron el nombramiento cuando cambió el alcalde",
   "me cancelaron del ministerio y no me pagaron nada",
   "me sacaron del gobierno con el cambio de gestión",
   "trabajaba en un ayuntamiento y me desvincularon",
@@ -12125,6 +12676,8 @@
   "the state hasn't paid my vacation and severance"
  ],
  "servidumbre": [
+  "el vecino me cerró el camino por donde entro a mi casa",
+  "movieron la cerca y me quitaron un pedazo de patio",
   "el vecino me cerró el paso a mi terreno",
   "no tengo salida a la calle y necesito un derecho de paso",
   "el vecino corrió la verja y se metió en mi terreno",
@@ -12245,6 +12798,8 @@
   "I'm a dentist partnering with another for the clinic"
  ],
  "socio-inversionista": [
+  "quiero entrar de socio en un negocio con otra persona",
+  "voy a poner dinero en el negocio de un amigo",
   "voy a invertir en el negocio de un amigo",
   "un familiar quiere poner dinero en mi negocio",
   "socio capitalista sin aparecer en la empresa",
@@ -12267,6 +12822,7 @@
   "I want my investment back"
  ],
  "socio-minoritario": [
+  "mi socio maneja todo y no me da nada",
   "mi socio no me enseña las cuentas",
   "hicieron una asamblea sin convocarme",
   "no reparten dividendos",
@@ -12307,6 +12863,7 @@
   "I want to register my app as a copyrighted work"
  ],
  "solteria": [
+  "me voy a casar en otro país y me piden papeles de soltero",
   "me voy a casar en Italia y me piden certificado de soltería",
   "necesito el acta de soltería apostillada",
   "documentos para casarme con un extranjero fuera del país",
@@ -12327,6 +12884,7 @@
   "my boyfriend is German and we're getting married there"
  ],
  "sorteos": [
+  "quiero rifar un celular por Instagram",
   "quiero hacer una rifa en mi negocio",
   "bases legales para un concurso en Instagram",
   "voy a sortear un carro entre mis clientes",
@@ -12347,6 +12905,8 @@
   "buy and win contest at my supermarket"
  ],
  "srl": [
+  "quiero abrir una compañía, cuánto cuesta",
+  "voy a montar una empresa con un socio",
   "quiero abrir una compañía con mi hermano, cómo hago",
   "cuánto cuesta formar una SRL en República Dominicana",
   "tengo un negocio con dos socios y queremos registrar la empresa",
@@ -12434,6 +12994,13 @@
   "how much does it cost to subdivide a parcel"
  ],
  "sucesion": [
+  "se murió mi papá y dejó una casa, qué hacemos",
+  "murió mi mamá y no sabemos por dónde empezar con los papeles",
+  "murió un tío sin hijos, quién hereda",
+  "quién hereda cuando no hay testamento",
+  "mi papá murió y no hemos hecho los papeles",
+  "me toca una herencia y no sé por dónde empezar",
+  "mi papá tenía dos familias y todos quieren herencia",
   "mi papá murió, cómo hacemos la herencia",
   "qué hay que hacer cuando muere alguien con propiedades",
   "determinación de herederos cuánto cuesta",
@@ -12477,6 +13044,8 @@
   "the farm papers are still in the name of someone who died long ago"
  ],
  "sucesion-internacional": [
+  "mi papá murió y dejó cosas aquí y en otro país",
+  "heredé una casa en España y otra en Santo Domingo",
   "mi papá dejó bienes aquí y en Estados Unidos",
   "somos herederos en varios países",
   "la herencia tiene casas en RD y en España",
@@ -12537,6 +13106,9 @@
   "contract for distributing products by truck"
  ],
  "suplantacion-identidad": [
+  "sacaron un teléfono con mi cédula",
+  "alguien sacó un préstamo a mi nombre",
+  "usaron mis datos para sacar una tarjeta",
   "alguien usó mi cédula para sacar un préstamo",
   "hay otra persona con mi nombre y mi acta",
   "aparezco casado y nunca me casé",
@@ -12559,6 +13131,8 @@
   "someone filed taxes using my information"
  ],
  "suspension-contrato": [
+  "me tienen suspendido sin pago",
+  "me mandaron para la casa sin sueldo",
   "me suspendieron sin sueldo",
   "la empresa quiere suspender empleados",
   "me mandaron para la casa hasta nuevo aviso",
@@ -12763,6 +13337,7 @@
   "how much am I owed for the termination of the agency"
  ],
  "terminos-web": [
+  "qué tengo que poner en mi página web para estar legal",
   "necesito términos y condiciones para mi tienda en línea",
   "mi página web no tiene política de privacidad",
   "voy a lanzar una app y me piden términos de uso",
@@ -12783,6 +13358,7 @@
   "terms of service for my subscription platform"
  ],
  "terreno-municipal": [
+  "pago arrendamiento del solar al ayuntamiento y lo quiero comprar",
   "mi casa está en terreno del ayuntamiento",
   "solar arrendado al ayuntamiento",
   "quiero comprarle el solar al ayuntamiento",
@@ -12822,6 +13398,8 @@
   "environmental permit for a coastal project"
  ],
  "testamento": [
+  "quiero dejar escrito a quién le toca cada cosa cuando yo muera",
+  "quiero hacer mi testamento, cuánto cuesta",
   "quiero hacer un testamento",
   "cómo dejo mi casa a mis hijos cuando muera",
   "cuánto cuesta un testamento en el notario",
@@ -12884,6 +13462,7 @@
   "make a will with a Dominican notary as a foreigner"
  ],
  "tiempo-compartido": [
+  "me vendieron un club vacacional y lo quiero cancelar",
   "firmé un tiempo compartido y me arrepentí",
   "quiero cancelar mi club vacacional",
   "timeshare cancellation Punta Cana",
@@ -12922,6 +13501,8 @@
   "my grandfather lived on that land his whole life and never had a title"
  ],
  "titulo": [
+  "cómo sé si el que vende es el dueño de verdad",
+  "quiero ver si la casa tiene deudas antes de comprarla",
   "voy a comprar un solar y quiero saber si el título está limpio",
   "cómo sé si la casa que voy a comprar tiene hipoteca o embargo",
   "el vendedor dice que es dueño pero quiero verificarlo antes de pagar",
@@ -12962,6 +13543,9 @@
   "I'm a nurse and they want my diplomas to work abroad"
  ],
  "trabajador-extranjero-derechos": [
+  "soy extranjero y trabajé en un hotel, no me quieren pagar mi liquidación",
+  "soy haitiano y el jefe no me paga porque no tengo papeles",
+  "el patrón me quitó el pasaporte y los papeles",
   "soy extranjero y no me quieren pagar",
   "trabajo sin residencia",
   "me despidieron y no tengo papeles",
@@ -13002,6 +13586,9 @@
   "temporary card for farmhands"
  ],
  "trabajo-domestico": [
+  "limpio casas y la señora no me paga",
+  "soy doméstica y me botaron sin nada",
+  "trabajo interna en una casa sin descanso",
   "trabajo en una casa de familia y me botaron sin pagarme",
   "cuánto le debo pagar a la muchacha que trabaja en mi casa",
   "soy trabajadora doméstica y no me dan vacaciones",
@@ -13042,6 +13629,7 @@
   "is this recruitment agency legit"
  ],
  "trabajo-plataformas": [
+  "la aplicación me quitó dinero de mis viajes",
   "me bloquearon la cuenta de la aplicación",
   "tuve un accidente haciendo delivery",
   "la plataforma no me paga",
@@ -13080,6 +13668,8 @@
   "they suspended my account over a fake complaint"
  ],
  "trabajo-remoto-extranjeros": [
+  "soy extranjero, trabajo por computadora y vivo aquí",
+  "soy canadiense y trabajo en línea desde la playa",
   "soy nómada digital y quiero quedarme en RD",
   "trabajo en línea para una empresa de fuera y vivo aquí",
   "puedo trabajar remoto con visa de turista",
@@ -13100,6 +13690,7 @@
   "foreign freelancer living in Punta Cana"
  ],
  "traduccion": [
+  "necesito traducir un papel que está en inglés",
   "necesito traducir mi acta al inglés",
   "traducción oficial de un documento para la embajada",
   "tengo una sentencia en inglés y la necesito en español",
@@ -13120,6 +13711,8 @@
   "translate my transcripts into French"
  ],
  "transferencia-error": [
+  "mandé dinero a un número equivocado",
+  "transferí a otra cuenta por error",
   "mandé una remesa a la persona equivocada",
   "envié la remesa con el nombre mal escrito",
   "transferí a una cuenta equivocada",
@@ -13165,6 +13758,7 @@
   "how do you convert a company"
  ],
  "transporte-permisos": [
+  "quiero poner mi carro de concho legal",
   "permiso del INTRANT para mi empresa de transporte",
   "quiero operar autobuses turísticos",
   "contratos con choferes y dueños de camiones",
@@ -13207,6 +13801,8 @@
   "what papers does the country ask for to transfer a prisoner"
  ],
  "traspaso-inmueble-heredado": [
+  "la casa está a nombre de un muerto",
+  "me quieren comprar la casa pero está a nombre de mi papá que murió",
   "la casa sigue a nombre de mi mamá que murió",
   "quiero poner a mi nombre el terreno de mi papá",
   "queremos vender la casa heredada",
@@ -13285,6 +13881,8 @@
   "rental terms for my cars"
  ],
  "tutela": [
+  "mi papá perdió la memoria y no puede firmar ni cobrar",
+  "mi mamá tiene demencia y necesito manejar su pensión",
   "mi mamá tiene alzhéimer y necesito poder manejar sus cosas",
   "mi hermano tiene discapacidad y nadie puede firmar por él",
   "cómo hago una interdicción para mi papá",
@@ -13345,6 +13943,9 @@
   "I have young kids and travel a lot"
  ],
  "union-libre": [
+  "vivo con mi pareja sin casarnos y queremos dejarlo por escrito",
+  "un acuerdo por si nos dejamos",
+  "qué me toca si llevamos años juntos sin casarnos",
   "vivo con mi pareja sin casarnos y queremos algo por escrito",
   "cómo pruebo que vivo en unión libre con mi novio",
   "declaración de unión libre en el notario",
@@ -13365,6 +13966,8 @@
   "cohabitation agreement with my partner about expenses"
  ],
  "usufructo": [
+  "quiero regalar la casa pero seguir viviendo en ella",
+  "que mi mamá viva en la casa hasta que se muera",
   "quiero darle la casa a mis hijos pero seguir viviendo en ella",
   "mi mamá vive en la casa que es mía y quiero dejarlo por escrito",
   "cómo le dejo a mi esposa el derecho de vivir en la casa",
@@ -13404,6 +14007,8 @@
   "I developed a disease resistant plant"
  ],
  "vecinos": [
+  "el vecino no deja dormir con la música",
+  "el vecino tira basura en mi patio",
   "el vecino pone la música a todo volumen toda la noche",
   "el condominio me cobra cuotas de mantenimiento que no corresponden",
   "la administración del edificio no rinde cuentas",
@@ -13424,6 +14029,10 @@
   "a neighbor owes months of maintenance and won't pay"
  ],
  "vehiculo": [
+  "voy a vender mi moto y no quiero problemas después",
+  "vendí la pasola y quiero que la pongan a nombre del otro",
+  "quiero vender mi carro bien hecho, con papeles",
+  "qué papel se firma para vender un motor",
   "vendí mi carro y el comprador no ha hecho el traspaso",
   "quiero hacer el traspaso de la jeepeta que compré",
   "contrato de venta de vehículo legalizado para la DGII",
@@ -13444,6 +14053,8 @@
   "I keep getting tickets for a car I already sold"
  ],
  "vehiculo-defectuoso": [
+  "compré un carro y salió malo",
+  "el carro que compré no prende y el dealer no responde",
   "el dealer me vendió un carro dañado",
   "no me entregan la matrícula del vehículo que compré",
   "el carro salió con el millaje alterado",
@@ -13466,6 +14077,8 @@
   "I paid the car in full and the dealer won't give me the registration"
  ],
  "vehiculo-financiado": [
+  "el dealer me quiere quitar el carro",
+  "debo cuotas del carro y me lo quieren quitar",
   "me incautaron el carro por atraso",
   "quiero devolver el vehículo al banco",
   "el dealer me quitó el motor",
@@ -13507,6 +14120,8 @@
   "how do I negotiate with the bank so they don't take my car"
  ],
  "vehiculo-tramites": [
+  "el carro que compré no tiene papeles",
+  "perdí la matrícula del motor",
   "perdí la matrícula del carro",
   "el carro tiene una oposición y no puedo venderlo",
   "compré un motor y nunca me hicieron el traspaso",
@@ -13587,6 +14202,9 @@
   "I want to sell a horse and have it all in writing"
  ],
  "venta-no-transferida": [
+  "el que me vendió no me quiere entregar el título",
+  "pagué la casa completa y el dueño no me da el título para pasarla a mi nombre",
+  "compré con un papelito y nunca hice el título",
   "compré hace años y nunca hice el traspaso",
   "el vendedor murió y el título sigue a su nombre",
   "solo tengo el acto de venta",
@@ -13671,6 +14289,9 @@
   "does this person have lawsuits or assets"
  ],
  "viaje-menor": [
+  "mi hijo va a viajar solo con mi hermana",
+  "permiso para que mi hija salga del país con su tía",
+  "mi hija menor se va a estudiar afuera",
   "quiero viajar con mi hijo y el papá ya firmó",
   "permiso de salida para menor que viaja con la abuela",
   "cómo hago el permiso notarial para que mi hija viaje",
@@ -13749,6 +14370,12 @@
   "a customer is asking for the camera footage from my store"
  ],
  "violencia": [
+  "mi marido me da golpes",
+  "mi esposo me pega y me quiero ir de la casa con los niños",
+  "el hombre mío me entró a golpes",
+  "él le pega a mi mamá",
+  "mi padrastro maltrata a mi mamá cuando bebe",
+  "mi cuñado golpea a mi hermana",
   "mi pareja me pega y tengo miedo",
   "mi esposo me amenaza y quiero una orden de alejamiento",
   "cómo pongo una denuncia por violencia doméstica",
@@ -13769,6 +14396,8 @@
   "he keeps me locked in and won't let me go out"
  ],
  "visa-negocios": [
+  "quiero venir a estudiar a RD, qué visa saco",
+  "me negaron la visa de estudiante",
   "qué visa necesito para venir de negocios a RD",
   "visa de estudiante para estudiar medicina en RD",
   "mi hijo viene a estudiar a una universidad dominicana",
@@ -13789,6 +14418,8 @@
   "visa for artists coming for a concert"
  ],
  "visa-turista-invitacion": [
+  "quiero traer a mi novia de otro país a conocer",
+  "mi papá quiere venir a visitarme desde otro país",
   "quiero invitar a mi novia cubana a RD",
   "carta de invitación para mi familia",
   "le negaron la visa dominicana a mi suegra",
@@ -13829,6 +14460,7 @@
   "translating documents for the embassy"
  ],
  "visitas-abuelos": [
+  "soy la abuela y no me dejan ver a mis nietos",
   "no me dejan ver a mis nietos",
   "soy abuela y quiero visitas",
   "murió mi hijo y no me dejan ver al niño",
@@ -13871,6 +14503,7 @@
   "they charged me ITBIS and it was low cost housing"
  ],
  "vivienda-estado": [
+  "el gobierno me dio un apartamento y nunca me dio título",
   "apartamento del INVI sin título",
   "compré un apartamento de un proyecto del gobierno",
   "quiero el título de mi casa del plan de viviendas",
@@ -14017,6 +14650,8 @@
   "can I travel abroad after serving my sentence"
  ],
  "licencia-construccion": [
+  "voy a construir y no sé qué permiso sacar",
+  "me pararon la construcción por no tener permiso",
   "quiero construir mi casa en mi solar y necesito el permiso",
   "cómo saco la licencia de construcción para mi casa",
   "voy a levantar un segundo piso, qué permiso necesito",
@@ -14064,6 +14699,8 @@
   "my kids can't get birth certificates because of my status under 169-14"
  ],
  "compraventa-mejora": [
+  "vendo una casa sin título en un barrio",
+  "quiero comprar una casa que no tiene título",
   "quiero vender mi casa pero no tiene título",
   "voy a comprar una mejora en un terreno sin papeles",
   "mi casa está en un terreno del Estado y la quiero vender",
@@ -14079,6 +14716,9 @@
   "compro una casa sin título, solo con papel del ayuntamiento"
  ],
  "seguro-prestamo-fallecido": [
+  "mi marido se murió y debía la casa",
+  "se murió debiendo el préstamo, tengo que pagarlo yo",
+  "murió mi esposa y el banco me cobra su préstamo",
   "mi papá murió y el banco nos cobra la hipoteca",
   "el préstamo tenía seguro de vida y no quieren pagarlo",
   "el banco dice que el seguro de desgravamen no cubre la deuda",

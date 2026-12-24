@@ -28,7 +28,7 @@
   var SMS = { q: 'que', k: 'que', xq: 'porque', pq: 'porque', porq: 'porque', xk: 'porque', x: 'por', d: 'de', tb: 'tambien', tmb: 'tambien', tbn: 'tambien', dsp: 'despues', bn: 'bien', tng: 'tengo', toy: 'estoy', ta: 'esta', pa: 'para', dnd: 'donde', cdo: 'cuando', msj: 'mensaje', aki: 'aqui', ke: 'que', kiero: 'quiero', nesesito: 'necesito', nececito: 'necesito', ase: 'hace', asen: 'hacen', aser: 'hacer', ise: 'hice', iso: 'hizo', ay: 'hay', ba: 'va', boy: 'voy', bamos: 'vamos', u: 'you', ur: 'your', pls: 'please', plz: 'please', thx: 'thanks', bc: 'because', cuz: 'because', idk: 'i do not know', dont: "don't", didnt: "didn't", cant: "can't", deve: 'debe', deven: 'deben', devia: 'debia', devo: 'debo' };
   var VOCAB = ['despidieron', 'despido', 'prestaciones', 'cesantia', 'liquidacion', 'desahucio', 'trabajo', 'trabajaba', 'salario', 'sueldo', 'empleador', 'alquiler', 'inquilino', 'casero', 'desalojo', 'desalojar', 'desalojaron', 'deposito', 'contrato', 'divorcio', 'divorciarme', 'pension', 'manutencion', 'custodia', 'herencia', 'testamento', 'sucesion', 'herederos', 'fallecio', 'deuda', 'prestamo', 'accidente', 'choque', 'titulo', 'terreno', 'apartamento', 'hipoteca', 'compraventa', 'empresa', 'negocio', 'sociedad', 'residencia', 'ciudadania', 'migracion', 'violencia', 'amenaza', 'abogado', 'abogada', 'demanda', 'audiencia', 'notificacion', 'alguacil', 'embargo', 'severance', 'landlord', 'tenant', 'divorce', 'custody', 'inheritance', 'accident', 'mortgage', 'residency', 'citizenship', 'lawyer'];
   // Real words that sit one letter away from a word above and must be left alone.
-  var LEAVE = { cheque: 1, cheques: 1, gerencia: 1, presidencia: 1, contrata: 1, titular: 1, demando: 1, trabaja: 1, trabaje: 1, casera: 1, caseros: 1, deudas: 1, deudor: 1, negocie: 1, salarios: 1, tenants: 1, lawyers: 1, accidents: 1 };
+  var LEAVE = { empleado: 1, empleados: 1, empleada: 1, empleadas: 1, residencial: 1, residente: 1, residentes: 1, contratar: 1, contratan: 1, contratada: 1, contratado: 1, cajero: 1, cajera: 1, abonado: 1, constructor: 1, constructora: 1, prestaron: 1, cheque: 1, cheques: 1, gerencia: 1, presidencia: 1, contrata: 1, titular: 1, demando: 1, trabaja: 1, trabaje: 1, casera: 1, caseros: 1, deudas: 1, deudor: 1, negocie: 1, salarios: 1, tenants: 1, lawyers: 1, accidents: 1 };
   var inVocab = {}; VOCAB.forEach(function (w) { inVocab[w] = 1; });
   // Edit distance, stopping early once it passes `max`.
   function near(a, b, max) {
@@ -47,9 +47,9 @@
     }
     return prev[b.length] <= max;
   }
-  var fixed = {};
+  var fixed = Object.create(null);   // no inherited names: "constructor" is a word here
   function fixWord(w) {
-    if (SMS[w]) return SMS[w];
+    if (Object.prototype.hasOwnProperty.call(SMS, w)) return SMS[w];
     if (w.length < 5 || /\d/.test(w)) return w;
     if (fixed[w] !== undefined) return fixed[w];
     var out = w.replace(/(.)\1{2,}/g, '$1');   // ayudaaaa

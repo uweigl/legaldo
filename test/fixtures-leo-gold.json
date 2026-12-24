@@ -1,5 +1,3208 @@
 [
  {
+  "q": "kiero ponerle nombre a mi negosio y que sea mio legal",
+  "lang": "es",
+  "ok": [
+   "nombre-comercial",
+   "marca"
+  ]
+ },
+ {
+  "q": "ando buscando montar una compañia yo solo, sin socio",
+  "lang": "es",
+  "ok": [
+   "eirl",
+   "persona-fisica",
+   "srl"
+  ]
+ },
+ {
+  "q": "vendo empanada en la calle y quiero estar legal con impuestos internos",
+  "lang": "es",
+  "ok": [
+   "persona-fisica",
+   "formalizacion-negocio",
+   "regimen-simplificado",
+   "rnc"
+  ]
+ },
+ {
+  "q": "tengo una iglesia chiquita y queremo sacarle los papeles",
+  "lang": "es",
+  "ok": [
+   "iglesias"
+  ]
+ },
+ {
+  "q": "cuanto sale montar una compañia aqui",
+  "lang": "es",
+  "ok": [
+   "srl",
+   "sas"
+  ]
+ },
+ {
+  "q": "el banco me pide el acta de la ultima asamblea de la compañia",
+  "lang": "es",
+  "ok": [
+   "actas",
+   "cumplimiento",
+   "certificaciones"
+  ]
+ },
+ {
+  "q": "mi compañia lleva años parada y debe un chin de papeles en la camara de comercio",
+  "lang": "es",
+  "ok": [
+   "regularizacion",
+   "cumplimiento"
+  ]
+ },
+ {
+  "q": "quiero sacar a un socio de los papeles de la compañia",
+  "lang": "es",
+  "ok": [
+   "modificacion",
+   "salida-socios",
+   "compra-empresa"
+  ]
+ },
+ {
+  "q": "voy a meter dos empleados y no se como inscribirlos en la tss",
+  "lang": "es",
+  "ok": [
+   "empleador"
+  ]
+ },
+ {
+  "q": "quiero poner una banca de loteria en el barrio",
+  "lang": "es",
+  "ok": [
+   "banca-loteria"
+  ]
+ },
+ {
+  "q": "que me piden pa abrir un salon de belleza",
+  "lang": "es",
+  "ok": [
+   "licencias"
+  ]
+ },
+ {
+  "q": "me toca hacer el papel ese del beneficiario final y no se como",
+  "lang": "es",
+  "ok": [
+   "beneficiario-final"
+  ]
+ },
+ {
+  "q": "quiero venderle al gobierno, como me inscribo de suplidor",
+  "lang": "es",
+  "ok": [
+   "proveedor-estado"
+  ]
+ },
+ {
+  "q": "kiero poner un consultorio de dentista",
+  "lang": "es",
+  "ok": [
+   "habilitacion-salud",
+   "practica-medica"
+  ]
+ },
+ {
+  "q": "hago jabones en mi casa, que permiso me hace falta pa venderlos en farmacia",
+  "lang": "es",
+  "ok": [
+   "registro-sanitario"
+  ]
+ },
+ {
+  "q": "se me metieron en el sistema de la empresa y se llevaron los datos de los clientes",
+  "lang": "es",
+  "ok": [
+   "ciberseguridad"
+  ]
+ },
+ {
+  "q": "vamos a montar un colegio, que pide el ministerio de educacion",
+  "lang": "es",
+  "ok": [
+   "educacion"
+  ]
+ },
+ {
+  "q": "la DGII me cayo arriba y me quiere embargar las cuentas del negocio",
+  "lang": "es",
+  "ok": [
+   "cobro-coactivo-dgii",
+   "fiscal"
+  ]
+ },
+ {
+  "q": "pague de mas en impuestos internos, como hago pa que me devuelvan",
+  "lang": "es",
+  "ok": [
+   "reembolso-impuestos"
+  ]
+ },
+ {
+  "q": "tengo una pistola que era de mi papa y no tiene papeles, quiero legalizarla",
+  "lang": "es",
+  "ok": [
+   "licencia-armas"
+  ]
+ },
+ {
+  "q": "quiero montar una guagua de pasajeros en una ruta",
+  "lang": "es",
+  "ok": [
+   "transporte-permisos"
+  ]
+ },
+ {
+  "q": "salud publica me cerro la cafeteria",
+  "lang": "es",
+  "ok": [
+   "restaurantes-bares",
+   "municipal",
+   "recurso-administrativo"
+  ]
+ },
+ {
+  "q": "le pusieron el sello de clausura a mi tienda los de impuestos internos",
+  "lang": "es",
+  "ok": [
+   "cobro-coactivo-dgii",
+   "fiscal"
+  ]
+ },
+ {
+  "q": "un cliente grande me pide firmar un papel de ke no voy a hablar de su informacion",
+  "lang": "es",
+  "ok": [
+   "confidencialidad"
+  ]
+ },
+ {
+  "q": "una muchacha me limpia la casa y quiero hacerle su contrato como manda la ley",
+  "lang": "es",
+  "ok": [
+   "trabajo-domestico",
+   "laboral"
+  ]
+ },
+ {
+  "q": "quiero que nadie mas use el logo que me hicieron",
+  "lang": "es",
+  "ok": [
+   "marca",
+   "busqueda-marca"
+  ]
+ },
+ {
+  "q": "se me venció la marca, la puedo renovar",
+  "lang": "es",
+  "ok": [
+   "marca-gestion"
+  ]
+ },
+ {
+  "q": "grabé un dembow y otro artista me copió la pista",
+  "lang": "es",
+  "ok": [
+   "derecho-autor",
+   "musica-entretenimiento",
+   "litigio-pi"
+  ]
+ },
+ {
+  "q": "tan vendiendo tenis falsos con mi marca en la duarte",
+  "lang": "es",
+  "ok": [
+   "litigio-pi",
+   "medidas-frontera"
+  ]
+ },
+ {
+  "q": "hice una aplicacion pa celulares y no quiero ke me roben el codigo",
+  "lang": "es",
+  "ok": [
+   "software",
+   "derecho-autor"
+  ]
+ },
+ {
+  "q": "me cerraron la cuenta de instagram con to mis seguidores",
+  "lang": "es",
+  "ok": [
+   "cuenta-suspendida"
+  ]
+ },
+ {
+  "q": "en mi bar pongo musica y vinieron a cobrarme por eso",
+  "lang": "es",
+  "ok": [
+   "musica-en-negocios"
+  ]
+ },
+ {
+  "q": "quiero escribir un libro y que quede a mi nombre",
+  "lang": "es",
+  "ok": [
+   "derecho-autor",
+   "contrato-editorial"
+  ]
+ },
+ {
+  "q": "voy a vender mi moto y no quiero lio despues",
+  "lang": "es",
+  "ok": [
+   "vehiculo"
+  ]
+ },
+ {
+  "q": "me debe un dinero y quiero mandarle una carta con abogado pa que se asuste y pague",
+  "lang": "es",
+  "ok": [
+   "cobro"
+  ]
+ },
+ {
+  "q": "quiero prestarle cuartos a un vecino pero con papel firmado",
+  "lang": "es",
+  "ok": [
+   "pagare"
+  ]
+ },
+ {
+  "q": "le trabaje pintando un edificio y el ingeniero no me ha pagao",
+  "lang": "es",
+  "ok": [
+   "cobro-obra",
+   "cobro"
+  ]
+ },
+ {
+  "q": "voy a contratar un ingeniero pa que me haga la casa, que tiene que decir el papel",
+  "lang": "es",
+  "ok": [
+   "construccion"
+  ]
+ },
+ {
+  "q": "voy a cantar en una fiesta patronal y quiero un contrato",
+  "lang": "es",
+  "ok": [
+   "deportistas-artistas",
+   "eventos"
+  ]
+ },
+ {
+  "q": "el salon donde hago la boda no me quiere devolver el avance",
+  "lang": "es",
+  "ok": [
+   "eventos",
+   "consumidor"
+  ]
+ },
+ {
+  "q": "mi socio me ta robando en el negocio",
+  "lang": "es",
+  "ok": [
+   "competencia-desleal",
+   "socio-minoritario",
+   "salida-socios",
+   "estafa-abuso-confianza"
+  ]
+ },
+ {
+  "q": "quiero salirme de un contrato ke firme y me cobran penalidad",
+  "lang": "es",
+  "ok": [
+   "terminacion-contrato"
+  ]
+ },
+ {
+  "q": "ya le pague to el prestamo y no me kiere devolver el pagaré",
+  "lang": "es",
+  "ok": [
+   "carta-saldo"
+  ]
+ },
+ {
+  "q": "mandé a buscar un alguacil pa notificar a uno que me debe",
+  "lang": "es",
+  "ok": [
+   "acto-alguacil",
+   "cobro"
+  ]
+ },
+ {
+  "q": "voy a comprar un solar y no se si el dueño es el dueño de verdad",
+  "lang": "es",
+  "ok": [
+   "titulo",
+   "due-diligence-terreno",
+   "certificacion-inmueble"
+  ]
+ },
+ {
+  "q": "me vendieron un solar que ya se lo habian vendio a otro",
+  "lang": "es",
+  "ok": [
+   "estafa-inmobiliaria",
+   "litis-tierras"
+  ]
+ },
+ {
+  "q": "el del segundo piso me ta filtrando agua pa mi cocina",
+  "lang": "es",
+  "ok": [
+   "filtraciones"
+  ]
+ },
+ {
+  "q": "el inkilino me dejo la casa destruida y se fue debiendo tres meses",
+  "lang": "es",
+  "ok": [
+   "desalojo"
+  ]
+ },
+ {
+  "q": "quieren subirme el alquiler al doble de un dia pa otro",
+  "lang": "es",
+  "ok": [
+   "inquilino"
+  ]
+ },
+ {
+  "q": "le preste la casa a una prima y ahora dice ke de ahi no la saca nadie",
+  "lang": "es",
+  "ok": [
+   "ocupante-sin-contrato"
+  ]
+ },
+ {
+  "q": "el gobierno me va a tumbar la casa pa hacer una carretera",
+  "lang": "es",
+  "ok": [
+   "expropiacion"
+  ]
+ },
+ {
+  "q": "el vecino me tranco el callejon por donde yo salgo",
+  "lang": "es",
+  "ok": [
+   "servidumbre",
+   "vecinos"
+  ]
+ },
+ {
+  "q": "me quieren quitar la casa por atraso con la asociacion de ahorros",
+  "lang": "es",
+  "ok": [
+   "ejecucion-hipotecaria"
+  ]
+ },
+ {
+  "q": "hise una mejora en un solar ajeno y ahora me quieren sacar",
+  "lang": "es",
+  "ok": [
+   "mejoras",
+   "compraventa-mejora",
+   "ocupante-sin-contrato"
+  ]
+ },
+ {
+  "q": "quiero hacerle un segundo piso a mi casa, tengo que sacar permiso",
+  "lang": "es",
+  "ok": [
+   "licencia-construccion"
+  ]
+ },
+ {
+  "q": "el que me vendio el apartamento no me quiere dar el titulo",
+  "lang": "es",
+  "ok": [
+   "compraventa",
+   "venta-no-transferida"
+  ]
+ },
+ {
+  "q": "mi tio se cogio el terreno de la familia y lo puso a su nombre",
+  "lang": "es",
+  "ok": [
+   "litis-tierras",
+   "heredero-no-reconocido",
+   "impugnacion-testamento",
+   "reserva-hereditaria",
+   "particion-judicial"
+  ]
+ },
+ {
+  "q": "en el residencial me quieren cortar el agua por deber mantenimiento",
+  "lang": "es",
+  "ok": [
+   "vecinos",
+   "administracion-condominio",
+   "asociacion-residencial"
+  ]
+ },
+ {
+  "q": "un corredor me vendió la casa y pide mas comision de la que hablamos",
+  "lang": "es",
+  "ok": [
+   "comision-inmobiliaria"
+  ]
+ },
+ {
+  "q": "quiero sacar el titulo de mi terreno, solo tengo un papel de compra",
+  "lang": "es",
+  "ok": [
+   "deslinde",
+   "titulacion-estado",
+   "venta-no-transferida",
+   "constancia-anotada-compra"
+  ]
+ },
+ {
+  "q": "quiero dividir mi finca en tres solares pa venderlos",
+  "lang": "es",
+  "ok": [
+   "subdivision"
+  ]
+ },
+ {
+  "q": "sacaron un titulo encima de mi terreno",
+  "lang": "es",
+  "ok": [
+   "litis-tierras"
+  ]
+ },
+ {
+  "q": "bienes nacionales me dio el solar pero nunca me dio titulo",
+  "lang": "es",
+  "ok": [
+   "titulacion-estado",
+   "vivienda-estado"
+  ]
+ },
+ {
+  "q": "compre en la playa y dicen ke eso es de medio ambiente",
+  "lang": "es",
+  "ok": [
+   "frente-mar-areas-protegidas"
+  ]
+ },
+ {
+  "q": "el papa de mi hija tiene un año que no pasa ni un peso",
+  "lang": "es",
+  "ok": [
+   "hijos"
+  ]
+ },
+ {
+  "q": "quiero saber cuanto me toca pasarle a mis dos hijos si me dejo de la mujer",
+  "lang": "es",
+  "ok": [
+   "hijos",
+   "demandado-pension"
+  ]
+ },
+ {
+  "q": "la mujer mia me pego cuerno y me quiero divorciar",
+  "lang": "es",
+  "ok": [
+   "divorcio-contencioso",
+   "divorcio"
+  ]
+ },
+ {
+  "q": "mi marido me da golpes y me voy a ir de la casa con los niños",
+  "lang": "es",
+  "ok": [
+   "violencia",
+   "medidas-provisionales-divorcio"
+  ]
+ },
+ {
+  "q": "me quiero casar por lo civil el mes que viene",
+  "lang": "es",
+  "ok": [
+   "matrimonio-civil"
+  ]
+ },
+ {
+  "q": "ese muchacho no es mio y me tan cobrando pension",
+  "lang": "es",
+  "ok": [
+   "paternidad",
+   "demandado-pension"
+  ]
+ },
+ {
+  "q": "mi niño va a viajar con la abuela pa new york, ke papel le hago",
+  "lang": "es",
+  "ok": [
+   "viaje-menor"
+  ]
+ },
+ {
+  "q": "quiero ponerle el apellido mio a mi hijo que nacio y no lo declare yo",
+  "lang": "es",
+  "ok": [
+   "paternidad",
+   "apellidos"
+  ]
+ },
+ {
+  "q": "a mi me declararon mi abuelos como si fueran mis padres",
+  "lang": "es",
+  "ok": [
+   "nulidad-acta",
+   "actas-civil",
+   "paternidad"
+  ]
+ },
+ {
+  "q": "quiero cambiarme el nombre porque no me gusta",
+  "lang": "es",
+  "ok": [
+   "cambio-nombre"
+  ]
+ },
+ {
+  "q": "no me dejan ver a mi nieta desde que mi hijo se separo",
+  "lang": "es",
+  "ok": [
+   "visitas-abuelos"
+  ]
+ },
+ {
+  "q": "una vecina le da golpes a sus hijos y quiero denunciarlo",
+  "lang": "es",
+  "ok": [
+   "proteccion-menores"
+  ]
+ },
+ {
+  "q": "mi hermano tiene problema de droga y no quiere internarse",
+  "lang": "es",
+  "ok": [
+   "salud-mental"
+  ]
+ },
+ {
+  "q": "se me perdio mi papa hace cinco años y no sabemos si ta vivo",
+  "lang": "es",
+  "ok": [
+   "ausencia"
+  ]
+ },
+ {
+  "q": "mi mujer cojio prestamos y ahora me quieren embargar a mi",
+  "lang": "es",
+  "ok": [
+   "proteccion-bienes-conyuge",
+   "bienes-embargados-tercero",
+   "deudas"
+  ]
+ },
+ {
+  "q": "un maestro ta mandandole mensajes malos a mi hija de 13",
+  "lang": "es",
+  "ok": [
+   "proteccion-menores",
+   "agresion-sexual",
+   "delitos-digitales"
+  ]
+ },
+ {
+  "q": "quiero meter a mi mama en mi seguro medico",
+  "lang": "es",
+  "ok": [
+   "dependientes-seguro"
+  ]
+ },
+ {
+  "q": "me toco el jefe y me dijo ke si hablo me bota",
+  "lang": "es",
+  "ok": [
+   "acoso-laboral",
+   "agresion-sexual"
+  ]
+ },
+ {
+  "q": "se murio la doña y los hermano tan peleando por la casa",
+  "lang": "es",
+  "ok": [
+   "particion-judicial",
+   "impugnacion-testamento",
+   "sucesion"
+  ]
+ },
+ {
+  "q": "mi papa murio y dejo una cuenta en el popular con dinero",
+  "lang": "es",
+  "ok": [
+   "bienes-fallecido"
+  ]
+ },
+ {
+  "q": "quiero hacer un papel pa ke mi hija pueda firmar por mi",
+  "lang": "es",
+  "ok": [
+   "poder"
+  ]
+ },
+ {
+  "q": "aparecio un hijo de papá que nadie conocia y quiere su parte",
+  "lang": "es",
+  "ok": [
+   "heredero-no-reconocido",
+   "impugnacion-testamento",
+   "sucesion"
+  ]
+ },
+ {
+  "q": "mi mama quiere pasarme la casa antes de morirse",
+  "lang": "es",
+  "ok": [
+   "donacion-inmueble",
+   "donacion"
+  ]
+ },
+ {
+  "q": "mi marido se murio y debia el prestamo de la casa",
+  "lang": "es",
+  "ok": [
+   "seguro-prestamo-fallecido"
+  ]
+ },
+ {
+  "q": "no sabemos si mi abuelo dejo testamento ni donde ta",
+  "lang": "es",
+  "ok": [
+   "busqueda-testamento"
+  ]
+ },
+ {
+  "q": "le firme un poder a un abogado y se lo quiero quitar",
+  "lang": "es",
+  "ok": [
+   "revocacion-poder",
+   "cambio-abogado"
+  ]
+ },
+ {
+  "q": "me casé con un dominicano y quiero la residencia",
+  "lang": "es",
+  "ok": [
+   "reunificacion",
+   "matrimonio-extranjero",
+   "residencia-temporal"
+  ]
+ },
+ {
+  "q": "se me venció la residencia y no la renové",
+  "lang": "es",
+  "ok": [
+   "residencia-renovacion",
+   "permiso-reentrada"
+  ]
+ },
+ {
+  "q": "soy cubana y quiero hacerme dominicana",
+  "lang": "es",
+  "ok": [
+   "nacionalidad"
+  ]
+ },
+ {
+  "q": "nací en nueva york pero mi mamá es dominicana, quiero mi cedula",
+  "lang": "es",
+  "ok": [
+   "nacionalidad-descendencia",
+   "cedula-pasaporte"
+  ]
+ },
+ {
+  "q": "quiero invitar a mi novia de colombia a que venga a pasear",
+  "lang": "es",
+  "ok": [
+   "visa-turista-invitacion"
+  ]
+ },
+ {
+  "q": "migracion no me deja salir del pais, salgo con un impedimento",
+  "lang": "es",
+  "ok": [
+   "deportacion",
+   "impedimento-salida-menor"
+  ]
+ },
+ {
+  "q": "tengo un haitiano trabajando en la finca y migracion lo ta buscando",
+  "lang": "es",
+  "ok": [
+   "cumplimiento-migratorio-empresa",
+   "trabajadores-temporeros",
+   "permiso-trabajo"
+  ]
+ },
+ {
+  "q": "me pasé de los 30 dias como turista, que multa me toca",
+  "lang": "es",
+  "ok": [
+   "recurso-migratorio"
+  ]
+ },
+ {
+  "q": "se me perdio el carnet de residente",
+  "lang": "es",
+  "ok": [
+   "certificacion-migratoria"
+  ]
+ },
+ {
+  "q": "mis padres son haitianos, naci aqui y me quitaron la cedula",
+  "lang": "es",
+  "ok": [
+   "naturalizacion-169-14",
+   "acta-cedula-suspendida",
+   "cedula-problemas"
+  ]
+ },
+ {
+  "q": "nunca me pagaron vacaciones en tre años",
+  "lang": "es",
+  "ok": [
+   "salarios-atrasados"
+  ]
+ },
+ {
+  "q": "me cancelaron estando de licencia medica",
+  "lang": "es",
+  "ok": [
+   "enfermedad-licencia-medica",
+   "despido-revision"
+  ]
+ },
+ {
+  "q": "me bajaron el sueldo sin preguntarme",
+  "lang": "es",
+  "ok": [
+   "cambio-condiciones"
+  ]
+ },
+ {
+  "q": "la empresa repartio bonificacion y a mi no me dieron na",
+  "lang": "es",
+  "ok": [
+   "bonificacion"
+  ]
+ },
+ {
+  "q": "firme un papel en blanco cuando entre a trabajar y ahora dicen que renuncie",
+  "lang": "es",
+  "ok": [
+   "despido-revision",
+   "prestaciones-reclamo",
+   "falsificacion-firma"
+  ]
+ },
+ {
+  "q": "me lleve un dedo con una maquina en la fabrica",
+  "lang": "es",
+  "ok": [
+   "accidente-trabajo"
+  ]
+ },
+ {
+  "q": "trabajo de guachiman 24 horas corrido y no me pagan la noche",
+  "lang": "es",
+  "ok": [
+   "bonificacion"
+  ]
+ },
+ {
+  "q": "me tienen cobrando por la izquierda sin seguro ni na",
+  "lang": "es",
+  "ok": [
+   "empleador-no-paga-tss"
+  ]
+ },
+ {
+  "q": "quiero mi dinero de la afp, tengo 60 y no trabajo ya",
+  "lang": "es",
+  "ok": [
+   "retiro-fondos-afp",
+   "pension-afp"
+  ]
+ },
+ {
+  "q": "me quiero ir del trabajo pero que me den algo",
+  "lang": "es",
+  "ok": [
+   "acuerdo-salida",
+   "despido-revision"
+  ]
+ },
+ {
+  "q": "me pusieron camara en el baño del trabajo",
+  "lang": "es",
+  "ok": [
+   "privacidad-trabajo"
+  ]
+ },
+ {
+  "q": "manejo uber y me bloquearon",
+  "lang": "es",
+  "ok": [
+   "trabajo-plataformas"
+  ]
+ },
+ {
+  "q": "soy enfermera del estado y me botaron cuando cambio el gobierno",
+  "lang": "es",
+  "ok": [
+   "servidor-publico",
+   "docentes-salud-publica"
+  ]
+ },
+ {
+  "q": "mi hijo de 16 quiere trabajar en un supermercado, se puede",
+  "lang": "es",
+  "ok": [
+   "pasantias-menores"
+  ]
+ },
+ {
+  "q": "cuanto me toca de liquidacion con dos años y pico",
+  "lang": "es",
+  "ok": [
+   "prestaciones-reclamo",
+   "despido-revision"
+  ]
+ },
+ {
+  "q": "un perro del vecino mordio a mi niña",
+  "lang": "es",
+  "ok": [
+   "animales-mascotas",
+   "responsabilidad-civil",
+   "vecinos"
+  ]
+ },
+ {
+  "q": "el banco me cobra un seguro ke yo no pedi",
+  "lang": "es",
+  "ok": [
+   "banco-reclamo"
+  ]
+ },
+ {
+  "q": "transferí cuartos a una cuenta equivocada",
+  "lang": "es",
+  "ok": [
+   "transferencia-error"
+  ]
+ },
+ {
+  "q": "mandé diez mil pesos a un numero que no era y no me lo devuelven",
+  "lang": "es",
+  "ok": [
+   "transferencia-error"
+  ]
+ },
+ {
+  "q": "me tienen harto los de cobros llamando a mi trabajo",
+  "lang": "es",
+  "ok": [
+   "acoso-cobradores"
+  ]
+ },
+ {
+  "q": "el banco me cerro la cuenta sin decir na",
+  "lang": "es",
+  "ok": [
+   "cuenta-bloqueada"
+  ]
+ },
+ {
+  "q": "salgo en data credito y yo no debo na",
+  "lang": "es",
+  "ok": [
+   "buro-credito"
+  ]
+ },
+ {
+  "q": "la policia le dio un tiro a mi hermano",
+  "lang": "es",
+  "ok": [
+   "abuso-policial",
+   "victimas",
+   "responsabilidad-estado"
+  ]
+ },
+ {
+  "q": "me allanaron la casa sin orden",
+  "lang": "es",
+  "ok": [
+   "abuso-policial"
+  ]
+ },
+ {
+  "q": "me tan extorsionando con unas fotos",
+  "lang": "es",
+  "ok": [
+   "imagenes-intimas",
+   "amenazas-acoso",
+   "delitos-digitales"
+  ]
+ },
+ {
+  "q": "me puse unos implantes y quede mal",
+  "lang": "es",
+  "ok": [
+   "cirugia-estetica",
+   "negligencia-medica"
+  ]
+ },
+ {
+  "q": "el doctor me dejó una gasa por dentro",
+  "lang": "es",
+  "ok": [
+   "negligencia-medica"
+  ]
+ },
+ {
+  "q": "la luz me quemó la nevera y el televisor cuando volvio de golpe",
+  "lang": "es",
+  "ok": [
+   "accidente-electrico",
+   "servicios-publicos"
+  ]
+ },
+ {
+  "q": "el agua no llega hace un mes y la factura si",
+  "lang": "es",
+  "ok": [
+   "servicios-publicos"
+  ]
+ },
+ {
+  "q": "perdí el vuelo por culpa de la aerolinea y no me kieren devolver",
+  "lang": "es",
+  "ok": [
+   "aerolineas"
+  ]
+ },
+ {
+  "q": "perdí mi matricula del carro",
+  "lang": "es",
+  "ok": [
+   "vehiculo-tramites"
+  ]
+ },
+ {
+  "q": "me quitaron el carro los de la amet y ta en el canodromo",
+  "lang": "es",
+  "ok": [
+   "multas-transito",
+   "vehiculo-tramites"
+  ]
+ },
+ {
+  "q": "tengo un reguero de multa del intrant y no puedo renovar la licencia",
+  "lang": "es",
+  "ok": [
+   "multas-transito"
+  ]
+ },
+ {
+  "q": "me demandó una financiera por un prestamo que ya pagué",
+  "lang": "es",
+  "ok": [
+   "defensa-demanda",
+   "carta-saldo"
+  ]
+ },
+ {
+  "q": "perdi el juicio y quiero apelar",
+  "lang": "es",
+  "ok": [
+   "apelacion"
+  ]
+ },
+ {
+  "q": "mi hermano ta preso y ya cumplio la mitad de la condena",
+  "lang": "es",
+  "ok": [
+   "ejecucion-pena"
+  ]
+ },
+ {
+  "q": "un tipo me enamoro por facebook y me saco 5 mil dolares",
+  "lang": "es",
+  "ok": [
+   "estafa-abuso-confianza",
+   "delitos-digitales"
+  ]
+ },
+ {
+  "q": "le entregué el carro a un mecanico y no aparece ni el ni el carro",
+  "lang": "es",
+  "ok": [
+   "robo-recuperacion",
+   "estafa-abuso-confianza"
+  ]
+ },
+ {
+  "q": "me cayó un poste de luz encima del carro",
+  "lang": "es",
+  "ok": [
+   "accidente-electrico",
+   "responsabilidad-civil"
+  ]
+ },
+ {
+  "q": "compre por internet y nunca me llego el paquete",
+  "lang": "es",
+  "ok": [
+   "compras-internet"
+  ]
+ },
+ {
+  "q": "le puse una demanda a un señor y quiero que no venda la casa mientras tanto",
+  "lang": "es",
+  "ok": [
+   "embargo-conservatorio",
+   "litis-tierras"
+  ]
+ },
+ {
+  "q": "soy raso de la policia y me cancelaron sin razon",
+  "lang": "es",
+  "ok": [
+   "policia-militar"
+  ]
+ },
+ {
+  "q": "mi vecino pone un radio a to volumen to la noche",
+  "lang": "es",
+  "ok": [
+   "vecinos"
+  ]
+ },
+ {
+  "q": "compre un tiempo compartio en punta cana y no lo quiero",
+  "lang": "es",
+  "ok": [
+   "tiempo-compartido"
+  ]
+ },
+ {
+  "q": "soy de los que ta en bonao, la mina nos daña el agua del rio",
+  "lang": "es",
+  "ok": [
+   "ambiental-litigio",
+   "accion-colectiva"
+  ]
+ },
+ {
+  "q": "quiero comprar un hotelito en samaná con un socio italiano",
+  "lang": "es",
+  "ok": [
+   "hoteles",
+   "compra-extranjeros",
+   "socio-inversionista"
+  ]
+ },
+ {
+  "q": "vivo fuera y kiero abrir una cuenta de banco alla",
+  "lang": "es",
+  "ok": [
+   "cuenta-bancaria"
+  ]
+ },
+ {
+  "q": "heredé de mi papá en españa y en rd, como se hace",
+  "lang": "es",
+  "ok": [
+   "sucesion-internacional"
+  ]
+ },
+ {
+  "q": "quiero ponerle sello de la haya a mi titulo de la universidad",
+  "lang": "es",
+  "ok": [
+   "titulos-academicos",
+   "apostilla"
+  ]
+ },
+ {
+  "q": "estoy en madrid y mi cedula se venció",
+  "lang": "es",
+  "ok": [
+   "cedula-pasaporte"
+  ]
+ },
+ {
+  "q": "quiero ponerme en regla con mi puesto de frituras",
+  "lang": "es",
+  "ok": [
+   "formalizacion-negocio",
+   "persona-fisica",
+   "regimen-simplificado",
+   "restaurantes-bares"
+  ]
+ },
+ {
+  "q": "mi hermana y yo vamos a montar un negocio juntas, como lo ponemos en papeles",
+  "lang": "es",
+  "ok": [
+   "srl",
+   "sas",
+   "acuerdo-socios"
+  ]
+ },
+ {
+  "q": "quiero cambiar la direccion y el gerente de mi compañia",
+  "lang": "es",
+  "ok": [
+   "modificacion"
+  ]
+ },
+ {
+  "q": "necesito facturar con numero de comprobante",
+  "lang": "es",
+  "ok": [
+   "ncf"
+  ]
+ },
+ {
+  "q": "que permiso lleva un drink en la zona colonial",
+  "lang": "es",
+  "ok": [
+   "restaurantes-bares",
+   "licencias"
+  ]
+ },
+ {
+  "q": "me llego una carta de impuestos internos que tengo inconsistencias",
+  "lang": "es",
+  "ok": [
+   "fiscalizacion-dgii",
+   "fiscal"
+  ]
+ },
+ {
+  "q": "tengo contenedores trancaos en aduanas",
+  "lang": "es",
+  "ok": [
+   "mercancia-retenida",
+   "aduanas"
+  ]
+ },
+ {
+  "q": "kiero poner una farmacia",
+  "lang": "es",
+  "ok": [
+   "habilitacion-salud",
+   "farmaceutico"
+  ]
+ },
+ {
+  "q": "otra persona registro mi marca primero que yo",
+  "lang": "es",
+  "ok": [
+   "marca-gestion",
+   "marca-cancelacion",
+   "litigio-pi"
+  ]
+ },
+ {
+  "q": "me robaron un diseño que hice pa unas camisetas",
+  "lang": "es",
+  "ok": [
+   "derecho-autor",
+   "creativos-encargos",
+   "litigio-pi"
+  ]
+ },
+ {
+  "q": "alguien ta usando mi cara en un anuncio",
+  "lang": "es",
+  "ok": [
+   "publicidad-imagen"
+  ]
+ },
+ {
+  "q": "quiero ke mi cancion este registrada",
+  "lang": "es",
+  "ok": [
+   "derecho-autor"
+  ]
+ },
+ {
+  "q": "un cliente no me kiere pagar una factura de hace 6 meses",
+  "lang": "es",
+  "ok": [
+   "cobro"
+  ]
+ },
+ {
+  "q": "le vendi el carro a uno a pagos y no ha seguido pagando",
+  "lang": "es",
+  "ok": [
+   "cobro",
+   "garantia-mobiliaria",
+   "vehiculo",
+   "demanda-civil"
+  ]
+ },
+ {
+  "q": "quiero un papel firmado de ke me van a pagar poco a poco",
+  "lang": "es",
+  "ok": [
+   "reconocimiento-deuda"
+  ]
+ },
+ {
+  "q": "un abogado que me revise un contrato antes de firmar",
+  "lang": "es",
+  "ok": [
+   "contrato"
+  ]
+ },
+ {
+  "q": "me pusieron de garante y no quiero seguir",
+  "lang": "es",
+  "ok": [
+   "fiador-garante",
+   "fiador-alquiler"
+  ]
+ },
+ {
+  "q": "quiero sacar a la gente que me alquila porque necesito la casa pa mi",
+  "lang": "es",
+  "ok": [
+   "desalojo"
+  ]
+ },
+ {
+  "q": "me dieron una semana pa mudarme y tengo niños",
+  "lang": "es",
+  "ok": [
+   "inquilino"
+  ]
+ },
+ {
+  "q": "unos haitianos se metieron en un terreno mio en la altagracia",
+  "lang": "es",
+  "ok": [
+   "invasion"
+  ]
+ },
+ {
+  "q": "el agrimensor dice que mi solar mide menos",
+  "lang": "es",
+  "ok": [
+   "actualizacion-mensura",
+   "deslinde"
+  ]
+ },
+ {
+  "q": "quiero vender una casa que todavia le debo al banco",
+  "lang": "es",
+  "ok": [
+   "inmueble-hipotecado-venta"
+  ]
+ },
+ {
+  "q": "compre un apto en plano y no me lo entregan",
+  "lang": "es",
+  "ok": [
+   "construccion-defectuosa",
+   "rescision-compra",
+   "estafa-inmobiliaria",
+   "proyecto-paralizado"
+  ]
+ },
+ {
+  "q": "el vecino me tiro la verja pa mi lado",
+  "lang": "es",
+  "ok": [
+   "servidumbre",
+   "actualizacion-mensura",
+   "litis-tierras"
+  ]
+ },
+ {
+  "q": "me boto la mujer de la casa y no me deja ver los niños",
+  "lang": "es",
+  "ok": [
+   "cambio-guarda",
+   "hijos",
+   "medidas-provisionales-divorcio"
+  ]
+ },
+ {
+  "q": "quiero dejarme de mi esposo por la buena",
+  "lang": "es",
+  "ok": [
+   "divorcio"
+  ]
+ },
+ {
+  "q": "no se donde vive mi esposo hace como diez años y me quiero volver a casar",
+  "lang": "es",
+  "ok": [
+   "divorcio-conyuge-ausente"
+  ]
+ },
+ {
+  "q": "tengo 40 años y no tengo acta de nacimiento",
+  "lang": "es",
+  "ok": [
+   "declaracion-tardia"
+  ]
+ },
+ {
+  "q": "el nombre de mi mama ta mal en mi acta",
+  "lang": "es",
+  "ok": [
+   "actas-civil"
+  ]
+ },
+ {
+  "q": "mi ex no me kiere firmar la visa del niño",
+  "lang": "es",
+  "ok": [
+   "permiso-judicial-menor"
+  ]
+ },
+ {
+  "q": "gano menos ahora y no puedo con la pension que me pusieron",
+  "lang": "es",
+  "ok": [
+   "revision-pension"
+  ]
+ },
+ {
+  "q": "el que era marido mio me anda persiguiendo y me amenaza",
+  "lang": "es",
+  "ok": [
+   "violencia",
+   "amenazas-acoso"
+  ]
+ },
+ {
+  "q": "estamos juntos hace 15 años y compramos casa, ahora el se va con otra",
+  "lang": "es",
+  "ok": [
+   "bienes-union-libre",
+   "inmueble-pareja"
+  ]
+ },
+ {
+  "q": "quiero criar a mi sobrina que la mama la dejo tirada",
+  "lang": "es",
+  "ok": [
+   "guarda-familiar",
+   "proteccion-menores"
+  ]
+ },
+ {
+  "q": "murio mi abuela y nadie sabe que hacer con la casa",
+  "lang": "es",
+  "ok": [
+   "sucesion",
+   "traspaso-inmueble-heredado"
+  ]
+ },
+ {
+  "q": "quiero dejarle la casa a mi nieto cuando me muera",
+  "lang": "es",
+  "ok": [
+   "testamento",
+   "plan-patrimonial"
+  ]
+ },
+ {
+  "q": "un hermano vive en la casa de los viejos y no deja que se venda",
+  "lang": "es",
+  "ok": [
+   "particion-judicial",
+   "indivision",
+   "particion-inmueble"
+  ]
+ },
+ {
+  "q": "estoy en italia y tengo que firmar una venta alla",
+  "lang": "es",
+  "ok": [
+   "firma-desde-exterior",
+   "poder"
+  ]
+ },
+ {
+  "q": "soy español y me quiero quedar a vivir en puerto plata",
+  "lang": "es",
+  "ok": [
+   "residencia-temporal",
+   "residencia-inversion",
+   "relocalizacion"
+  ]
+ },
+ {
+  "q": "mi esposa es peruana y quiero que viva aqui legal",
+  "lang": "es",
+  "ok": [
+   "reunificacion",
+   "matrimonio-extranjero",
+   "residencia-temporal"
+  ]
+ },
+ {
+  "q": "tengo hijo nacido en boston y quiero que sea dominicano tambien",
+  "lang": "es",
+  "ok": [
+   "nacionalidad-descendencia"
+  ]
+ },
+ {
+  "q": "me cancelaron y me dieron un cheque chiquitico",
+  "lang": "es",
+  "ok": [
+   "prestaciones-reclamo",
+   "despido-revision"
+  ]
+ },
+ {
+  "q": "me deben el sueldo de dos meses",
+  "lang": "es",
+  "ok": [
+   "salarios-atrasados"
+  ]
+ },
+ {
+  "q": "me botaron porque sali preñada",
+  "lang": "es",
+  "ok": [
+   "maternidad"
+  ]
+ },
+ {
+  "q": "me pusieron a trabajar los domingo sin pagarme extra",
+  "lang": "es",
+  "ok": [
+   "bonificacion"
+  ]
+ },
+ {
+  "q": "trabajo en una casa de familia y no me dan ni dia libre",
+  "lang": "es",
+  "ok": [
+   "trabajo-domestico"
+  ]
+ },
+ {
+  "q": "la empresa me descuenta el seguro y no lo paga",
+  "lang": "es",
+  "ok": [
+   "empleador-no-paga-tss"
+  ]
+ },
+ {
+  "q": "me lastime la espalda cargando cajas en el trabajo",
+  "lang": "es",
+  "ok": [
+   "accidente-trabajo"
+  ]
+ },
+ {
+  "q": "me dieron un golpe en el carro y el tipo no tiene seguro",
+  "lang": "es",
+  "ok": [
+   "accidente-sin-seguro",
+   "accidente-transito"
+  ]
+ },
+ {
+  "q": "el celular que compre salio malo y la tienda no responde",
+  "lang": "es",
+  "ok": [
+   "consumidor"
+  ]
+ },
+ {
+  "q": "no puedo pagar las tarjetas",
+  "lang": "es",
+  "ok": [
+   "deudas"
+  ]
+ },
+ {
+  "q": "me llamo un alguacil que me van a embargar los muebles",
+  "lang": "es",
+  "ok": [
+   "defensa-demanda",
+   "levantamiento-embargo"
+  ]
+ },
+ {
+  "q": "mi sobrino cayo preso anoche",
+  "lang": "es",
+  "ok": [
+   "familiar-detenido"
+  ]
+ },
+ {
+  "q": "me hackearon el whatsapp y tan pidiendo cuartos a mi familia",
+  "lang": "es",
+  "ok": [
+   "delitos-digitales",
+   "suplantacion-identidad"
+  ]
+ },
+ {
+  "q": "me rompieron la casa y se llevaron to",
+  "lang": "es",
+  "ok": [
+   "robo-recuperacion",
+   "querella"
+  ]
+ },
+ {
+  "q": "el seguro medico no me cubre una medicina cara",
+  "lang": "es",
+  "ok": [
+   "amparo-salud",
+   "ars-reclamo"
+  ]
+ },
+ {
+  "q": "me robaron el carro y aparecio con otra placa",
+  "lang": "es",
+  "ok": [
+   "robo-recuperacion",
+   "vehiculo-tramites"
+  ]
+ },
+ {
+  "q": "estan poniendo mentiras mias en las redes",
+  "lang": "es",
+  "ok": [
+   "difamacion-injuria",
+   "delitos-digitales"
+  ]
+ },
+ {
+  "q": "quiero limpiar mi nombre, tengo ficha en la policia",
+  "lang": "es",
+  "ok": [
+   "retiro-ficha"
+  ]
+ },
+ {
+  "q": "kiero apostillar un acta de matrimonio",
+  "lang": "es",
+  "ok": [
+   "apostilla"
+  ]
+ },
+ {
+  "q": "quiero vender mi apartamento, que papeles busco primero",
+  "lang": "es",
+  "ok": [
+   "compraventa",
+   "certificacion-inmueble",
+   "ganancia-capital-inmueble"
+  ]
+ },
+ {
+  "q": "el dueño quiere que me vaya antes de que termine el contrato",
+  "lang": "es",
+  "ok": [
+   "inquilino"
+  ]
+ },
+ {
+  "q": "le alquilé a unos muchachos y me tienen el patio lleno de basura y bulla",
+  "lang": "es",
+  "ok": [
+   "desalojo",
+   "vecinos"
+  ]
+ },
+ {
+  "q": "perdí el papel del titulo cuando se inundó la casa",
+  "lang": "es",
+  "ok": [
+   "duplicado-titulo"
+  ]
+ },
+ {
+  "q": "quiero hipotecar mi casa pa un prestamo",
+  "lang": "es",
+  "ok": [
+   "hipoteca",
+   "prestamo-hipotecario"
+  ]
+ },
+ {
+  "q": "mi vecina corrió la cerca de noche",
+  "lang": "es",
+  "ok": [
+   "servidumbre",
+   "actualizacion-mensura",
+   "litis-tierras"
+  ]
+ },
+ {
+  "q": "el maestro constructor cogió el dinero y no volvió mas",
+  "lang": "es",
+  "ok": [
+   "construccion-defectuosa",
+   "estafa-abuso-confianza",
+   "construccion"
+  ]
+ },
+ {
+  "q": "quiero alquilar mi casa por airbnb, que tengo que hacer",
+  "lang": "es",
+  "ok": [
+   "alquiler-vacacional"
+  ]
+ },
+ {
+  "q": "me salio moho y goteras de la casa de al lado",
+  "lang": "es",
+  "ok": [
+   "filtraciones"
+  ]
+ },
+ {
+  "q": "hay una gente viviendo en la finca de mi abuelo sin permiso",
+  "lang": "es",
+  "ok": [
+   "invasion",
+   "ocupante-sin-contrato"
+  ]
+ },
+ {
+  "q": "mi hija quiere irse a estudiar a mexico y es menor",
+  "lang": "es",
+  "ok": [
+   "viaje-menor",
+   "permiso-judicial-menor"
+  ]
+ },
+ {
+  "q": "me voy a dejar de mi marido, el no quiere darme nada",
+  "lang": "es",
+  "ok": [
+   "divorcio-contencioso",
+   "divorcio",
+   "particion-divorcio"
+  ]
+ },
+ {
+  "q": "llevo dos años separada y el no me firma",
+  "lang": "es",
+  "ok": [
+   "divorcio-contencioso"
+  ]
+ },
+ {
+  "q": "el papa del niño ta en estados unidos y no manda dinero",
+  "lang": "es",
+  "ok": [
+   "pension-exterior"
+  ]
+ },
+ {
+  "q": "nunca le puse el apellido a mi hija y ahora quiero hacerlo",
+  "lang": "es",
+  "ok": [
+   "paternidad"
+  ]
+ },
+ {
+  "q": "mi hija nacio en la casa y no tiene papeles",
+  "lang": "es",
+  "ok": [
+   "declaracion-tardia"
+  ]
+ },
+ {
+  "q": "me escribieron el apellido con s y es con z",
+  "lang": "es",
+  "ok": [
+   "actas-civil",
+   "apellidos"
+  ]
+ },
+ {
+  "q": "mi suegra se quiere quedar con los niños cuando mi esposo murio",
+  "lang": "es",
+  "ok": [
+   "guarda-familiar",
+   "visitas-abuelos",
+   "cambio-guarda"
+  ]
+ },
+ {
+  "q": "quiero adoptar una niña",
+  "lang": "es",
+  "ok": [
+   "adopcion"
+  ]
+ },
+ {
+  "q": "el novio de mi hija la golpeo y ella no quiere denunciar",
+  "lang": "es",
+  "ok": [
+   "violencia"
+  ]
+ },
+ {
+  "q": "mi abuelo ya no conoce a nadie y hay que cobrarle la pension",
+  "lang": "es",
+  "ok": [
+   "tutela",
+   "adultos-mayores"
+  ]
+ },
+ {
+  "q": "quiero hacer un testamento",
+  "lang": "es",
+  "ok": [
+   "testamento"
+  ]
+ },
+ {
+  "q": "murio mi tio soltero sin hijos, quien hereda",
+  "lang": "es",
+  "ok": [
+   "sucesion"
+  ]
+ },
+ {
+  "q": "mi hermana vendio la casa de mami sin decirnos",
+  "lang": "es",
+  "ok": [
+   "impugnacion-testamento",
+   "particion-judicial",
+   "reserva-hereditaria",
+   "litis-tierras",
+   "falsificacion-firma"
+  ]
+ },
+ {
+  "q": "quiero darle un poder a mi mama para vender el carro",
+  "lang": "es",
+  "ok": [
+   "poder"
+  ]
+ },
+ {
+  "q": "hay que pagar algo a la dgii por la herencia",
+  "lang": "es",
+  "ok": [
+   "impuesto-sucesoral"
+  ]
+ },
+ {
+  "q": "quiero revocar el poder que le di a mi cuñado",
+  "lang": "es",
+  "ok": [
+   "revocacion-poder"
+  ]
+ },
+ {
+  "q": "me botaron por estar enferma",
+  "lang": "es",
+  "ok": [
+   "enfermedad-licencia-medica",
+   "despido-revision"
+  ]
+ },
+ {
+  "q": "me despidieron por whatsapp",
+  "lang": "es",
+  "ok": [
+   "despido-revision",
+   "prestaciones-reclamo"
+  ]
+ },
+ {
+  "q": "renuncié y no me han pagado las vacaciones",
+  "lang": "es",
+  "ok": [
+   "salarios-atrasados",
+   "prestaciones-reclamo"
+  ]
+ },
+ {
+  "q": "hago 14 horas al dia y me pagan lo mismo",
+  "lang": "es",
+  "ok": [
+   "bonificacion"
+  ]
+ },
+ {
+  "q": "mi patrona no me paga hace dos quincenas, limpio casas",
+  "lang": "es",
+  "ok": [
+   "salarios-atrasados",
+   "trabajo-domestico"
+  ]
+ },
+ {
+  "q": "la empresa quebró y nos mandaron a todos pa la casa",
+  "lang": "es",
+  "ok": [
+   "cierre-empresa-trabajadores"
+  ]
+ },
+ {
+  "q": "el encargado me dice groserias y me manda fotos",
+  "lang": "es",
+  "ok": [
+   "acoso-laboral"
+  ]
+ },
+ {
+  "q": "me cambiaron de turno pa la noche sin avisar",
+  "lang": "es",
+  "ok": [
+   "cambio-condiciones"
+  ]
+ },
+ {
+  "q": "me hicieron contrato por tres meses y me lo renuevan hace cuatro años",
+  "lang": "es",
+  "ok": [
+   "falso-independiente",
+   "despido-revision",
+   "prestaciones-reclamo",
+   "contrato-empleado"
+  ]
+ },
+ {
+  "q": "no aparezco en la tss y llevo cinco años ahi",
+  "lang": "es",
+  "ok": [
+   "empleador-no-paga-tss",
+   "historial-tss"
+  ]
+ },
+ {
+  "q": "a mi papa le negaron la pension por discapacidad",
+  "lang": "es",
+  "ok": [
+   "pension-afp"
+  ]
+ },
+ {
+  "q": "me caí en un hoyo de la calle y me rompí el pie",
+  "lang": "es",
+  "ok": [
+   "responsabilidad-estado",
+   "responsabilidad-civil"
+  ]
+ },
+ {
+  "q": "un camion le dio a mi casa y el dueño no aparece",
+  "lang": "es",
+  "ok": [
+   "accidente-transito",
+   "responsabilidad-civil",
+   "accidente-sin-seguro"
+  ]
+ },
+ {
+  "q": "me dieron una multa que no era mia",
+  "lang": "es",
+  "ok": [
+   "multas-transito"
+  ]
+ },
+ {
+  "q": "la nevera nueva no enfría y no me dan garantia",
+  "lang": "es",
+  "ok": [
+   "consumidor"
+  ]
+ },
+ {
+  "q": "compre un carro y resulta que era robado",
+  "lang": "es",
+  "ok": [
+   "vehiculo-defectuoso",
+   "vehiculo-tramites",
+   "estafa-abuso-confianza",
+   "robo-recuperacion"
+  ]
+ },
+ {
+  "q": "me sacaron dinero de la tarjeta sin yo saber",
+  "lang": "es",
+  "ok": [
+   "banco-reclamo"
+  ]
+ },
+ {
+  "q": "una financiera me cobra unos intereses que no acaban nunca",
+  "lang": "es",
+  "ok": [
+   "prestamistas-usura",
+   "deudas"
+  ]
+ },
+ {
+  "q": "el prestamista me tiene la tarjeta de cobro quitada",
+  "lang": "es",
+  "ok": [
+   "prestamistas-usura"
+  ]
+ },
+ {
+  "q": "un amigo cogió un prestamo a mi nombre",
+  "lang": "es",
+  "ok": [
+   "suplantacion-identidad",
+   "fiador-garante",
+   "estafa-abuso-confianza"
+  ]
+ },
+ {
+  "q": "di un dinero en un negocio que prometia el doble y se cayó",
+  "lang": "es",
+  "ok": [
+   "fraude-inversiones"
+  ]
+ },
+ {
+  "q": "me cogieron la cedula pa sacar un telefono",
+  "lang": "es",
+  "ok": [
+   "suplantacion-identidad"
+  ]
+ },
+ {
+  "q": "una muchacha me acusa de algo que no hice y me citaron en la fiscalia",
+  "lang": "es",
+  "ok": [
+   "defensa-penal"
+  ]
+ },
+ {
+  "q": "mi primo ta en najayo y no tiene abogado",
+  "lang": "es",
+  "ok": [
+   "defensa-penal",
+   "familiar-detenido",
+   "revision-coercion"
+  ]
+ },
+ {
+  "q": "quiero poner una denuncia por robo",
+  "lang": "es",
+  "ok": [
+   "robo-recuperacion",
+   "querella"
+  ]
+ },
+ {
+  "q": "el papa de mi amiga ta preso por no pagar pension",
+  "lang": "es",
+  "ok": [
+   "demandado-pension"
+  ]
+ },
+ {
+  "q": "en la clinica me dieron un medicamento que me hizo daño",
+  "lang": "es",
+  "ok": [
+   "negligencia-medica"
+  ]
+ },
+ {
+  "q": "mi mama se cayo en el hospital y la dejaron sola",
+  "lang": "es",
+  "ok": [
+   "negligencia-medica"
+  ]
+ },
+ {
+  "q": "la universidad no me quiere entregar mi titulo",
+  "lang": "es",
+  "ok": [
+   "educacion-reclamo",
+   "titulos-academicos"
+  ]
+ },
+ {
+  "q": "quiero traer mercancia de china",
+  "lang": "es",
+  "ok": [
+   "aduanas",
+   "comercio-internacional"
+  ]
+ },
+ {
+  "q": "quiero abrir una empresa y vivo en los estados unidos",
+  "lang": "es",
+  "ok": [
+   "srl",
+   "empresa-en-el-exterior",
+   "sucursal"
+  ]
+ },
+ {
+  "q": "voy a poner una pagina pa vender ropa por internet",
+  "lang": "es",
+  "ok": [
+   "comercio-electronico"
+  ]
+ },
+ {
+  "q": "quiero contratar una persona pa la caja, como hago el contrato",
+  "lang": "es",
+  "ok": [
+   "laboral",
+   "empleador"
+  ]
+ },
+ {
+  "q": "dejé de declarar los impuestos y ahora no me dan el papel de estar al dia",
+  "lang": "es",
+  "ok": [
+   "regularizacion-fiscal",
+   "certificaciones"
+  ]
+ },
+ {
+  "q": "otro usa el nombre de mi colmado",
+  "lang": "es",
+  "ok": [
+   "nombre-comercial",
+   "litigio-pi",
+   "marca"
+  ]
+ },
+ {
+  "q": "quiero poner un food truck",
+  "lang": "es",
+  "ok": [
+   "restaurantes-bares",
+   "licencias",
+   "vendedores-espacio-publico"
+  ]
+ },
+ {
+  "q": "mi compañero de negocio no quiere enseñarme las cuentas",
+  "lang": "es",
+  "ok": [
+   "socio-minoritario",
+   "competencia-desleal"
+  ]
+ },
+ {
+  "q": "mi esposo es haitiano y quiere sus papeles",
+  "lang": "es",
+  "ok": [
+   "reunificacion",
+   "residencia-temporal"
+  ]
+ },
+ {
+  "q": "soy italiana jubilada y quiero vivir en las terrenas",
+  "lang": "es",
+  "ok": [
+   "residencia-inversion",
+   "relocalizacion"
+  ]
+ },
+ {
+  "q": "me negaron la visa de estudiante de aqui",
+  "lang": "es",
+  "ok": [
+   "visa-negocios",
+   "recurso-migratorio"
+  ]
+ },
+ {
+  "q": "entré legal pero se me venció la estadía",
+  "lang": "es",
+  "ok": [
+   "recurso-migratorio"
+  ]
+ },
+ {
+  "q": "vivo en madrid y quiero casarme alla",
+  "lang": "es",
+  "ok": [
+   "solteria"
+  ]
+ },
+ {
+  "q": "me hace falta un acta con sello pa españa",
+  "lang": "es",
+  "ok": [
+   "apostilla",
+   "actas-civil"
+  ]
+ },
+ {
+  "q": "quiero comprar un terreno desde nueva york sin que me engañen",
+  "lang": "es",
+  "ok": [
+   "due-diligence-terreno",
+   "titulo",
+   "compra-extranjeros",
+   "due-diligence"
+  ]
+ },
+ {
+  "q": "mandé dinero a mi hermano pa una casa y la puso a nombre de el",
+  "lang": "es",
+  "ok": [
+   "bienes-a-nombre-tercero"
+  ]
+ },
+ {
+  "q": "estuve preso en eeuu y me devolvieron, necesito cedula",
+  "lang": "es",
+  "ok": [
+   "deportados-reinsercion"
+  ]
+ },
+ {
+  "q": "un abogado me dejo el caso tirado",
+  "lang": "es",
+  "ok": [
+   "cambio-abogado",
+   "reclamo-profesional"
+  ]
+ },
+ {
+  "q": "el juez me condeno sin yo estar",
+  "lang": "es",
+  "ok": [
+   "sentencia-en-defecto"
+  ]
+ },
+ {
+  "q": "me quieren embargar el sueldo",
+  "lang": "es",
+  "ok": [
+   "levantamiento-embargo",
+   "defensa-demanda",
+   "deudas"
+  ]
+ },
+ {
+  "q": "la junta de vecinos me quiere multar",
+  "lang": "es",
+  "ok": [
+   "asociacion-residencial",
+   "vecinos",
+   "asociaciones-gremios"
+  ]
+ },
+ {
+  "q": "el colegio no me da las notas de mi hijo porque debo",
+  "lang": "es",
+  "ok": [
+   "educacion-reclamo"
+  ]
+ },
+ {
+  "q": "mi ex marido publicó fotos de mis hijos en facebook y no quiero",
+  "lang": "es",
+  "ok": [
+   "menores-redes"
+  ]
+ },
+ {
+  "q": "quiero hacer un acuerdo con mi novia que vive conmigo por si nos dejamos",
+  "lang": "es",
+  "ok": [
+   "union-libre"
+  ]
+ },
+ {
+  "q": "el tigre que me vendio el telefono me bloqueo y no me llego na",
+  "lang": "es",
+  "ok": [
+   "estafa-abuso-confianza",
+   "delitos-digitales",
+   "compras-internet"
+  ]
+ },
+ {
+  "q": "tengo un inquilino que se volvio loco y amenaza a los demas",
+  "lang": "es",
+  "ok": [
+   "desalojo",
+   "amenazas-acoso"
+  ]
+ },
+ {
+  "q": "la doña donde yo vivo alquilada murio y los hijos me quieren fuera",
+  "lang": "es",
+  "ok": [
+   "inquilino"
+  ]
+ },
+ {
+  "q": "kiero saver si puedo sacar a mi ermano de la casa ke nos dejaron",
+  "lang": "es",
+  "ok": [
+   "particion-judicial",
+   "ocupante-sin-contrato",
+   "particion-inmueble"
+  ]
+ },
+ {
+  "q": "mis primos vendieron las tierras de abuelo sin contar con nosotros",
+  "lang": "es",
+  "ok": [
+   "impugnacion-testamento",
+   "litis-tierras",
+   "sucesion-antigua",
+   "reserva-hereditaria",
+   "particion-judicial"
+  ]
+ },
+ {
+  "q": "quiero sacarle provecho a un solar y uno me ofrece hacer apartamentos ahi",
+  "lang": "es",
+  "ok": [
+   "permuta-aporte-terreno",
+   "proyecto-inmobiliario"
+  ]
+ },
+ {
+  "q": "mi casa ta en un barrio y no tiene titulo, la quiero vender",
+  "lang": "es",
+  "ok": [
+   "compraventa-mejora",
+   "titulacion-estado"
+  ]
+ },
+ {
+  "q": "el banco me cojio la casa y todavia me cobra",
+  "lang": "es",
+  "ok": [
+   "ejecucion-hipotecaria",
+   "deudas"
+  ]
+ },
+ {
+  "q": "pusieron una antena al lado de mi casa y la gente se ta enfermando",
+  "lang": "es",
+  "ok": [
+   "ambiental-litigio",
+   "municipal",
+   "obra-vecina",
+   "accion-colectiva"
+  ]
+ },
+ {
+  "q": "se fue la luz y se me quemaron los equipos del colmado",
+  "lang": "es",
+  "ok": [
+   "accidente-electrico",
+   "servicios-publicos"
+  ]
+ },
+ {
+  "q": "yo trabajo en un call center y me quitaron los incentivos",
+  "lang": "es",
+  "ok": [
+   "bonificacion",
+   "cambio-condiciones"
+  ]
+ },
+ {
+  "q": "me mandaron de vacaciones a la fuerza y despues me cancelaron",
+  "lang": "es",
+  "ok": [
+   "despido-revision",
+   "prestaciones-reclamo"
+  ]
+ },
+ {
+  "q": "me tienen seis meses en periodo de prueba",
+  "lang": "es",
+  "ok": [
+   "contrato-empleado",
+   "falso-independiente",
+   "despido-revision"
+  ]
+ },
+ {
+  "q": "se me rompio la mano descargando un camion y el jefe se hizo el loco",
+  "lang": "es",
+  "ok": [
+   "accidente-trabajo"
+  ]
+ },
+ {
+  "q": "cojo motoconcho por una aplicacion y tuve un choque",
+  "lang": "es",
+  "ok": [
+   "trabajo-plataformas",
+   "accidente-transito"
+  ]
+ },
+ {
+  "q": "el hotel nos quita parte del diez por ciento",
+  "lang": "es",
+  "ok": [
+   "propina-legal"
+  ]
+ },
+ {
+  "q": "yo era chofer de un camion de basura del ayuntamiento y me sacaron",
+  "lang": "es",
+  "ok": [
+   "servidor-publico"
+  ]
+ },
+ {
+  "q": "trabajaba con visa en un resort y no me quieren pagar mi salida",
+  "lang": "es",
+  "ok": [
+   "trabajador-extranjero-derechos",
+   "prestaciones-reclamo"
+  ]
+ },
+ {
+  "q": "mi muchacha se fue con un hombre mayor y tiene 15",
+  "lang": "es",
+  "ok": [
+   "proteccion-menores",
+   "agresion-sexual"
+  ]
+ },
+ {
+  "q": "la mama de mi niño lo quiere cambiar de colegio y yo no",
+  "lang": "es",
+  "ok": [
+   "desacuerdo-padres"
+  ]
+ },
+ {
+  "q": "me quieren quitar a mis hijos porque soy pobre",
+  "lang": "es",
+  "ok": [
+   "cambio-guarda",
+   "proteccion-menores",
+   "autoridad-parental"
+  ]
+ },
+ {
+  "q": "nos casamos en la iglesia y nunca lo registramos",
+  "lang": "es",
+  "ok": [
+   "matrimonio-religioso"
+  ]
+ },
+ {
+  "q": "me case en la habana, eso vale aqui",
+  "lang": "es",
+  "ok": [
+   "matrimonio-extranjero"
+  ]
+ },
+ {
+  "q": "me dejaron plantada con la barriga y no quiere saber del bebe",
+  "lang": "es",
+  "ok": [
+   "alimentos-embarazo",
+   "paternidad",
+   "hijos"
+  ]
+ },
+ {
+  "q": "el le pega a mi mama cuando bebe",
+  "lang": "es",
+  "ok": [
+   "violencia"
+  ]
+ },
+ {
+  "q": "quiero que mi viejo reciba su pension del seguro, tiene 70",
+  "lang": "es",
+  "ok": [
+   "pension-afp",
+   "adultos-mayores",
+   "pension-servidor-publico"
+  ]
+ },
+ {
+  "q": "mi viejita ta en una cama y no puede ir a firmar",
+  "lang": "es",
+  "ok": [
+   "tutela",
+   "notarial",
+   "poder"
+  ]
+ },
+ {
+  "q": "se murio mi hermano y tenia un seguro de vida",
+  "lang": "es",
+  "ok": [
+   "bienes-fallecido"
+  ]
+ },
+ {
+  "q": "la casa ta a nombre de un muerto y la quiero comprar",
+  "lang": "es",
+  "ok": [
+   "titulo",
+   "sucesion",
+   "traspaso-inmueble-heredado",
+   "compraventa"
+  ]
+ },
+ {
+  "q": "mi esposa es la segunda y quiero que no quede en la calle si me muero",
+  "lang": "es",
+  "ok": [
+   "testamento",
+   "plan-patrimonial",
+   "conyuge-sobreviviente"
+  ]
+ },
+ {
+  "q": "nacieron mis gemelos en puerto rico y los quiero hacer dominicanos",
+  "lang": "es",
+  "ok": [
+   "nacionalidad-descendencia"
+  ]
+ },
+ {
+  "q": "tengo 8 años con residencia y quiero el pasaporte de aqui",
+  "lang": "es",
+  "ok": [
+   "nacionalidad"
+  ]
+ },
+ {
+  "q": "soy canadiense y trabajo por la compu desde cabarete",
+  "lang": "es",
+  "ok": [
+   "trabajo-remoto-extranjeros"
+  ]
+ },
+ {
+  "q": "quiero traer un cocinero de peru pa mi restaurante",
+  "lang": "es",
+  "ok": [
+   "permiso-trabajo"
+  ]
+ },
+ {
+  "q": "me devolvieron en el aeropuerto y no me dejaron entrar",
+  "lang": "es",
+  "ok": [
+   "deportacion"
+  ]
+ },
+ {
+  "q": "necesito que me traduzcan una sentencia de divorcio del ingles",
+  "lang": "es",
+  "ok": [
+   "traduccion",
+   "documento-extranjero"
+  ]
+ },
+ {
+  "q": "mi viejo cobra pension de afuera y le piden una fe de vida",
+  "lang": "es",
+  "ok": [
+   "fe-de-vida"
+  ]
+ },
+ {
+  "q": "quiero sacar mi negocio de la informalidad",
+  "lang": "es",
+  "ok": [
+   "formalizacion-negocio"
+  ]
+ },
+ {
+  "q": "compre un salon que ya tenia clientes y me salieron con deudas",
+  "lang": "es",
+  "ok": [
+   "punto-comercial",
+   "compra-empresa"
+  ]
+ },
+ {
+  "q": "le hice un trabajo al ayuntamiento y no me pagan",
+  "lang": "es",
+  "ok": [
+   "contratos-estado",
+   "cobro"
+  ]
+ },
+ {
+  "q": "vino un inspector de trabajo a mi negocio y dejo un papel",
+  "lang": "es",
+  "ok": [
+   "inspeccion-trabajo"
+  ]
+ },
+ {
+  "q": "quiero hacer un concurso por instagram regalando una moto",
+  "lang": "es",
+  "ok": [
+   "sorteos"
+  ]
+ },
+ {
+  "q": "quiero hacer una app de delivery",
+  "lang": "es",
+  "ok": [
+   "plataformas-intermediacion",
+   "software"
+  ]
+ },
+ {
+  "q": "una cajera me ta robando, como la saco",
+  "lang": "es",
+  "ok": [
+   "fraude-empleado",
+   "cartas-laborales"
+  ]
+ },
+ {
+  "q": "hago pan y lo quiero poner en los supermercados",
+  "lang": "es",
+  "ok": [
+   "registro-sanitario",
+   "fabrica-alimentos"
+  ]
+ },
+ {
+  "q": "invente una maquina pa pelar platano",
+  "lang": "es",
+  "ok": [
+   "patente"
+  ]
+ },
+ {
+  "q": "me copiaron el logo igualito pero en otro color",
+  "lang": "es",
+  "ok": [
+   "litigio-pi",
+   "marca"
+  ]
+ },
+ {
+  "q": "me borraron el canal de youtube",
+  "lang": "es",
+  "ok": [
+   "cuenta-suspendida"
+  ]
+ },
+ {
+  "q": "un cheque me salio de goma",
+  "lang": "es",
+  "ok": [
+   "cheque-sin-fondos"
+  ]
+ },
+ {
+  "q": "el dealer me quiere quitar el carro por una cuota",
+  "lang": "es",
+  "ok": [
+   "vehiculo-financiado"
+  ]
+ },
+ {
+  "q": "me tumbaron con un san",
+  "lang": "es",
+  "ok": [
+   "san-dinero-informal"
+  ]
+ },
+ {
+  "q": "debo la tarjeta hace mas de diez años y aparecieron ahora",
+  "lang": "es",
+  "ok": [
+   "prescripcion-deuda"
+  ]
+ },
+ {
+  "q": "me chocaron estando parado y el tipo no quiere saber de na",
+  "lang": "es",
+  "ok": [
+   "accidente-transito",
+   "accidente-sin-seguro"
+  ]
+ },
+ {
+  "q": "la policia me quito el motor y no me lo quieren dar",
+  "lang": "es",
+  "ok": [
+   "bienes-incautados",
+   "multas-transito",
+   "vehiculo-tramites",
+   "robo-recuperacion"
+  ]
+ },
+ {
+  "q": "mi marido lleva 18 meses preso y no le bajan sentencia",
+  "lang": "es",
+  "ok": [
+   "revision-coercion"
+  ]
+ },
+ {
+  "q": "un guardia le entro a palos a mi hijo",
+  "lang": "es",
+  "ok": [
+   "abuso-policial"
+  ]
+ },
+ {
+  "q": "la cooperativa cerro con mis cuartos adentro",
+  "lang": "es",
+  "ok": [
+   "entidad-intervenida",
+   "cooperativa-socios"
+  ]
+ },
+ {
+  "q": "en el hospital no me quieren dar el expediente de mi mama",
+  "lang": "es",
+  "ok": [
+   "expediente-clinico"
+  ]
+ },
+ {
+  "q": "me hice una lipo y se me infecto",
+  "lang": "es",
+  "ok": [
+   "cirugia-estetica",
+   "negligencia-medica"
+  ]
+ },
+ {
+  "q": "me tienen loco los de la luz, dicen que me la robo",
+  "lang": "es",
+  "ok": [
+   "fraude-electrico"
+  ]
+ },
+ {
+  "q": "mi cuñada se quedo viviendo en la casa de mi mama y no abre la puerta",
+  "lang": "es",
+  "ok": [
+   "ocupante-sin-contrato",
+   "particion-judicial"
+  ]
+ },
+ {
+  "q": "el dueño del local me vendio el edificio a otro y ahora me quieren sacar",
+  "lang": "es",
+  "ok": [
+   "inquilino",
+   "alquiler-gestion"
+  ]
+ },
+ {
+  "q": "me ofrecieron comprarme el solar pero primero tengo que ponerlo a mi nombre",
+  "lang": "es",
+  "ok": [
+   "venta-no-transferida",
+   "deslinde",
+   "traspaso-inmueble-heredado"
+  ]
+ },
+ {
+  "q": "hay un lio de linderos con el de al lado y ya casi nos matamos",
+  "lang": "es",
+  "ok": [
+   "servidumbre",
+   "actualizacion-mensura",
+   "vecinos",
+   "litis-tierras"
+  ]
+ },
+ {
+  "q": "di el inicial de un apartamento y el proyecto ta parado",
+  "lang": "es",
+  "ok": [
+   "proyecto-paralizado",
+   "rescision-compra",
+   "estafa-inmobiliaria"
+  ]
+ },
+ {
+  "q": "la casa se la compre a mi compadre con un papelito nada mas",
+  "lang": "es",
+  "ok": [
+   "venta-no-transferida",
+   "compraventa-mejora"
+  ]
+ },
+ {
+  "q": "quiero saber si me conviene vender o alquilar el apartamento que herede",
+  "lang": "es",
+  "ok": [
+   "traspaso-inmueble-heredado",
+   "consulta-inicial",
+   "compraventa",
+   "alquiler"
+  ]
+ },
+ {
+  "q": "la constructora me quiere subir el precio despues de firmar",
+  "lang": "es",
+  "ok": [
+   "promesa-venta",
+   "rescision-compra",
+   "contrato",
+   "proyecto-paralizado"
+  ]
+ },
+ {
+  "q": "me toca una herencia de una tia y no se por donde empezar",
+  "lang": "es",
+  "ok": [
+   "sucesion"
+  ]
+ },
+ {
+  "q": "papa tenia dos familias y ahora to el mundo quiere",
+  "lang": "es",
+  "ok": [
+   "sucesion",
+   "particion-judicial",
+   "heredero-no-reconocido"
+  ]
+ },
+ {
+  "q": "mi abuela le firmo la casa a un sobrino sin saber lo que firmaba",
+  "lang": "es",
+  "ok": [
+   "adultos-mayores",
+   "revocacion-donacion",
+   "impugnacion-testamento",
+   "falsificacion-firma",
+   "litis-tierras"
+  ]
+ },
+ {
+  "q": "quiero que mi finca no se venda nunca y se quede en la familia",
+  "lang": "es",
+  "ok": [
+   "fideicomiso",
+   "plan-patrimonial",
+   "bien-de-familia",
+   "holding-familiar"
+  ]
+ },
+ {
+  "q": "mi esposo gasta to lo que tenemos en juego",
+  "lang": "es",
+  "ok": [
+   "proteccion-bienes-conyuge",
+   "divorcio-contencioso"
+  ]
+ },
+ {
+  "q": "el se fue con otra y me dejo con tres muchachos",
+  "lang": "es",
+  "ok": [
+   "hijos",
+   "divorcio-contencioso"
+  ]
+ },
+ {
+  "q": "yo le paso a mi hijo pero ella no me da recibo",
+  "lang": "es",
+  "ok": [
+   "demandado-pension",
+   "hijos",
+   "revision-pension"
+  ]
+ },
+ {
+  "q": "el juez me puso visita y ella no cumple",
+  "lang": "es",
+  "ok": [
+   "cambio-guarda"
+  ]
+ },
+ {
+  "q": "mi hija de 17 se quiere casar",
+  "lang": "es",
+  "ok": [
+   "emancipacion",
+   "matrimonio-civil"
+  ]
+ },
+ {
+  "q": "mi niño nacio en chile y vivimos aqui, como lo declaro",
+  "lang": "es",
+  "ok": [
+   "nacionalidad-descendencia"
+  ]
+ },
+ {
+  "q": "mi nombre sale distinto en la cedula y en el pasaporte",
+  "lang": "es",
+  "ok": [
+   "misma-persona",
+   "cedula-problemas",
+   "notoriedad",
+   "actas-civil"
+  ]
+ },
+ {
+  "q": "soy mujer trans y quiero cambiar mi nombre",
+  "lang": "es",
+  "ok": [
+   "identidad-genero",
+   "cambio-nombre"
+  ]
+ },
+ {
+  "q": "llevo un año sin que me suban a planilla",
+  "lang": "es",
+  "ok": [
+   "empleador-no-paga-tss"
+  ]
+ },
+ {
+  "q": "en mi trabajo nos pagan menos del minimo",
+  "lang": "es",
+  "ok": [
+   "salarios-atrasados",
+   "denuncia-ministerio-trabajo"
+  ]
+ },
+ {
+  "q": "me botaron y me ofrecen la mitad de lo que es",
+  "lang": "es",
+  "ok": [
+   "prestaciones-reclamo",
+   "despido-revision"
+  ]
+ },
+ {
+  "q": "me tienen castigado sin trabajar ni cobrar",
+  "lang": "es",
+  "ok": [
+   "suspension-contrato"
+  ]
+ },
+ {
+  "q": "el patrono me retuvo la cedula y los papeles",
+  "lang": "es",
+  "ok": [
+   "denuncia-ministerio-trabajo",
+   "trabajador-extranjero-derechos"
+  ]
+ },
+ {
+  "q": "se cayo un compañero del andamio y se mato",
+  "lang": "es",
+  "ok": [
+   "muerte-trabajador",
+   "accidente-trabajo"
+  ]
+ },
+ {
+  "q": "mi jefe quiere que firme que no voy a trabajar con otro",
+  "lang": "es",
+  "ok": [
+   "no-competencia-salida",
+   "contrato-empleado"
+  ]
+ },
+ {
+  "q": "soy camarera y no me dan la propina",
+  "lang": "es",
+  "ok": [
+   "propina-legal"
+  ]
+ },
+ {
+  "q": "quiero sacar mis chelitos de la afp porque tengo cancer",
+  "lang": "es",
+  "ok": [
+   "retiro-fondos-afp",
+   "pension-afp"
+  ]
+ },
+ {
+  "q": "una guagua publica me tumbo y me partio una pierna",
+  "lang": "es",
+  "ok": [
+   "accidente-transito"
+  ]
+ },
+ {
+  "q": "me dieron un golpe en el parqueo del super y nadie se hace responsable",
+  "lang": "es",
+  "ok": [
+   "responsabilidad-civil",
+   "accidente-transito"
+  ]
+ },
+ {
+  "q": "compre un inversor y a los dos dias se jodio",
+  "lang": "es",
+  "ok": [
+   "consumidor"
+  ]
+ },
+ {
+  "q": "el banco me ta cobrando una tarjeta que nunca use",
+  "lang": "es",
+  "ok": [
+   "banco-reclamo"
+  ]
+ },
+ {
+  "q": "me dieron un prestamo sin explicarme los intereses",
+  "lang": "es",
+  "ok": [
+   "banco-reclamo",
+   "prestamistas-usura",
+   "revision-prestamo"
+  ]
+ },
+ {
+  "q": "no me depositaron la transferencia completa",
+  "lang": "es",
+  "ok": [
+   "banco-reclamo",
+   "transferencia-error"
+  ]
+ },
+ {
+  "q": "me salio una orden de arresto y yo no se por que",
+  "lang": "es",
+  "ok": [
+   "defensa-penal",
+   "caso-pendiente-exterior"
+  ]
+ },
+ {
+  "q": "a mi hijo le pusieron una droga encima",
+  "lang": "es",
+  "ok": [
+   "defensa-penal",
+   "abuso-policial",
+   "familiar-detenido"
+  ]
+ },
+ {
+  "q": "mi hermano esta en 15 de azua hace meses sin que lo suban al juez",
+  "lang": "es",
+  "ok": [
+   "revision-coercion",
+   "habeas-corpus"
+  ]
+ },
+ {
+  "q": "puse una querella y el fiscal la tiro al zafacon",
+  "lang": "es",
+  "ok": [
+   "querella-archivada"
+  ]
+ },
+ {
+  "q": "un vecino hablo mentira de mi con todo el barrio",
+  "lang": "es",
+  "ok": [
+   "difamacion-injuria",
+   "vecinos"
+  ]
+ },
+ {
+  "q": "me mandan videos y me piden dinero pa no publicarlos",
+  "lang": "es",
+  "ok": [
+   "imagenes-intimas",
+   "amenazas-acoso",
+   "delitos-digitales"
+  ]
+ },
+ {
+  "q": "la clinica no me entrega el cadaver de mi papa",
+  "lang": "es",
+  "ok": [
+   "retencion-clinica"
+  ]
+ },
+ {
+  "q": "mi niño salio mal del parto por culpa del doctor",
+  "lang": "es",
+  "ok": [
+   "negligencia-medica"
+  ]
+ },
+ {
+  "q": "la ars me puso peros pa la quimio",
+  "lang": "es",
+  "ok": [
+   "ars-reclamo",
+   "amparo-salud"
+  ]
+ },
+ {
+  "q": "quiero poner un colmado, que hace falta",
+  "lang": "es",
+  "ok": [
+   "licencias",
+   "restaurantes-bares",
+   "formalizacion-negocio",
+   "persona-fisica"
+  ]
+ },
+ {
+  "q": "mi hermano y yo tenemos un taller a medias sin nada firmado",
+  "lang": "es",
+  "ok": [
+   "acuerdo-socios",
+   "srl",
+   "salida-socios",
+   "formalizacion-negocio"
+  ]
+ },
+ {
+  "q": "no tengo contador y no se que declarar",
+  "lang": "es",
+  "ok": [
+   "impuestos-personales",
+   "regularizacion-fiscal",
+   "fiscal"
+  ]
+ },
+ {
+  "q": "me quieren cerrar la compañia por no declarar",
+  "lang": "es",
+  "ok": [
+   "regularizacion-fiscal",
+   "regularizacion",
+   "fiscal",
+   "cobro-coactivo-dgii"
+  ]
+ },
+ {
+  "q": "traje una maquina de alemania y aduana me quiere cobrar un dineral",
+  "lang": "es",
+  "ok": [
+   "mercancia-retenida",
+   "aduanas"
+  ]
+ },
+ {
+  "q": "quiero dar mi receta a otro pa que monte el negocio igual al mio",
+  "lang": "es",
+  "ok": [
+   "franquicia-expansion",
+   "franquicia"
+  ]
+ },
+ {
+  "q": "un youtuber uso un video mio",
+  "lang": "es",
+  "ok": [
+   "retiro-contenido",
+   "derecho-autor"
+  ]
+ },
+ {
+  "q": "quiero registrar el nombre artistico mio",
+  "lang": "es",
+  "ok": [
+   "marca-personal",
+   "marca"
+  ]
+ },
+ {
+  "q": "el que me hizo la pagina web no me la quiere entregar",
+  "lang": "es",
+  "ok": [
+   "contrato-tecnologia",
+   "dominio",
+   "demanda-civil",
+   "creativos-encargos"
+  ]
+ },
+ {
+  "q": "se me perdio el pasaporte y vivo en suiza",
+  "lang": "es",
+  "ok": [
+   "cedula-pasaporte"
+  ]
+ },
+ {
+  "q": "tengo novio en republica dominicana y me quiero casar por alla",
+  "lang": "es",
+  "ok": [
+   "matrimonio-extranjero",
+   "matrimonio-civil"
+  ]
+ },
+ {
+  "q": "hice un dinero en estados unidos y quiero comprar una villa alla sin viajar",
+  "lang": "es",
+  "ok": [
+   "compra-extranjeros",
+   "firma-desde-exterior",
+   "poder",
+   "compraventa"
+  ]
+ },
+ {
+  "q": "mi papa quiere venir de haiti a verme",
+  "lang": "es",
+  "ok": [
+   "visa-turista-invitacion"
+  ]
+ },
+ {
+  "q": "me agarro migracion y no ando con el carnet",
+  "lang": "es",
+  "ok": [
+   "detencion-migratoria",
+   "certificacion-migratoria"
+  ]
+ },
+ {
+  "q": "mi pension de españa y la de aqui, puedo cobrar las dos",
+  "lang": "es",
+  "ok": [
+   "convenio-seguridad-social"
+  ]
+ },
+ {
+  "q": "necesito una consulta con un abogado por video",
+  "lang": "es",
+  "ok": [
+   "consulta-inicial",
+   "consulta-urgente"
+  ]
+ },
+ {
   "q": "me botaron del trabajo despues de 6 años y no me quieren pagar lo que me toca",
   "lang": "es",
   "ok": [
