@@ -1083,7 +1083,7 @@ main { animation: page-in 0.4s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .nav-prog img { display: none; } .timeline li, .timeline li:first-child::before { animation: none !important; } }
 
 /* ---- Dominican identity: flag blue, red and white; the tricolour ribbon; words of the Padres de la Patria ---- */
-.site-header { border-top: 5px solid transparent; background-image: linear-gradient(90deg, #002d62 0 44%, #fff 44% 56%, #ce1126 56% 100%); background-size: 100% 5px; background-repeat: no-repeat; background-origin: border-box; }
+.site-header { border-top: 5px solid var(--teal); }
 /* White on flag red reads better than the old dark label (5.9:1) */
 .btn:not(.btn-ghost):not(.btn-light):not(.btn-quiet), .btn:not(.btn-ghost):not(.btn-light):not(.btn-quiet):hover { color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
 /* The national flag in full: the white cross, its four quarters and the coat of arms with the Bible (public/img/bandera-rd.svg) */
@@ -4660,7 +4660,7 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 .lang-menu[open] .lm-btn { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(0, 45, 98, .1), var(--depth-1); }
 .lm-panel { position: absolute; right: 0; top: calc(100% + 12px); z-index: 30; width: min(19rem, calc(100vw - 1.5rem)); padding: .9rem .75rem .75rem; border-radius: 18px; background: #fff; border: 1px solid rgba(0, 45, 98, .12); box-shadow: 0 24px 48px -16px rgba(0, 29, 64, .35), 0 6px 14px -6px rgba(0, 0, 0, .12); transform-origin: calc(100% - 2rem) 0; }
 .lm-panel::before { content: ''; position: absolute; top: -7px; right: 1.6rem; width: 14px; height: 14px; background: #fff; border-left: 1px solid rgba(0, 45, 98, .12); border-top: 1px solid rgba(0, 45, 98, .12); transform: rotate(45deg); border-radius: 3px 0 0 0; }
-.lm-panel::after { content: ''; position: absolute; left: 1rem; right: 1rem; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--teal) 0 33%, #fff 33% 36%, var(--coral) 36% 66%, #fff 66% 69%, var(--teal) 69%); opacity: .85; }
+.lm-panel::after { content: ''; position: absolute; left: 1rem; right: 1rem; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--teal); opacity: .85; }
 .lm-title { display: flex; align-items: center; gap: .45rem; margin: .1rem .4rem .55rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .lm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
 .lm-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; padding: .55rem .6rem; border-radius: 12px; color: var(--ink); text-decoration: none; border: 1.5px solid transparent; transition: background .18s, border-color .18s, transform .18s var(--spring, ease); }
@@ -4763,8 +4763,8 @@ html:lang(de) .lw-text h1 { -webkit-hyphens: manual; hyphens: manual; }
 .price-head img { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 3px 5px rgba(0, 45, 98, 0.18)); }
 .price-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #fff 0%, #fff 70%, #fffaf0 100%); }
 .price-card::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(233, 177, 60, 0.16), transparent 70%); pointer-events: none; }
-.c1-prices h2, .c1-areas h2, .c1-pledges h2, #preguntas h2 { position: relative; padding-bottom: 0.55rem; }
-.c1-prices h2::after, .c1-areas h2::after, .c1-pledges h2::after, #preguntas h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.2rem; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--teal) 0 34%, #fff 34% 66%, var(--coral) 66%); box-shadow: 0 0 0 1px rgba(0, 45, 98, 0.18), 0 2px 4px rgba(0, 45, 98, 0.12); }
+.c1-prices h2, .c1-areas h2, .c1-pledges h2, #preguntas h2 { position: relative; padding-bottom: 1.65rem; }
+.c1-prices h2::after, .c1-areas h2::after, .c1-pledges h2::after, #preguntas h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 106px; height: 16px; background: url(/img/losetas.svg) 0 0 / 18px 16px repeat-x; }
 #preguntas details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0 1.1rem; margin: 0 0 0.7rem; box-shadow: var(--depth-1); transition: box-shadow .2s; }
 #preguntas details:last-of-type { border-bottom: 1px solid var(--line); }
 #preguntas details[open] { box-shadow: var(--depth-2); border-color: rgba(0, 45, 98, 0.25); }
@@ -4866,7 +4866,7 @@ main:has(> .cta:last-child) { padding-bottom: 0; }
 /* Oficina Digital, wide screens: the greeting is a welcome banner with Leo's office on the right. */
 @media (min-width: 900px) {
   .pd .pd-head { position: relative; overflow: hidden; align-items: stretch; padding: 1.8rem 2rem 1.6rem; margin-bottom: 1.8rem; border-radius: 24px; background: radial-gradient(120% 140% at 0% 0%, #fff 0%, #fbf6ea 55%, #f4ead2 100%); border: 1px solid rgba(0, 45, 98, 0.08); box-shadow: 0 24px 50px -30px rgba(0, 45, 98, 0.35); }
-  .pd .pd-head::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--teal) 0 33%, #fff 33% 36%, var(--coral) 36% 69%, #fff 69% 72%, #e0a526 72%); }
+  .pd .pd-head::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--teal) 0 78%, #e0a526 78%); }
   .pd .pd-head > div:first-child { position: static; max-width: calc(100% - 330px); }
   .pd .pd-scene { position: absolute; right: 1.6rem; bottom: 0; width: 300px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 6px solid #fff; border-bottom: 0; border-radius: 150px 150px 0 0 / 120px 120px 0 0; box-shadow: 0 -10px 30px -12px rgba(0, 45, 98, 0.3); }
 }
@@ -7615,8 +7615,8 @@ html:not(.js) .snd-btn { visibility: hidden; }
 /* Label, heading and line sit together in every section, with the same flag under every heading */
 .c1-pledges .eyebrow, .hp-laws .eyebrow { margin-bottom: 0; }
 .c1-pledges .eyebrow + h2, .hp-laws .eyebrow + h2 { margin-top: 0.35rem; }
-.hp-prices h2, .hp-areas h2, .hp-laws h2 { position: relative; padding-bottom: 0.55rem; margin-bottom: 0.7rem; }
-.hp-prices h2::after, .hp-areas h2::after, .hp-laws h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.2rem; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--teal) 0 34%, #fff 34% 66%, var(--coral) 66%); box-shadow: 0 0 0 1px rgba(0, 45, 98, 0.18), 0 2px 4px rgba(0, 45, 98, 0.12); }
+.hp-prices h2, .hp-areas h2, .hp-laws h2 { position: relative; padding-bottom: 1.65rem; margin-bottom: 0.7rem; }
+.hp-prices h2::after, .hp-areas h2::after, .hp-laws h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 106px; height: 16px; background: url(/img/losetas.svg) 0 0 / 18px 16px repeat-x; }
 /* An open price takes the whole row, so no hole is left beside it; the others close ranks */
 .ho-svcs { grid-auto-flow: row dense; }
 @media (min-width: 761px) {
@@ -7636,8 +7636,8 @@ html:not(.js) .snd-btn { visibility: hidden; }
 @media (min-width: 900px) { .ho-faq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Tablets: the example card takes the page's full width, like everything above it */
 @media (min-width: 600px) and (max-width: 900px) { .ho-next .case-card, .ho-next .stage { max-width: none; width: 100%; } }
-.ho-next h2 { position: relative; padding-bottom: 0.55rem; }
-.ho-next h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.2rem; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--teal) 0 34%, #fff 34% 66%, var(--coral) 66%); box-shadow: 0 0 0 1px rgba(0, 45, 98, 0.18), 0 2px 4px rgba(0, 45, 98, 0.12); }
+.ho-next h2 { position: relative; padding-bottom: 1.65rem; }
+.ho-next h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 106px; height: 16px; background: url(/img/losetas.svg) 0 0 / 18px 16px repeat-x; }
 /* With one price open five are left: the last closed one fills its row too */
 @media (min-width: 761px) { .ho-svcs:has(.ho-svc[open]) .ho-svc:last-child, .ho-svcs:has(.ho-svc:last-child[open]) .ho-svc:nth-last-child(2) { grid-column: 1 / -1; } }
 @media (min-width: 1080px) { .c1-trust .proof-line { font-size: 0.84rem; column-gap: 1.2rem; } }
