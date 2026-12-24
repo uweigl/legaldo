@@ -5518,6 +5518,13 @@ body:has(.call.is-in) :is(.lia, .tabbar) { display: none; }
 .call-chat-form input { flex: 1 1 auto; min-width: 0; min-height: 44px; }
 .call-chat .hint { margin: 0.5rem 0 0; font-size: 0.85rem; }
 .call-chat-form .btn { flex: 0 0 auto; }
+/* A phone held sideways: the picture leaves room for the buttons. */
+@media (max-height: 480px) and (min-width: 561px) {
+  .call-stage { max-height: 52vh; min-height: 180px; }
+  .call .call-self { width: 18%; }
+}
+/* On a short screen "Colgar" comes first, so it is in sight without scrolling. */
+@media (max-height: 700px) and (max-width: 560px), (max-height: 480px) { .call.is-in .call-hang { order: -1; } }
 /* Phones: the call's tool buttons become a small grid, each with its name under the icon. */
 @media (max-width: 560px) {
   /* Before joining: the button to join is in sight without scrolling. During the call: the picture leaves room for "Colgar". */

@@ -76,7 +76,7 @@
       asking = null;
       if (over || no !== mediaNo) { x.s.getTracks().forEach(function (t) { t.stop(); }); return; }
       showSelf(x.s); device(x.note);
-      if (joined) { tellPeer(); renew(); }   // already in the call: bring the picture and sound in
+      if (joined) renew();   // already in the call: bring the picture and sound in
     }).catch(function (e) {
       asking = null; if (over) return;
       var n = e && e.name;
