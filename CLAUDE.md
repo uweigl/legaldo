@@ -139,6 +139,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 - **One next step**: the case page's card and the dashboard must say the same thing. `nextStep` (src/routes/portal.js) decides signature, lawyer's request, balance and outside office, and the card shows it. A closed case never offers hiring or asks for a payment, except a percentage balance already recorded.
 - **Uploads** (`form[data-drop]`, app.js): the file is held in the page until our server has it ("Intentar de nuevo", by itself when back online); several go one by one (`espera=1`, the last with `varios=N`); `drop:sent` tells scan.js to delete its pages. Photos over 2.5 MB of a listed paper or receipt are made lighter; "other document" photos go untouched, as they may be proof. Lists show a small copy of heavy JPEGs (src/previews.js).
 - **Payments add up**: a credited consultation counts as part of the first payment (`p.first + p.credit` is the advance or half in full); `pay.over(c)` says when a closed case asks for nothing, for Mis pagos, the fee line and Cobros alike. Mis pagos opens with "Por pagar ahora", one button per payment due.
+- **Messages and calls**: messages and voice notes carry a browser-made `key` (`messages.send_key`, `cases.sentBefore()`); any new way of sending passes it. Unsent voice notes wait in IndexedDB `juris-voz` (7 days; deleted on send, Borrar or sign-out). `call.js` reconnects by itself (`heal()`); what goes out is always `outVideo()`.
 
 ## Languages: Spanish, English, German
 
