@@ -7,6 +7,7 @@
     <summary><%= tr('＋ Nuevo cliente (llamó o vino a la oficina)', '＋ New client (called or came to the office)') %></summary>
     <form method="post" action="/admin/clientes/nuevo" class="stack">
       <%- csrfField %>
+      <% if (nc.twin) { %><p class="cl-twin"><input type="hidden" name="twin_ok" value="<%= nc.twin.id %>"><%= tr('Ese teléfono ya es de', 'That phone already belongs to') %> <a href="/admin/clientes/<%= nc.twin.id %>"><strong><%= nc.twin.name %></strong></a>. <%= tr('Si es la misma persona, ábrale el caso en su ficha. Si es otra, toque «Crear la cuenta» otra vez.', 'If it is the same person, open the case on their page. If it is someone else, tap “Create the account” again.') %></p><% } %>
       <label><%= tr('Nombre completo', 'Full name') %><input name="name" value="<%= nc.name || '' %>" required minlength="3" maxlength="120" autocomplete="off"></label>
       <label><%= tr('Correo (con él entra a su Oficina Digital)', 'Email (they sign in with it)') %><input name="email" type="email" value="<%= nc.email || '' %>" required maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
       <label><%= tr('Teléfono', 'Phone') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><input name="phone" type="tel" value="<%= nc.phone || '' %>" maxlength="40" autocomplete="off"></label>
@@ -17,7 +18,6 @@
         <%- include('../partials/service-select', { id: 'nc-svc', selected: nc.service_id || '', optional: true }) %></label>
       <label><%= tr('Lo que necesita, en sus palabras', 'What they need, in their words') %> <span class="optional"><%= tr('(si eligió un servicio)', '(if you chose a service)') %></span><textarea name="description" rows="3" minlength="10" maxlength="4000" data-needed-with="nc-svc"><%= nc.description || '' %></textarea></label>
       <p class="hint"><%= tr('Recibe un correo con un enlace (7 días) para entrar, aceptar la política de privacidad y los términos y, si quiere, elegir una contraseña. Usted queda como su abogado o abogada. El caso, si lo abre, tiene el precio publicado del servicio.', 'They get an email with a link (7 days) to sign in, accept the privacy policy and terms and, if they like, choose a password. You become their lawyer. The case, if you open one, has the service’s published price.') %></p>
-      <% if (nc.twin) { %><p class="cl-twin"><input type="hidden" name="twin_ok" value="<%= nc.twin.id %>"><%= tr('Ese teléfono ya es de', 'That phone already belongs to') %> <a href="/admin/clientes/<%= nc.twin.id %>"><strong><%= nc.twin.name %></strong></a>. <%= tr('Si es la misma persona, ábrale el caso en su ficha. Si es otra, toque el botón otra vez.', 'If it is the same person, open the case on their page. If it is someone else, tap the button again.') %></p><% } %>
       <div><button class="btn btn-small" type="submit"><%= tr('Crear la cuenta y enviar el enlace', 'Create the account and send the link') %></button></div>
     </form>
   </details>
@@ -27,7 +27,7 @@
   <form class="ux5-bar" method="get" action="/admin/clientes" role="search" data-ux5-form>
     <div class="ux5-search">
       <label class="big-search" for="ux5-q"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar cliente por nombre, correo, teléfono, país, servicio o número de caso', 'Search clients by name, email, phone, country, service or case number') %></span>
-        <input id="ux5-q" type="search" name="q" value="<%= q %>" autocomplete="off" enterkeyhint="search" data-ux5-q placeholder="<%= tr('Nombre, teléfono o n.º de caso…', 'Name, phone or case number…') %>"></label>
+        <input id="ux5-q" type="search" name="q" value="<%= q %>" autocomplete="off" enterkeyhint="search" data-ux5-q placeholder="<%= tr('Nombre, teléfono o caso…', 'Name, phone or case…') %>"></label>
       <button class="btn ux5-go" type="submit"><%= tr('Buscar', 'Search') %></button>
     </div>
     <div class="ux5-selects ux5-selects-one">
