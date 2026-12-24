@@ -5102,9 +5102,9 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     e.preventDefault();
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     fetch(form.action, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)) })
-      .then(function (r) { if (!r.ok) throw 0; ta.value = ''; return check(); })
+      .then(function (r) { if (!r.ok) throw 0; form.reset(); return check(); })   // reset, not an empty value: that would show as an error
       .catch(function () { form.submit(); })
-      .then(function () { btn.disabled = false; ta.focus(); });
+      .then(function () { btn.disabled = false; btn.classList.remove('is-busy'); form._sent = false; ta.focus(); });   // the next one can go at once
   });
 })();
 
