@@ -5473,6 +5473,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 
 /* ===== VIDEO ROOM (/sala/:token) ===== */
 .call-page h1 { overflow-wrap: anywhere; }
+/* Nothing floats over the call's own buttons, and a stray tap does not leave the call. */
+body:has(.call.is-in) :is(.lia, .tabbar) { display: none; }
 .call { margin-top: 1rem; }
 .call-stage { position: relative; background: #0d1b2e; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; min-height: 260px; max-height: 72vh; width: 100%; }
 @media (max-width: 640px) { .call-stage { aspect-ratio: 3 / 4; } }
@@ -5489,9 +5491,19 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .call-timer { position: absolute; left: 0.8rem; top: 0.8rem; background: rgba(0,0,0,0.55); color: #fff; font-variant-numeric: tabular-nums; border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.9rem; }
 .call-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; align-items: center; margin-top: 0.9rem; }
 .call-btn { font: inherit; min-height: 48px; padding: 0.5rem 1rem; border-radius: 999px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; gap: 0.35rem; align-items: center; }
-.call-btn[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); }
+.call-btn i { font-style: normal; position: relative; }
+.call-btn.is-off:not([data-act="share"]) i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.35em; height: 2px; margin: -1px 0 0 -0.68em; background: currentColor; transform: rotate(45deg); }
+.call-btn.is-off { background: var(--gold-soft); border-color: var(--gold); }
 .call-btn[hidden] { display: none; }
 .call-hang { background: var(--coral); }
+.call.has-remote .call-wait { background: rgba(13, 27, 46, 0.8); }
+.call-retry { margin: 0; }
+.call-peer { position: absolute; left: 0.8rem; bottom: 0.8rem; max-width: calc(72% - 2rem); background: rgba(0,0,0,0.65); color: #fff; border-radius: 12px; padding: 0.3rem 0.7rem; font-size: 0.9rem; line-height: 1.35; }
+.call.has-remote .call-wait:not([hidden]) ~ .call-peer { visibility: hidden; }
+.call-sound { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); }
+.call.is-sharing .call-self { transform: none; object-fit: contain; }
+.call-dev p { margin: 0.8rem auto 0; max-width: 40rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); }
+.call-dev .btn { margin: 0.4rem 0 0; }
 .call-privacy { text-align: center; margin-top: 0.8rem; }
 .call-net { position: absolute; left: 0.8rem; right: 0.8rem; top: 3rem; margin: 0 auto; width: fit-content; max-width: calc(100% - 1.6rem); background: rgba(0,0,0,0.6); color: #fff; border-radius: 999px; padding: 0.25rem 0.8rem; font-size: 0.85rem; text-align: center; }
 .call-net[hidden] { display: none; }
@@ -5509,17 +5521,34 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .call-chat-form input { flex: 1 1 auto; min-width: 0; min-height: 44px; }
 .call-chat .hint { margin: 0.5rem 0 0; font-size: 0.85rem; }
 .call-chat-form .btn { flex: 0 0 auto; }
-/* Phones: the call's tool buttons become a compact row of icons; the name stays for screen readers and as a tip. */
+/* A phone held sideways: the picture leaves room for the buttons. */
+@media (max-height: 480px) and (min-width: 561px) {
+  .call-stage { max-height: 52vh; min-height: 180px; }
+  .call .call-self { width: 18%; }
+}
+/* On a short screen "Colgar" comes first, so it is in sight without scrolling. */
+@media (max-height: 700px) and (max-width: 560px), (max-height: 480px) { .call.is-in .call-hang { order: -1; } }
+/* Phones: the call's tool buttons become a small grid, each with its name under the icon. */
 @media (max-width: 560px) {
-  .call.is-in .call-bar { gap: 0.45rem; }
-  .call.is-in .call-btn { min-width: 48px; justify-content: center; padding: 0.5rem 0.7rem; font-size: 1.15rem; position: relative; }
-  .call.is-in .call-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Before joining: the button to join is in sight without scrolling. During the call: the picture leaves room for "Colgar". */
+  .call-stage { aspect-ratio: 1; max-height: 44vh; }
+  .call.is-in .call-stage { aspect-ratio: 3 / 4; max-height: 48vh; }
+  .call.is-in .call-stage:fullscreen { max-height: none; aspect-ratio: auto; }
+  .call:not(.is-in):not(.is-over) .call-self { width: 34%; }
+  .call-wait { padding: 0.8rem 0.8rem 5.5rem; }
+  .call-wait img { width: 64px; height: 64px; }
+  .call.is-over .call-wait { padding-bottom: 0.8rem; }
+  .call-join { order: -1; flex: 1 1 100%; }
+  .call.is-in .call-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr)); gap: 0.45rem; align-items: stretch; }
+  .call.is-in .call-btn { flex-direction: column; justify-content: center; gap: 0.1rem; min-width: 0; padding: 0.45rem 0.3rem; border-radius: 16px; font-size: 0.8rem; line-height: 1.2; text-align: center; position: relative; }
+  .call.is-in .call-btn > i { font-size: 1.35rem; }
+  .call.is-in .call-btn > span { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
   .call.is-in .call-btn .call-unread { position: absolute; top: -4px; right: -4px; font-size: 0.75rem; }
-  .call.is-in .call-hang { flex: 1 1 100%; }
+  .call.is-in .call-hang { grid-column: 1 / -1; }
   .call-chat-form { flex-wrap: wrap; }
   .call-chat-form .btn { flex: 1 1 100%; }
 }
-.call-after { text-align: center; margin-top: 0.9rem; }
+.call-after { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.9rem; }
 .call-end-all { text-align: center; }
 /* The invitation a client sees on every page while a lawyer waits in a video room. */
 /* The client's pages ring while the firm has a video room open for them (public/js/app.js). */
@@ -5778,6 +5807,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .voice-rec .voice-drop { min-height: 44px; }
 .msg-voice { margin: .25rem 0 0; display: grid; gap: .35rem; }
 .msg-voice-t { font-weight: 600; font-size: .92em; }
+.msg-voice-dl { margin: 0; }
+.msg-voice-dl a { display: inline-block; padding: .3rem 0; }
 .msg-voice audio { width: 100%; max-width: 22rem; height: 40px; }
 @media (prefers-reduced-motion: no-preference) { .voice-rec.is-rec .voice-state::first-letter { animation: rec-blink 1s steps(2) infinite; } }
 @keyframes rec-blink { 50% { opacity: .2; } }

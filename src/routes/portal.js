@@ -180,7 +180,8 @@ r.post('/casos/:id/telefono', ownCase, (req, res) => {
 r.get('/casos/:id/mensajes.json', ownCase, cases.threadJson);
 
 r.post('/casos/:id/mensajes', ownCase, (req, res) => {
-  const id = cases.addMessage(req.case, req.user, req.body.body);
+  if (cases.sentBefore(req.case, req.user, req.body.key)) return res.redirect(req.body.back === 'portal' ? '/portal' : `/portal/casos/${req.case.id}#mensajes`);
+  const id = cases.addMessage(req.case, req.user, req.body.body, req.body.key);
   if (id) requestAnswered(req.case, true);
   if (!id) res.flash('error', 'Escriba un mensaje.', 'Write a message.', 'Schreiben Sie eine Nachricht.');
   else {
@@ -205,7 +206,8 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
 r.post('/casos/:id/nota-de-voz', ownCase, cases.receiveFile, (req, res) => {
   if (!sec.csrfValid(req)) { cases.discardFile(req); return res.status(403).json({ ok: false }); }
   if (req.uploadError || !cases.isVoiceFile(req.file)) { cases.discardFile(req); return res.status(400).json({ ok: false }); }
-  cases.addVoice(req.case, req.user, req.file, req.body.secs);
+  if (cases.sentBefore(req.case, req.user, req.body.key)) { cases.discardFile(req); return res.json({ ok: true }); }
+  cases.addVoice(req.case, req.user, req.file, req.body.secs, req.body.key);
   requestAnswered(req.case, true);
   res.json({ ok: true });
 });

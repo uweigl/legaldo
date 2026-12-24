@@ -1,5 +1,6 @@
 <%- include('partials/top') %>
 <% const peerName = isLawyer ? client.name : (lawyer ? lawyer.name : tr('un abogado de Juris', 'a Juris lawyer', 'das Juris-Anwaltsteam'));
+   const readyText = tr('Revise cómo se ve y se escucha. Cuando esté listo, entre a la llamada.', 'Check how you look and sound. When you are ready, join the call.', 'Prüfen Sie Bild und Ton. Wenn Sie bereit sind, treten Sie dem Anruf bei.');
    const when = k ? fmtDateTime(k.starts_at) : null; %>
 <section class="wrap section call-page">
   <p class="crumb"><a href="<%= back %>">← <%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : k ? tr('Volver a Consultas', 'Back to Consultations') : tr('Volver a la ficha del cliente', 'Back to the client')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
@@ -21,7 +22,18 @@
     data-t-on="<%= tr('Conectado', 'Connected', 'Verbunden') %>"
     data-t-left="<%= tr(peerName + ' salió de la llamada. Si vuelve, la llamada sigue sola.', peerName + ' left the call. If they come back, the call resumes by itself.', peerName + ' hat den Anruf verlassen. Kommt die andere Seite zurück, geht es von selbst weiter.') %>"
     data-t-failed="<%= tr('No se pudo conectar el video desde esta red. Pruebe con otra conexión (por ejemplo, los datos del celular) o escriba un mensaje para hablar por teléfono.', 'The video could not connect from this network. Try another connection (for example, your phone’s data) or send a message to talk by phone.', 'Das Video konnte über dieses Netz nicht verbunden werden. Versuchen Sie eine andere Verbindung (zum Beispiel die mobilen Daten) oder schreiben Sie eine Nachricht, um zu telefonieren.') %>"
-    data-t-nocam="<%= tr('No pudimos usar su cámara ni su micrófono. Revise que el navegador tenga permiso (el candado junto a la dirección) y vuelva a intentarlo.', 'We could not use your camera or microphone. Check that the browser has permission (the padlock next to the address) and try again.', 'Wir konnten Ihre Kamera und Ihr Mikrofon nicht verwenden. Prüfen Sie, ob der Browser die Erlaubnis hat (das Schloss neben der Adresse), und versuchen Sie es erneut.') %>"
+    data-t-ready="<%= readyText %>"
+    data-t-lost="<%= tr('Se cortó la conexión. Volvemos a conectar solos: no cuelgue.', 'The connection dropped. We are reconnecting by ourselves: do not hang up.', 'Die Verbindung ist unterbrochen. Wir verbinden von selbst neu: Bitte nicht auflegen.') %>"
+    data-t-offline="<%= tr('Su dispositivo se quedó sin internet. Seguimos intentando; no cierre esta página.', 'Your device has lost its internet connection. We keep trying; do not close this page.', 'Ihr Gerät hat keine Internetverbindung. Wir versuchen es weiter; schließen Sie diese Seite nicht.') %>"
+    data-t-nocam="<%= tr('El navegador no tiene permiso para usar su cámara y su micrófono. Toque el candado o los ajustes junto a la dirección de la página, permita la cámara y el micrófono, y toque «Probar otra vez».', 'The browser does not have permission to use your camera and microphone. Tap the padlock or the settings next to the page address, allow the camera and microphone, and tap “Try again”.', 'Der Browser darf Ihre Kamera und Ihr Mikrofon nicht verwenden. Tippen Sie auf das Schloss oder die Einstellungen neben der Adresse, erlauben Sie Kamera und Mikrofon und tippen Sie auf „Erneut versuchen“.') %>"
+    data-t-none="<%= tr('No encontramos cámara ni micrófono en este dispositivo. Puede entrar para ver y oír, y escribir en el chat, o abrir esta página en su celular.', 'We found no camera or microphone on this device. You can join to see and hear, and type in the chat, or open this page on your phone.', 'Wir haben an diesem Gerät weder Kamera noch Mikrofon gefunden. Sie können beitreten, zuhören und im Chat schreiben oder diese Seite auf Ihrem Handy öffnen.') %>"
+    data-t-inuse="<%= tr('Otra aplicación está usando la cámara o el micrófono. Ciérrela (por ejemplo, otra llamada) y toque «Probar otra vez».', 'Another app is using the camera or microphone. Close it (for example, another call) and tap “Try again”.', 'Eine andere App verwendet Kamera oder Mikrofon. Schließen Sie sie (zum Beispiel einen anderen Anruf) und tippen Sie auf „Erneut versuchen“.') %>"
+    data-t-nomic="<%= tr('Sin micrófono: le verán, pero no podrán oírle.', 'No microphone: they will see you but cannot hear you.', 'Kein Mikrofon: Man sieht Sie, kann Sie aber nicht hören.') %>"
+    data-t-lostcam="<%= tr('La cámara dejó de funcionar.', 'The camera stopped working.', 'Die Kamera funktioniert nicht mehr.') %>"
+    data-t-lostmic="<%= tr('El micrófono dejó de funcionar: no le oyen.', 'The microphone stopped working: they cannot hear you.', 'Das Mikrofon funktioniert nicht mehr: Man hört Sie nicht.') %>"
+    data-t-peer-mic="<%= tr('La otra persona tiene el micrófono apagado', 'The other person’s microphone is off', 'Das Mikrofon der anderen Seite ist aus') %>"
+    data-t-peer-cam="<%= tr('La otra persona tiene la cámara apagada', 'The other person’s camera is off', 'Die Kamera der anderen Seite ist aus') %>"
+    data-t-peer-both="<%= tr('La otra persona tiene la cámara y el micrófono apagados', 'The other person’s camera and microphone are off', 'Kamera und Mikrofon der anderen Seite sind aus') %>"
     data-t-audio="<%= tr('Sin cámara: entra solo con el micrófono.', 'No camera: you join with the microphone only.', 'Keine Kamera: Sie treten nur mit dem Mikrofon bei.') %>"
     data-t-ended="<%= tr('La llamada terminó. Gracias.', 'The call has ended. Thank you.', 'Der Anruf ist beendet. Vielen Dank.') %>"
     data-t-closed="<%= tr('La firma terminó esta videollamada.', 'The firm ended this video call.', 'Die Kanzlei hat diesen Videoanruf beendet.') %>"
@@ -34,22 +46,26 @@
       <video class="call-remote" data-call-remote autoplay playsinline></video>
       <div class="call-wait" data-call-wait>
         <img src="/img/mascota-espera.svg" alt="" width="96" height="96">
-        <p class="call-status" data-call-status role="status" aria-live="polite"><%= tr('Revise cómo se ve y se escucha. Cuando esté listo, entre a la llamada.', 'Check how you look and sound. When you are ready, join the call.', 'Prüfen Sie Bild und Ton. Wenn Sie bereit sind, treten Sie dem Anruf bei.') %></p>
+        <p class="call-status" data-call-status role="status" aria-live="polite"><%= readyText %></p>
+        <p class="call-retry" data-call-retry hidden><button type="button" class="btn" data-act="retry"><%= tr('Volver a intentar', 'Try again', 'Erneut versuchen') %></button></p>
       </div>
       <video class="call-self" data-call-self autoplay playsinline muted></video>
       <span class="call-timer" data-call-timer hidden></span>
-      <span class="call-net" data-call-net hidden role="status">📶 <%= tr('Conexión débil: la imagen puede trabarse.', 'Weak connection: the picture may stutter.', 'Schwache Verbindung: Das Bild kann stocken.') %></span>
+      <span class="call-net" data-call-net hidden role="status">📶 <%= tr('Conexión débil. Si se traba, apague su cámara: la voz irá mejor.', 'Weak connection. If it stutters, turn your camera off: the sound will do better.', 'Schwache Verbindung. Wenn es stockt, schalten Sie Ihre Kamera aus: Der Ton wird besser.') %></span>
+      <span class="call-peer" data-call-peer hidden role="status"></span>
+      <button type="button" class="btn call-sound" data-act="sound" hidden>🔊 <%= tr('Tocar para oír', 'Tap to hear', 'Zum Hören tippen') %></button>
     </div>
-    <div class="call-bar">
-      <button type="button" class="call-btn" data-act="mic" data-tip="<%= tr('Micrófono', 'Microphone', 'Mikrofon') %>" aria-pressed="false">🎙 <span><%= tr('Silenciar', 'Mute', 'Stumm') %></span></button>
-      <button type="button" class="call-btn" data-act="cam" data-tip="<%= tr('Cámara', 'Camera', 'Kamera') %>" aria-pressed="false">📷 <span><%= tr('Apagar cámara', 'Camera off', 'Kamera aus') %></span></button>
-      <button type="button" class="call-btn" data-act="flip" data-tip="<%= tr('Girar cámara', 'Flip camera', 'Kamera wechseln') %>" hidden>🔄 <span><%= tr('Girar cámara', 'Flip camera', 'Kamera wechseln') %></span></button>
-      <button type="button" class="call-btn" data-act="share" data-tip="<%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %>" hidden>🖥 <span><%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %></span></button>
-      <button type="button" class="call-btn" data-act="chat" data-tip="<%= tr('Chat', 'Chat', 'Chat') %>" aria-expanded="false" aria-controls="call-chat" hidden>💬 <span><%= tr('Chat', 'Chat', 'Chat') %></span><b class="call-unread" aria-live="polite"></b></button>
-      <button type="button" class="call-btn" data-act="full" data-tip="<%= tr('Pantalla completa', 'Full screen', 'Vollbild') %>" hidden>⛶ <span><%= tr('Pantalla completa', 'Full screen', 'Vollbild') %></span></button>
-      <button type="button" class="call-btn" data-act="pip" data-tip="<%= tr('Ventana flotante', 'Floating window', 'Schwebendes Fenster') %>" hidden>🗗 <span><%= tr('Ventana flotante', 'Floating window', 'Schwebendes Fenster') %></span></button>
+    <div class="call-dev" role="status"><p data-call-dev hidden><span data-call-dev-text></span> <button type="button" class="btn btn-ghost btn-small" data-act="media"><%= tr('Probar otra vez', 'Try again', 'Erneut versuchen') %></button></p></div>
+    <div class="call-bar" role="group" aria-label="<%= tr('Controles de la llamada', 'Call controls', 'Anrufsteuerung') %>">
+      <button type="button" class="call-btn" data-act="mic" data-tip="<%= tr('Micrófono', 'Microphone', 'Mikrofon') %>"><i aria-hidden="true">🎙</i> <span><%= tr('Silenciar', 'Mute', 'Stumm') %></span></button>
+      <button type="button" class="call-btn" data-act="cam" data-tip="<%= tr('Cámara', 'Camera', 'Kamera') %>"><i aria-hidden="true">📷</i> <span><%= tr('Apagar cámara', 'Camera off', 'Kamera aus') %></span></button>
+      <button type="button" class="call-btn" data-act="flip" data-tip="<%= tr('Girar cámara', 'Flip camera', 'Kamera wechseln') %>" hidden><i aria-hidden="true">🔄</i> <span><%= tr('Girar cámara', 'Flip camera', 'Kamera wechseln') %></span></button>
+      <button type="button" class="call-btn" data-act="share" data-tip="<%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %>" hidden><i aria-hidden="true">🖥</i> <span><%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %></span></button>
+      <button type="button" class="call-btn" data-act="chat" data-tip="<%= tr('Chat', 'Chat', 'Chat') %>" aria-expanded="false" aria-controls="call-chat" hidden><i aria-hidden="true">💬</i> <span><%= tr('Chat', 'Chat', 'Chat') %></span><b class="call-unread" aria-live="polite"></b></button>
+      <button type="button" class="call-btn" data-act="full" data-tip="<%= tr('Pantalla completa', 'Full screen', 'Vollbild') %>" hidden><i aria-hidden="true">⛶</i> <span><%= tr('Pantalla completa', 'Full screen', 'Vollbild') %></span></button>
+      <button type="button" class="call-btn" data-act="pip" data-tip="<%= tr('Ventana flotante', 'Floating window', 'Schwebendes Fenster') %>" hidden><i aria-hidden="true">🗗</i> <span><%= tr('Ventana flotante', 'Floating window', 'Schwebendes Fenster') %></span></button>
       <button type="button" class="btn btn-large call-join" data-act="join"><%= tr('Entrar a la llamada', 'Join the call', 'Dem Anruf beitreten') %></button>
-      <button type="button" class="btn btn-large call-hang" data-act="hang" hidden>📞 <%= isLawyer ? tr('Colgar y terminar', 'Hang up and end') : tr('Colgar', 'Hang up', 'Auflegen') %></button>
+      <button type="button" class="btn btn-large call-hang" data-act="hang" hidden><span aria-hidden="true">📞</span> <%= isLawyer ? tr('Colgar y terminar', 'Hang up and end') : tr('Colgar', 'Hang up', 'Auflegen') %></button>
     </div>
     <div class="call-chat" id="call-chat" data-call-chat hidden>
       <ol class="call-chat-log" data-chat-log aria-live="polite"></ol>
@@ -60,7 +76,7 @@
       </form>
       <p class="hint"><%= tr('Este chat no se guarda: desaparece al colgar. Lo importante, escríbalo también en los mensajes del caso.', 'This chat is not kept: it disappears when you hang up. Anything important, also write it in the case messages.', 'Dieser Chat wird nicht gespeichert: Er verschwindet beim Auflegen. Wichtiges schreiben Sie bitte auch in die Nachrichten zum Fall.') %></p>
     </div>
-    <p class="call-after" data-call-after hidden><a class="btn" href="<%= back %>"><%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : k ? tr('Volver a Consultas', 'Back to Consultations') : tr('Volver a la ficha del cliente', 'Back to the client')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
+    <p class="call-after" data-call-after hidden><% if (!isLawyer) { %><button type="button" class="btn btn-ghost" data-act="again" hidden>📹 <%= tr('Volver a entrar', 'Join again', 'Erneut beitreten') %></button> <% } %><a class="btn" href="<%= back %>"><%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : k ? tr('Volver a Consultas', 'Back to Consultations') : tr('Volver a la ficha del cliente', 'Back to the client')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
   </div>
   <p class="hint call-privacy">🔒 <%= tr('La imagen y el sonido viajan cifrados de un dispositivo al otro. Juris no graba ni guarda la llamada.', 'Picture and sound travel encrypted from one device to the other. Juris does not record or keep the call.', 'Bild und Ton werden verschlüsselt von Gerät zu Gerät übertragen. Juris zeichnet den Anruf nicht auf und speichert ihn nicht.') %></p>
   <% if (isLawyer) { %><p class="hint call-privacy"><a href="/admin/prueba-video"><%= tr('¿Problemas para conectar? Probar videollamadas', 'Trouble connecting? Test video calls') %></a></p><% } %>
@@ -69,5 +85,6 @@
   <% } %>
   <% } %>
 </section>
+<noscript><p class="wrap"><%= tr('La videollamada necesita JavaScript. Actívelo en su navegador y recargue la página.', 'The video call needs JavaScript. Turn it on in your browser and reload the page.', 'Der Videoanruf braucht JavaScript. Schalten Sie es im Browser ein und laden Sie die Seite neu.') %></p></noscript>
 <script src="<%= (locals.asset || ((p) => p))('/js/call.js') %>" defer></script>
 <%- include('partials/bottom') %>
