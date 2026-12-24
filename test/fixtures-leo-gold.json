@@ -5928,6 +5928,2562 @@
   "note": "living here on a pension"
  },
  {
+  "q": "my residency renewal is coming up in march, what do you need from me",
+  "lang": "en",
+  "ok": [
+   "residencia-renovacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im american, been coming and going for years, want to get legal residency now",
+  "lang": "en",
+  "ok": [
+   "residencia-temporal",
+   "residencia-inversion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how do i get a cedula now that my residency was approved",
+  "lang": "en",
+  "ok": [
+   "cedula-extranjero"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "immigration says my residency lapsed because i was out of the country too long",
+  "lang": "en",
+  "ok": [
+   "permiso-reentrada",
+   "residencia-renovacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "can i swap my german license for a dominican one",
+  "lang": "en",
+  "ok": [
+   "licencia-extranjera"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to bring my wife and two kids over now that i have residency",
+  "lang": "en",
+  "ok": [
+   "reunificacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the gym in my building plays music until 2am and the condo board does nothing",
+  "lang": "en",
+  "ok": [
+   "vecinos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my landlord wants me out before the lease is up",
+  "lang": "en",
+  "ok": [
+   "inquilino",
+   "desalojo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "landlord raised my rent 40% in the middle of the contract, can he do that",
+  "lang": "en",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "water leaks from the apartment above mine and the owner ignores me",
+  "lang": "en",
+  "ok": [
+   "filtraciones"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i lost my residency card, how do i get a new one",
+  "lang": "en",
+  "ok": [
+   "certificacion-migratoria",
+   "residencia-renovacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the power company sent me a bill for 90,000 pesos, that cant be right",
+  "lang": "en",
+  "ok": [
+   "servicios-publicos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my housekeeper quit and now wants money, what do i owe her",
+  "lang": "en",
+  "ok": [
+   "trabajo-domestico"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need to hire a nanny, do i need a contract",
+  "lang": "en",
+  "ok": [
+   "trabajo-domestico"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to bring my car from florida when i move",
+  "lang": "en",
+  "ok": [
+   "importacion-vehiculo",
+   "retorno"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "can i ship my furniture without paying duties when i move there",
+  "lang": "en",
+  "ok": [
+   "retorno"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to open a small restaurant in sosua, what permits do i need",
+  "lang": "en",
+  "ok": [
+   "restaurantes-bares",
+   "licencias"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my health insurance here refuses to pay for my surgery",
+  "lang": "en",
+  "ok": [
+   "ars-reclamo",
+   "seguro-reclamo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "they botched my surgery at a clinic in santo domingo",
+  "lang": "en",
+  "ok": [
+   "negligencia-medica",
+   "cirugia-estetica"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my nose job went wrong and the doctor wont answer",
+  "lang": "en",
+  "ok": [
+   "cirugia-estetica",
+   "negligencia-medica"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my baby was born in punta cana, we are both canadian, how do we register him",
+  "lang": "en",
+  "ok": [
+   "nacimiento-hijo-extranjeros"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the bank says they wont open an account for me because im not a resident",
+  "lang": "en",
+  "ok": [
+   "cuenta-bancaria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im on a tourist card and want to stay 6 more months",
+  "lang": "en",
+  "ok": [
+   "recurso-migratorio"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im a digital nomad, do i pay taxes here if i stay more than 6 months",
+  "lang": "en",
+  "ok": [
+   "residencia-fiscal",
+   "trabajo-remoto-extranjeros"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i teach english at a school here without a work permit, how do i get legal",
+  "lang": "en",
+  "ok": [
+   "permiso-trabajo",
+   "cambio-categoria-migratoria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my employer took my passport and wont pay me, im from haiti",
+  "lang": "en",
+  "ok": [
+   "trabajador-extranjero-derechos",
+   "salarios-atrasados"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im a missionary with a church in san juan, what visa do i need",
+  "lang": "en",
+  "ok": [
+   "residencia-religiosos-voluntarios"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "neighbor is building a wall two feet into my yard",
+  "lang": "en",
+  "ok": [
+   "servidumbre",
+   "litis-tierras",
+   "vecinos",
+   "obra-vecina",
+   "actualizacion-mensura"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "a construction site next door cracked my walls",
+  "lang": "en",
+  "ok": [
+   "obra-vecina"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the hoa wont let me rent my condo on airbnb",
+  "lang": "en",
+  "ok": [
+   "airbnb-condominio"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want a dominican will so my kids dont have trouble with the condo",
+  "lang": "en",
+  "ok": [
+   "testamento-extranjeros",
+   "testamento"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to divorce my husband, we married in ohio but both live in sosua",
+  "lang": "en",
+  "ok": [
+   "divorcio-extranjeros",
+   "divorcio"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "someone moved into my beach house while i was in canada",
+  "lang": "en",
+  "ok": [
+   "invasion",
+   "ocupante-sin-contrato"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my dog bit a kid and the family wants money",
+  "lang": "en",
+  "ok": [
+   "animales-mascotas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the neighbors dog bit me",
+  "lang": "en",
+  "ok": [
+   "animales-mascotas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i had a car crash and the other guy has no insurance",
+  "lang": "en",
+  "ok": [
+   "accidente-sin-seguro",
+   "accidente-transito"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "a motorbike hit me and took off",
+  "lang": "en",
+  "ok": [
+   "accidente-sin-seguro",
+   "accidente-transito"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "cops searched my house without a warrant",
+  "lang": "en",
+  "ok": [
+   "abuso-policial"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i got a paper from a bailiff and its all in spanish",
+  "lang": "en",
+  "ok": [
+   "defensa-demanda"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need someone to translate my marriage certificate for the court",
+  "lang": "en",
+  "ok": [
+   "traduccion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need an interpreter for signing at the notary",
+  "lang": "en",
+  "ok": [
+   "interprete"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my gestor took my money and never filed my residency",
+  "lang": "en",
+  "ok": [
+   "reclamo-profesional",
+   "estafa-abuso-confianza",
+   "estafa-visas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my ex wont sign the passport application for our son",
+  "lang": "en",
+  "ok": [
+   "permiso-judicial-menor",
+   "desacuerdo-padres"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to take my daughter on vacation without her dad, what paper do i need",
+  "lang": "en",
+  "ok": [
+   "viaje-menor",
+   "permiso-judicial-menor"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "same sex marriage from spain, is it recognized in the dr",
+  "lang": "en",
+  "ok": [
+   "parejas-mismo-sexo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to get a gun permit as a resident",
+  "lang": "en",
+  "ok": [
+   "licencia-armas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my lawyer in santiago hasnt done anything in a year, i want to switch",
+  "lang": "en",
+  "ok": [
+   "cambio-abogado",
+   "reclamo-profesional"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i bought a used jeep and the engine died after a week",
+  "lang": "en",
+  "ok": [
+   "vehiculo-defectuoso"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "they towed my car and i have a bunch of fines",
+  "lang": "en",
+  "ok": [
+   "multas-transito"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "can i get solar panels and sell power back to the grid",
+  "lang": "en",
+  "ok": [
+   "paneles-solares"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i was born in queens to dominican parents, how do i become a citizen",
+  "lang": "en",
+  "ok": [
+   "nacionalidad-descendencia"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my dad left us a house in moca but my aunt is living in it and wont leave",
+  "lang": "en",
+  "ok": [
+   "ocupante-sin-contrato",
+   "particion-judicial",
+   "sucesion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my brother sold our late mothers house without telling us",
+  "lang": "en",
+  "ok": [
+   "impugnacion-testamento",
+   "falsificacion-firma",
+   "particion-judicial",
+   "litis-tierras",
+   "sucesion",
+   "reserva-hereditaria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "grandpa died 30 years ago and nobody ever did the papers on the land",
+  "lang": "en",
+  "ok": [
+   "sucesion-antigua"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need to renew my dominican passport from boston",
+  "lang": "en",
+  "ok": [
+   "cedula-pasaporte"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my cedula expired and i live in new jersey",
+  "lang": "en",
+  "ok": [
+   "cedula-pasaporte"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "they tell me my cedula is canceled because someone else has my number",
+  "lang": "en",
+  "ok": [
+   "cedula-problemas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my birth certificate says my moms name wrong",
+  "lang": "en",
+  "ok": [
+   "actas-civil",
+   "misma-persona"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need my moms birth certificate from bani for an immigration case",
+  "lang": "en",
+  "ok": [
+   "actas-civil",
+   "expediente-migratorio-exterior",
+   "copias-expedientes"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "never got declared as a kid, im 34 with no birth certificate",
+  "lang": "en",
+  "ok": [
+   "declaracion-tardia"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to send a power of attorney to my sister so she can sell my car",
+  "lang": "en",
+  "ok": [
+   "poder",
+   "firma-desde-exterior"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to cancel the power of attorney i gave my uncle",
+  "lang": "en",
+  "ok": [
+   "revocacion-poder"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my husband in the bronx stopped sending money for the kids",
+  "lang": "en",
+  "ok": [
+   "pension-exterior",
+   "hijos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the father of my kids lives in new york and i cant collect child support",
+  "lang": "en",
+  "ok": [
+   "pension-exterior"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im being sued for child support in the dr but i live in philly",
+  "lang": "en",
+  "ok": [
+   "pension-demandado-exterior",
+   "demandado-pension"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i have an old warrant in the dr, will they arrest me if i land",
+  "lang": "en",
+  "ok": [
+   "caso-pendiente-exterior"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my cousin got locked up last night in san cristobal",
+  "lang": "en",
+  "ok": [
+   "familiar-detenido",
+   "defensa-penal"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "got deported from the us last month, what can i do now",
+  "lang": "en",
+  "ok": [
+   "deportados-reinsercion",
+   "deportacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im moving back after 25 years in new york, what can i bring tax free",
+  "lang": "en",
+  "ok": [
+   "retorno"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i worked 10 years in dr and 20 in spain, where do i collect my pension",
+  "lang": "en",
+  "ok": [
+   "convenio-seguridad-social"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my mom died and had money in banco popular, how do we get it out",
+  "lang": "en",
+  "ok": [
+   "bienes-fallecido"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my brothers wont agree to sell moms house",
+  "lang": "en",
+  "ok": [
+   "particion-judicial",
+   "particion-inmueble"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to give up my share of the inheritance",
+  "lang": "en",
+  "ok": [
+   "renuncia-herencia",
+   "cesion-derechos-sucesorales"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i put my house in my cousins name because i was abroad and now he says its his",
+  "lang": "en",
+  "ok": [
+   "bienes-a-nombre-tercero"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i send my nephew money to build my house and theres nothing there",
+  "lang": "en",
+  "ok": [
+   "abuso-poder",
+   "estafa-abuso-confianza",
+   "construccion-defectuosa"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i got divorced in new york, need it to be valid in santo domingo",
+  "lang": "en",
+  "ok": [
+   "exequatur"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im getting married in italy and they want a certificate that im single",
+  "lang": "en",
+  "ok": [
+   "solteria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to give my land in azua to my daughter while im alive",
+  "lang": "en",
+  "ok": [
+   "donacion-inmueble",
+   "donacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my account at banreservas is frozen because i havent used it in years",
+  "lang": "en",
+  "ok": [
+   "cuenta-inactiva",
+   "cuenta-bloqueada"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to change the last name on my kids dominican papers",
+  "lang": "en",
+  "ok": [
+   "apellidos",
+   "cambio-nombre",
+   "cambio-nombre-exterior"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need the police record from dr for my green card",
+  "lang": "en",
+  "ok": [
+   "antecedentes",
+   "expediente-migratorio-exterior"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "uscis wants my parents divorce papers from santiago",
+  "lang": "en",
+  "ok": [
+   "expediente-migratorio-exterior",
+   "copias-expedientes",
+   "actas-civil"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want my mother to visit me in the states, how does she get a visa",
+  "lang": "en",
+  "ok": [
+   "visas-otros-paises"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "paid a guy 5000 dollars for a us visa and he disappeared",
+  "lang": "en",
+  "ok": [
+   "estafa-visas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my brother is in jail in madrid, he is dominican",
+  "lang": "en",
+  "ok": [
+   "detenidos-exterior",
+   "traslado-condenados"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my wife died in new york, do we have to register it in dr",
+  "lang": "en",
+  "ok": [
+   "defuncion-exterior"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i became a us citizen, am i still dominican",
+  "lang": "en",
+  "ok": [
+   "doble-nacionalidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i changed my name in the us and my dominican id has the old one",
+  "lang": "en",
+  "ok": [
+   "cambio-nombre-exterior",
+   "misma-persona"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "who takes my kids if something happens to me",
+  "lang": "en",
+  "ok": [
+   "tutor-para-hijos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my grandma has dementia and my uncle is spending her money",
+  "lang": "en",
+  "ok": [
+   "adultos-mayores",
+   "tutela"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "do i pay tax in dr on the rent from my apartment if i live in boston",
+  "lang": "en",
+  "ok": [
+   "impuestos-diaspora",
+   "impuestos-personales"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to buy an apartment for my mom from here, how does it work",
+  "lang": "en",
+  "ok": [
+   "compraventa",
+   "compra-extranjeros"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my dad died and a woman says her son is his too",
+  "lang": "en",
+  "ok": [
+   "heredero-no-reconocido",
+   "paternidad-post-mortem",
+   "paternidad",
+   "sucesion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i inherited land with my siblings and want my part sold",
+  "lang": "en",
+  "ok": [
+   "particion-inmueble",
+   "particion-judicial"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want a dna test, i dont think the baby is mine",
+  "lang": "en",
+  "ok": [
+   "paternidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "can my parents get on my dominican health insurance",
+  "lang": "en",
+  "ok": [
+   "dependientes-seguro"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "looking to invest 200k in the dominican republic, does that get me residency",
+  "lang": "en",
+  "ok": [
+   "residencia-inversion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to start a company in the dr with my brother",
+  "lang": "en",
+  "ok": [
+   "srl"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "we need a shareholders agreement before we put money in",
+  "lang": "en",
+  "ok": [
+   "acuerdo-socios"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my partner is locking me out of the business and wont show me the books",
+  "lang": "en",
+  "ok": [
+   "socio-minoritario",
+   "competencia-desleal"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "can you check the title on a lot before i put a deposit",
+  "lang": "en",
+  "ok": [
+   "titulo",
+   "due-diligence-terreno",
+   "due-diligence"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "seller has no title only a constancia, is it safe",
+  "lang": "en",
+  "ok": [
+   "constancia-anotada-compra"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the lot i want to buy was never surveyed",
+  "lang": "en",
+  "ok": [
+   "deslinde",
+   "constancia-anotada-compra",
+   "due-diligence-terreno"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "developer is two years late delivering my condo",
+  "lang": "en",
+  "ok": [
+   "proyecto-paralizado",
+   "construccion-defectuosa"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i paid a deposit on a condo and want out",
+  "lang": "en",
+  "ok": [
+   "rescision-compra"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "what taxes do i pay when i sell my villa",
+  "lang": "en",
+  "ok": [
+   "ganancia-capital-inmueble",
+   "ganancia-capital"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how much is the property tax every year on a house worth 300k",
+  "lang": "en",
+  "ok": [
+   "impuestos-personales"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to buy a small hotel in cabarete",
+  "lang": "en",
+  "ok": [
+   "hoteles"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "want to sell my shares in a dominican srl",
+  "lang": "en",
+  "ok": [
+   "compra-empresa",
+   "salida-socios",
+   "modificacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "is there a tax break for building a hotel in the dr",
+  "lang": "en",
+  "ok": [
+   "confotur"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "we want to hire someone in santo domingo but we dont have a company there",
+  "lang": "en",
+  "ok": [
+   "empleador-extranjero-sin-entidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "need someone local to represent our company in the dr",
+  "lang": "en",
+  "ok": [
+   "representante-local"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "our us company wants to open a branch in the dominican republic",
+  "lang": "en",
+  "ok": [
+   "sucursal"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to register my investment with prodominicana",
+  "lang": "en",
+  "ok": [
+   "inversion-registro"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "somebody is selling fake versions of our product in the dr",
+  "lang": "en",
+  "ok": [
+   "litigio-pi",
+   "medidas-frontera"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "customs is holding my container",
+  "lang": "en",
+  "ok": [
+   "mercancia-retenida"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "supplier in santiago took our deposit and never shipped",
+  "lang": "en",
+  "ok": [
+   "proveedor-exterior-reclamo",
+   "estafa-abuso-confianza",
+   "cobro"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "a dominican client owes our company 40k and ignores us",
+  "lang": "en",
+  "ok": [
+   "cobro-internacional",
+   "cobro"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i lent a friend 10k and he wont pay me back",
+  "lang": "en",
+  "ok": [
+   "cobro",
+   "demanda-civil",
+   "san-dinero-informal"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how do i take profits out of my dominican company",
+  "lang": "en",
+  "ok": [
+   "dividendos-socios"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "dgii says my company owes taxes from 2019",
+  "lang": "en",
+  "ok": [
+   "fiscal",
+   "regularizacion-fiscal",
+   "fiscalizacion-dgii",
+   "prescripcion-fiscal",
+   "contencioso-tributario"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my company there hasnt filed anything in 4 years",
+  "lang": "en",
+  "ok": [
+   "regularizacion-fiscal",
+   "regularizacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "want to close my dominican company",
+  "lang": "en",
+  "ok": [
+   "disolucion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "got an arbitration award in new york, need to collect in dr",
+  "lang": "en",
+  "ok": [
+   "exequatur",
+   "arbitraje-internacional"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the broker wants a commission but he never sold the house",
+  "lang": "en",
+  "ok": [
+   "comision-inmobiliaria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "does your firm set up a trust for property",
+  "lang": "en",
+  "ok": [
+   "fideicomiso"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "they promised 10% a month and now i cant get my money out",
+  "lang": "en",
+  "ok": [
+   "fraude-inversiones"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to buy land to build a house on, what should i check",
+  "lang": "en",
+  "ok": [
+   "due-diligence-terreno"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "can i get a mortgage in the dr as a foreigner",
+  "lang": "en",
+  "ok": [
+   "prestamo-hipotecario",
+   "cuenta-bancaria",
+   "compra-extranjeros"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to build an eco lodge near a national park, what permits",
+  "lang": "en",
+  "ok": [
+   "ambiental",
+   "terrenos-costa-areas-protegidas",
+   "frente-mar-areas-protegidas",
+   "confotur",
+   "hoteles"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to import wine to the dominican republic",
+  "lang": "en",
+  "ok": [
+   "alcohol-tabaco",
+   "aduanas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "someone wants to lease my roof for a cell tower",
+  "lang": "en",
+  "ok": [
+   "antenas-vallas-solar"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "buyer stopped making payments on my house",
+  "lang": "en",
+  "ok": [
+   "comprador-incumplido"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need a contract for the guy whos building my house",
+  "lang": "en",
+  "ok": [
+   "construccion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "airline lost my luggage and wont answer",
+  "lang": "en",
+  "ok": [
+   "aerolineas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my flight was cancelled in punta cana and the airline wont refund me",
+  "lang": "en",
+  "ok": [
+   "aerolineas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "they took 15 thousand dollars from me at the airport",
+  "lang": "en",
+  "ok": [
+   "efectivo-retenido"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i signed up for a timeshare in punta cana and want to cancel",
+  "lang": "en",
+  "ok": [
+   "tiempo-compartido"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i fell at the resort and broke my hip",
+  "lang": "en",
+  "ok": [
+   "responsabilidad-civil",
+   "asistencia-turistas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "got food poisoning at an all inclusive",
+  "lang": "en",
+  "ok": [
+   "responsabilidad-civil",
+   "asistencia-turistas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "got robbed on the beach, they took my passport",
+  "lang": "en",
+  "ok": [
+   "asistencia-turistas",
+   "robo-recuperacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the hospital wont let my dad leave until we pay",
+  "lang": "en",
+  "ok": [
+   "retencion-clinica"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the rental car company charged my card 2000 for a scratch",
+  "lang": "en",
+  "ok": [
+   "rent-car"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my friend was arrested at the airport with something in his bag",
+  "lang": "en",
+  "ok": [
+   "asistencia-turistas",
+   "defensa-penal",
+   "familiar-detenido"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my mother died on vacation in bavaro, how do we bring her home",
+  "lang": "en",
+  "ok": [
+   "repatriacion-restos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i was sexually assaulted at a hotel",
+  "lang": "en",
+  "ok": [
+   "agresion-sexual"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "we want to get married on the beach in punta cana",
+  "lang": "en",
+  "ok": [
+   "matrimonio-extranjero",
+   "matrimonio-civil",
+   "eventos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "a jet ski ran over my husband",
+  "lang": "en",
+  "ok": [
+   "responsabilidad-civil",
+   "asistencia-turistas",
+   "muerte-por-accidente"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "police asked me for a bribe",
+  "lang": "en",
+  "ok": [
+   "queja-funcionarios",
+   "abuso-policial"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "tourist card expired two weeks ago, can i still fly home",
+  "lang": "en",
+  "ok": [
+   "recurso-migratorio"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i have temporary residency, when can i go permanent",
+  "lang": "en",
+  "ok": [
+   "residencia-renovacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my wifes visa ran out, will they fine her when she leaves",
+  "lang": "en",
+  "ok": [
+   "recurso-migratorio"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how do i become a dominican, ive been married to one for 4 years",
+  "lang": "en",
+  "ok": [
+   "nacionalidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "retired couple from canada, thinking about settling in sosua, what visa",
+  "lang": "en",
+  "ok": [
+   "residencia-inversion",
+   "relocalizacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the internet company keeps charging me after i cancelled",
+  "lang": "en",
+  "ok": [
+   "servicios-publicos",
+   "consumidor"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "landlord kept my two months deposit when i moved out",
+  "lang": "en",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my upstairs neighbor floods my bathroom every week",
+  "lang": "en",
+  "ok": [
+   "filtraciones",
+   "vecinos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my cook wants her christmas bonus, how much is it",
+  "lang": "en",
+  "ok": [
+   "trabajo-domestico"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "do i need a dominican license to drive there",
+  "lang": "en",
+  "ok": [
+   "licencia-extranjera"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to marry my boyfriend, he is dominican and im from the uk",
+  "lang": "en",
+  "ok": [
+   "matrimonio-extranjero",
+   "matrimonio-civil"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my ex husband took our daughter to puerto plata and wont bring her back",
+  "lang": "en",
+  "ok": [
+   "retencion-menor-local",
+   "cambio-guarda"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im scared my husband will take the kids out of the dominican republic",
+  "lang": "en",
+  "ok": [
+   "impedimento-salida-menor"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my husband hits me and im afraid",
+  "lang": "en",
+  "ok": [
+   "violencia"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my boss at the hotel hasnt paid me in two months",
+  "lang": "en",
+  "ok": [
+   "salarios-atrasados"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i was laid off from a call center, what do they owe me",
+  "lang": "en",
+  "ok": [
+   "prestaciones-reclamo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im pregnant and they fired me",
+  "lang": "en",
+  "ok": [
+   "maternidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i hurt my back on the job at a construction site",
+  "lang": "en",
+  "ok": [
+   "accidente-trabajo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my boss keeps touching me",
+  "lang": "en",
+  "ok": [
+   "acoso-laboral",
+   "agresion-sexual"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "squatters are living on my land in nagua",
+  "lang": "en",
+  "ok": [
+   "invasion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "two people have a title for the same land",
+  "lang": "en",
+  "ok": [
+   "litis-tierras"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the title office rejected my papers",
+  "lang": "en",
+  "ok": [
+   "expediente-rechazado-registro"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i lost the title to my house",
+  "lang": "en",
+  "ok": [
+   "duplicado-titulo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i paid off the mortgage but the bank still shows on my title",
+  "lang": "en",
+  "ok": [
+   "hipoteca",
+   "limpieza-titulo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to rent out my condo to tourists",
+  "lang": "en",
+  "ok": [
+   "alquiler-vacacional"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my tenant wont leave and hasnt paid since june",
+  "lang": "en",
+  "ok": [
+   "desalojo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need someone to look after my rental property, im overseas",
+  "lang": "en",
+  "ok": [
+   "admin-propiedad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "is there an exemption from property tax if i buy in a new resort project",
+  "lang": "en",
+  "ok": [
+   "confotur-comprador"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my grandmother left a will but we cant find it",
+  "lang": "en",
+  "ok": [
+   "busqueda-testamento"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my fathers will leaves everything to his new wife, can we fight it",
+  "lang": "en",
+  "ok": [
+   "impugnacion-testamento",
+   "reserva-hereditaria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "do we pay tax on the house we inherited in santiago",
+  "lang": "en",
+  "ok": [
+   "impuesto-sucesoral"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my dad in new york died and he had a house in la vega, some of us are in the states",
+  "lang": "en",
+  "ok": [
+   "sucesion-internacional",
+   "sucesion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i was born in santiago but my parents are haitian and they took away my papers",
+  "lang": "en",
+  "ok": [
+   "acta-cedula-suspendida",
+   "naturalizacion-169-14"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my son was born in miami and i want him to have a dominican passport",
+  "lang": "en",
+  "ok": [
+   "nacionalidad-descendencia"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "need an apostille for my birth certificate",
+  "lang": "en",
+  "ok": [
+   "apostilla"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need a document notarized",
+  "lang": "en",
+  "ok": [
+   "notarial"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my signature was forged on a contract",
+  "lang": "en",
+  "ok": [
+   "falsificacion-firma"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "someone opened a credit card with my name",
+  "lang": "en",
+  "ok": [
+   "suplantacion-identidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my ex posted naked pictures of me",
+  "lang": "en",
+  "ok": [
+   "imagenes-intimas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "someone is lying about my business on facebook",
+  "lang": "en",
+  "ok": [
+   "difamacion-injuria",
+   "delitos-digitales"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im getting threatening messages",
+  "lang": "en",
+  "ok": [
+   "amenazas-acoso"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "bank charged my card for things i never bought",
+  "lang": "en",
+  "ok": [
+   "banco-reclamo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i sent money to the wrong account",
+  "lang": "en",
+  "ok": [
+   "transferencia-error"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i cant pay my credit cards anymore",
+  "lang": "en",
+  "ok": [
+   "deudas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the bank wants to take my house",
+  "lang": "en",
+  "ok": [
+   "ejecucion-hipotecaria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "they repossessed my car",
+  "lang": "en",
+  "ok": [
+   "vehiculo-financiado"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my name shows up bad at the credit bureau and i paid already",
+  "lang": "en",
+  "ok": [
+   "buro-credito",
+   "carta-saldo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to register my logo",
+  "lang": "en",
+  "ok": [
+   "marca"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "someone copied my book and sells it online",
+  "lang": "en",
+  "ok": [
+   "litigio-pi",
+   "retiro-contenido"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to patent my invention",
+  "lang": "en",
+  "ok": [
+   "patente"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to buy an existing pharmacy business",
+  "lang": "en",
+  "ok": [
+   "punto-comercial",
+   "compra-empresa"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "we need an ngo registered in the dr, were from germany",
+  "lang": "en",
+  "ok": [
+   "ong-extranjera",
+   "asfl"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "can you draft a contract between me and a freelancer",
+  "lang": "en",
+  "ok": [
+   "contrato",
+   "laboral"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need a prenup before marrying",
+  "lang": "en",
+  "ok": [
+   "regimen-matrimonial"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my insurance wont pay for my crashed car",
+  "lang": "en",
+  "ok": [
+   "seguro-reclamo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my son was hit by a car and died",
+  "lang": "en",
+  "ok": [
+   "muerte-por-accidente"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my uncle was electrocuted by a power line",
+  "lang": "en",
+  "ok": [
+   "accidente-electrico"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the school wont give me my kids records because i owe tuition",
+  "lang": "en",
+  "ok": [
+   "educacion-reclamo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i won my lawsuit but they still dont pay",
+  "lang": "en",
+  "ok": [
+   "ejecucion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "someone is suing me over a debt",
+  "lang": "en",
+  "ok": [
+   "defensa-demanda"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the tour company cancelled our excursion and kept the money",
+  "lang": "en",
+  "ok": [
+   "consumidor",
+   "aerolineas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how do i make my mexican girlfriend a legal resident with me here",
+  "lang": "en",
+  "ok": [
+   "reunificacion",
+   "residencia-temporal"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to study medicine in santo domingo, what visa do i need",
+  "lang": "en",
+  "ok": [
+   "visa-negocios"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "migration officers picked up my gardener and are holding him",
+  "lang": "en",
+  "ok": [
+   "detencion-migratoria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my landlord cut off the water so id leave",
+  "lang": "en",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my wife cheated and i want to end the marriage, she doesnt agree",
+  "lang": "en",
+  "ok": [
+   "divorcio-contencioso"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how much child support do i have to pay for two kids",
+  "lang": "en",
+  "ok": [
+   "hijos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to lower my child support, i lost my job",
+  "lang": "en",
+  "ok": [
+   "revision-pension"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my contractor disappeared with the money and the house is half done",
+  "lang": "en",
+  "ok": [
+   "construccion-defectuosa",
+   "estafa-abuso-confianza",
+   "proyecto-paralizado"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "someone is building on my lot in higuey",
+  "lang": "en",
+  "ok": [
+   "invasion",
+   "litis-tierras"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "road crew took part of my farm for the new highway",
+  "lang": "en",
+  "ok": [
+   "expropiacion",
+   "obras-publicas-terreno"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to put solar farm on my land, lease it out",
+  "lang": "en",
+  "ok": [
+   "antenas-vallas-solar",
+   "energia"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i got scammed buying a villa online",
+  "lang": "en",
+  "ok": [
+   "estafa-inmobiliaria"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my amazon package never arrived at the courier",
+  "lang": "en",
+  "ok": [
+   "compras-internet",
+   "carga-reclamo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "airbnb guest destroyed my apartment",
+  "lang": "en",
+  "ok": [
+   "alquiler-vacacional",
+   "responsabilidad-civil"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "do i need to set up a company to run airbnbs in the dr",
+  "lang": "en",
+  "ok": [
+   "alquiler-vacacional",
+   "srl"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the bank froze my transfer and wants to know where the money came from",
+  "lang": "en",
+  "ok": [
+   "origen-fondos",
+   "cuenta-bloqueada"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need to prove im alive to keep getting my dominican pension",
+  "lang": "en",
+  "ok": [
+   "fe-de-vida"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my late husband never put my name on the house",
+  "lang": "en",
+  "ok": [
+   "conyuge-sobreviviente",
+   "sucesion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "we lived together 15 years, never married, he died and his family wants me out",
+  "lang": "en",
+  "ok": [
+   "conviviente-sobreviviente"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "im splitting from my girlfriend, we bought a car and an apartment together",
+  "lang": "en",
+  "ok": [
+   "bienes-union-libre"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to leave money to my church in my will",
+  "lang": "en",
+  "ok": [
+   "legado-benefico",
+   "testamento"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "is my american will good in the dominican republic",
+  "lang": "en",
+  "ok": [
+   "testamento-extranjero",
+   "testamento-extranjeros"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my title has my last name spelled wrong",
+  "lang": "en",
+  "ok": [
+   "rectificacion-titulo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to split my land into four lots and sell them",
+  "lang": "en",
+  "ok": [
+   "subdivision"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "someone copied my restaurants name",
+  "lang": "en",
+  "ok": [
+   "litigio-pi",
+   "marca"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to use bad bunny songs in my hotel",
+  "lang": "en",
+  "ok": [
+   "musica-en-negocios"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my instagram got shut down",
+  "lang": "en",
+  "ok": [
+   "cuenta-suspendida"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "we need to fire 15 people, how do we do it legally",
+  "lang": "en",
+  "ok": [
+   "reduccion-personal"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "employee stole from the register",
+  "lang": "en",
+  "ok": [
+   "fraude-empleado"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "labor inspector showed up and fined us",
+  "lang": "en",
+  "ok": [
+   "inspeccion-trabajo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i drive for uber and they blocked me",
+  "lang": "en",
+  "ok": [
+   "trabajo-plataformas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the cops beat my nephew",
+  "lang": "en",
+  "ok": [
+   "abuso-policial"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my case has been stuck in court for two years",
+  "lang": "en",
+  "ok": [
+   "cambio-abogado"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i lent money and took his car title as security",
+  "lang": "en",
+  "ok": [
+   "garantia-mobiliaria",
+   "pagare",
+   "cobro"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "he wrote me a check and it bounced",
+  "lang": "en",
+  "ok": [
+   "cheque-sin-fondos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to get back my dominican citizenship",
+  "lang": "en",
+  "ok": [
+   "renuncia-recuperacion-nacionalidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "need a dominican driving license, i live here now",
+  "lang": "en",
+  "ok": [
+   "licencia-extranjera",
+   "licencia-conducir"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my dads body is at the hospital and they wont release it",
+  "lang": "en",
+  "ok": [
+   "retencion-clinica",
+   "repatriacion-restos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how do i check if a dominican company is real",
+  "lang": "en",
+  "ok": [
+   "verificacion-contraparte",
+   "verificacion-persona-empresa"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to import used cars to sell",
+  "lang": "en",
+  "ok": [
+   "importacion-vehiculo",
+   "aduanas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my residency application was rejected, can i appeal",
+  "lang": "en",
+  "ok": [
+   "recurso-migratorio",
+   "recurso-administrativo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to work as a doctor here, i studied in cuba",
+  "lang": "en",
+  "ok": [
+   "exequatur-profesional",
+   "titulos-academicos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my girlfriend is pregnant and i want the baby to have my last name",
+  "lang": "en",
+  "ok": [
+   "paternidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the previous owner left unpaid light bills and they wont connect me",
+  "lang": "en",
+  "ok": [
+   "servicios-publicos"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to rent a place for my shop, can you look over the lease",
+  "lang": "en",
+  "ok": [
+   "alquiler",
+   "contrato"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "our landlord sold the building, do we have to leave",
+  "lang": "en",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my cousin forged my dads signature to sell the farm",
+  "lang": "en",
+  "ok": [
+   "falsificacion-firma"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i have two houses and three kids, how should i plan who gets what",
+  "lang": "en",
+  "ok": [
+   "plan-patrimonial",
+   "testamento"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "they stole my motorcycle in santiago",
+  "lang": "en",
+  "ok": [
+   "robo-recuperacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my company fired me while i was on sick leave",
+  "lang": "en",
+  "ok": [
+   "enfermedad-licencia-medica",
+   "despido-revision",
+   "prestaciones-reclamo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i worked for them 5 years but they say im just a contractor",
+  "lang": "en",
+  "ok": [
+   "falso-independiente"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "they are making me sign a resignation",
+  "lang": "en",
+  "ok": [
+   "despido-revision",
+   "acuerdo-salida"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to sell my half of the company to my partner",
+  "lang": "en",
+  "ok": [
+   "salida-socios",
+   "compra-empresa"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how do i find out if a house has debts on it",
+  "lang": "en",
+  "ok": [
+   "certificacion-inmueble",
+   "titulo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my tenant destroyed the apartment",
+  "lang": "en",
+  "ok": [
+   "desalojo",
+   "alquiler",
+   "demanda-civil",
+   "responsabilidad-civil"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to open a medical clinic",
+  "lang": "en",
+  "ok": [
+   "habilitacion-salud"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "we want to film a tv show in the dominican republic",
+  "lang": "en",
+  "ok": [
+   "rodaje"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how do i register my boat",
+  "lang": "en",
+  "ok": [
+   "maritimo-aereo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need a police clearance letter from the dr",
+  "lang": "en",
+  "ok": [
+   "antecedentes"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the university wont give me my diploma",
+  "lang": "en",
+  "ok": [
+   "educacion-reclamo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "a guy is following me and sending messages every day",
+  "lang": "en",
+  "ok": [
+   "amenazas-acoso"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i was tricked into signing a loan for someone else",
+  "lang": "en",
+  "ok": [
+   "fiador-garante",
+   "estafa-abuso-confianza",
+   "prestamistas-usura"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "loan shark is charging me 20 percent a month",
+  "lang": "en",
+  "ok": [
+   "prestamistas-usura"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "electricity killed my cow",
+  "lang": "en",
+  "ok": [
+   "accidente-electrico"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my father has alzheimers, who can sign for him",
+  "lang": "en",
+  "ok": [
+   "tutela"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my daughter is 16 and wants to get emancipated",
+  "lang": "en",
+  "ok": [
+   "emancipacion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want my kids to stay with my sister if i travel for work a year",
+  "lang": "en",
+  "ok": [
+   "guarda-familiar",
+   "tutela",
+   "poder",
+   "guarda-emigracion-menor"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the car dealer wont give me the papers for the car",
+  "lang": "en",
+  "ok": [
+   "vehiculo-tramites",
+   "vehiculo-defectuoso"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "do dominican companies need a yearly meeting",
+  "lang": "en",
+  "ok": [
+   "cumplimiento",
+   "actas"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to build a house on my land",
+  "lang": "en",
+  "ok": [
+   "licencia-construccion",
+   "construccion",
+   "mejoras",
+   "due-diligence-terreno"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to take my kids out of the country for vacation",
+  "lang": "en",
+  "ok": [
+   "viaje-menor",
+   "permiso-judicial-menor"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "how do i avoid a scam when buying a condo",
+  "lang": "en",
+  "ok": [
+   "compra-extranjeros",
+   "titulo",
+   "due-diligence",
+   "confotur-comprador"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to make a will",
+  "lang": "en",
+  "ok": [
+   "testamento"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need a power of attorney",
+  "lang": "en",
+  "ok": [
+   "poder"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to buy a villa in las terrenas",
+  "lang": "en",
+  "ok": [
+   "compra-extranjeros"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my father died and left a house",
+  "lang": "en",
+  "ok": [
+   "sucesion"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i was arrested",
+  "lang": "en",
+  "ok": [
+   "defensa-penal"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to become a citizen",
+  "lang": "en",
+  "ok": [
+   "nacionalidad"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want a divorce and we both agree",
+  "lang": "en",
+  "ok": [
+   "divorcio"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want custody of my kids",
+  "lang": "en",
+  "ok": [
+   "hijos",
+   "cambio-guarda"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my wife hits me",
+  "lang": "en",
+  "ok": [
+   "violencia"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i cant pay my rent",
+  "lang": "en",
+  "ok": [
+   "inquilino",
+   "deudas",
+   "desalojo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to rent an apartment",
+  "lang": "en",
+  "ok": [
+   "alquiler"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "the bank wont release my mortgage",
+  "lang": "en",
+  "ok": [
+   "hipoteca",
+   "limpieza-titulo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i want to register a car i bought",
+  "lang": "en",
+  "ok": [
+   "vehiculo-tramites",
+   "vehiculo"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "my brother wants to sell me his half of the house",
+  "lang": "en",
+  "ok": [
+   "particion-inmueble",
+   "compraventa",
+   "cesion-derechos-sucesorales"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i broke up with my boyfriend and he wont let me see my daughter",
+  "lang": "en",
+  "ok": [
+   "hijos",
+   "cambio-guarda",
+   "retencion-menor-local"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
+  "q": "i need to change my child support order because he moved to spain",
+  "lang": "en",
+  "ok": [
+   "revision-pension",
+   "pension-exterior"
+  ],
+  "note": "English: expats, diaspora, investors, tourists"
+ },
+ {
   "q": "we want to move to the dominican republic",
   "lang": "en",
   "ok": [

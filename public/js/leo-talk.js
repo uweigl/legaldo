@@ -232,7 +232,7 @@
   var FROM_ABROAD = LG === 'es' ? 'compraventa' : 'compra-extranjeros';
   var REFINE = [
     // A plain purchase of a home or land, also with the German verb at the end; an auction, a mortgage, a stalled project or title doubts are other services
-    [/^(?!.*\b(subasta|auction|foreclos\w*|hipoteca\w*|mortgage\w*|loan|en planos|off.plan|parad[oa]|stalled|stopped|inherit\w*|papeles|titulo|deslind\w*|title|tenant|vendi|sold|sell|tax\w*|impuestos?)\b)(?=.*\b(buy|buying|purchase|purchasing|(quiero|queremos|quisiera|voy a|vamos a|pienso|deseo|estoy|estamos) (comprar|comprando))\b).*\b(house|home|condo|condominium|villa|apartment|flat|land|lot|property|real estate|casa|apartamento|solar|terreno|villa|inmueble|finca)\b/, FROM_ABROAD, 1],
+    [/^(?!.*\b(subasta|auction|foreclos\w*|hipoteca\w*|mortgage\w*|loan|en planos|off.plan|parad[oa]|stalled|stopped|inherit\w*|papeles|titulo|deslind\w*|title|tenant|vendi|sold|sell|llc|tax\w*|impuestos?)\b)(?=.*\b(buy|buying|purchase|purchasing|(quiero|queremos|quisiera|voy a|vamos a|pienso|deseo|estoy|estamos) (comprar|comprando))\b).*\b(house|home|condo|condominium|villa|apartment|flat|land|lot|property|real estate|casa|apartamento|solar|terreno|villa|inmueble|finca)\b/, FROM_ABROAD, 1],
     // Moving here to live, without a child's papers or a body to bring
     [/^(?!.*\b(child|children|kids?|son|daughter|hij[oa]s?|nin[oa]s?|body|remains|cuerpo|restos|car|carro)\b)(?=.*\b(emigrat\w*|immigrat\w*|relocat\w*|mov(e|ing)|mudar\w*|irme a vivir)\b).*\b(dr|dominican republic|republica dominicana|santo domingo|punta cana|puerto plata|sosua|cabarete|las terrenas|samana|santiago)\b|^(?!.*\b(child|children|kids?)\b).{0,20}\bemigrate\W*$/, 'relocalizacion', 1],
     // Retired: taxes when they ask about taxes; living here on the pension otherwise; a pension that is not paid is neither
@@ -249,7 +249,7 @@
   // the plain cases where a general rule would name the wrong neighbour. Foreign places say "abroad" here.
   var AWAY = '(abroad|overseas|the us|the u\\.?s\\.?a?|usa|america|united states|the states|new york|new jersey|nyc|bronx|queens|boston|philly|philadelphia|miami|florida|massachusetts|puerto rico|spain|madrid|barcelona|italy|milan|germany|france|switzerland|canada|toronto|uk|england|london|europe)';
   var away = function (src) { return new RegExp(src.replace(/AWAY/g, AWAY)); };
-  REFINE = [
+  var REFINE_EN = [
     // "died": a machine is no estate; money at a bank, a body to bring home and a death on a trip have their own service
     [/\b(engine|motor|transmission|gearbox)\b.*\b(died|broke|failed|blew)\b|\b(bought|sold me) (a |an )?(used |second.?hand )?(car|jeep|truck|suv|motorcycle|motorbike|scooter)\b.*\b(broke|broken|died|defect\w*|problems?|won'?t start|lemon)\b/, 'vehiculo-defectuoso', 1],
     [/\b(died|passed away)\b.*\b(bank|account|savings|banco|banreservas|life insurance)\b|\b(bank|account|savings)\b.*\b(died|passed away)\b/, 'bienes-fallecido'],
@@ -261,6 +261,10 @@
     [/\bborn (in (?!the dr\b|the dominican|dominican|santo|punta|puerto|santiago|bavaro|sosua|la |san )|abroad\b).*\bdominican (citizen\w*|nationality|passport)\b|\bborn\b.*\bto dominican (parents?|mother|father|mom|dad)\b/, 'nacionalidad-descendencia'],
     [/\b(grandmother|grandfather|grandma|grandpa|grandparents?|great.grand\w+)\b.*\b(spanish|italian|french|portuguese|european|birth record|records?)\b.*\b(citizenship|nationality|passport)\b/, 'ascendencia', 1],
     [/\badopt\w*\b.*\b(her|his|my (wife|husband|partner|girlfriend|boyfriend|spouse)'?s) (daughter|son|kids?|child|children)\b|\badopt\w* my step\w+/, 'adopcion-hijo-conyuge', 1],
+    [away('^(?!.*\\bi (want|need|plan) to\\b).*\\b(afraid|scared|worried|threat\\w*|stop|prevent|going to|will|wants? to|might)\\b.*\\b(tak(e|ing)|leav(e|ing) with|fly(ing)?( out)?)\\b.*\\b(kids?|child|children|son|daughter|baby)\\b.*\\b(out of|leave|away from) (the )?(country|dominican|dr)\\b'), 'impedimento-salida-menor', 1],
+    [/\b(lower|reduce|raise|increase|change)\b.*\bchild support\b/, 'revision-pension', 1],
+    [/^(?!.*\b(custody|live|move|good|refus\w*|wants?|afraid|scared)\b(?! to take my).*\bmy (kids?|children|son|daughter)\b)(?=.*\bmy (kids?|children|son|daughter|baby)\b).*\b(vacation|holidays?|trip|travel\w*|fly)\b/, 'viaje-menor'],
+    [/\b(won'?t|doesn'?t|refuses to|not) let(ting)? me see my (kids?|children|son|daughter|baby)\b/, 'hijos'],
     // Family and papers across the border
     [away('^(?=.*\\b(divorced?|divorce decree)\\b)(?=.*\\b(valid|count|counts|recogni[sz]ed?|register(ed)?)\\b).*\\bAWAY\\b'), 'exequatur', 1],
     [away('\\b(in jail|in prison|arrested|detained|locked up)\\b.*\\b(in|at) (the )?AWAY\\b'), 'detenidos-exterior', 1],
@@ -276,6 +280,23 @@
     [/\bborn (in|here).*\b(we are|we're|were both|both|he|she|i am|i'?m|passport)\b.*\b(canadian|american|german|italian|french|spanish|british|foreigners?|swiss|dutch|russian)\b/, 'nacimiento-hijo-extranjeros'],
     [away('\\b(a|my|the) will\\b.*\\b(live|living) (in )?(the )?AWAY\\b|\\bdominican will\\b'), 'testamento-extranjeros', 1],
     [/\b(siblings?|brothers?|sisters?|heirs|cousins?)\b.*\b(won'?t|refuses?|will not|do(es)?n'?t|can'?t) (want to |agree|sell|sign|divide|split)/, 'particion-judicial', 1],
+    [/\b(is|will) my (american|us|canadian|british|spanish|foreign) will\b.*\b(good|valid|work|count|recogni[sz]ed)\b/, 'testamento-extranjero', 1],
+    [/\b(back|recover|regain|lost|renounce|give up)\b.*\bmy (dominican )?(citizenship|nationality)\b/, 'renuncia-recuperacion-nacionalidad', 1],
+    [/\b(divorce|end the marriage|end my marriage)\b.*\b(doesn'?t (want|agree)|won'?t (sign|agree)|refuses?|against it)\b/, 'divorcio-contencioso', 1],
+    [/\b(fire|lay off|let go( of)?|dismiss) (\d+|several|some|half|many|most|all) (\w+ )?(people|workers|employees|staff)\b/, 'reduccion-personal', 1],
+    [/\b(su(ing|ed)|sue) (me|us)\b/, 'defensa-demanda'],
+    [/\bimport\w*\b.*\b(cars?|vehicles?|trucks?|jeeps?|motorcycles?|suvs?)\b/, 'importacion-vehiculo', 1],
+    [/\b(someone|somebody|neighbou?r|people|they|he|she|strangers?|a (man|woman|family|guy))\b.*\b(building|construct\w*|built|moved|living)\b.*\b(on|onto) my (lot|land|plot|farm)\b/, 'invasion'],
+    [/^(?!.*\b(avoid|make sure|not get\w*|before|safe|is it|is this)\b).*(?:\b(scam\w*|tricked|fake|fraud\w*|defrauded)\b.*\b(villa|condo|house|apartment|apartamento|lot|land|property)\b|\b(villa|condo|house|apartment|apartamento|lot|land|property)\b.*\b(was a scam|scammed me|was fake)\b)/, 'estafa-inmobiliaria', 1],
+    [/^(?!.*\b(kids?|child|children|son|daughter|baby)\b).*\b(split\w*|separat\w*|br(eak|oke|eaking) up)\b.*\b(girlfriend|boyfriend|not married|never married|unmarried)\b/, 'bienes-union-libre', 1],
+    [/^(hi,? |hello,? )?i (was|got|have been|am being) (arrested|charged|accused)\b(?!.*\b(tourist|vacation|holiday|hotel|airport)\b)/, 'defensa-penal', 1],
+    [/\b(rent|lease) (a|an) (\w+ )?(apartment|apartamento|house|place|condo|room|villa|office|shop)( (in|near|from|for|to live)\b.*)?\W*$/, 'alquiler'],
+    [/\b(release|remove|cancel|lift)\b.*\bmortgage\b/, 'hipoteca', 1],
+    [/\bwon (my|the|our|a) (law ?suit|case|judg\w*)\b.*\b(pay|paid|collect|nothing)\b/, 'ejecucion', 1],
+    [/\b(car|truck|vehicle|motorcycle|jeep|machinery|equipment)\b.*\bas (security|collateral|a guarantee)\b/, 'garantia-mobiliaria', 1],
+    [/^(?!.*\b(fired|laid off|let go|dismissed|haiti\w*|foreign\w*|venezuela\w*|passport|insur\w*|bank|tenant)\b).*\b(boss|employer|company|job|work|hotel|resort|restaurant)\b.*\b(hasn'?t|haven'?t|won'?t|didn'?t|doesn'?t|never|not|refuses to) (yet )?(pay|paid|paying) (me|my (wages|salary|pay))\b/, 'salarios-atrasados', 1],
+    [/\brepossess\w*\b/, 'vehiculo-financiado', 1],
+    [/\bregister\w*\b.*\b(car|truck|jeep|suv|motorcycle|motorbike|scooter)\b/, 'vehiculo-tramites', 1],
     // Property: a loan to buy, checks before buying, taxes on a sale, a purchase undone
     [/^(?!.*\b(foreclos\w*|take|taking|behind|late|paid off|pay off|register|release|cancel|sell\w*)\b)(?=.*\b(get|apply|application|qualify|want|need|take out|give me|offer|foreigner|non.?resident)\b).*\b(mortgage|home loan)\b/, 'prestamo-hipotecario', 1],
     [/^(?=.*\b(buy|buying|purchase|purchasing)\b)(?=.*\b(land|lot|plot)\b).*\b(check|look (at|for|into)|verify|review|survey(ed)?)\b/, 'due-diligence-terreno', 1],
@@ -286,11 +307,15 @@
     [/\b(paid|put down|gave|made) (a |the |my )?(down ?payment|deposito?|reservation)\b.*\b(condo|house|apartment|apartamento|villa|lot|property)\b.*\b(want out|changed my mind|back out|cancel|get out|refund|money back)\b/, 'rescision-compra', 1],
     [/\b(broker|agent|realtor)\b.*\bcommission\b.*\b(sold|sell|house|property|condo|sale)\b/, 'comision-inmobiliaria', 1],
     [/\b(neighbou?rs?|building|upstairs|next door|gym|bar|club)\b.*\b(noise|noisy|loud|(music|party|parties|partying) (\w+ )?(until|till|all night|every night))\b|\b(noise|noisy|loud)\b.*\b(neighbou?rs?|next door|upstairs)\b/, 'vecinos', 1],
+    // A company to hold property is the company first; a mortgage already paid is taken off the title
+    [/\b(open|set up|form|create|start|register)\b[^.?!]{0,25}\b(llc|company|corporation)\b.*\bto (buy|own|hold)\b/, 'srl', 1],
+    [/\b(paid off|finished paying|paid in full)\b.*\b(mortgage|title|bank|house loan)\b|\bmortgage\b.*\b(is|was) paid\b/, 'hipoteca', 1],
     // Hit by a vehicle, not by a person
     [/\b(car|truck|bus|motorbike|motorcycle|scooter|moto|driver|taxi)\b.*\bhit (me|us|my)\b.*\b(took off|drove (off|away)|ran|fled|left|no insurance|uninsured)\b/, 'accidente-sin-seguro', 1],
     // Bringing staff from abroad is a permit for them, not the office's
     [/\bbring\w*\b.*\b(engineers?|workers?|employees?|staff|technicians?|chefs?|managers?)\b.*\bfrom\b/, 'permiso-trabajo', 1]
-  ].concat(REFINE);
+  ];
+  REFINE = REFINE_EN.concat(REFINE);
   // What people call a service when they ask its price: "¿cuánto cuesta una marca?" is registering one, not the search
   var NAMED = [[/^(?!.*(busqueda|buscar|vigilancia|renov|cesion|oposicion|objet|cancel|colectiva|personal|otros paises|aduana|internacional|search)).*\b(marcas?|trademarks?)\b/, 'marca'],
     [/^(un |una |la |el |mi )?(empresa|compania|sociedad|srl|company)$/, 'srl'],
@@ -347,6 +372,8 @@
       }
       else {
         NAMED.forEach(function (r) { if (r[0].test(t.trim())) add(r[1]); });
+        // a question in English that is one of the plain cases ("is my American will good in the DR?")
+        if (LG !== 'es' && mode === 'finder' && !out.length) REFINE_EN.forEach(function (r) { if (r[2] && r[0].test(t)) add(r[1]); });
       }
       if (!out.length) {
         // No known kind of matter: fall back to the words themselves, title matches first
@@ -393,6 +420,8 @@
     if (NOT_ASPECT.test(p)) return [];
     // in the order they were asked: "¿cuánto cuesta y qué documentos necesito?" gets the price first
     var out = ASPECTS.map(function (a) { var m = p.match(a[1]); return m ? [a[0], m.index] : null; }).filter(Boolean).sort(function (x, y) { return x[1] - y[1]; }).map(function (x) { return x[0]; });
+    // "I can't pay my credit cards anymore": their debt, not how to pay us
+    if (/\b(can'?t|cannot|can not|unable to|behind on|struggling to) (afford to )?pay\w*\b|\bbehind on (my|our)\b/.test(p) && /\b(my|our|the) [a-z ]{0,20}(cards?|loans?|mortgage|debts?)\b/.test(p)) out = out.filter(function (x) { return x !== 'pay'; });
     if (STRONG_STEPS.test(p)) return ['steps'];                                   // "los pasos para apostillar un documento"
     // "do I pay tax on my apartment if I live in Boston?": the place belongs to the story; he asks about the tax, not whether it can be done from there
     if (LG !== 'es' && out.indexOf('abroad') >= 0 && p.split(/\s+/).length >= 9 && !/\b(from (abroad|here|there|the |new |miami|boston|florida|puerto|spain|madrid|europe|canada|toronto|uk|london|england|italy|france|germany|switzerland|panama)|travel\w*|in person|fly\w*|go there|remote(ly)?|online|be there|come (back|over))\b/.test(p)) out = out.filter(function (x) { return x !== 'abroad'; });
@@ -618,7 +647,7 @@
     var story = !!feel.top && !isQ;
     feelNow = feel.top && isQ ? feel.top : null;
     // "mi casero no me devuelve el depósito": the story of a problem, not a question for the FAQ; it goes to the services
-    var problem = !isQ && !pending && /^(mi|mis|el|la|los|las) [a-z]+( [a-z]+)? no (me|nos|le|les|quiere|quieren)\b|^no me (quiere|quieren|devuelve|devuelven|paga|pagan|dan|da|deja|dejan)\b|^me (deben|despidieron|botaron|cancelaron|desalojaron|quieren (sacar|desalojar|botar))\b|^(my|the) [a-z]+ (won'?t|will not|doesn'?t|does not|refuses to)\b|^i (was|got) (fired|evicted)\b/.test(p);
+    var problem = !isQ && !pending && /^(mi|mis|el|la|los|las) [a-z]+( [a-z]+)? no (me|nos|le|les|quiere|quieren)\b|^no me (quiere|quieren|devuelve|devuelven|paga|pagan|dan|da|deja|dejan)\b|^me (deben|despidieron|botaron|cancelaron|desalojaron|quieren (sacar|desalojar|botar))\b|^(my|the) [a-z]+ (won'?t|will not|doesn'?t|does not|refuses to)\b|^i (was|got) (fired|evicted)\b|^i (can'?t|cannot|can not) (pay|afford) (my|our|the) (?!lawyer|fee|service|price)[a-z ]*\b(cards?|loans?|mortgage|debts?|rent)\b|\bhow much (child support|alimony)\b/.test(p);
     var asks = p.length < 160 && !answer.inner && !story && !problem && !/\bconsultas?\b/.test(p) ? aspectsOf(p) : [];
     var short = p.length < 160 && !answer.inner && !story;
     if (!asks.length && asked.lastAsks && !pending && p.length < 45 && /^(y|and) (el|la|los|las|un|una|unos|unas|de|del|para|por|en|the|a|an|for)?\b/.test(p.replace(/^[¿¡\s]+/, '')) && !/^(y|and) (si|if)\b/.test(p.replace(/^[¿¡\s]+/, ''))) asks = asked.lastAsks.slice();

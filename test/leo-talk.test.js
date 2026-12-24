@@ -104,6 +104,18 @@ test('common sentences reach their service, and it leads', async () => {
   }
 });
 
+test('English: expats, Dominicans abroad, buyers and tourists reach their own service, and it leads', async () => {
+  for (const [q, id] of [['i bought a used jeep and the engine died after a week', 'vehiculo-defectuoso'], ['my mother died on vacation in bavaro, how do we bring her home', 'repatriacion-restos'],
+    ['do i pay tax in dr on the rent from my apartment if i live in boston', 'impuestos-diaspora'], ['i worked 10 years in dr and 20 in spain, where do i collect my pension', 'convenio-seguridad-social'],
+    ['i got divorced in new york, need it to be valid in santo domingo', 'exequatur'], ['i want to cancel the power of attorney i gave my uncle', 'revocacion-poder'], ['can i get a mortgage in the dr as a foreigner', 'prestamo-hipotecario'],
+    ['a motorbike hit me and took off', 'accidente-sin-seguro'], ['i cant pay my credit cards anymore', 'deudas'], ['how much child support do i have to pay for two kids', 'hijos'],
+    // and the plain cases beside them stay where they were
+    ['i need a power of attorney', 'poder'], ['i want to make a will', 'testamento'], ['what documents do i need for a divorce', 'divorcio'], ['i want to buy a villa in las terrenas', 'compra-extranjeros'], ['my wife hits me', 'violencia'], ['my father died and left a house', 'sucesion']])
+    assert.equal((await first('en', q)).services[0], id, q);
+  assert.doesNotMatch((await first('en', 'a motorbike hit me and took off')).text, /911/);
+  assert.match((await first('en', 'how can i pay you')).text, /bank transfer/i);
+});
+
 test('a phone or a court date in a story is not a request to call us', async () => {
   for (const [q, id] of [['me robaron el telefono', 'robo-recuperacion'], ['me llego una cita del tribunal', 'defensa-demanda'], ['me amenazan de muerte por whatsapp', 'amenazas-acoso']])
     assert.equal((await first('es', q)).services[0], id, q);

@@ -8,6 +8,8 @@ const personal = require('../src/personal');
 // The same items /buscar.json gives the browser, in Spanish
 const items = services.list.map((s) => ({ t: s.name.es, s: s.summary ? s.summary.es : '', u: '/servicios#' + s.id, w: personal.baseKeywords(s), p: personal.phrases(s) }));
 const idx = F.build(items, Object.fromEntries(items.map((it) => [it.u.slice(11), it.p])));
+const en = services.list.map((s) => ({ t: s.name.en, s: s.summary ? s.summary.en : '', u: '/servicios#' + s.id, w: personal.baseKeywords(s), p: personal.phrases(s) }));
+const idxEn = F.build(en, Object.fromEntries(en.map((it) => [it.u.slice(11), it.p])));
 const top2 = (q) => idx.search(norm(q), 2).map((r) => r.id);
 
 test("leo's finder: every service has everyday phrases", () => {
@@ -33,8 +35,6 @@ test("leo's finder: words alike in sound are one word", () => {
 // (test/fixtures-leo-gold.json). The finder alone must keep at least this share right in its first two.
 test("leo's finder: the held-out benchmark does not slip", () => {
   const gold = require('./fixtures-leo-gold.json');
-  const en = services.list.map((s) => ({ t: s.name.en, s: s.summary ? s.summary.en : '', u: '/servicios#' + s.id, w: personal.baseKeywords(s), p: personal.phrases(s) }));
-  const idxEn = F.build(en, Object.fromEntries(en.map((it) => [it.u.slice(11), it.p])));
   let ok = 0;
   for (const g of gold) if ((g.lang === 'en' ? idxEn : idx).search(norm(g.q), 2).some((r) => g.ok.includes(r.id))) ok++;
   const share = ok / gold.length;
@@ -46,6 +46,17 @@ test("leo's finder: Spanish messages it was never tuned on", () => {
   const gold = require('./fixtures-leo-gold-es2.json');
   const ok = gold.filter((g) => idx.search(norm(g.q), 2).some((r) => g.ok.includes(r.id))).length;
   assert.ok(ok / gold.length >= 0.55, 'top-2 share ' + (ok / gold.length).toFixed(3));
+});
+
+// The same for English: sixty messages of expats, Dominicans abroad, investors and tourists. Only the score is read.
+test("leo's finder: English messages it was never tuned on", () => {
+  const gold = require('./fixtures-leo-gold-en2.json');
+  const ok = gold.filter((g) => idxEn.search(norm(g.q), 2).some((r) => g.ok.includes(r.id))).length;
+  assert.ok(ok / gold.length >= 0.6, 'top-2 share ' + (ok / gold.length).toFixed(3));
+});
+
+test("leo's finder: an English contraction is the same with or without its apostrophe", () => {
+  assert.deepStrictEqual(F.terms("my tenant won't pay the rent"), F.terms('my tenant wont pay the rent'));
 });
 
 test("leo's finder: a Spanish verb is one word in every person and tense", () => {

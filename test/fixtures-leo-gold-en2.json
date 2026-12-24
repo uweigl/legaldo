@@ -1,0 +1,412 @@
+[
+ {
+  "q": "my green card holder husband wants to retire here with me, he is dominican by birth",
+  "ok": [
+   "retorno",
+   "relocalizacion",
+   "residencia-inversion",
+   "cedula-pasaporte",
+   "reunificacion"
+  ]
+ },
+ {
+  "q": "how long can i stay on a tourist entry before i get in trouble",
+  "ok": [
+   "recurso-migratorio"
+  ]
+ },
+ {
+  "q": "i want to live in the dr on my dividends, no job",
+  "ok": [
+   "residencia-inversion"
+  ]
+ },
+ {
+  "q": "my work permit is tied to a company i just left",
+  "ok": [
+   "cambio-categoria-migratoria",
+   "permiso-trabajo"
+  ]
+ },
+ {
+  "q": "airport police wouldnt let me board because of an old case",
+  "ok": [
+   "deportacion",
+   "impedimento-salida-menor",
+   "caso-pendiente-exterior",
+   "asistencia-turistas"
+  ]
+ },
+ {
+  "q": "i married a dominican woman in vegas, how do i make it official there",
+  "ok": [
+   "matrimonio-extranjero"
+  ]
+ },
+ {
+  "q": "my stepson is dominican and i want him as my legal child",
+  "ok": [
+   "adopcion-hijo-conyuge"
+  ]
+ },
+ {
+  "q": "who gets the kids when we split up",
+  "ok": [
+   "hijos",
+   "divorcio-contencioso"
+  ]
+ },
+ {
+  "q": "my ex moved to texas and owes 2 years of support for our boy",
+  "ok": [
+   "pension-exterior"
+  ]
+ },
+ {
+  "q": "my wife disappeared 5 years ago and i want to remarry",
+  "ok": [
+   "divorcio-conyuge-ausente"
+  ]
+ },
+ {
+  "q": "grandmother raised me, now she wants custody on paper for my little sister",
+  "ok": [
+   "guarda-familiar",
+   "tutela"
+  ]
+ },
+ {
+  "q": "i found out im adopted and want my original records",
+  "ok": [
+   "adopcion",
+   "actas-civil",
+   "copias-expedientes"
+  ]
+ },
+ {
+  "q": "aunt in la vega signed for us and took all the rent money",
+  "ok": [
+   "abuso-poder",
+   "reclamo-administrador"
+  ]
+ },
+ {
+  "q": "the family house is still under great grandpas name",
+  "ok": [
+   "sucesion-antigua",
+   "traspaso-inmueble-heredado"
+  ]
+ },
+ {
+  "q": "do i have to pay something to the government to inherit",
+  "ok": [
+   "impuesto-sucesoral"
+  ]
+ },
+ {
+  "q": "my half brother popped up after the funeral wanting money",
+  "ok": [
+   "heredero-no-reconocido",
+   "sucesion"
+  ]
+ },
+ {
+  "q": "dad had a life insurance in the dr, how do we claim it",
+  "ok": [
+   "bienes-fallecido"
+  ]
+ },
+ {
+  "q": "realtor gave me papers to sign in spanish, can someone go with me",
+  "ok": [
+   "acompanamiento-firma",
+   "contrato"
+  ]
+ },
+ {
+  "q": "is it safe to pay a deposit straight to the seller",
+  "ok": [
+   "escrow",
+   "promesa-venta",
+   "compra-extranjeros",
+   "titulo"
+  ]
+ },
+ {
+  "q": "house im buying has an old mortgage on it",
+  "ok": [
+   "inmueble-hipotecado-venta",
+   "limpieza-titulo",
+   "titulo"
+  ]
+ },
+ {
+  "q": "developer went bust and our condo is just concrete",
+  "ok": [
+   "proyecto-paralizado"
+  ]
+ },
+ {
+  "q": "my neighbors tree roots broke my cistern",
+  "ok": [
+   "vecinos",
+   "filtraciones",
+   "responsabilidad-civil"
+  ]
+ },
+ {
+  "q": "they put a high voltage tower on my farm",
+  "ok": [
+   "obras-publicas-terreno"
+  ]
+ },
+ {
+  "q": "i bought a house at a price and now they want more at closing",
+  "ok": [
+   "promesa-venta",
+   "rescision-compra",
+   "compra-extranjeros"
+  ]
+ },
+ {
+  "q": "building manager keeps the fees and wont show receipts",
+  "ok": [
+   "administracion-condominio",
+   "vecinos"
+  ]
+ },
+ {
+  "q": "tenants in my shop owe 4 months",
+  "ok": [
+   "desalojo"
+  ]
+ },
+ {
+  "q": "i want to raise the rent on my tenant, how much can i",
+  "ok": [
+   "alquiler-gestion",
+   "alquiler"
+  ]
+ },
+ {
+  "q": "no electricity for two weeks and edesur ignores us",
+  "ok": [
+   "servicios-publicos"
+  ]
+ },
+ {
+  "q": "i want to run a tour boat business",
+  "ok": [
+   "turismo-operadores",
+   "maritimo-aereo"
+  ]
+ },
+ {
+  "q": "we want to manufacture clothes for export in the dr",
+  "ok": [
+   "zona-franca"
+  ]
+ },
+ {
+  "q": "i need an importer agreement so only one company sells our tools there",
+  "ok": [
+   "franquicia"
+  ]
+ },
+ {
+  "q": "my distributor in the dr stopped selling and wont let go of the contract",
+  "ok": [
+   "terminacion-distribucion"
+  ]
+ },
+ {
+  "q": "tax office closed my shop",
+  "ok": [
+   "cobro-coactivo-dgii",
+   "municipal",
+   "fiscalizacion-dgii"
+  ]
+ },
+ {
+  "q": "i got a letter that dgii is auditing us",
+  "ok": [
+   "fiscalizacion-dgii"
+  ]
+ },
+ {
+  "q": "do i need to charge vat as a freelancer in the dr",
+  "ok": [
+   "ncf",
+   "persona-fisica"
+  ]
+ },
+ {
+  "q": "my accountant messed up my company filings",
+  "ok": [
+   "reclamo-profesional",
+   "regularizacion-fiscal"
+  ]
+ },
+ {
+  "q": "how do i add my son as a partner in my company",
+  "ok": [
+   "modificacion"
+  ]
+ },
+ {
+  "q": "i want to pull my investment out of the dr",
+  "ok": [
+   "inversion-salida"
+  ]
+ },
+ {
+  "q": "two investors want in on my startup",
+  "ok": [
+   "inversion-startup"
+  ]
+ },
+ {
+  "q": "the bank wont give me my money, they say im on a list",
+  "ok": [
+   "cuenta-bloqueada",
+   "sanciones-internacionales"
+  ]
+ },
+ {
+  "q": "i won a prize and they wont pay it",
+  "ok": [
+   "consumidor",
+   "sorteos",
+   "banca-loteria"
+  ]
+ },
+ {
+  "q": "waiter says 10 percent tip is mandatory, never got my share",
+  "ok": [
+   "propina-legal"
+  ]
+ },
+ {
+  "q": "i work on a cruise ship and they cheated me",
+  "ok": [
+   "trabajo-exterior-oferta",
+   "salarios-atrasados"
+  ]
+ },
+ {
+  "q": "im 8 months pregnant and they changed my shift to nights",
+  "ok": [
+   "maternidad",
+   "cambio-condiciones"
+  ]
+ },
+ {
+  "q": "my husband died at work at the cement plant",
+  "ok": [
+   "muerte-trabajador"
+  ]
+ },
+ {
+  "q": "they say i stole at work and i didnt",
+  "ok": [
+   "defensa-disciplinaria-empleado"
+  ]
+ },
+ {
+  "q": "never got paid for overtime",
+  "ok": [
+   "bonificacion"
+  ]
+ },
+ {
+  "q": "my boss is moving me to another city",
+  "ok": [
+   "cambio-condiciones"
+  ]
+ },
+ {
+  "q": "doctor left a sponge inside my wife",
+  "ok": [
+   "negligencia-medica"
+  ]
+ },
+ {
+  "q": "insurance says my heart condition isnt covered",
+  "ok": [
+   "ars-reclamo",
+   "seguro-reclamo"
+  ]
+ },
+ {
+  "q": "bus crash on an excursion, my leg is broken",
+  "ok": [
+   "accidente-transito",
+   "asistencia-turistas",
+   "responsabilidad-civil"
+  ]
+ },
+ {
+  "q": "hotel lost my jewelry from the room safe",
+  "ok": [
+   "asistencia-turistas",
+   "consumidor",
+   "responsabilidad-civil"
+  ]
+ },
+ {
+  "q": "i was drugged and robbed at a club",
+  "ok": [
+   "robo-recuperacion",
+   "asistencia-turistas",
+   "querella"
+  ]
+ },
+ {
+  "q": "they are holding me at the police station and want money",
+  "ok": [
+   "abuso-policial",
+   "familiar-detenido",
+   "asistencia-turistas",
+   "habeas-corpus"
+  ]
+ },
+ {
+  "q": "my nephew is 15 and got arrested",
+  "ok": [
+   "adolescente-penal"
+  ]
+ },
+ {
+  "q": "i served my sentence and want my record cleaned",
+  "ok": [
+   "retiro-ficha"
+  ]
+ },
+ {
+  "q": "girl i met online asked me for money and vanished",
+  "ok": [
+   "delitos-digitales",
+   "estafa-abuso-confianza"
+  ]
+ },
+ {
+  "q": "they are blackmailing me with a video",
+  "ok": [
+   "imagenes-intimas",
+   "amenazas-acoso"
+  ]
+ },
+ {
+  "q": "a newspaper wrote lies about me",
+  "ok": [
+   "rectificacion-medios",
+   "difamacion-injuria"
+  ]
+ },
+ {
+  "q": "old article about my arrest still comes up on google",
+  "ok": [
+   "derecho-olvido"
+  ]
+ }
+]
