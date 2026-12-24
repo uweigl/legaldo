@@ -1490,6 +1490,31 @@ test('a closed case asks for no payment and cannot be hired from a page left ope
   assert.doesNotMatch(html, /Por pagar ahora<\/small><strong>RD|Ver cómo pagar/);
 });
 
+test('Mis pagos: what to pay now comes first, a credited consultation is explained, and Cobros agrees', async () => {
+  const { c, id } = await openCase('of-suma@test.local');
+  const u = get('SELECT id FROM users WHERE email = ?', 'of-suma@test.local').id, at = new Date().toISOString();
+  const k = run("INSERT INTO consultations (user_id, starts_at, mode, topic, status, pay_status, paid_at, credited_case_id, created_at) VALUES (?,?,'video','','done','paid',?,?,?)", u, at, at, id, at).id;
+  run("UPDATE cases SET quote_amount = 80000, quote_currency = 'DOP', pay_split = 1, quote_accepted_at = ?, consult_credit = 2500, consult_credit_id = ? WHERE id = ?", at, k, id);
+  let html = await (await c.get('/portal/pagos')).text();
+  assert.match(html, /id="pay-now">Por pagar ahora: <strong>RD\$37,500</);
+  assert.match(html, /Honorarios:\s*<strong>RD\$80,000</);
+  assert.match(html, /Su primer pago baja RD\$2,500/);
+  assert.match(html, new RegExp(`descontada del caso <a href="/portal/casos/${id}"`));
+  // A receipt for less than what is due: the lawyer sees it beside the button that confirms
+  run("UPDATE cases SET payment_status = 'reported' WHERE id = ?", id);
+  run("INSERT INTO case_facts (case_id, key, value, created_at) VALUES (?, '_paid_amount', ?, ?)", id, JSON.stringify({ n: 30000, cur: 'DOP', due: 37500, phase: 'first' }), at);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get('/admin/cobros?quien=todos')).text(), /transfirió <strong>RD\$30,000<\/strong>: faltan <strong>RD\$7,500/);
+  html = await (await c.get('/portal/pagos')).text();
+  assert.doesNotMatch(html, /id="pay-now"/);
+  assert.match(html, /En revisión<\/small><strong>RD\$37,500/);
+  // Closed without a payment: neither side asks for it
+  run("UPDATE cases SET payment_status = 'none', status = 'closed' WHERE id = ?", id);
+  assert.doesNotMatch(await (await law.get('/admin/cobros?quien=todos')).text(), new RegExp(`/admin/casos/${id}#`));
+  run('UPDATE cases SET consult_credit_id = NULL WHERE id = ?', id); run('DELETE FROM consultations WHERE id = ?', k);
+});
+
 test('the case page has one next step in every state, the same one as the dashboard', async () => {
   const { c, url, id } = await openCase('of-estados@test.local');
   const cases = require('../src/cases'), page = async () => (await c.get(url)).text();
@@ -2319,7 +2344,7 @@ test('Mis pagos: each fee with what is confirmed and what is due, and nothing of
   await c.post(`${caseUrl}/aceptar`, { currency: 'DOP' });
   html = await (await c.get('/portal/pagos')).text();
   assert.match(html, /Primera mitad, para empezar[^]*RD\$25,000[^]*Por pagar/);
-  assert.match(html, /Por pagar ahora<\/small><strong>RD\$25,000/);
+  assert.match(html, /Por pagar ahora: <strong>RD\$25,000/);
   await law.post(`/admin/casos/${id}/pago`, { action: 'paid' });
   html = await (await c.get('/portal/pagos')).text();
   assert.match(html, /Pagado y confirmado<\/small><strong>RD\$25,000/);

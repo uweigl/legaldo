@@ -102,10 +102,18 @@ function tally(c) {
   const total = unknown ? null : p.total;
   // Paid in two halves and nothing paid yet: "now" is the first half, the rest comes at the end (as Mis pagos says).
   const now = !paid && total != null && p.balance && p.first < total ? p.first : null;
-  return { paid, total, open: total == null ? (paid ? null : p.first) : Math.max(0, total - paid), now, later: now != null ? total - now : null, checking: p.state === 'reported', currency: p.currency, phase: p.phase, deal: Boolean(p.deal) };
+  return { paid, total, open: total == null ? (paid ? null : p.first) : Math.max(0, total - paid), now, later: now != null ? total - now : null, checking: p.state === 'reported', currency: p.currency, phase: p.phase, deal: Boolean(p.deal), over: over(c) };
+}
+
+// A closed case asks for nothing more: not hired money that never came, nor a second half. A percentage balance already
+// recorded, or a receipt still being checked, stays open.
+function over(c) {
+  if (c.status !== 'closed') return false;
+  const p = plan(c);
+  return p.phase === 'first' ? p.state === 'none' : p.phase === 'between' && !p.advance;
 }
 
 // Does the client owe a balance now (a second half, or the rest of a recovery share)?
 const owes = (c) => plan(c).phase === 'balance';
 
-module.exports = { splits, listed, half, options, canChoose, choose, plan, owes, tally, MIN };
+module.exports = { splits, listed, half, options, canChoose, choose, plan, owes, over, tally, MIN };

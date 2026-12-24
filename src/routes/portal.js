@@ -352,8 +352,9 @@ r.get('/recomendar', (req, res) => {
 r.get('/pagos', (req, res) => {
   const rows = all(`SELECT * FROM cases c WHERE ${require('../companies').seeSql(req.user.id)} AND quote_amount IS NOT NULL ORDER BY id DESC`);
   const when = (caseId, kind) => { const e = get('SELECT created_at FROM case_events WHERE case_id = ? AND kind = ? ORDER BY id DESC LIMIT 1', caseId, kind); return e ? e.created_at : null; };
-  const over = (c) => c.status === 'closed' && c.payment_status === 'none';   // closed before anything was paid: nothing is asked for
-  const items = rows.filter((c) => !(over(c) && !c.quote_accepted_at)).map((c) => {
+  const over = pay.over;   // closed: nothing (more) is asked for
+  // A price on a case that ended without hiring is no longer an offer.
+  const items = rows.filter((c) => !(!c.quote_accepted_at && c.payment_status === 'none' && ['closed', 'completed'].includes(c.status))).map((c) => {
     const p = pay.plan(c), t = pay.tally(c);
     const receipts = all(
       `SELECT d.id, d.original_name, d.created_at FROM documents d JOIN users u ON u.id = d.uploader_id
@@ -361,11 +362,11 @@ r.get('/pagos', (req, res) => {
     // One row per payment: the first (all of it, the first half or the advance), then the balance when there is one.
     const lines = [{
       key: p.advance ? 'advance' : p.split ? 'first' : 'full', amount: p.first,
-      state: over(c) ? 'over' : c.payment_status, at: c.payment_status === 'paid' ? when(c.id, 'paid') : null,
+      state: over(c) && c.payment_status === 'none' ? 'over' : c.payment_status, at: c.payment_status === 'paid' ? when(c.id, 'paid') : null,
     }];
     if (p.split || (p.advance && p.owed != null && p.balance > 0)) lines.push({
       key: p.advance ? 'share' : 'second', amount: p.balance,
-      state: over(c) ? 'over' : c.balance_status === 'paid' ? 'paid' : c.balance_status === 'reported' ? 'reported' : p.phase === 'balance' ? 'due' : 'later',
+      state: over(c) && c.balance_status === 'none' ? 'over' : c.balance_status === 'paid' ? 'paid' : c.balance_status === 'reported' ? 'reported' : p.phase === 'balance' ? 'due' : 'later',
       at: c.balance_status === 'paid' ? when(c.id, 'balance_paid') : null,
     });
     // Each confirmed line gets its receipt, and the invoice request made for it, if any.
@@ -376,6 +377,20 @@ r.get('/pagos', (req, res) => {
   const consults = all(`SELECT * FROM consultations WHERE user_id = ? AND (pay_status IN ('paid','reported') OR status IN ('requested','confirmed','done')) ORDER BY starts_at DESC`, req.user.id);
   for (const k of consults) { k.rc = billing.consultReceipt(k, firm.consultation.dop); if (k.rc) k.inv = billing.requestFor(req.user.id, { consultId: k.id }); }
   const me = get('SELECT name, billing_name, billing_id FROM users WHERE id = ?', req.user.id);
+  // What to pay now, one row each: the consultation first (its time is only held until a deadline), then the cases.
+  const dues = [];
+  for (const k of consults) {
+    k.credit = k.credited_case_id ? get('SELECT id, ref FROM cases WHERE id = ?', k.credited_case_id) : null;
+    if (k.status === 'requested' && k.pay_status === 'due') dues.push({ consult: k, amount: firm.consultation.dop, currency: 'DOP', until: new Date(require('../slots').holdEnds(k)).toISOString(), href: `/portal/consultas/${k.id}/pago` });
+  }
+  for (const it of items) if (it.accepted && !it.over && it.p.due && it.p.state !== 'reported') {
+    const n = it.p.phase === 'first' ? nextStep(cases.loadCase(it.c.id), checklistFor(it.c)) : null;
+    dues.push({ it, amount: it.p.due, currency: it.p.currency || 'DOP', key: it.lines[it.p.phase === 'first' ? 0 : 1].key,
+      early: Boolean(n && !String(n.href || '').endsWith('#honorarios')), href: `/portal/casos/${it.c.id}#honorarios` });   // early: Leo still asks for something else first
+  }
+  // On the page: what is due first, then what is under way, then what is paid or closed; the newest first in each.
+  const rank = ({ p, over }) => (over || p.phase === 'done' ? 2 : p.due && p.state !== 'reported' ? 0 : 1);
+  items.sort((x, y) => rank(x) - rank(y));
   // Totals per currency: confirmed so far, and due now (accepted cases only).
   const sums = {};
   const add = (cur, k, n) => { if (!n) return; sums[cur] = sums[cur] || { paid: 0, due: 0, checking: 0 }; sums[cur][k] += n; };
@@ -384,8 +399,8 @@ r.get('/pagos', (req, res) => {
     if (it.accepted && !it.over && it.p.due && it.p.state !== 'reported') add(it.p.currency || 'DOP', 'due', it.p.due);
     if (it.accepted && it.p.state === 'reported') add(it.p.currency || 'DOP', 'checking', it.p.due);
   }
-  for (const k of consults) if (k.status !== 'cancelled') add('DOP', k.pay_status === 'paid' ? 'paid' : k.pay_status === 'reported' ? 'checking' : 'due', k.pay_status === 'paid' || k.pay_status === 'reported' || k.status === 'requested' ? firm.consultation.dop : 0);
-  res.render('portal/payments', { title: res.locals.tr('Mis pagos', 'My payments', 'Meine Zahlungen'), items, consults, sums, services, me, billing });
+  for (const k of consults) if (k.status !== 'cancelled' || (k.pay_status === 'paid' && k.credited_case_id)) add('DOP', k.pay_status === 'paid' ? 'paid' : k.pay_status === 'reported' ? 'checking' : 'due', k.pay_status === 'paid' || k.pay_status === 'reported' || k.status === 'requested' ? firm.consultation.dop : 0);
+  res.render('portal/payments', { title: res.locals.tr('Mis pagos', 'My payments', 'Meine Zahlungen'), items, consults, sums, dues, services, me, billing });
 });
 
 function nowLine(caseId, unless) {
@@ -405,10 +420,12 @@ function nextStep(c, checklist) {
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
   const pp = pay.plan(c);
+  // The advance counts in full: what a paid consultation covered of it is said, so the sum adds up
+  const withConsult = (l) => (pp.credit ? { es: ` (con los ${money(pp.credit, c.quote_currency)} de su consulta)`, en: ` (including ${money(pp.credit, c.quote_currency)} for your consultation)`, de: ` (einschließlich ${money(pp.credit, c.quote_currency)} für Ihre Beratung)` }[l] : '');
   if (pp.phase === 'balance' && pp.deal && pp.state !== 'reported')
-    return act('💳', b('Ya se conoce el valor: pague el saldo', 'The value is known: pay the balance', 'Der Wert steht fest: Bezahlen Sie den Restbetrag'), b(`Valor de la operación: ${money(pp.recovered, c.quote_currency)}. Sus honorarios son ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `Value of the transaction: ${money(pp.recovered, c.quote_currency)}. Your fee is ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} is left.`, `Wert des Geschäfts: ${money(pp.recovered, c.quote_currency)}. Ihr Honorar beträgt ${money(pp.owed, c.quote_currency)}; ${money(pp.first, c.quote_currency)} haben Sie zum Start bezahlt, es bleiben also ${money(pp.balance, c.quote_currency)}.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
+    return act('💳', b('Ya se conoce el valor: pague el saldo', 'The value is known: pay the balance', 'Der Wert steht fest: Bezahlen Sie den Restbetrag'), b(`Valor de la operación: ${money(pp.recovered, c.quote_currency)}. Sus honorarios son ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first + pp.credit, c.quote_currency)} al empezar${withConsult('es')}, así que queda ${money(pp.balance, c.quote_currency)}.`, `Value of the transaction: ${money(pp.recovered, c.quote_currency)}. Your fee is ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first + pp.credit, c.quote_currency)} to start${withConsult('en')}, so ${money(pp.balance, c.quote_currency)} is left.`, `Wert des Geschäfts: ${money(pp.recovered, c.quote_currency)}. Ihr Honorar beträgt ${money(pp.owed, c.quote_currency)}; ${money(pp.first + pp.credit, c.quote_currency)} haben Sie zum Start bezahlt${withConsult('de')}, es bleiben also ${money(pp.balance, c.quote_currency)}.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
   if (pp.phase === 'balance' && pp.advance && pp.state !== 'reported')
-    return act('💳', b('Se recuperó dinero en su caso: pague el saldo', 'Money was recovered in your case: pay the balance', 'In Ihrem Fall wurde Geld beigetrieben: Bezahlen Sie den Restbetrag'), b(`Se recuperaron ${money(pp.recovered, c.quote_currency)}. Sus honorarios son el ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `${money(pp.recovered, c.quote_currency)} was recovered. Your fee is ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} remains.`, `Beigetrieben wurden ${money(pp.recovered, c.quote_currency)}. Ihr Honorar beträgt ${pp.pct}%, also ${money(pp.owed, c.quote_currency)}; ${money(pp.first, c.quote_currency)} haben Sie zum Start bezahlt, es bleiben also ${money(pp.balance, c.quote_currency)}.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
+    return act('💳', b('Se recuperó dinero en su caso: pague el saldo', 'Money was recovered in your case: pay the balance', 'In Ihrem Fall wurde Geld beigetrieben: Bezahlen Sie den Restbetrag'), b(`Se recuperaron ${money(pp.recovered, c.quote_currency)}. Sus honorarios son el ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first + pp.credit, c.quote_currency)} al empezar${withConsult('es')}, así que queda ${money(pp.balance, c.quote_currency)}.`, `${money(pp.recovered, c.quote_currency)} was recovered. Your fee is ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first + pp.credit, c.quote_currency)} to start${withConsult('en')}, so ${money(pp.balance, c.quote_currency)} remains.`, `Beigetrieben wurden ${money(pp.recovered, c.quote_currency)}. Ihr Honorar beträgt ${pp.pct}%, also ${money(pp.owed, c.quote_currency)}; ${money(pp.first + pp.credit, c.quote_currency)} haben Sie zum Start bezahlt${withConsult('de')}, es bleiben also ${money(pp.balance, c.quote_currency)}.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
   if ((c.status === 'completed' || pp.advance) && pp.phase === 'balance') {
     return pp.state === 'reported'
       ? wait('🔎', b('Estamos verificando el pago del saldo', 'We are verifying the balance payment', 'Wir prüfen die Restzahlung'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.', 'Wir haben Ihren Beleg erhalten. Wir bestätigen hier, sobald wir ihn geprüft haben.'))

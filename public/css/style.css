@@ -5555,6 +5555,21 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .pay-sum .is-due { border-color: #d9a33a; background: #fff8ea; }
 .pay-sum .is-paid strong { color: #1f7a4d; }
 .pay-sum .is-check { background: #f3f6fb; }
+.pay-now { border-color: #d9a33a; background: #fff8ea; margin-top: 1rem; }
+.pay-now h2 { font-size: 1.2rem; margin: 0 0 .3rem; }
+.pay-now h2 strong { color: #002d62; overflow-wrap: anywhere; }
+.pay-now-list { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.pay-now-list li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem .9rem; align-items: center; padding: .8rem 0; border-top: 1px solid #ecdcb8; }
+.pn-what { min-width: 0; overflow-wrap: anywhere; }
+.pn-what small { display: block; }
+.pn-until { font-weight: 600; }
+.pn-amt { font-size: 1.3rem; white-space: nowrap; }
+.pay-now-list .btn { min-height: 48px; }
+@media (min-width: 700px) {
+  .pay-now-list li { grid-template-columns: 1fr auto auto; }
+}
+.pay-say { margin: 0 0 .6rem; font-weight: 600; }
+.pay-say.is-paid { color: #1f7a4d; }
 .pay-case h2 { font-size: 1.15rem; margin: 0 0 .4rem; overflow-wrap: anywhere; }
 .pay-case h2 small { font-weight: 400; color: var(--muted); font-size: .8em; white-space: nowrap; }
 .pay-total { margin: 0 0 .6rem; }
@@ -5563,6 +5578,7 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .pay-lines li:first-child { border-top: 0; }
 .pay-lines .pl-name { min-width: 0; overflow-wrap: anywhere; }
 .pay-lines .pl-amt { text-align: right; white-space: nowrap; }
+@media (max-width: 340px) { .pay-lines li { grid-template-columns: minmax(0, 1fr); } .pay-lines .pl-amt { text-align: left; } }
 .pay-lines .pl-state { grid-column: 1 / -1; font-size: .9em; color: var(--muted); }
 .pay-lines .is-paid .pl-state { color: #1f7a4d; }
 .pay-lines .is-due .pl-state { color: #8a5a00; font-weight: 600; }
@@ -5588,6 +5604,7 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .cb-who a { overflow-wrap: anywhere; }
 .cb-amt { white-space: nowrap; text-align: right; }
 .cb-note { grid-column: 1 / -1; font-size: .9em; color: var(--muted); overflow-wrap: anywhere; }
+.cb-told.is-short { color: #8a5a00; }
 .cb-act { grid-column: 1 / -1; }
 .cb-act form { margin: .2rem 0 0; }
 
@@ -5740,8 +5757,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .pay-lines .pl-doc { font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
 .pay-lines .pl-inv { color: var(--muted); }
 .pay-lines .pl-inv.is-done { color: #1f7a4d; }
-.inv-ask { flex-basis: 100%; }
-.inv-ask > summary { display: inline-flex; align-items: center; min-height: 32px; color: var(--teal); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.pay-lines .inv-ask { flex-basis: 100%; margin: 0; padding: 0; border: 0; }
+.inv-ask > summary { margin: 0; display: inline-flex; align-items: center; min-height: 32px; color: var(--teal); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .inv-ask[open] > summary { margin-bottom: .4rem; }
 .inv-form { background: var(--sand); border-radius: 12px; padding: .8rem .9rem; max-width: 30rem; }
 .inv-form .field { margin-bottom: .7rem; }

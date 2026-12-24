@@ -36,13 +36,14 @@
     <ul class="cb-list">
       <% verify.forEach((c) => { row(c, money(c.plan.due, c.quote_currency),
            (c.plan.phase === 'balance' ? tr('Saldo', 'Balance') : what(c.plan.advance ? 'advance' : c.plan.split ? 'first' : 'full')) + ' · ' + tr('subido', 'uploaded') + ' ' + when(age(c.since))
-           + (c.receipt ? ' · <a href="/portal/archivos/' + c.receipt.id + '" target="_blank" rel="noopener">' + tr('Abrir comprobante', 'Open receipt') + '</a>' : ''),
+           + (c.receipt ? ' · <a href="/portal/archivos/' + c.receipt.id + '" target="_blank" rel="noopener">' + tr('Abrir comprobante', 'Open receipt') + '</a>' : '')
+           + (c.told ? '<br><span class="cb-told' + (c.told.short ? ' is-short' : '') + '">' + tr('El cliente dice que transfirió ', 'The client says they transferred ') + '<strong>' + money(c.told.n, c.told.cur) + '</strong>' + (c.told.short ? ': ' + tr('faltan ', 'short by ') + '<strong>' + money(c.told.short, c.quote_currency) + '</strong>' : c.told.other ? ' (' + tr('otra moneda: compruebe la equivalencia', 'another currency: check the equivalent') + ')' : '') + '</span>' : ''),
            '<form method="post" action="/admin/casos/' + c.id + '/pago" data-confirm="' + escapeAttr(tr('¿Confirmar que recibió ' + money(c.plan.due, c.quote_currency) + ' de ' + c.client_name + '? Se le avisa por correo.', 'Confirm you received ' + money(c.plan.due, c.quote_currency) + ' from ' + c.client_name + '? They are notified by email.')) + '">' + csrfField + '<input type="hidden" name="back" value="cobros"><input type="hidden" name="part" value="' + (c.plan.phase === 'first' ? 'first' : 'balance') + '"><button class="btn btn-small" type="submit">✅ ' + tr('Confirmar pago', 'Confirm payment') + '</button></form>'); }) %>
       <% consults.forEach((k) => { %>
       <li class="cb-row">
         <span class="cb-who"><strong><%= k.client_name %></strong><small><%= tr('Consulta', 'Consultation') %> · <%= fmtDateTime(k.starts_at) %></small></span>
         <strong class="cb-amt"><%= money(consultPrice, 'DOP') %></strong>
-        <span class="cb-note"><%= tr('subido', 'uploaded') %> <%= when(age(k.receipt_at || k.created_at)) %></span>
+        <span class="cb-note"><%= tr('subido', 'uploaded') %> <%= when(age(k.receipt_at || k.created_at)) %><% if (k.receipt_stored) { %> · <a href="/admin/consultas/<%= k.id %>/comprobante"><%= tr('Abrir comprobante', 'Open receipt') %></a><% } %></span>
         <span class="cb-act"><a class="btn btn-small" href="/admin/consultas#k-<%= k.id %>"><%= tr('Verificar en Consultas', 'Verify in Consultations') %></a></span>
       </li>
       <% }) %>
@@ -96,14 +97,14 @@
   <section class="panel cb-block" aria-labelledby="cb-o">
     <h2 id="cb-o">⏳ <%= tr('Saldos por cobrar', 'Balances to collect') %><% if (owed.length) { %> · <%= total(owed) %><% } %></h2>
     <% if (!owed.length) { %><p class="empty"><%= tr('Ningún saldo pendiente.', 'No balance pending.') %></p><% } %>
-    <ul class="cb-list"><% owed.forEach((c) => { row(c, money(c.plan.due, c.quote_currency), (c.plan.advance ? tr('Saldo sobre lo recuperado', 'Balance on the amount recovered') : tr('Segunda mitad, caso terminado', 'Second half, case finished')) + ' · ' + when(age(c.since))); }) %></ul>
+    <ul class="cb-list"><% owed.forEach((c) => { row(c, money(c.plan.due, c.quote_currency), (c.plan.advance ? (c.plan.deal ? tr('Saldo sobre el valor de la operación', 'Balance on the value of the transaction') : tr('Saldo sobre lo recuperado', 'Balance on the amount recovered')) : tr('Segunda mitad, caso terminado', 'Second half, case finished')) + ' · ' + when(age(c.since))); }) %></ul>
   </section>
 
   <% if (toRecord.length) { %>
   <section class="panel cb-block" aria-labelledby="cb-r">
-    <h2 id="cb-r">🧾 <%= tr('Anote lo recuperado', 'Record the amount recovered') %></h2>
+    <h2 id="cb-r">🧾 <%= tr('Anote lo recuperado o el valor de la operación', 'Record the amount recovered or the value of the transaction') %></h2>
     <p class="hint"><%= tr('Casos de porcentaje terminados: sin el monto no se puede calcular el saldo.', 'Finished percentage cases: without the amount, the balance cannot be worked out.') %></p>
-    <ul class="cb-list"><% toRecord.forEach((c) => { row(c, c.plan.pct + '%', tr('Anticipo pagado', 'Advance paid') + ': ' + money(c.plan.first, c.quote_currency)); }) %></ul>
+    <ul class="cb-list"><% toRecord.forEach((c) => { row(c, c.plan.pct + '%', tr('Anticipo pagado', 'Advance paid') + ': ' + money(c.plan.first + c.plan.credit, c.quote_currency) + (c.plan.credit ? ' (' + tr('consulta incluida', 'consultation included') + ')' : '')); }) %></ul>
   </section>
   <% } %>
 
