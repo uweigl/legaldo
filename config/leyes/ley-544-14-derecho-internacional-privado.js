@@ -1,8 +1,5 @@
-// Ley núm. 544-14 de Derecho Internacional Privado de la República Dominicana. No official copy of the promulgated
-// text could be reached on 2026-12-20: the Biblioteca del Congreso's 2014 Gaceta volume ends with G. O. 10783 (17 Nov.
-// 2014) and its 2015 volume starts with G. O. 10790; the Escuela Nacional de la Judicatura's copy answered with a server
-// error. The explanations follow the text approved by the bicameral commission (Senate file 01793-2014), and the page
-// says so in its status note. Sources at the end.
+// Ley núm. 544-14 de Derecho Internacional Privado de la República Dominicana. First written from the bicameral
+// commission's text; compared on 2026-12-24 with the text of the Gaceta Oficial (Consultoría Jurídica). Sources at the end.
 module.exports = {
   id: 'ley-544-14-derecho-internacional-privado',
   number: '544-14',
@@ -10,14 +7,8 @@ module.exports = {
   short: { es: 'Ley de Derecho Internacional Privado', en: 'Private International Law Act', de: 'Gesetz über internationales Privatrecht' },
   official: 'Ley núm. 544-14 de Derecho Internacional Privado de la República Dominicana',
   date: '2014-12-05',
-  gaceta: null,
-  status: {
-    code: 'vigente',
-    note: {
-      es: 'La explicamos con el texto que aprobó la comisión de senadores y diputados en 2014. Todavía no pudimos compararla con el texto publicado en la Gaceta Oficial, así que algún número de artículo puede ser distinto.',
-      en: 'We explain it from the text approved by the commission of senators and deputies in 2014. We have not yet been able to compare it with the text published in the Gaceta Oficial, so some article numbers may differ.',
-    },
-  },
+  gaceta: 'G. O. núm. 10787',
+  status: { code: 'vigente', note: null },
   topic: 'familia',
   summary: {
     es: 'La Ley 544-14 explicada fácil: qué ley y qué juez valen cuando su caso toca dos países: bodas, herencias, divorcios y sentencias de afuera.',
@@ -142,9 +133,11 @@ module.exports = {
   services: ['exequatur', 'sucesion-internacional', 'matrimonio-extranjero', 'divorcio-extranjeros', 'testamento-extranjero', 'documento-extranjero', 'pension-exterior'],
   related: ['codigo-civil', 'ley-1306-bis-divorcio', 'ley-659-actos-del-estado-civil', 'ley-4-23-actos-del-estado-civil', 'ley-2569-impuesto-sucesoral', 'ley-285-04-migracion', 'ley-489-08-arbitraje-comercial', 'ley-16-95-inversion-extranjera'],
   sources: [
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley núm. 544-14, Gaceta Oficial núm. 10787 del 18 de diciembre de 2014 (PDF)', url: 'https://www.consultoria.gov.do/api/document/3372746' },
     { name: 'Senado de la República (Memoria Histórica): informe de la Comisión Bicameral sobre el proyecto de Ley de Derecho Internacional Privado, expediente 01793-2014, con el texto aprobado por la comisión (PDF escaneado)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/ca2b372e-e543-45d4-b4d7-5a3cc6290712/content' },
     { name: 'Senado de la República (Memoria Histórica): expediente 01793-2014, Proyecto de Ley de Derecho Internacional Privado (ficha: promulgada el 05/12/2014 con el número 544-14)', url: 'https://memoriahistorica.senadord.gob.do/items/b4edb0d2-dd91-4450-b048-db6f10078c1d' },
     { name: 'Senado de la República (Memoria Histórica): proyecto original de Ley de Derecho Internacional Privado, marzo de 2014 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/dd49b371-b351-445a-9d90-42dfb5b401cd/download' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-24',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 10787, 18 de diciembre de 2014)', url: 'https://www.consultoria.gov.do/api/document/3372746', fetched: '2026-12-24', edition: { es: 'texto original publicado en la Gaceta Oficial', en: 'original text published in the Official Gazette', de: 'im Amtsblatt veröffentlichter Originaltext' }, ocr: false },
 };
