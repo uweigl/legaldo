@@ -125,7 +125,8 @@ function goal(req, name) {
 
 // What page this was: public paths as they are; anything private (one person's pages) only as its area.
 function pageOf(p) {
-  if (/^\/(portal|cuenta|sala|bienvenida|invitacion|empresa\/invitacion|ingresar\/enlace)(\/|$)/.test(p)) return '/portal';
+  if (/^\/restablecer(\/|$)/.test(p)) return '/restablecer';   // the rest is that person's one-time key
+  if (/^\/(portal|cuenta|documentos|sala|bienvenida|invitacion|empresa\/invitacion|ingresar\/enlace)(\/|$)/.test(p)) return '/portal';
   if (p.length > 120 || !/^\/[\w\-./%~]*$/.test(p)) return '';
   return p.length > 1 ? p.replace(/\/+$/, '') : p;
 }
@@ -328,7 +329,7 @@ function totals(from, to) {
 }
 
 // Everything the page shows for the last `days` days, with the period before it to compare.
-function report(days) {
+function report(days, { daily = false } = {}) {
   flush();
   const to = todayDR(), from = since(days);
   const prevTo = (() => { const x = new Date(from + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10); })();
@@ -340,7 +341,7 @@ function report(days) {
   for (const r of all(`SELECT day, kind, SUM(n) AS n FROM site_daily WHERE day BETWEEN ? AND ? AND kind IN ('visitors','views') GROUP BY day, kind`, from, to)) (site[r.day] = site[r.day] || {})[r.kind] = r.n;
   const firm = firmDaily(from, to);
   const allDays = daysFrom(from, to);
-  const step = days > 90 ? 7 : 1;
+  const step = days > 90 && !daily ? 7 : 1;
   const series = [];
   for (let i = 0; i < allDays.length; i += step) {
     const span = allDays.slice(i, i + step);
@@ -360,11 +361,18 @@ function report(days) {
   const vit = {};
   for (const [k, n] of Object.entries(s.vital || {})) { const [m, r] = k.split(':'); (vit[m] = vit[m] || { good: 0, fair: 0, poor: 0, n: 0 })[r] += n; vit[m].n += n; }
   const sn = (s.server_n || {})[''] || 0;
+  const canon = require('./came-from').canon, sources = {};
+  for (const [k, n] of Object.entries(s.source || {})) sources[canon(k)] = (sources[canon(k)] || 0) + n;
+  // Visits are counted from one day on: against a period without them (or half with them) they cannot be compared,
+  // and cases sent before that day had no visit counted, so they stay out of the rate.
+  const since0 = counted && counted.d, siteBefore = Boolean(since0 && since0 <= prevFrom);
+  const rateFrom = since0 && since0 > from ? since0 : from, rate = totals(rateFrom, to);
   return {
+    siteBefore, rate: { from: rateFrom, visitors: rate.visitors, cases: rate.cases },
     days, from, to, step, countingSince: counted && counted.d,
     now: totals(from, to), before: totals(prevFrom, prevTo), prevFrom, prevTo,
     series,
-    pages: top(s.page, 15), entries: top(s.entry, 10), hours, sources: top(s.source, 12), langs: top(s.lang), devices: top(s.device), regions: top(s.region, 10), notfound: top(s.notfound, 10),
+    pages: top(s.page, 15), entries: top(s.entry, 10), hours, sources: top(sources, 12), langs: top(s.lang), devices: top(s.device), regions: top(s.region, 10), notfound: top(s.notfound, 10),
     speed: { n: sn, avg: sn ? Math.round(((s.server_ms || {})[''] || 0) / sn) : null, fast: (s.server || {}).fast || 0, ok: (s.server || {}).ok || 0, slow: (s.server || {}).slow || 0, errors: (s.errors || {})[''] || 0 },
     vitals: vit,
   };
@@ -513,7 +521,7 @@ function goals() {
 
 // One row per day, for the CSV download.
 function csv(days) {
-  const r = report(days);
+  const r = report(days, { daily: true });
   const curs = [...new Set(r.series.flatMap((x) => Object.keys(x.money)))].sort();
   const head = ['day', 'visitors', 'page_views', 'new_accounts', 'cases_sent', 'hired', 'consultations', 'leo_chats', ...curs.map((c) => 'collected_' + c)];
   const lines = [head.join(',')];
@@ -522,7 +530,11 @@ function csv(days) {
 }
 
 // Kept for a year and a half, so a year can be compared with the one before.
-function prune() { run('DELETE FROM site_daily WHERE day < ?', since(550)); }
+function prune() {
+  run('DELETE FROM site_daily WHERE day < ?', since(550));
+  // Counted by their whole address until December 2026: a password link's one-time key, a client's own document.
+  for (const t of ['site_daily', 'visitor_events']) run(`DELETE FROM ${t} WHERE key LIKE '%/restablecer/%' OR key LIKE '%/documentos/%'`);
+}
 
 const openVisits = () => visits.size;
 

@@ -99,4 +99,4 @@ function help(req, code) {
   return { back, retry: read && (code >= 500 || code === 429) && /^\/(?![/\\])/.test(req.originalUrl) ? req.originalUrl : null, close: read && (code === 404 || code === 410) ? closest(req.originalUrl.split('?')[0]) : [] };
 }
 
-module.exports = { closest, help };
+module.exports = { pages, closest, help };

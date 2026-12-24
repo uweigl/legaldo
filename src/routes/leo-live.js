@@ -22,6 +22,7 @@ r.post('/leo-chat', (req, res) => {
     require('../site-stats').goal(req, 'leo');
     require('../visitor-profiles').leoChat(req, made.id);   // the profile's timeline links to this chat
   }
+  chats.touch(chat);
   chats.add(chat, lines, req.user && req.user.role === 'client' ? req.user.id : null);
   res.json({ ok: true, t: token || undefined });
 });
@@ -31,6 +32,7 @@ r.get('/leo-chat/nuevos', (req, res) => {
   if (sec.rateLimited('leochat-poll:' + ip(req), 600, 10 * 60e3)) return res.status(429).json({ ok: false });
   const chat = chats.byToken(req.query.t);
   if (!chat) return res.json({ ok: true, lines: [] });
+  chats.touch(chat);
   res.json({ ok: true, lines: chats.lawyerLines(chat, req.query.after).map((x) => ({ id: x.id, text: x.body, name: x.name, title: x.law_title })) });
 });
 

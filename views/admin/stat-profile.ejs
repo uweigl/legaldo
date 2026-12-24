@@ -8,7 +8,7 @@
   <h1><%= p.user_name || tr('Visitante ' + p.id, 'Visitor ' + p.id) %></h1>
   <p class="cl-facts ux6-who">
     <span>📅 <%= tr('Primera visita', 'First visit') %> <%= fmtDate(p.created_at) %></span>
-    <span>🧭 <%= p.first_src || tr('directo', 'direct') %><%= p.first_camp ? ' / ' + p.first_camp : '' %></span>
+    <span>🧭 <%= S.src(p.first_src) %><%= p.first_camp ? ' / ' + p.first_camp : '' %></span>
     <span>👀 <%= p.visits === 1 ? tr('1 visita', '1 visit') : tr(p.visits + ' visitas', p.visits + ' visits') %></span>
     <% if (recs.length) { %><span>➤ <a href="/admin/estadisticas/grabacion/<%= recs[0].id %>?seguir=1"><%= tr('Ver todas sus grabaciones seguidas', 'Watch all their recordings in a row') %></a></span><% } %>
     <% if (p.user_id) { %><span>👤 <a href="/admin/clientes/<%= p.user_id %>"><%= tr('Ver la ficha del cliente', 'Open the client page') %></a></span><% } %>
@@ -18,15 +18,15 @@
     <% t.visits.forEach((v) => { %>
     <li class="panel">
       <h2><%= tr('Visita', 'Visit') %> <%= v.n %> · <%= fmtDateTime(v.at) %></h2>
-      <p class="hint"><%= v.src || tr('directo', 'direct') %><%= v.camp ? ' / ' + v.camp : '' %><%= v.device ? ' · ' + (devName[v.device] || v.device) : '' %><%= v.lang ? ' · ' + v.lang.toUpperCase() : '' %></p>
+      <p class="hint"><%= S.src(v.src) %><%= v.camp ? ' / ' + v.camp : '' %><%= v.device ? ' · ' + (devName[v.device] || v.device) : '' %><%= v.lang ? ' · ' + v.lang.toUpperCase() : '' %></p>
       <% if (v.pages.length) { %>
-      <ol class="vp-pages"><% v.pages.forEach((pg) => { %><li><span class="st-path"><%= pg.path %></span><% if (pg.secs != null) { %> <span class="hint"><%= pg.secs < 60 ? pg.secs + ' s' : Math.round(pg.secs / 60) + ' min' %><%= pg.scroll != null ? ' · ' + pg.scroll + '%' : '' %></span><% } %></li><% }) %></ol>
+      <ol class="vp-pages"><% v.pages.forEach((pg) => { %><li><span class="st-path" title="<%= pg.path %>"><%= S.page(pg.path) %></span><% if (pg.secs != null) { %> <span class="hint"><%= pg.secs < 60 ? pg.secs + ' s' : Math.round(pg.secs / 60) + ' min' %><%= pg.scroll != null ? ' · ' + pg.scroll + '%' : '' %></span><% } %></li><% }) %></ol>
       <% } %>
       <% const vr = recs.filter((r) => r.visit === v.n); if (vr.length) { %>
-      <ul class="vp-recs"><% vr.forEach((r) => { %><li><a href="/admin/estadisticas/grabacion/<%= r.id %>">➤ <%= r.page %> (<%= Math.floor(r.ms / 60000) %>:<%= String(Math.round(r.ms / 1000) % 60).padStart(2, '0') %>)</a></li><% }) %></ul>
+      <ul class="vp-recs"><% vr.forEach((r) => { %><li><a href="/admin/estadisticas/grabacion/<%= r.id %>">➤ <%= S.page(r.page) %> (<%= Math.floor(r.ms / 60000) %>:<%= String(Math.round(r.ms / 1000) % 60).padStart(2, '0') %>)</a></li><% }) %></ul>
       <% } %>
-      <% if (v.searches.length) { %><p>🔎 <%= v.searches.join(' · ') %></p><% } %>
-      <% if (v.services.length) { %><p>📌 <%= tr('Miró', 'Looked at') %>: <% v.services.forEach((s, i) => { %><%= i ? ' · ' : '' %><a href="/servicios/<%= s.id %>"><%= tr(s.name.es, s.name.en) %></a><% }) %></p><% } %>
+      <% if (v.searches.length) { %><p>🔎 <%= v.searches.map((q) => { const [w, to] = q.split(' › '); return '«' + w + '»' + (to ? ' → ' + S.page(to) : ''); }).join(' · ') %></p><% } %>
+      <% if (v.services.length) { %><p>📌 <%= tr('Miró', 'Looked at') %>: <% v.services.forEach((s, i) => { %><%= i ? ' · ' : '' %><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a><% }) %></p><% } %>
       <% if (v.chats.length) { %><p>💬 <% v.chats.forEach((c, i) => { %><%= i ? ' · ' : '' %><a href="/admin/leo/<%= c %>"><%= tr('Leer el chat con Leo', 'Read the Leo chat') %></a><% }) %></p><% } %>
       <% if (v.goals.length) { %><p>✅ <%= v.goals.map((g) => goalName[g] || g).join(' · ') %></p><% } %>
     </li>

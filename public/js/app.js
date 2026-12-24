@@ -5096,6 +5096,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     return fetch(src + '?after=' + after, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j) return;
       if (live) live.hidden = !j.live;
+      document.querySelectorAll('[data-lc-here]').forEach(function (x) { x.hidden = (x.dataset.lcHere === '1') !== !!j.here; });
       var end = nearEnd();
       j.lines.forEach(add);
       if (j.lines.length && end && form) form.scrollIntoView({ block: 'end', behavior: 'smooth' });
@@ -5108,9 +5109,9 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     e.preventDefault();
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     fetch(form.action, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)) })
-      .then(function (r) { if (!r.ok) throw 0; ta.value = ''; return check(); })
+      .then(function (r) { if (!r.ok) throw 0; form.reset(); return check(); })   // reset, not an empty value: that would show as an error
       .catch(function () { form.submit(); })
-      .then(function () { btn.disabled = false; ta.focus(); });
+      .then(function () { btn.disabled = false; btn.classList.remove('is-busy'); form._sent = false; ta.focus(); });   // the next one can go at once
   });
 })();
 

@@ -39,7 +39,7 @@
     <% } else { %>
     <ul class="fn-langs">
       <% sources.forEach((x) => { %>
-        <li><strong><%= x.src || tr('Directo o sin saber', 'Direct or unknown') %></strong>
+        <li><strong><%= S.src(x.src) %></strong>
           <span><%= x.accounts %> <%= x.accounts === 1 ? tr('cuenta', 'account') : tr('cuentas', 'accounts') %> · <%= x.sent %> <%= x.sent === 1 ? tr('caso', 'case') : tr('casos', 'cases') %> · <%= x.hired || 0 %> <%= tr('contrataron', 'hired') %> · <%= x.paid || 0 %> <%= tr('pagaron', 'paid') %></span></li>
       <% }) %>
     </ul>

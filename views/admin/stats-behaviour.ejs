@@ -1,6 +1,6 @@
 <%# Estadísticas → Comportamiento (src/site-insights.js behaviour): how visits move, read, search and what they lead to. %>
 <% const bh = beh;
-   const pageName = (k) => k === '/portal' ? tr('Oficina Digital', 'Digital Office') : k;
+   const pageName = S.page;
    const pct = (a, b) => (b ? Math.round((a * 100) / b) + '%' : '–');
    const gName = { intake: tr('Abrieron el formulario', 'Opened the form'), case: tr('Enviaron un caso', 'Sent a case'), consult: tr('Pidieron una consulta', 'Booked a consultation'),
      leo: tr('Escribieron a Leo', 'Wrote to Leo'), account: tr('Crearon su cuenta', 'Created an account'), whatsapp: tr('Abrieron WhatsApp', 'Opened WhatsApp'), phone: tr('Tocaron el teléfono', 'Tapped the phone'), email: tr('Tocaron el correo', 'Tapped the email') };
@@ -11,7 +11,7 @@
   <h2><%= tr('Las visitas', 'Visits') %></h2>
   <ul class="st-kpis">
     <li class="st-kpi"><span class="st-k-label"><%= tr('Visitas', 'Visits') %></span><strong><%= S.N(bh.visits) %></strong><small><%= tr('terminadas; páginas seguidas con menos de 30 minutos entre ellas', 'finished; pages in a row with under 30 minutes between them') %><% if (bh.open) { %> · <%= S.N(bh.open) %> <%= tr('en curso ahora', 'going on now') %><% } %></small></li>
-    <li class="st-kpi"><span class="st-k-label"><%= tr('Páginas por visita', 'Pages per visit') %></span><strong><%= bh.perVisit == null ? '–' : (Math.round(bh.perVisit * 10) / 10).toLocaleString(lang === 'es' ? 'es-DO' : 'en-US') %></strong><small><%= tr('de promedio', 'on average') %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Páginas por visita', 'Pages per visit') %></span><strong><%= bh.perVisit == null ? '–' : (Math.round(bh.perVisit * 10) / 10).toLocaleString(S.loc) %></strong><small><%= tr('de promedio', 'on average') %></small></li>
     <li class="st-kpi"><span class="st-k-label"><%= tr('Se fueron tras una página', 'Left after one page') %></span><strong><%= pct(bh.bounce, bh.visits) %></strong><small><%= tr('de las visitas', 'of visits') %></small></li>
   </ul>
   <div class="st-two st-dist">
@@ -31,7 +31,7 @@
   <div class="st-scroll">
   <table class="st-tbl">
     <thead><tr><th scope="col"><%= tr('Fuente', 'Source') %></th><th scope="col"><%= tr('Visitas', 'Visits') %></th><th scope="col"><%= tr('Formulario', 'Form') %></th><th scope="col"><%= tr('Casos', 'Cases') %></th><th scope="col"><%= tr('Consultas', 'Consultations') %></th><th scope="col">Leo</th><th scope="col"><%= tr('Contacto', 'Contact') %></th><th scope="col"><%= tr('Visita a caso', 'Visit to case') %></th></tr></thead>
-    <tbody><% bh.sources.forEach((r) => { const g = r.goals; %><tr><th scope="row"><%= r.src === 'direct' ? tr('Directo (sin enlace)', 'Direct (no link)') : r.src %></th><td><%= S.N(r.visits) %></td><td><%= S.N(g.intake) %></td><td><%= S.N(g.case) %></td><td><%= S.N(g.consult) %></td><td><%= S.N(g.leo) %></td><td><%= S.N((g.whatsapp || 0) + (g.phone || 0) + (g.email || 0)) %></td><td><%= pct(g.case || 0, r.visits) %></td></tr><% }) %></tbody>
+    <tbody><% bh.sources.forEach((r) => { const g = r.goals; %><tr><th scope="row"><%= S.src(r.src) %></th><td><%= S.N(r.visits) %></td><td><%= S.N(g.intake) %></td><td><%= S.N(g.case) %></td><td><%= S.N(g.consult) %></td><td><%= S.N(g.leo) %></td><td><%= S.N((g.whatsapp || 0) + (g.phone || 0) + (g.email || 0)) %></td><td><%= pct(g.case || 0, r.visits) %></td></tr><% }) %></tbody>
   </table>
   </div><% } %>
   <% if (bh.campaigns.length) { %>
@@ -71,7 +71,7 @@
   <% if (!bh.reading.length) { %><p class="hint"><%= tr('Todavía no hay medidas de los navegadores en este periodo.', 'No measurements from browsers in this period yet.') %></p><% } else { %>
   <div class="st-scroll">
   <table class="st-tbl">
-    <thead><tr><th scope="col"><%= tr('Página', 'Page') %></th><th scope="col"><%= tr('Lecturas', 'Reads') %></th><th scope="col"><%= tr('Tiempo típico en pantalla', 'Average time on screen') %></th><th scope="col"><%= tr('Llegaron a 3/4 de la página', 'Reached 3/4 of the page') %></th></tr></thead>
+    <thead><tr><th scope="col"><%= tr('Página', 'Page') %></th><th scope="col"><%= tr('Lecturas', 'Reads') %></th><th scope="col"><%= tr('Tiempo medio en pantalla', 'Average time on screen') %></th><th scope="col"><%= tr('Llegaron a 3/4 de la página', 'Reached 3/4 of the page') %></th></tr></thead>
     <tbody><% bh.reading.forEach((r) => { %><tr><th scope="row"><%= pageName(r.page) %></th><td><%= S.N(r.n) %></td><td><%= dur(r.secs) %></td><td><%= r.deep == null ? '–' : Math.round(r.deep * 100) + '%' %></td></tr><% }) %></tbody>
   </table>
   </div><% } %>
@@ -89,7 +89,7 @@
       <ol class="st-list"><% S.list(bh.searchNone, (k) => k).forEach((r) => { %><li><span class="st-name">«<%= r.name %>»</span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol><% } %>
       <h3 class="st-h3"><%= tr('Lo que abrieron después', 'What they opened next') %></h3>
       <% if (!bh.picks.length) { %><p class="hint"><%= tr('Todavía nada.', 'Nothing yet.') %></p><% } else { %>
-      <ol class="st-list"><% bh.picks.forEach((r) => { const [q, to] = r.key.split(' › '); %><li><span class="st-name">«<%= q %>» → <%= to %></span><span class="st-n"><%= S.N(r.n) %></span></li><% }) %></ol><% } %>
+      <ol class="st-list"><% bh.picks.forEach((r) => { const [q, to] = r.key.split(' › '); %><li><span class="st-name">«<%= q %>» → <%= pageName(to) %></span><span class="st-n"><%= S.N(r.n) %></span></li><% }) %></ol><% } %>
     </div>
   </div><% } %>
   <p class="hint"><%= tr('Solo las palabras: una búsqueda con números, un correo o más de seis palabras no se guarda. Las palabras sin resultado son pistas de servicios o frases que faltan.', 'Only the words: a search with numbers, an email or more than six words is not kept. Words with no result hint at missing services or phrasings.') %></p>

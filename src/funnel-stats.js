@@ -39,11 +39,11 @@ function report(days) {
     row(x.service_id)[k] += x.n; total[k] += x.n;
     if (langs[x.lang]) langs[x.lang][k] += x.n;
   }
-  // Cases sent in the period (dates are stored in UTC; the day boundary is close enough for a count).
+  // Cases sent in the period: dates are stored in UTC, and a day in Santo Domingo starts at 04:00 UTC.
   const cases = all(`SELECT c.id, c.service_id, c.quote_accepted_at, c.payment_status, u.lang,
       EXISTS (SELECT 1 FROM documents d JOIN users du ON du.id = d.uploader_id WHERE d.case_id = c.id AND du.role <> 'admin'
               AND d.removed_at IS NULL AND COALESCE(d.label, '') NOT IN ('payment', 'voice')) AS has_doc
-    FROM cases c JOIN users u ON u.id = c.user_id WHERE c.created_at >= ?`, from);
+    FROM cases c JOIN users u ON u.id = c.user_id WHERE c.created_at >= ?`, from + 'T04:00:00Z');
   for (const c of cases) {
     const r = row(c.service_id), l = langs[['en', 'de'].includes(c.lang) ? c.lang : 'es'];
     for (const t of [r, l, total]) {

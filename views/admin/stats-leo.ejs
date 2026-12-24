@@ -8,7 +8,7 @@
     <li class="st-kpi"><span class="st-k-label"><%= tr('Chats con Leo', 'Chats with Leo') %></span><strong><%= S.N(lt.n) %></strong><small><%= S.N(lt.visitors) %> <%= tr('de visitantes', 'from visitors') %> · <%= S.N(lt.clients) %> <%= tr('de clientes', 'from clients') %></small></li>
     <li class="st-kpi"><span class="st-k-label"><%= tr('Leo nombró un servicio', 'Leo named a service') %></span><strong><%= pct(lt.suggested, lt.n) %></strong><small><%= S.N(lt.suggested) %> <%= tr('chats', 'chats') %></small></li>
     <li class="st-kpi"><span class="st-k-label"><%= tr('Un abogado escribió', 'A lawyer wrote') %></span><strong><%= pct(lt.withLawyer, lt.n) %></strong><small><%= S.N(lt.withLawyer) %> <%= tr('chats', 'chats') %></small></li>
-    <li class="st-kpi"><span class="st-k-label"><%= tr('Clientes que abrieron un caso en 7 días', 'Clients who opened a case within 7 days') %></span><strong><%= pct(lt.led, lt.clients) %></strong><small><%= tr('mensajes por chat:', 'messages per chat:') %> <%= lt.avgMine == null ? '–' : (Math.round(lt.avgMine * 10) / 10) %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Clientes que abrieron un caso en 7 días', 'Clients who opened a case within 7 days') %></span><strong><%= pct(lt.led, lt.clients) %></strong><small><%= tr('mensajes por chat:', 'messages per chat:') %> <%= lt.avgMine == null ? '–' : (Math.round(lt.avgMine * 10) / 10).toLocaleString(S.loc) %></small></li>
   </ul>
 </section>
 
@@ -24,7 +24,7 @@
     <h2><%= tr('Dónde y en qué idioma', 'Where and in which language') %></h2>
     <h3 class="st-h3"><%= tr('Página donde empezó el chat', 'Page where the chat started') %></h3>
     <% if (!lt.pages.length) { %><p class="hint"><%= tr('Todavía nada.', 'Nothing yet.') %></p><% } else { %>
-    <ol class="st-list"><% S.list(lt.pages, (k) => k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol><% } %>
+    <ol class="st-list"><% S.list(lt.pages, S.page).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol><% } %>
     <h3 class="st-h3"><%= tr('Idioma', 'Language') %></h3>
     <ol class="st-list"><% S.list(lt.langs, (k) => langName[k] || k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= pct(r.n, lt.n) %></span><%- r.bar %></li><% }) %></ol>
   </section>

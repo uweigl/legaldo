@@ -1,6 +1,7 @@
 <%# Estadísticas → Perfiles (src/visitor-profiles.js report): each visitor's browser, by its random ID. %>
 <% const pct = (a, b) => (b ? Math.round((a * 100) / b) + '%' : '–');
    const goalName = { intake: tr('formulario', 'form'), case: tr('caso', 'case'), consult: tr('consulta', 'consultation'), leo: 'Leo', account: tr('cuenta', 'account'), whatsapp: 'WhatsApp', phone: tr('teléfono', 'phone'), email: tr('correo', 'email') };
+   const qName = { todos: tr('Todos', 'All', 'Alle'), 'sin-enviar': tr('Abrieron el formulario y no enviaron', 'Opened the form, sent nothing', 'Formular geöffnet, nichts gesendet'), caso: tr('Enviaron un caso', 'Sent a case', 'Fall gesendet'), ia: tr('Llegaron desde una IA', 'Came from an AI assistant', 'Über eine KI gekommen') };
    const distRows = ['1', '2', '3-4', '5-9', '10+'].filter((k) => vpr.dist[k]).map((k) => ({ key: k, n: vpr.dist[k] })); %>
 <section class="panel">
   <h2><%= tr('Los perfiles', 'The profiles') %></h2>
@@ -22,22 +23,23 @@
   <section class="panel">
     <h2><%= tr('Páginas que leyeron quienes enviaron un caso', 'Pages read by those who sent a case') %></h2>
     <% if (!vpr.cases || !vpr.pages.length) { %><p class="hint"><%= tr('Aparece cuando un perfil envíe un caso en este periodo.', 'Shows once a profile sends a case in this period.') %></p><% } else { %>
-    <table class="st-tbl">
-      <thead><tr><th><%= tr('Página', 'Page') %></th><th><%= tr('Enviaron caso', 'Sent a case') %></th><th><%= tr('No enviaron', 'Did not') %></th></tr></thead>
-      <tbody><% vpr.pages.forEach((r) => { %><tr><td class="st-path"><%= r.path %></td><td><%= Math.round(r.yes * 100) %>%</td><td><%= Math.round(r.no * 100) %>%</td></tr><% }) %></tbody>
-    </table>
-    <p class="hint"><%= tr('La parte de cada grupo que abrió la página. Una página que leen mucho más quienes envían un caso suele ayudar a decidir.', 'The share of each group that opened the page. A page read much more by those who send a case usually helps people decide.') %></p><% } %>
+    <div class="st-scroll"><table class="st-tbl">
+      <thead><tr><th scope="col"><%= tr('Página', 'Page') %></th><th><%= tr('Enviaron caso', 'Sent a case') %> (<%= S.N(vpr.cases) %>)</th><th><%= tr('No enviaron', 'Did not') %> (<%= S.N(vpr.others) %>)</th></tr></thead>
+      <tbody><% vpr.pages.forEach((r) => { %><tr><th scope="row" class="st-path"><a href="<%= r.path %>"><%= S.page(r.path) %></a></th><td><%= S.N(r.yesN) %> · <%= Math.round(r.yes * 100) %>%</td><td><%= S.N(r.noN) %> · <%= Math.round(r.no * 100) %>%</td></tr><% }) %></tbody>
+    </table></div>
+    <p class="hint"><%= tr('Cuántos de cada grupo abrieron la página antes de enviar; primero, donde más se diferencian. Una página que leen mucho más quienes envían un caso suele ayudar a decidir. Con pocos casos es solo una pista.', 'How many in each group opened the page before sending; the biggest differences first. A page read much more by those who send a case usually helps people decide. With few cases it is only a hint.') %></p><% } %>
   </section>
 </div>
 
 <section class="panel">
-  <h2><%= tr('Perfiles recientes', 'Recent profiles') %></h2>
-  <% if (!vpr.recent.length) { %><p class="hint"><%= tr('Todavía no hay visitas en este periodo.', 'No visits yet in this period.') %></p><% } else { %>
+  <h2 id="recientes"><%= tr('Perfiles recientes', 'Recent profiles') %></h2>
+  <nav class="filters" aria-label="<%= tr('Qué perfiles ver', 'Which profiles to show', 'Welche Profile') %>"><% Object.keys(qName).forEach((k) => { %><a href="/admin/estadisticas?ver=perfiles&amp;dias=<%= rep.days %><%= k === 'todos' ? '' : '&quienes=' + k %>#recientes"<%- k === vpr.who ? ' aria-current="true"' : '' %>><%= qName[k] %></a><% }) %></nav>
+  <% if (!vpr.recent.length) { %><p class="hint"><%= vpr.who === 'todos' ? tr('Todavía no hay visitas en este periodo.', 'No visits yet in this period.') : tr('Ninguno en este periodo.', 'None in this period.', 'Keine in diesem Zeitraum.') %></p><% } else { %>
   <ul class="vp-list">
     <% vpr.recent.forEach((p) => { %>
     <li>
       <a href="/admin/estadisticas/perfil/<%= p.id %>"><strong><%= p.user_name || tr('Visitante ' + p.id, 'Visitor ' + p.id) %></strong></a>
-      <span><%= p.visits === 1 ? tr('1 visita', '1 visit') : tr(p.visits + ' visitas', p.visits + ' visits') %> · <%= p.pages === 1 ? tr('1 página', '1 page') : tr(p.pages + ' páginas', p.pages + ' pages') %> · <%= p.first_src || tr('directo', 'direct') %><%= p.first_camp ? ' / ' + p.first_camp : '' %></span>
+      <span><%= p.visits === 1 ? tr('1 visita', '1 visit') : tr(p.visits + ' visitas', p.visits + ' visits') %> · <%= p.pages === 1 ? tr('1 página', '1 page') : tr(p.pages + ' páginas', p.pages + ' pages') %> · <%= S.src(p.first_src) %><%= p.first_camp ? ' / ' + p.first_camp : '' %></span>
       <span class="hint"><%= tr('Última visita', 'Last visit') %> <%= fmtDateTime(p.last_at) %><% if (p.goals) { %> · <%= p.goals.split(',').map((g) => goalName[g] || g).join(', ') %><% } %></span>
     </li>
     <% }) %>

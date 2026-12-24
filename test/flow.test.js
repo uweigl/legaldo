@@ -2618,6 +2618,13 @@ test('cómo nos encontró: the first link tag or linking site is noted on a new 
   assert.equal(cf.sourceOf(fake({}, 'https://juris.do/servicios')), '', 'our own pages are not a source');
   assert.equal(cf.sourceOf(fake({}, '')), '');
   assert.equal(cf.sourceOf(fake({ utm_source: 'Grupo NY <b>' }, 'https://google.com/')), 'grupo-ny-b', 'the tag wins, cleaned');
+  // AI assistants: by their address, by the tag they put themselves, and never taken for Google's search
+  for (const [ref, name] of [['https://chatgpt.com/', 'chatgpt'], ['https://www.perplexity.ai/search', 'perplexity'], ['https://claude.ai/', 'claude'], ['https://gemini.google.com/app', 'gemini'], ['https://copilot.microsoft.com/', 'copilot']]) {
+    assert.equal(cf.sourceOf(fake({}, ref)), name);
+    assert.equal(cf.channelOf(name), 'ai');
+  }
+  assert.equal(cf.sourceOf(fake({ utm_source: 'chatgpt.com' }, '')), 'chatgpt', 'ChatGPT’s own tag is the same source');
+  assert.equal(cf.sourceOf(fake({}, 'https://mail.google.com/')), 'correo', 'a link in an email is not a search');
   const b = browser();
   await b.get('/?utm_source=Grupo%20NY');
   assert.equal(b.jar.origen, 'grupo-ny');
@@ -2881,6 +2888,43 @@ test('estadísticas behaviour: visits, journeys, reading, searches, campaigns an
     if (ver === 'leo') assert.match(html, /\/servicios\/srl/);
     if (ver === 'visitantes') assert.match(html, /Android/);
   }
+});
+
+test('estadísticas: what brings cases, visits from AI assistants, one row per day, and no private address kept', async () => {
+  const st = require('../src/site-stats'), ins = require('../src/site-insights');
+  assert.equal(st.pageOf('/documentos/12/editar'), '/portal', 'a client’s own document is private');
+  assert.equal(st.pageOf('/restablecer/0123456789abcdef'), '/restablecer', 'the one-time key of a password link is never counted');
+  assert.doesNotMatch(await (await browser().get('/restablecer/0123456789abcdef')).text(), /js\/replay\.js/);
+  st.sweepVisits(true);
+  const row = (t, id) => t.find((r) => r.id === id) || { n: 0, case: 0, intake: 0 };
+  const before = ins.leads(7), ai0 = (ins.fromAI(7).rows.find((r) => r.src === 'perplexity') || { visits: 0 }).visits;
+  const answer = '/respuestas/' + require('../src/answers').list[0].slug;
+  const a = browser();
+  await a.get(answer + '?utm_source=perplexity.ai');
+  await a.post('/empezar', intake('desde-ia@test.local'));
+  await a.get('/cifras');   // after the case: it did not lead to it
+  await new Promise((r) => setTimeout(r, 50));
+  const after = ins.leads(7);
+  assert.equal(row(after.channels, 'ai').case, row(before.channels, 'ai').case + 1);
+  assert.equal(row(after.ai, 'perplexity').case, row(before.ai, 'perplexity').case + 1);
+  assert.equal(row(after.parts, 'answers').case, row(before.parts, 'answers').case + 1);
+  assert.equal(row(after.parts, 'figures').n, row(before.parts, 'figures').n + 1);
+  assert.equal(row(after.parts, 'figures').case, row(before.parts, 'figures').case, 'only what was opened before counts');
+  assert.ok(after.aiPages.some((p) => p.key === answer), 'the page the assistant linked to');
+  assert.equal(ins.fromAI(7).rows.find((r) => r.src === 'perplexity').visits, ai0 + 1);
+  assert.equal(ins.partOf('/leyes/ley-16-92-codigo-de-trabajo/video'), 'videos');
+  assert.equal(ins.partOf('/leyes/ley-16-92-codigo-de-trabajo'), 'laws');
+  assert.equal(st.csv(365).trim().split('\n').length, 366, 'one row per day, also for a year');
+  assert.equal(st.report(30).siteBefore, false, 'no comparison with days that were not counted');
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get('/admin/estadisticas?dias=7')).text(), /Asistentes de IA/);
+  const ia = await (await law.get('/admin/estadisticas?dias=7&ver=buscadores')).text();
+  assert.match(ia, /<th scope="row">Perplexity<\/th>/);
+  assert.ok(ia.includes('href="' + answer + '"'));
+  const id = get("SELECT p.id FROM visitor_profiles p JOIN users u ON u.id = p.user_id WHERE u.email = 'desde-ia@test.local'").id;
+  const shows = async (quienes) => (await (await law.get('/admin/estadisticas?dias=7&ver=perfiles&quienes=' + quienes)).text()).includes('/perfil/' + id + '"');
+  assert.deepEqual([await shows('ia'), await shows('caso'), await shows('sin-enviar')], [true, true, false]);
 });
 
 test('visitor profiles: every visitor without asking; pages, reading, searches and goals; linked at sign-up; robots and lawyers never', async () => {
@@ -3538,6 +3582,20 @@ test('chats with Leo: the visitor’s turns reach the Despacho, lawyers are told
   j = await (await law.get('/admin/leo/' + chat.id + '.json?after=0')).json();
   assert.equal(j.lines.at(-1).text, 'Gracias, sí');
   assert.ok(j.live);
+  // The lawyer knows whether the person still has the chat open; it is kept in memory only.
+  assert.equal(j.here, true);
+  const leoChats = require('../src/leo-chats');
+  assert.equal(leoChats.isHere({ id: 999999 }), false);
+  // The list by what the lawyer needs, and all of them read at once, except lines the page had not shown.
+  await v.post('/leo-chat', { t, lines: JSON.stringify([{ who: 'me', text: 'Una cosa más' }]) });
+  assert.match(await (await law.get('/admin/leo?ver=sin-leer')).text(), new RegExp('/admin/leo/' + chat.id + '"'));
+  assert.doesNotMatch(await (await law.get('/admin/leo?ver=clientes')).text(), new RegExp('/admin/leo/' + chat.id + '"'));
+  const shown = leoChats.lastLine();
+  await v.post('/leo-chat', { t, lines: JSON.stringify([{ who: 'me', text: 'Y otra' }]) });
+  await law.post('/admin/leo/leidos', { hasta: shown });
+  assert.equal(leoChats.unseenCount(), 1);
+  await law.post('/admin/leo/leidos', { hasta: leoChats.lastLine() });
+  assert.equal(leoChats.unseenCount(), 0);
   // No second notice for the same chat.
   assert.equal(outbox.slice(sent).filter((m) => m.key === 'leo_chat').length, 1);
   // A second chat within the hour: no second email (the app notice still goes).
