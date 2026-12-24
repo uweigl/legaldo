@@ -4626,9 +4626,16 @@ html.is-app .pd-appcard { display: none; }
 @media (max-width: 899px) {
   .inbox:not(.inbox-has-sel) .inbox-pane { display: none; }
 }
+@media (max-width: 899px) {
+  /* A conversation open on a phone starts with the person, not with the page's name (still read aloud) */
+  .inbox-has-sel > .eyebrow { display: none; }
+}
 .inbox-head .hint { margin: 0.2rem 0 0; }
+#mensajes .quick-replies .chip { text-align: left; border-radius: 22px; }
 /* ===== DESPACHO: one client's page ===== */
 .cl-head .eyebrow { margin: 0; }
+.cl-reach .btn { min-height: 44px; display: inline-flex; align-items: center; }
+#nota { scroll-margin-top: 5.5rem; }
 .cl-now .hint { margin: 0; }
 .cl-main .panel, .cl-side .panel { margin: 0; }
 .cl-contact .btn { white-space: normal; overflow-wrap: anywhere; text-align: left; max-width: 100%; }
