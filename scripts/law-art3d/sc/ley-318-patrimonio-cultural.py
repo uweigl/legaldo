@@ -13,7 +13,7 @@ for i in range(9):
 s_ = plain('soga', '#e6d3a0', .9); P = [(-1.0, .3), (.42, .3), (.42, 1.35), (-1.0, 1.35)]
 for x, y in P: cyl(.012, .3, (x, y, .12), tex('weathered_planks', .8, '1k'))
 for (a, c), (d, e) in zip(P, P[1:] + P[:1]): tubo([(a, c, .2), (d, e, .2)], .003, s_)
-sign(['HALLAZGO', 'No excave: declárelo'], .84, .4, (.22, 1.95, .62), -4, '#f6f1e2', '#6a2f14', 'serifb', '#2f6f78', .5)
+sign(['HALLAZGO', 'No excave: declárelo'], .84, .4, (.22, 1.95, .62), -4, '#f6f1e2', '#6a2f14', 'serifb', '#2f6f78', 0.305)
 for k in (-1, 1): box((.045, .045, .75), (.22 + k * .32, 1.99 - k * .02, .3), tex('weathered_planks', .8, '1k'))
 caja = pon('wooden_crate_01', (.66, .78, 0), -12, .6); leo((.70, .77, _sz(caja)[2][1] - .004), .13, 12, (-.5, -.4))
 pon('measuring_tape_01', (.12, .42, 0), 30, 1.4)

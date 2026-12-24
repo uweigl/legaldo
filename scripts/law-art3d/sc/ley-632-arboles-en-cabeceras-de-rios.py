@@ -26,7 +26,7 @@ for x, y, k in ((-2.6, 4.6, 1), (2.9, 5.2, 2), (-4.6, 7, 3), (4.9, 7.6, 1), (-1.
 for k, (x, y) in enumerate(((-.35, 3.7), (.3, 3.75), (-.05, 3.95), (.62, 3.5), (-.7, 3.5))): pl('boulder_01', (x + .1, y, cota(x, y) - .05), k * 77, r.uniform(.3, .5))
 for i in range(40): s = r.choice((-1, 1)); x = s * r.uniform(1.0, 5.5); y = r.uniform(.6, 9); pl('shrub_01' if i % 2 else 'fern_02', (x, y, cota(x, y) - .03), r.uniform(0, 360), r.uniform(.4, .7) if i % 2 else 1.1)
 wd = tex('weathered_planks', .8, '1k')
-sign(['AQUÍ NACE EL RÍO', 'No corte los árboles'], .86, .36, (.98, 1.55, .78), -8, '#f3ead0', '#1f4a2a', 'serifb', '#2f6a3a', .5)
+sign(['AQUÍ NACE EL RÍO', 'No corte los árboles'], .86, .36, (.98, 1.55, .78), -8, '#f3ead0', '#1f4a2a', 'serifb', '#2f6a3a', 0.36)
 for k in (-1, 1): box((.05, .05, .95), (.98 + k * .34, 1.59 - k * .05, .3), wd)
 b = size(pon('tree_stump_01', (-.95, .95, .0), 30, .6)); leo((-.95, .95, b[2][1] - .01), .18, 16, (.3, 0))
 fondo('kloofendal_48d_partly_cloudy_puresky', .5, .75); sun(44, -36, 4.6, .8, (1, .9, .72))

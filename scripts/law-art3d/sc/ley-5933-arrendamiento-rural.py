@@ -4,7 +4,7 @@ ground(tex('brown_mud_leaves_01', 2.2, '2k', tint='#d8b48c'), (40, 30), 8, .08)
 for a in (-1, 1):
     for b in (-1, 1): box((.06, .06, .74), (.05 + a * .7, .75 + b * .3, .36), tex('raw_plank_wall', 1, '1k', tint='#d8b888'))
 tabla(tex('raw_plank_wall', 1.2, '2k', tint='#e8cfa4'), 1.6, .76, .035, .75, .05, .76)
-sign(['CONTRATO', 'Arriendo de finca', '40 tareas, por escrito', 'Aprobado: Agricultura'], .56, .5, (-.36, .98, 1.015), 7, '#f6f1e2', '#2b2118', 'serifb', '#2f6a3a', .42)
+sign(['CONTRATO', 'Arriendo de finca', '40 tareas, por escrito', 'Aprobado: Agricultura'], .7, .5, (-.38, .98, 1.015), 7, '#f6f1e2', '#2b2118', 'serifb', '#2f6a3a', 0.345)
 sheet(nota(700, 900, [('ARRIENDO', .12, 'serifb', .07), ('Precio', .3, 'sans', .05), ('Linderos', .45, 'sans', .05), ('Hasta cuándo', .6, 'sans', .05)]), .2, .26, (-.22, .56, .7655), (0, 0, 8))
 boli((-.06, .55, .77), 24); taz((-.56, .6, .764))
 leo((.34, .74, .764), .15, 22, (-.5, -.1))

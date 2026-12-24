@@ -12,7 +12,7 @@ def paca(x, y, z, rot, seed, w=1.0, d=.62, h=.56):
         for s in (-.3, .3): box((.04, d + .07, h + .05), (s * w, 0, h / 2), fl, bev=.01)
     return grupo(f, (x, y, z), rot)
 paca(-.92, 1.0, 0, 6, 1); paca(-.86, 1.05, .59, 2, 3, .95, .58, .5); paca(.16, .92, 0, -5, 2)
-sign(['ADUANAS', 'Ropa usada sin origen', 'No entra'], .8, .5, (1.12, 1.3, .9), -7, '#f6f1e2', '#8a1f1a', 'serifb', '#1d3557', .42)
+sign(['ADUANAS', 'Ropa usada sin origen', 'No entra'], .94, .5, (1.16, 1.3, .9), -7, '#f6f1e2', '#8a1f1a', 'serifb', '#1d3557', 0.375)
 for k in (-1, 1): box((.05, .05, 1.1), (1.12 + k * .3, 1.35 - k * .04, .5), tex('weathered_planks', .8, '1k'))
 leo((.16, .9, .6), .17, 20, (-.4, 0))
 contenedor((-4.4, 7.4, 0), 14, '#1f6f86'); contenedor((5.4, 8.6, 0), -12, '#c2502c')
