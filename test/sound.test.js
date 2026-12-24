@@ -56,7 +56,7 @@ test('the history page: one scene for every era and one sound for its cards, as 
     assert.ok(ch[0].length / amb.rate <= (cue ? 3.5 : 18), name);
   }
   const html = await page('/leyes/historia');
-  assert.match(html, /data-amb="\/js\/historia-ambiente\.js/); assert.equal((html.match(/data-hx-snd hidden/g) || []).length, 2);
+  assert.match(html, /data-amb="\/js\/historia-ambiente\.js/); assert.doesNotMatch(html, /data-hx-snd/); assert.match(html, /data-sound-switch/);   // the site's switch, no second one
   assert.doesNotMatch(html, /<script src="\/js\/historia-ambiente/);
 });
 

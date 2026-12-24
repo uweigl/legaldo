@@ -13,20 +13,19 @@
   root.addEventListener('click', function (e) { if (e.target.closest('.hx-card > summary')) { var c = e.target.closest('details'); if (c.open || !cue(c.closest('[data-hx-era]'))) sound('page'); } else if (e.target.closest('.hx-chips button, .hx-pill, .hx-q-dial button')) sound('tap'); });
 
   // ---------- how each time sounds (public/js/historia-ambiente.js makes it, in a worker) ----------
-  // Nothing before the reader has touched the page, and never with the site's sounds off. The road, then each era, melts
+  // On by default, and switched only by the site's own speaker (sound.js). It starts as the page opens where the browser
+  // allows it, else at the reader's first tap or key: browsers let no page sound earlier. The road, then each era, melts
   // into the next as it comes into view: full over the picture, half under the cards, silent past the last era, in a
   // hidden tab and after three minutes without a move. It steps back while one of the site's own sounds plays.
   var hear = function () {}, cue = function () { return false; };
   (function () {
-    var AC = window.AudioContext || window.webkitAudioContext, LS = window.LegalSound, btns = $$('[data-hx-snd]');
+    var AC = window.AudioContext || window.webkitAudioContext, LS = window.LegalSound;
     if (!AC || !LS || !window.Worker || !root.dataset.amb) return;
     var ctx = null, out = null, wk = null, bufs = {}, asked = {}, on = null, want = '', level = 0, begun = false, rest = 0, gone = 0;
-    btns.forEach(function (b) { b.hidden = false; });
-    var paintS = function () { var yes = begun && LS.on(); btns.forEach(function (b) { b.setAttribute('aria-checked', String(yes)); }); };
     var fade = function (g, v, secs) { var t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v, t, secs / 3); };
     var ask = function (n) {
       if (!n || bufs[n] || asked[n]) return; asked[n] = 1;
-      if (!wk) { wk = new Worker(root.dataset.amb); wk.onmessage = got; wk.onerror = function () { begun = false; btns.forEach(function (b) { b.hidden = true; }); }; }
+      if (!wk) { wk = new Worker(root.dataset.amb); wk.onmessage = got; wk.onerror = function () { begun = false; }; }
       wk.postMessage(n);
     };
     var got = function (e) {
@@ -62,9 +61,17 @@
     var napping = 0, awake = function () { clearTimeout(napping); napping = setTimeout(function () { rest = 1; tune(); }, 180000); if (rest) { rest = 0; tune(); } };
     var begin = function () {
       if (begun || !LS.on()) return; begun = true;
-      ctx = new AC(); out = ctx.createGain(); out.connect(ctx.destination); ctx.resume().catch(function () {});
-      paintS(); awake(); tune();
+      open(); ctx.resume().catch(function () {});
+      awake(); tune();
     };
+    var open = function () { if (ctx) return; ctx = new AC(); out = ctx.createGain(); out.connect(ctx.destination); };
+    // Someone who has already used the site may hear it at once: ask the browser, and draw no scene until it says yes
+    var early = function () {
+      if (ctx || !LS.on() || document.hidden) return;
+      open(); var ok = function () { if (ctx.state === 'running') begin(); };
+      ctx.addEventListener('statechange', ok); ctx.resume().then(ok, function () {});
+    };
+    (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(early);
     var due = { name: '', t: 0 }, strike = function (b) { var s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(); duck(b.duration); };
     var duck = function (secs) { if (!on) return; var t = ctx.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0.35, t, 0.05); out.gain.setTargetAtTime(1, t + secs * 0.8, 0.5); };
     cue = function (era) {
@@ -73,19 +80,14 @@
       if (ctx.state !== 'running') ctx.resume().catch(function () {});
       if (bufs[n]) strike(bufs[n]); else ask(n); return true;
     };
-    btns.forEach(function (b) { b.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (!begun && LS.on()) begin(); else LS.set(!LS.on());
-    }); });
     ['pointerup', 'keydown'].forEach(function (t) { document.addEventListener(t, function f(e) {
-      if (e.isTrusted === false || e.target.closest && e.target.closest('[data-hx-snd], [data-sound-switch]') || t === 'keydown' && /^(Tab|Shift|Control|Alt|Meta|Escape)$/.test(e.key)) return;
+      if (e.isTrusted === false || e.target.closest && e.target.closest('[data-sound-switch]') || t === 'keydown' && /^(Tab|Shift|Control|Alt|Meta|Escape)$/.test(e.key)) return;
       if (begun) { awake(); return; } begin();
     }, { passive: true }); });
     document.addEventListener('ld-sound', function () { if (ctx) duck(0.6); });
-    document.addEventListener('ld-sound-set', function (e) { if (e.detail && !begun) begin(); paintS(); if (ctx) { if (e.detail) awake(); tune(); } });
+    document.addEventListener('ld-sound-set', function (e) { if (e.detail && !begun) begin(); if (ctx) { if (e.detail) awake(); tune(); } });
     document.addEventListener('visibilitychange', tune); addEventListener('pagehide', function () { if (ctx) ctx.suspend().catch(function () {}); });
     addEventListener('pageshow', function (e) { if (e.persisted) tune(); });
-    paintS();
   })();
 
   // ---------- the rail: years against the page's own height ----------
