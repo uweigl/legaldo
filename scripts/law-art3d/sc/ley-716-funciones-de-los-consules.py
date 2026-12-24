@@ -2,7 +2,7 @@ from x_d import *
 # the power signed at the consulate in Madrid reaches the mother's table in Barahona: envelope, paper, keys; the plane over the bay
 wd = tex('wood_table_001', 1.2, '2k', tint='#ffdcb8'); box((2.2, .8, .045), (0, .05, -.0225), wd, bev=.006)
 sheet(words(1100, 1420, [('PODER', .16, 'serifb', .19), ('hecho en Madrid', .3, 'serifi', .1), ('para Barahona', .4, 'serifi', .1), ('~', .54, 'x', .03, '#66707c', .5, 6), ('Ramona', .85, 'serifi', .16, '#22409a')], '#fbf6e8', '#2b2118'), .216, .279, (.17, -.13, .003), (0, 0, -8), .006, .0008)
-sobre((-.25, -.12, 0), [('Doña Carmen', .36, 'serifb', .19), ('Barahona, R. D.', .66, 'serifi', .15)], 12, .25, .175, '#e3c795', 2, None)
+sheet(words(1200, 840, [('Doña Carmen', .36, 'serifb', .16), ('Barahona, R. D.', .66, 'serifi', .12)], '#e3c795', '#2a2a2a'), .25, .175, (-.25, -.12, .004), (0, 0, 12), .003, .0025)
 llave((-.02, -.2, .002), 40, 1.5); boli((.33, -.16, .005), -58); cafe((-.47, .06, 0), 20)
 model('vintage_suitcase', (.52, .24, 0), -16, .36, only='case_02')
 leo((-.03, .16, 0), .108, 4, (.3, -.4))
