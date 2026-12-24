@@ -39,6 +39,25 @@ test('leo reads German: he tells German from Spanish and English', () => {
   assert.ok(de.filter((g) => DE.isGerman(g.q)).length >= de.length - 3, 'German messages not recognised');
 });
 
+test('leo reads German: verbs that split go back together', () => {
+  assert.match(DE.gloss('Der Chef bietet mir Geld an, damit ich die Klage zurückziehe'), /offer.*withdraw/);
+  assert.match(DE.gloss('Die Bank lehnt meinen Antrag ab'), /reject/);
+  assert.match(DE.gloss('Er bringt mich um'), /kill/);
+  assert.match(DE.gloss('Ich habe vergessen, die Firma anzumelden'), /register/);
+});
+
+test('leo reads German: Swiss and Austrian words, everyday words that a slip turned into something else', () => {
+  for (const [q, re] of [['Salär', /^salary$/], ['Verlassenschaft', /inheritance/], ['Töff', /motorcycle/], ['Führerausweis', /driver license/], ['Firmenkonto', /company bank account/], ['Bibliothek', /library/], ['Termin verschieben', /reschedule/]]) assert.match(DE.gloss(q), re, q + ' -> ' + DE.gloss(q));
+  assert.doesNotMatch(DE.gloss('Vielleicht sucht einer überall einige Sachen'), /easy|addiction|robbery|settlement|in kind/);
+  assert.doesNotMatch(DE.gloss('sogar bloß lieber drohen Schengen bellen'), /solar|employer|song|drone|donation|police/);
+});
+
+test('leo reads German: dates, lengths of time and the follow-up questions of a chat', () => {
+  for (const [q, re] of [['vorgestern', /^2 days ago$/], ['letzte Woche', /^1 week ago$/], ['am 3. November 2025', /november 3 2025/], ['anderthalb Jahre', /18 months/], ['vor einem Jahr', /a year ago/], ['ein Jahr', /^a year$/], ['40 Tausend Pesos', /40 thousand pesos/],
+    ['Wie lang dauert’s?', /how long does it take/], ['Welche Papiere braucht ihr von mir?', /what documents do i need/], ['was brauch ich alles?', /what documents do i need/], ['Okay, wie fangen wir an?', /^how do i start/], ['Gut, dann legen wir los', /^lets start/],
+    ['Wer macht das bei euch?', /who handles my case/], ['Bist du ein Roboter?', /are you a robot/], ['Kann ich mit einem echten Menschen reden?', /talk to a real person/], ['Das ist mir zu teuer', /^i have no money/], ['Muss ich dafür hinfliegen?', /travel/], ['Mit meinem Chef', /^work$/]]) assert.match(DE.gloss(q), re, q + ' -> ' + DE.gloss(q));
+});
+
 // Two sets of 150 German messages, written apart from Leo's code, each with the services that would be right.
 // fixtures-leo-gold-de.json is the tuning set; fixtures-leo-gold-de2.json is held out (its source messages, the odd
 // rows of fixtures-leo-gold.json, place about 0.85 in Spanish and English). Glossed, the finder must keep at least

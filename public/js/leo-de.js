@@ -19,6 +19,104 @@
   // ---- Phrases: German turns of phrase and the English Leo's rules expect. Written with umlauts; "ü" also matches
   // "u" and "ue" as typed. Checked in order, the longer phrase first. ----
   var P = [
+    // the turns of a conversation: questions put the verb first in German ("brauche ich", "muss ich"), Leo's rules read English
+    ['wie (geht es|gehts|geht das|geht) (jetzt |nun |dann |danach )?weiter|was (passiert|kommt|geschieht) (jetzt|nun|dann|danach|als nächstes)|was ist der nächste schritt', 'what happens next what are the steps'],
+    ['((gut|okay|ok|ja|super|also|dann|na|alles klar|perfekt|prima|passt|einverstanden|und)[, ]+)*(wie (fangen|beginnen|starten|legen) wir( jetzt)?( an| los)?|(ich|wir) (möchte|möchten|will|wollen|würde gern|würde gerne) (jetzt |gerne |gern |sofort |gleich |direkt )?(anfangen|beginnen|loslegen|starten)|(ich|wir) (möchte|möchten|will|wollen) (sie |euch )(beauftragen|engagieren)|wie beauftrage ich (sie|euch))', 'how do i start'],
+    ['((gut|okay|ok|ja|super|also|dann|na|alles klar|perfekt|prima|passt|einverstanden|und)[, ]+)*(legen wir los|los gehts|los geht es|fangen wir an|starten wir|packen wir es an|lasst uns (loslegen|anfangen|starten|beginnen))', 'lets start'],
+    ['(das |dies |es )?(passt|stimmt) (so |aber |leider )?nicht(,? (ich )?(meine|meinte|suche|brauche) (etwas|was) (anderes|andres))?|(das |dies )?(meine|meinte|wollte|brauche|suche) ich nicht|(das |es )ist (nicht das|was anderes|etwas anderes)|(ich )?(meine|meinte|suche|brauche) (etwas|was) (anderes|andres)|(sie |du )(haben|hast|verstehen|verstehst) mich (falsch|nicht) ?(verstanden)?|falsch verstanden', 'thats not what i meant'],
+    ['(können|kannst|könnt) (sie|du|ihr) (das |es )?(mir )?(bitte )?(nochmal|noch einmal|genauer|einfacher|besser) ?(erklären)?', 'can you explain'],
+    ['was (brauche|brauch|benötige|benötig) ich (dafür|dazu|da|hierfür|alles|noch|denn)?( alles)?(?= *$| *\\?)|was (braucht|brauchen|benötigt|benötigen) (ihr|sie|zihr|zsie) (alles |noch )?(dafür|dazu|von mir)?|was muss ich (mitbringen|vorlegen|einreichen|schicken|vorbereiten|hochladen)|(welche|was für) (unterlagen|dokumente|papiere|nachweise) (braucht|brauchen|benötigt|benötigen|wollt|wollen|verlangt|verlangen) (ihr|sie|zihr|zsie)( von mir| dafür| alles)*', 'what documents do i need'],
+    ['(und )?(wie lange|wie lang) (geht|zieht|braucht|dauert|dauern|wird|muss|warte|warten|müsste) ?(sich )?(das|es|so etwas|sowas|so was|ich|wir|die sache)?( dauern| warten| hin| etwa| ungefähr| normalerweise| in der regel| denn| so)*|bis wann (ist|wäre) (das|es|alles) (fertig|erledigt)|wie schnell (geht|ginge|wäre|bekomme ich|habe ich|kann) (das|es|ich)?', 'how long does it take'],
+    ['(geht|ginge|klappt|funktioniert) (das|es) (auch |denn )?(online|digital|aus der ferne|von zu hause|per internet|ohne anreise)|(muss|müsste) (ich|man) (dafür |dazu |da |denn |selbst |persönlich |extra |selber )*(anreisen|hinfliegen|rüberfliegen|vor ort sein|hinkommen|kommen|hinreisen|einfliegen|hin|erscheinen|anwesend sein|dabei sein)|(kann|könnte) (ich|man) (das |es )?(auch )?(von hier aus|von (deutschland|österreich|der schweiz|europa|zu hause) aus) ?(machen|erledigen|regeln)?', 'can i do it from abroad do i have to travel'],
+    ['(welche|wieviel|wie viel|was für|muss ich|zahle ich|fallen|kommen) (noch )?(steuern|gebühren|nebenkosten|staatliche gebühren|staatsgebühren|abgaben|zusatzkosten|extrakosten) ?(noch )?(zahlen|bezahlen|an|dazu|drauf|hinzu)?|(kommt|kommen) (da |dann )?noch (was|etwas|kosten|gebühren) (dazu|drauf|hinzu)', 'are taxes and government fees included'],
+    ['(ist|sind|bleibt) (der preis|das|es|die preise|die kosten) (fix|fest|ein festpreis|ein fixpreis|endgültig|verbindlich)|festpreis|fixpreis|pauschalpreis|pauschale', 'is the price fixed'],
+    ['(was|wieviel|wie viel) (verlangen|verlangt|nehmen|nehmt|berechnen|berechnet|kriegt|bekommt|bekommen) (sie|ihr|zsie|zihr)( dafür| dafur| denn| da)*|(was|wieviel|wie viel) (muss|soll|müsste) ich (dafür |denn |da )?(zahlen|bezahlen|hinlegen|rechnen)|mit (was|wie ?viel|welchen kosten) muss ich rechnen|was (würde|wird) (mich )?(das|es) kosten|was (macht|kommt) (das|es) (auf mich zu|zusammen|insgesamt)', 'how much does it cost'],
+    ['(kann|darf|könnte) (ich|man) (das |es )?(auch )?(in raten|ratenweise|in teilen|in zwei teilen|auf raten|stückweise|nach und nach|später|per raten) ?(be|ab)?(zahlen|zahlt)?|ratenzahlung|teilzahlung', 'can i pay in installments'],
+    ['(kann|könnte|darf|möchte|will|würde) (ich|man) (bitte |gern |gerne |mal |auch |direkt )?mit (einem|einer|jemandem|jemand)( echten| richtigen| menschlichen| lebenden)? ?(menschen|person|anwalt|anwältin|mitarbeiter|berater)?( aus fleisch und blut)? ?(sprechen|reden|telefonieren|chatten|schreiben)|(ich )?(möchte|will|muss) mit (einem|einer)( echten| richtigen)? (menschen|person|anwalt|anwältin) (sprechen|reden|telefonieren)|(bitte )?(einen )?echten menschen', 'talk to a real person'],
+    ['(kann|könnte) (ich|man) (bitte |bei ihnen |bei euch )?(einen |nen )?(termin|beratungstermin|besprechungstermin)( bei ihnen| bei euch)? (ausmachen|vereinbaren|buchen|haben|bekommen|machen|kriegen|reservieren|abmachen|fixieren)|(ich )?(möchte|will|brauche|hätte gern|hätte gerne|würde gern|würde gerne) (gern |gerne )?(einen |nen )?(beratungs)?termin( bei ihnen| bei euch)? ?(ausmachen|vereinbaren|buchen|haben|machen|abmachen)?|termin (ausmachen|vereinbaren|buchen|abmachen)', 'book an appointment'],
+    ['(ruft|rufen) (ihr|sie|zihr|zsie) (mich )?(bitte )?(an|zurück)|(können|könnt|kann) (sie|ihr|zihr|zsie|jemand) mich (bitte )?(anrufen|zurückrufen)|(ich )?bitte um rückruf', 'please call me'],
+    ['(bist|sind) (du|sie) (ein |eine |ne |nen )?(echter |echte |richtiger |richtige )?(roboter|bot|chatbot|maschine|mensch|person|anwalt|ki|künstliche intelligenz|echt|chatgpt)|mit wem (spreche|rede|schreibe|chatte) ich|wer (bist|sind) (du|sie)(?= *$| *\\?)', 'are you a robot'],
+    ['wo (seid|sitzt|sind|sitzen|befindet|befinden|findet|finde) (ihr|sie|zihr|zsie|ich euch|ich sie)( euch| sich)?|(was ist |wie lautet |wo ist )?(eure|ihre|zihre) (adresse|anschrift)|wo ist (das|ihr|euer|zihr) (büro|kanzlei)', 'where are you located'],
+    ['(gibt es|habe ich|gilt|läuft|gibts)( da| dafür| dabei)? (eine |ne |irgendeine )?(frist|verjährungsfrist|zeitliche begrenzung|deadline)|(verjährt|verfällt) (das|es)|bis wann (kann|muss|darf|müsste|soll) ich( das| es)?( (machen|tun|erledigen|einreichen|handeln|reagieren|klagen))?|wann (verjährt|verfällt)( das| es)?', 'what are the steps and the deadline'],
+    ['wer (macht|übernimmt|erledigt|bearbeitet|betreut) (das|es|meinen fall|den fall)|wer kümmert sich( darum| um meinen fall)?', 'who handles my case'],
+    ['(ich )?(überlege|überleg|überlegs) (es |mir |das |noch )*(das |es )?(noch )?(mal|noch|erst)?|(ich )?(muss|möchte|will) (es |mir |das |noch |erst |mal )*(überlegen|darüber schlafen|drüber schlafen|nachdenken)|(ich )?melde mich (später|wieder|noch)', 'i will think about it'],
+    ['(das |es )?ist (mir |uns )?(viel )?zu teuer|(das |es )?kann ich (mir )?nicht (leisten|bezahlen|zahlen)|(ich )?(habe|hab) (gerade |momentan |im moment |jetzt |leider )?(kein|nicht (genug|so viel|genügend)) geld|(ich )?kann (mir )?(das|es) (gerade |momentan |im moment |jetzt |leider )?nicht (leisten|bezahlen)|(ich )?bin (gerade |momentan )?(pleite|blank|knapp bei kasse)', 'i have no money'],
+    ['wie (steht|stehts|steht es|läuft|gehts|geht es)( es)?( um| mit)? (meinem|meinen|mein) (fall|verfahren|akte|antrag)|(was macht|gibt es (etwas |was )?neues (zu|bei|in)) (mein|meinem) (fall|verfahren)|stand (meines|in meinem) (falles|falls|fall|verfahrens)', 'how is my case'],
+    ['was kostet (mich )?(ein|eine|die|das)( erste| erstes)? (beratung|beratungsgespräch|erstgespräch|erstberatung|gespräch|konsultation|beratungstermin)', 'how much does it cost to talk to a lawyer'],
+    ['(muss|sollte|brauche|benötige) ich (dafür |dazu |auch )?(gut |fliessend )?spanisch( sprechen| können| verstehen)?|ich (spreche|kann|verstehe) (leider |noch )?(kein|kaum|nicht gut) spanisch', 'do you speak german'],
+    // a message that is only who it is about: the area, and he asks what happened
+    ['^(?:mit|wegen|über) (meinem|meiner|dem|der) (chef|chefin|arbeitgeber|arbeitgeberin|boss|vorgesetzten|firma)(?=[ .!]*$)', 'work'],
+    ['^(?:mit|wegen) (meinem|meiner|dem|der) (mann|frau|ex|exmann|exfrau|exfreund|exfreundin|familie|sohn|tochter|partner|partnerin)(?=[ .!]*$)', 'family'],
+    ['^(?:mit|wegen) (meinem|meiner|dem|der) (vermieter|vermieterin|wohnung|haus|mieter|mieterin|miete)(?=[ .!]*$)', 'house'],
+    ['^(?:mit|wegen) (mein|meinem|meiner|meinen|einem|einer|dem|der)', 'i have a problem with $1'], ['^(?:für|um|wegen) (ein|eine|einen|einem|eines|einer)', 'it is about $1'],
+    ['^(ja|jawohl|genau|richtig|klar|doch)(?=$|[ ,.!])', 'yes'],
+    ['(bekomme|bekomm|kriege|krieg) ich (auch |noch |trotzdem |dann )*(mein |das |ein |mein anteiliges )?(weihnachtsgeld|weihnachtsgehalt|dreizehntes gehalt|13\\. ?gehalt)', 'how much is my christmas salary'],
+    ['(bekomme|bekomm|kriege|krieg) ich (auch |noch |trotzdem |dann |denn |überhaupt )*(eine |meine |ne )?(abfindung|abfertigung|entschädigung)( von (der firma|meinem chef))?(?=[ ?!.]*$)', 'how much is my severance'],
+    ['(mein|meine) (bruder|schwester|geschwister) (unterschreibt|unterschreiben)? ?nicht (unterschreibt|unterschreiben|mitmacht|mitmachen|zustimmt)?', 'my brother will not sign the inheritance'],
+    ['es geht (mir )?(um|darum)|es handelt sich um', 'it is about'], ['es gibt', 'there is'],
+    ['welche rechte (habe ich|hat man|haben wir)( als)?', 'what rights do i have as a'],
+    ['(was )?(steht|sagt|schreibt) (im|das|die|der|in der) (arbeitsgesetzbuch|arbeitsrecht|arbeitsgesetz)( über| zu| zum| zur)?', 'what does the labor code law say about'],
+    ['(was )?(steht|sagt|schreibt) (im|das) gesetz( über| zu| zum| zur)?', 'what does the law say about'],
+    ['was (kannst|können|macht|machst|tust) (du|sie)( alles| so| eigentlich)*(?= *$| *\\?)', 'how can you help me'],
+    ['wann (muss|soll|müsste) ich (das |es )?(zahlen|bezahlen)', 'when do i pay'],
+    ['(nehmt|nehmen|akzeptiert|akzeptieren|geht|kann ich|kann man) (ihr |sie |zihr |zsie |auch |mit |per )*(kreditkarten?|visa|mastercard|karte)( zahlen| bezahlen)?', 'can i pay by card'],
+    ['(kann ich |ich (muss|möchte|will) )?(den |meinen |einen )?(termin|beratungstermin) (auf .{0,20})?(verschieben|verlegen|umbuchen|absagen)', 'reschedule my consultation appointment'],
+    ['wenn (es |da )?(schon |bereits )?(jemand|einer|andere|eine andere firma) (schon |bereits )?(den |einen |die |diesen )?(gleichen |selben |ähnlichen )?(namen|marke|logo) (schon |bereits )?(hat|benutzt|verwendet|nutzt|registriert hat|angemeldet hat)', 'if someone already has the name'],
+    ['(der |die |mein |meine |unser )?(mieter|mieterin|mieterpartei|pächter) (zahlt|zahlen|bezahlt|überweist)( mir)?( die miete)?( einfach| seit [a-z0-9]+(?: [a-z]+)?)? (nicht|nichts|keine miete)( mehr)?', 'my tenant does not pay the rent'],
+    ['(zahlt|zahlen|bezahlt|bezahlen|überweist) (mir |uns )(schon )?(seit [a-z0-9]+(?: [a-z]+)? )?(gar )?(nichts|nix|kein geld)( mehr)?', 'does not pay me my money owed'],
+    ['(der |mein |meine )?(chef|chefin|arbeitgeber|arbeitgeberin|firma) (zahlt|bezahlt|überweist) (mir |uns )?(schon )?(seit [a-z0-9]+(?: [a-z]+)? )?(gar )?(nichts|nix|nicht|kein geld)( mehr)?', 'my employer does not pay me my salary'],
+    // dates and lengths of time, as Leo reads them in an answer
+    ['vorgestern', '2 days ago'], ['gestern( abend| früh| nachmittag| morgen| nacht)?|letzte nacht', 'yesterday'], ['heute( früh| morgen| vormittag| nachmittag| abend)?', 'today'],
+    ['(letzte|vorige|vergangene|vorherige)[nr]? woche', '1 week ago'], ['(letzten|vorigen|vergangenen|letztes) monat', '1 month ago'], ['(letztes|voriges|vergangenes) jahr', '1 year ago'],
+    ['vor (rund |etwa |circa |ca |ungefähr |gut |knapp |fast |über |mehr als )(\\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|einem|einer) (tag|tagen|woche|wochen|monat|monaten|jahr|jahren)', '$2 $3 ago'],
+    ['vor (einem halben|einem guten halben|nem halben) jahr', '6 months ago'], ['(ein |einem |nem |dem )?halbe[sn] jahr', '6 months'], ['(anderthalb|eineinhalb) jahre?n?', '18 months'], ['vor kurzem|kürzlich|neulich', 'recently'],
+    ['(\\d{1,2})\\. ?(januar|jänner|februar|feber|märz|april|mai|juni|juli|august|september|oktober|november|dezember)( \\d{4})?', '$2 $1 $3'],
+    ['(\\d{1,2})\\. ?(\\d{1,2})\\. ?(\\d{4}|\\d{2})', '$1/$2/$3'],
+    ['(\\d+(?:[.,]\\d+)?) ?(tausend|tsd)', '$1 thousand'], ['(\\d+(?:[.,]\\d+)?) ?(millionen|million|mio)', '$1 million'],
+    ['(das )?(weiß|weiss) ich (leider |gerade |jetzt |auch )?nicht( mehr)?( genau)?|(bin|ich bin) (mir )?nicht sicher|(ich )?(erinnere|erinner) mich nicht|(ich )?weiss nicht( mehr)?( genau)?', 'i do not know'],
+    // everyday stories, in the words of the catalog
+    ['(lässt|lassen) (mich|uns) (die|meine|unsere|den|das|mein|meinen|unseren|ihn|zihn|zsie) ?(kinder|kind|sohn|tochter|kleinen|kleine|jungen)? ?nicht (mehr )?sehen|(verweigert|verbietet) mir (den kontakt|den umgang|das besuchsrecht)|darf (meine|mein|meinen|die|das) (kinder|kind|sohn|tochter) nicht (mehr )?sehen', 'does not let me see my child custody visitation'],
+    ['(der )?(kindsvater|kindesvater|kindvater|erzeuger)', 'the father of my child'], ['(die )?(kindsmutter|kindesmutter)', 'the mother of my child'],
+    ['(scheck|check) (ist |war )?(geplatzt|nicht gedeckt|ungedeckt)|(geplatzter|ungedeckter) scheck', 'bounced check without funds'],
+    ['(wurde |bin |hat mich |haben mich )?(geblitzt)( worden)?|strafzettel|bussen?zettel|knöllchen|verkehrsbusse|parkbusse|falschparken', 'traffic ticket fine speeding'],
+    ['(eine )?busse(n)? (zahlen|bezahlen|bekommen|erhalten|gekriegt)', 'traffic fine'],
+    ['(übers|über das) ohr gehauen|über den tisch gezogen|abgezogen worden|hereingelegt|reingelegt|aufs kreuz gelegt|verarscht|angeschmiert|beschissen worden', 'scammed'],
+    ['nachstellt|(stellt|stellen|stellte) (mir|uns|zihr|ihm) nach|stalkt|stalker|stalking|lauert mir auf|verfolgt mich', 'stalks me harassment'],
+    ['(jemand|jemanden|meinen nachbarn|zihn|zsie|ihn) (anzeigen|anzeige erstatten)|(anzeige|strafanzeige) (erstatten|machen|stellen|aufgeben)', 'file a criminal complaint against someone'],
+    ['(rückt|ruckt|rücken) .{0,30}(nicht |nichts )?(mehr )?(raus|heraus)', 'will not pay back money owes me'],
+    ['(gibt|geben|zahlt|zahlen) (mir |uns )?(das geld|mein geld|es|die kohle) (einfach )?nicht (mehr )?zurück', 'will not give me my money back'],
+    ['(ist |sind )?(einfach )?(mit (der|meiner) anzahlung|mit dem geld|mit meinem geld) (abgehauen|verschwunden|weg|durchgebrannt|über alle berge)', 'took my deposit and disappeared scam'],
+    ['(aus|von) (der|einer|meiner|unserer) (gmbh|firma|gesellschaft|srl|kapitalgesellschaft) (aussteigen|austreten|ausscheiden|raus)|(als )?(gesellschafter|teilhaber) (aussteigen|austreten|ausscheiden)', 'partner wants to leave the company'],
+    ['(benutzt|benützt|verwendet|nutzt|kopiert|klaut) (unseren|meinen|unsere|meine|unser|mein) (marke|markennamen|logo|namen|firmennamen|design)', 'copies my brand trademark infringement'],
+    ['(patientenverfügung|vorsorgevollmacht|vorausverfügung)', 'advance directive medical decisions living will'],
+    ['(hat|haben) (mir|uns) (ein|eine|das|die|den|sein|zihr)? ?([a-z]{3,}(?: in [a-z]+(?: [a-z]+)?)?) (vermacht|vererbt)', 'left me an inheritance $4'],
+    ['lügen über mich|(verbreitet|erzählt|streut) (lügen|gerüchte|unwahrheiten)', 'spreads lies defamation'],
+    ['(lohn|gehalt|arbeitszeit|stunden) .{0,20}(gekürzt|kürzen|kürzt|gesenkt|reduziert)|(kürzt|kürzen|senkt) (mir )?(den|das|mein|meinen|die) (lohn|gehalt|stunden)', 'cut my salary change my working conditions'],
+    ['wem (gehört|gehören) was|was gehört wem|wem (gehört|gehören)', 'who owns what divide property'],
+    ['(will|möchte) sich (von mir |jetzt |nun )?(scheiden lassen|scheiden|trennen)|(ist |sind )?(beide |wir beide )?(mit der scheidung )einverstanden', 'i want a divorce'],
+    ['(auto|wagen|motorrad|fahrzeug|pkw) (aus deutschland |aus europa |aus der schweiz |aus österreich )?(mitnehmen|mitbringen|einführen|importieren|verschiffen|rüberbringen)', 'car import vehicle into the country'],
+    ['(nicht |noch nicht )(als eigentümer )?im grundbuch (steht|stehe|eingetragen)', 'is not the registered owner on the title'],
+    ['(unterschreibt|unterschreiben|unterzeichnet) (einfach )?nicht|nicht (unterschreibt|unterschreiben|unterzeichnet|unterschreiben will|unterschreiben wollen)|weigert sich zu unterschreiben', 'will not sign'],
+    ['(werde|wurde|wird|werden) .{0,20}(vorgeworfen|beschuldigt|verdächtigt|bezichtigt)|(wirft|werfen) (mir|ihm|zihr|uns)(?= .{0,30} vor(?:$|[^a-z]))', 'accused of a crime criminal defense'],
+    ['wenn (mir|uns|einem von uns) (mal |einmal )?(was|etwas) (passiert|zustösst)|nach meinem tod|wenn ich (mal |einmal )?(nicht mehr bin|tot bin|gestorben bin)', 'when i die will'],
+    ['ich (sei|wäre|bin) (angeblich |vielleicht )?der (vater|erzeuger)', 'i am the father paternity'],
+    ['(gemeinde|stadt|regierung|staat) will (mein|unser|meine|unsere) (haus|grundstück|land|parzelle|finca)', 'the state wants to expropriate my land'],
+    ['(nicht|nix) (mehr )?(selbst |selber )?(darum |drum )?(kümmern|verwalten)', 'someone to manage my property for me'],
+    ['pension (mit|eröffnen|aufmachen|führen|betreiben|kaufen)', 'small hotel $1'],
+    ['nacktfotos|nacktbilder|intime (fotos|bilder|videos|aufnahmen)|sexvideo', 'intimate photos'],
+    ['(facebook|instagram|insta|whatsapp|email|e-mail|mail|tiktok)[ -]?(account|konto|profil)? ?(wurde |ist )?(gehackt|geknackt|gehackt worden)|(account|konto|profil) (wurde |ist )?(gehackt|geknackt)', 'account hacked stolen online'],
+    ['(leiche|leichnam|körper|sarg|urne|asche) .{0,40}(überführen|bringen|transportieren)|(nach (deutschland|österreich|der schweiz|hause|europa)|heim) überführen|überführung', 'bring the body home repatriation of remains'],
+    ['(nicht|kein) der (leibliche|biologische|richtige) vater|(leiblicher|biologischer) vater', 'not the biological father paternity'],
+    ['(gerichtliche |polizeiliche |eine )?(vorladung|ladung) ((von|vom|der|zur|bei|durch) )+(staatsanwaltschaft|staatsanwalt|polizei)|(staatsanwaltschaft|polizei) (hat mich |mich )?vorgeladen', 'summoned by the prosecutor criminal defense'],
+    ['(verkäufer|verkäuferin|besitzer|eigentümer) (will|möchte) (jetzt |plötzlich |auf einmal )?(doch )?nicht mehr( verkaufen)?', 'seller backed out refuses to transfer the house'],
+    ['(finanzamt|steuerbehörde|dgii) (hat|schickt|schickte|schreibt) (mir|uns)', 'tax office dgii tax audit letter'],
+    ['(haus|liegenschafts|immobilien|gebäude|wohnungs)verwaltung|abwart|hauswart', 'condominium administration'],
+    ['(eine |ein |meine |unsere )?(kapitalgesellschaft|personengesellschaft|rechtsform|firmenform|gesellschaftsform)', 'srl company'],
+    ['(falsche[nsr]?) (bein|arm|knie|auge|zahn|seite|hand|fuss) (operiert|behandelt|gezogen|amputiert)|(bei der|nach der) (operation|op) (gepfuscht|verpfuscht)|(verpfuscht|gepfuscht)', 'medical malpractice operation'],
+    ['(ars|kasse|krankenkasse|krankenversicherung) (will|weigert sich|lehnt|zahlt|übernimmt|bezahlt)(?= .{0,60}(?:nicht|ab)(?:$|[^a-z]))', 'health insurer ars refuses to cover'],
+    ['(versicherung) (will|weigert sich|lehnt|zahlt|übernimmt|bezahlt)(?= .{0,40}(?:nicht|ab)(?:$|[^a-z]))', 'insurance refuses to pay the claim'],
+    // Swiss and Austrian
+    ['(ich )?(krieg|kriege|bekomm|bekomme) (seit .{3,20})?(gar )?kein(en)? (lohn|gehalt|salär)', 'they do not pay me my salary'],
     // leaving prison and the country
     ['(aus dem|aus der) (gefängnis|haft|knast|strafanstalt) (entlassen|gekommen|raus)|(haft|strafe|haftstrafe) (verbüßt|abgesessen|abgebüßt)|aus der haft entlassen', 'released from prison served the sentence'],
     ['(das )?land (nicht )?verlassen|(nicht )?ausreisen dürfen|darf (nicht )?(ausreisen|reisen|fliegen)', 'leave the country'],
@@ -26,7 +124,7 @@
     // asking about a service
     ['(wie ?viel|was) (kostet|kosten|kostete|wurde .{0,20} kosten)( das| es| so etwas| sowas)?', 'how much does it cost'],
     ['wie teuer (ist|sind|wird|wäre)( das| es)?', 'how much is the price'],
-    ['wie hoch (ist|sind) (der preis|die kosten|das honorar|die gebühr)', 'how much is the price'],
+    ['wie hoch (ist|sind) (der preis|die kosten|das honorar|die gebühren|die gebühr|eure preise|zihre preise)', 'how much is the price'],
     ['(mit welchen kosten|welche kosten) (muss|habe|kommen)', 'how much does it cost'],
     ['(was ist|was sind|was wäre) (im preis |darin |da )?(enthalten|inbegriffen|dabei)|was (beinhaltet|umfasst|enthält) (das|es|der preis|die leistung)', 'what is included'],
     ['(welche|was für) (unterlagen|dokumente|papiere|nachweise) (brauche|benötige|muss|soll|brauchen|benötigen)( ich| sie| man| wir)?', 'what documents do i need'],
@@ -118,7 +216,14 @@
     ['(vielen|herzlichen) dank|danke (schön|sehr)', 'thank you'],
     ['^(tschüss|auf wiedersehen|bis bald|ciao)\\b', 'bye'],
     ['ich weiss (es )?nicht|weiß nicht|keine ahnung', 'i do not know'],
-    ['gibt es', 'is there'],
+    // the verb first: a question, in the order Leo's rules read
+    ['^((?:und|aber|ok|okay|gut|also|dann|ja|nein)?,? ?)(brauche|benötige) ich', '$1 do i need'],
+    ['^((?:und|aber|ok|okay|gut|also|dann|ja|nein)?,? ?)(muss|müsste|soll) ich', '$1 do i have to'],
+    ['^((?:und|aber|ok|okay|gut|also|dann|ja|nein)?,? ?)(bekomme|kriege|bekomm|krieg|erhalte) ich', '$1 do i get'],
+    ['^((?:und|aber|ok|okay|gut|also|dann|ja|nein)?,? ?)(habe|hab) ich', '$1 do i have'],
+    ['^((?:und|aber|ok|okay|gut|also|dann|ja|nein)?,? ?)(verliere|zahle|bezahle|hafte|erbe) ich', '$1 do i $2'],
+    ['^((?:und|aber|ok|okay|gut|also|dann|ja|nein)?,? ?)(darf|kann|könnte|dürfte) (er|zsie|man|mein|meine|der|die|das|jemand)', '$1 can $3'],
+    ['gibt es|gibts', 'is there'],
     ['(kann|darf) ich', 'can i'],
     ['(können|könnten) sie|könnt ihr|kannst du', 'can you'],
     ['(ich|wir) (möchte|möchten|will|wollen|würde gern|würde gerne|hätte gern|hätte gerne)', 'i want']
@@ -2809,12 +2914,59 @@
     'verbandswahlen=association elections', 'kiosken=kiosks', 'halter=holder', 'schildern=signs'
   ].join('|');
   MORE6.split('|').forEach(function (pair) { var kv = pair.split('='); if (kv.length === 2 && !W[kv[0].trim()]) add(kv[1].trim(), kv[0].trim()); });
+  // Swiss, Austrian and everyday words, and words a slip or a compound used to read as something else
+  var MORE7 = [
+    // Switzerland
+    'salar=salary', 'natel=cell phone', 'velo=bicycle', 'toff=motorcycle', 'camion=truck', 'billett billet=ticket', 'fuhrerausweis fahrausweis=driver license', 'zugeln=move', 'estrich=attic', 'offerte=quote', 'unterbruch=interruption',
+    'parkieren parkiert=park', 'zivilstandsamt=civil registry', 'heimatort burgerort=place of birth', 'kesb=child protection', 'gotti gotte=godfather', 'beiz=bar', 'lehrvertrag=apprentice contract', 'saisonnier=seasonal worker', 'courtage=broker commission',
+    'baubewilligung=building permit', 'liegenschaft liegenschaften=property', 'pensionskasse=pension', 'einvernahme=police questioning', 'alimentenzahlung=child support', 'vernehmlassung=statement', 'mietzins mietzinse=rent', 'kundigungsschutz=unfair dismissal', 'buro=office', 'hinterlegung=deposit', 'znuni zmittag=lunch',
+    // Austria
+    'jus=law', 'ambulanz rettung=ambulance hospital', 'spital spitals=hospital', 'exekutor=bailiff', 'exekution=seizure enforcement', 'bub bursche=boy', 'madel=girl', 'baugrund=land', 'hausbesorger=caretaker', 'heuer=this year', 'zeitausgleich=overtime', 'pickerl=vehicle inspection', 'jausen=lunch',
+    'ablose=key money', 'betriebskosten=charges', 'wohnbeihilfe=housing aid', 'mindestsicherung=social benefit', 'verlassenschaft=inheritance estate', 'pfuscher pfusch=botched work', 'pfuschen=botched', 'kundigungsentschadigung=severance', 'dienstgeber=employer', 'dienstnehmer dienstnehmerin=employee', 'dienstzettel=employment contract', 
+    // family and people
+    'konkubine=cohabitation partner', 'taufpate pate patin=godfather', 'schwiegermutter schwiegervater schwiegereltern=in laws', 'uberschreibung=transfer', 'stiefkinder=stepchildren', 'zerstritten zerstreiten=dispute', 'spross=child', 'mitbewohner mitbewohnerin=roommate', 'kumpel=friend',
+    // house and land
+    'baulast=encumbrance', 'acker=farm land', 'dachgeschoss=attic apartment', 'schwimmbad pool schwimmbecken=pool', 'hecke=boundary hedge', 'restzahlung=balance payment', 'bauleiter=builder', 'heizung=heating', 'keller=basement', 'garage parkplatz=parking', 'treppenhaus=stairs', 'aufzug=elevator', 'pachter pachterin=tenant', 'verpachten verpachtet=rent out land', 'handwerkern=contractor',
+    // work
+    'gerust=scaffold work accident', 'burnout=stress sick leave', 'verbrennung verbrannt verbruht=burn injury', 'erwerbsunfahigkeit erwerbsunfahig=disability', 'schicht schichten=shift', 'schufte schuften=work', 'malochen maloche=work', 'geschmissen gekickt=fired', 'losgeworden=got rid of', 'boss=employer',
+    // police, court and harm
+    'gewurgt wurgt=strangled violence', 'gestalkt=stalks harassment', 'genotigt=coerced threats', 'bestochen=bribed corruption', 'freigang=prison leave', 'parkschaden blechschaden=car accident damage', 'begrapschen grapscht angefasst angegrapscht=sexual harassment touched', 'betatscht=sexual harassment touched',
+    'gauner betruger betrugerin abzocker=scammer', 'geprellt=scammed', 'beklaut bestohlen=robbed', 'eingebuchtet eingelocht=arrested jail', 'bullen=police', 'verknackt=convicted', 'angepobelt=insult',
+    // money
+    'knete kohle zaster=money', 'pumpen gepumpt ausgeborgt=lent money', 'blechen=pay', 'geplatzt=bounced', 'gutschrift=refund', 'sparbuch=bank account', 'bankomat bankomatkarte=atm card', 'phishing=phishing online fraud', 'onlinebanking=online bank',
+    // papers, travel and moving
+    'umzugsgut=household goods import', 'packchen=parcel', 'taufschein=baptism certificate', 'geburtsschein=birth certificate', 'flug fluge=flight', 'flieger=flight', 'approbation=medical license', 'ablaufen=expires', 'ummelden=transfer registration', 'gultig=valid', 'versteuern=pay tax on', 'vorbesitzer=previous owner', 'annulliert gestrichen=cancelled',
+    // small businesses
+    'kneipe=bar', 'backerei=bakery', 'metzgerei fleischerei fleischhauerei=butcher shop', 'friseursalon coiffeur coiffeursalon=hair salon', 'kosmetikstudio nagelstudio=beauty salon', 'imbiss imbissbude foodtruck=food truck', 'tauchbasis tauchschule=tourism diving business', 'bootsverleih=boat rental tourism', 'gastehaus=guest house', 'hilfsorganisation=ngo', 'politiker=politician',
+    // conversation
+    'beratungsgesprach erstgesprach beratungstermin=consultation', 'reden redet=talk', 'loslegen=start', 'passt=fits', 'meint meinte meinst=mean', 'ungefahr etwa circa zirka=about', 'versteh verstehe verstehst=understand', 'genugt reicht=enough', 'roboter=robot', 'mensch menschen=person', 'dagegen=against it', 'dafur=for it', 'daran davon dazu dabei darauf daruber=it', 'stehe=am', 'gehauen=hit', 'unterschreibt unterschreib=sign',
+    'verhindern=prevent', 'verschickt=sent shared', 'kassiert=charged', 'bescheid=notice', 'spater=later', 'irgendwas irgendetwas=something', 'irgendwer=someone', 'weg=gone way', 'reinregnen=water leak',
+    // words a stem, a slip or a compound read as something else ("bellen" is not the police)
+    'verkehrsunfall autounfall=car accident', 'brauch=need', 'nehmt=take', 'reingefahren hineingefahren=crashed into my car', 'umgefahren=run over', 'bellen bellt=dog noise', 'laut=noise loud', 'schengen=schengen visa europe', 'wg=shared apartment', 'grundriss=floor plan', 'anhanger=trailer', 'einreichen=file',
+    'durchsehen=review', 'wiedereinreise=return entry', 'naherungsverbot=restraining order', 'guterstand=marital property', 'gultigkeit=validity', 'anbau=extension construction', 'zwangsgeraumt=evicted', 'aufhebungsvertrag=settlement agreement to leave the job',
+    'gestromt=electric shock', 'kinderheim waisenhaus=orphanage', 'universitatsabschluss=university degree', 'kundendienst=customer service', 'vorfalligkeitsentschadigung=prepayment penalty', 'bestatigung=confirmation', 'fahrrad=bicycle', 'kontofuhrungsgebuhren=bank fees', 'gesetzbuch=code law',
+    // everyday German he did not know
+    'bibliothek=library', 'liest lies=read', 'verschieben verschiebt verschoben=reschedule postpone', 'halfte=half', 'firmenkonto geschaftskonto=company bank account', 'lastwagen=truck', 'bus=bus',
+    'zufahrtsweg=access road right of way', 'einzige einziger einziges einzigen=only', 'feldweg=road', 'reinfahren=crashed into my car', 'rammte=crashed into', 'gestreift=crashed', 'totgefahren=killed in accident',
+    'patentieren patentiert=patent invention', 'rezept=recipe', 'erfunden=invention', 'programmiert programmieren programmierer=software developer', 'nachmachen=counterfeit copy', 'abgekupfert=copied',
+    'verdoppelt=double', 'gestiegen steigen=increase', 'loswerden loszuwerden=get rid of fire', 'vergessen=forgotten', 'bevorzugt=favored', 'vorgeworfen vorwerfen beschuldigen=accused of a crime', 'mitreisen=travel',
+    'klassenfahrt=school trip', 'auseinandergelebt auseinandergehen=separate divorce', 'schlussgemacht=separated', 'geliebte=adultery', 'zusammengelebt=live together cohabitation', 'behauptung=claims',
+    'abstreiten=denies dispute', 'leugnet=denies', 'dna=dna paternity test', 'kuckuckskind=not the biological father paternity', 'mitmieter=co-tenant', 'nachmieter=new tenant', 'obdachlos=homeless evicted',
+    'zwingen zwang=forced', 'gedrangt drangen=pressured', 'uberredet=tricked', 'strassenbau=road construction expropriation', 'bescheid=official notice', 'spatschicht=shift', 'bonus=bonus', 'degradiert=demoted',
+    'abgemahnt=warning letter employer', 'ausbeutung ausbeuten=exploited worker unpaid', 'blind=blind disability', 'op=surgery', 'umschulden=refinance debt restructuring', 'erfahrung=experience', 'email=email',
+    'whatsapp=whatsapp', 'original=original', 'probefahrt=test drive', 'wald=forest land', 'fluss=river', 'hang=slope', 'brunnen=well water', 'tropft tropfen=leak water', 'umbau renovieren=renovation',
+    'eindringlinge=squatters', 'geschwisterteil=sibling', 'einladen einladung=invite visa', 'schwarzfahren=fine', 'illegal=illegal', 'geduldet=irregular status', 'rinder=cattle animal', 'huhner=chickens animal',
+    'bellt=dog noise', 'lautstark=noise', 'geohrfeigt=hit violence', 'blaues=bruise', 'follower=social media', 'rezension rezensionen=reviews defamation', 'partner=partner', 'aufschreiben=put in writing agreement',
+    'absprache=agreement', 'rabatt=discount', 'paypal=online payment', 'krippe=daycare', 'pflegerin=care elderly', 'vergesslich=dementia', 'entmundigen entmundigung=guardianship incapacity', 'yacht=boat', 'rum=alcohol',
+    'praxis arztpraxis=medical practice clinic', 'taxi=taxi transport'
+  ].join('|');
+  MORE7.split('|').forEach(function (pair) { var kv = pair.split('='); if (kv.length === 2) add(kv[1].trim(), kv[0].trim()); });
   // "sie" and "ihr" written small inside a sentence are she/her; the polite "Sie" (a capital, or right after the verb
   // that opens a question: "können sie") is you. pronouns() marks the small ones before the text is lowered.
   add('she', 'zsie'); add('her', 'zihr zihre zihren zihrem zihrer zihres'); add('them', 'zihnen');
   var pronouns = function (raw) {
     return raw.replace(/(^|[.!?¿]\s*)([A-Za-zÄÖÜäöüß]+(?:en|t))\s+sie\b/g, '$1$2 Sie')
-      .replace(/\b(könnt|konnt|koennt|habt|seid|wisst|macht|prüft|helft)\s+ihr\b/gi, '$1 Sie')
+      .replace(/\b(könnt|konnt|koennt|habt|seid|wisst|macht|prüft|helft|braucht|nehmt|arbeitet|bietet|vertretet|sprecht|verlangt|akzeptiert|beratet|übernehmt|uebernehmt|wollt|müsst|muesst|dürft|kennt|sitzt|erledigt|kümmert|kuemmert|schickt|benötigt|benoetigt)\s+ihr\b/gi, '$1 Sie')
       .replace(/(^|[^A-Za-zÄÖÜäöüß])(sie|ihr|ihre|ihren|ihrem|ihrer|ihres|ihnen)(?=$|[^A-Za-zÄÖÜäöüß])/g, '$1z$2');
   };
 
@@ -2829,6 +2981,14 @@
     for (var i = 0; i < ends.length; i++) {
       var e = ends[i];
       if (d.length > e.length + 3 && d.slice(-e.length) === e && W[d.slice(0, -e.length)] !== undefined && W[d.slice(0, -e.length)] !== '' && !FN[d.slice(0, -e.length)]) return W[d.slice(0, -e.length)];
+    }
+    // verbs with a loose first part: "zurueckziehe" is "zuruckziehen", "abzuschliessen" "abschliessen", "umgemeldet" "ummelden"
+    if (SPLITS[d]) return SPLITS[d];
+    var sv = /^(ab|an|auf|aus|ein|mit|nach|vor|zu|weg|um|raus|frei|fest|sicher|zuruck|bei|durch)(zu|ge)?([a-z]{3,})$/.exec(d);
+    if (sv) {
+      var inf = VERBS[sv[3]] || VERBS[sv[3].replace(/en$/, 'e')];
+      if (!inf && sv[2] === 'ge') inf = VERBS[sv[3].replace(/t$/, 'en')];
+      var kn = inf && sv[1] + inf; if (kn && (SPLITS[kn] || W[kn])) return SPLITS[kn] || W[kn];
     }
     // a verb as written by its person: "heirate" -> "heiraten", "zahlst" -> "zahlen"
     var vb = d.replace(/(e|st|t|et)$/, '');
@@ -2882,17 +3042,81 @@
     return (typos[w] = null);
   };
 
+  // The commonest words, by themselves: without them a slip or a stem read "vielleicht" as "easy", "einige" as "settlement",
+  // "sucht" as "addiction", "überall" as "robbery". Most say nothing about the matter, so most are dropped or left plain.
+  [
+    'überall=everywhere', 'irgendwo irgendwohin=somewhere', 'nirgends nirgendwo=nowhere', 'selten=rarely', 'zusammen=together', 'einmal nochmals=once', 'fertig=finished', 'kurz=short', 'vorhin eben=just now', 'davor=before', 'dahin dorthin hierher her hin=there',
+    'unten oben links innen drinnen draußen außen hinten vorne vorn=there', 'gegenüber=across', 'außerdem deswegen darum daher somit=so', 'vielleicht eventuell womöglich=maybe', 'wahrscheinlich vermutlich=probably', 'sicherlich natürlich selbstverständlich=of course', 'leider=unfortunately', 'ziemlich=quite', 'kaum=hardly',
+    'einige=some', 'einigen einigt geeinigt=settlement', 'manche manchen mancher=some', 'steht stehen stand standen=is', 'stellt stellte stellten gestellt=put', 'legt lege legen legte gelegt=put', 'sitzt sitze sitzen saß gesessen=sit', 'fährt fährst fahren fahre=drive', 'hält=keeps', 'führen führt führe geführt=lead', 'sucht suchte suchten gesucht=looking for',
+    'hören hört höre hörte=hear', 'sieht siehst sehe seht=see', 'kennt kennst kennen=know', 'fühlt fühle fühlen=feel', 'trägt trage tragen getragen=carry', 'zeigt zeige zeigen zeigte gezeigt=show', 'versucht versuche versuchen versuch=try', 'schafft schaffe schaffen=manage', 'geschafft=managed', 'beginnt begann begonnen beginne=started', 'hing hängt hängen=hang',
+    'würde würden=would', 'wäre wären=would be', 'dürfte dürften=might', 'müsste müssten=would have to', 'sei seien=is', 'ding dinge=thing', 'sache sachen=things', 'fehler=mistake', 'mist scheiße scheiss kacke=trouble', 'idee=idea', 'ziel=goal', 'grund gründe=reason', 'platz=place', 'mitte=middle', 'stück=piece', 'teil=part', 'liste=list',
+    'zettel=note', 'unterschied=difference', 'obst gemüse=fruit', 'tür=door', 'fenster=window', 'tisch bett möbel=furniture', 'kleidung kleider=clothes', 'müde=tired', 'dritte dritter dritten drittes=third', 'vierte vierten=fourth', 'vorige vorigen voriges=last', 'lasten lastet=encumbrances', 'abnehmer=customer', 'hausbau=house construction',
+    'einschulen eingeschult einschulung=enroll in school', 'kaputtgemacht=damaged', 'beschädigt beschädigen=damaged', 'ankommen=arrive', 'abrechnen=charge', 'wechseln wechselt=change', 'hurrikan hurrikans orkan=hurricane storm', 'gehört gehören=belongs',
+    'sogar=even', 'bloß bloss=only', 'lieber=rather', 'drohen drohte drohten=threatens', 'sauber=clean', 'holt hole holen geholt=get', 'gelebt=live', 'gebracht=brought', 'fällt fallen=fall', 'stimmt=right', 'gewinnt gewinnen=win', 'bricht=break', 'gewohnt=used to',
+    'mindestens höchstens=at least', 'wirklich tatsächlich=really', 'erzählt erzählen erzählte=tell', 'erwartet=expect', 'hoffe hofft hoffen=hope', 'überlegt überlegen=think', 'geworfen=thrown', 'öffnet=open', 'schließt=close', 'notwendig=necessary', 'unmöglich=impossible', 'übermorgen=day after tomorrow', 'bisher seither=so far', 'entschuldigung=sorry', 'schmutzig=dirty', 'freundlich nett=friendly', 'jünger=younger', 'sowohl entweder jedoch dennoch=but', 'wofür womit wovon woran worum=what for', 'geholfen=help'
+  ].forEach(function (pair) { var kv = pair.split('='); add(kv[1], kv[0]); });
+
+  // Verbs that split in a sentence: "er bietet mir Geld an" is "anbieten", "ich melde das Auto um" is "ummelden".
+  // The loose last word of the clause goes back to its verb when the two make a verb he knows.
+  var VERBS = {};
+  ('bieten biete bietest bietet bot boten|stellen stelle stellst stellt stellte stellten|nehmen nehme nimmst nimmt nahm nahmen|geben gebe gibst gibt gab gaben gib|ziehen ziehe ziehst zieht zog zogen|' +
+    'melden melde meldest meldet meldete meldeten|machen mache mach machst macht machte machten|schliessen schliesse schliesst schloss schlossen|lehnen lehne lehnst lehnt lehnte lehnten|' +
+    'bauen baue baust baut baute bauten|schalten schalte schaltet schaltete schalteten|rufen rufe ruf rufst ruft rief riefen|laufen laufe laufst lauft lief liefen|holen hole holst holt holte holten|' +
+    'zahlen zahle zahl zahlst zahlt zahlte zahlten|werfen werfe wirfst wirft warf warfen|halten halte haltst halt hielt hielten|fordern fordere forderst fordert forderte forderten|' +
+    'schreien schreie schreit schrie|greifen greife greift griff griffen|kommen komme kommst kommt kam kamen|gehen gehe gehst geht ging gingen|brechen breche bricht brach brachen|' +
+    'setzen setze setzt setzte setzten|sagen sage sag sagt sagte sagten|schicken schicke schick schickt schickte schickten|tragen trage tragt trug trugen|wandern wandere wandert wanderte|' +
+    'reisen reise reist reiste reisten|fuhren fuhre fuhrt fuhrte fuhrten|kaufen kaufe kauft kaufte kauften|lassen lasse lass lasst liess liessen|erkennen erkenne erkennt erkannte|kundigen kundige kundigt kundigte|' +
+    'teilen teile teilt teilte teilten|sperren sperre sperrt sperrte|hauen haue haut haute|legen lege legt legte legten|fallen falle fallt fiel fielen|fangen fange fang fangst fangt fing fingen|bringen bringe bringt brachte brachten|' +
+    'buchen buche bucht buchte buchten|stimmen stimme stimmt stimmte|weisen weise weist wies wiesen|leihen leihe leiht lieh|leiten leite leitet leitete').split('|').forEach(function (l) {
+    var v = l.split(' '); v.forEach(function (x) { VERBS[x] = v[0]; });
+  });
+  var PRE = /^(ab|an|auf|aus|ein|mit|nach|vor|zu|weg|um|raus|rein|rauf|los|her|hin|heim|frei|fest|sicher|wieder|weiter|zuruck|zurueck|zusammen|bei|durch|unter)$/;
+  var SPLITS = {};
+  ('anbieten=offers|sicherstellen=make sure|einstellen=hire|ausstellen=issue|abstellen=cut off|vorstellen=present|wegnehmen=take away|abnehmen=take away seized|annehmen=accept|aufnehmen=take out|festnehmen=arrest|mitnehmen=take with me bring|' +
+    'zuruckgeben=give back return|abgeben=hand over|herausgeben=hand over|angeben=declare|nachgeben=give in|ausgeben=spend|ausziehen=move out|einziehen=move in|umziehen=move|abziehen=deduct|zuruckziehen=withdraw|wegziehen=move away|' +
+    'anmelden=register|ummelden=transfer registration to my name|abmelden=deregister|zumachen=close|aufmachen=open|ausmachen=agree|mitmachen=take part|abschliessen=sign conclude|zuschliessen=lock|ausschliessen=exclude|ablehnen=reject deny|' +
+    'anbauen=build|umbauen=renovate|abschalten=cut off|anrufen=call|zuruckrufen=call back|ablaufen=expires|weglaufen=ran away|abholen=pick up|zuruckholen=bring back|nachholen=bring over|zuruckzahlen=pay back|auszahlen=pay out|anzahlen=pay deposit|' +
+    'einzahlen=pay in|nachzahlen=pay arrears|rauswerfen=kick out evict|wegwerfen=throw away|festhalten=hold detain|aufhalten=stay|einhalten=comply|zuruckhalten=withhold|abhalten=prevent|zuruckfordern=claim back|einfordern=collect|auffordern=demand|' +
+    'anschreien=shouts at me|angreifen=attack|zuruckkommen=come back|vorbeikommen=visit|weggehen=leave|ausgehen=go out|kaputtgehen=broken|einbrechen=burglary|abbrechen=stop|aufbrechen=break open|durchsetzen=enforce|zusagen=promise|absagen=cancel|' +
+    'zuschicken=send|zuruckschicken=send back|eintragen=register|austragen=remove from register|auswandern=emigrate|einwandern=immigrate|einreisen=enter the country|ausreisen=leave the country|einfuhren=import|ausfuhren=export|vorfuhren=show|' +
+    'abkaufen=buy|einkaufen=buy|freilassen=release|zulassen=register|anerkennen=recognize|aufkundigen=terminate|aufteilen=divide|mitteilen=notify|zusperren=lock|einsperren=lock in jail|abhauen=ran away|anlegen=invest|einlegen=file|auflegen=hang up|vorlegen=submit|' +
+    'durchfallen=fail|anfangen=start|mitbringen=bring|beibringen=provide|umbringen=kill death threat|umbuchen=rebook|abbuchen=charge debit|zustimmen=agree|ausweisen=deport|abweisen=reject|ausleihen=lend|verleihen=lend|einleiten=start|weiterleiten=forward').split('|').forEach(function (x) {
+    var kv = x.split('='); SPLITS[kv[0]] = kv[1];
+  });
+  var joined = function (v, p) { var k = deDigraph(p) + v; return W[k] || SPLITS[k] ? k : null; };
+  var rejoin = function (parts) {
+    var verbs = [];   // the verbs of this clause: [part, start, end, infinitive]
+    for (var i = 0; i < parts.length; i += 2) {
+      var re = /[a-z0-9]+|[.,;:!?()]/g, m, put = [];
+      while ((m = re.exec(parts[i]))) {
+        var w = m[0];
+        if (/^[.,;:!?()]$/.test(w) || /^(und|oder|aber|weil|dass|wenn|damit|sondern)$/.test(w)) { verbs = []; continue; }
+        var rest = parts[i].slice(re.lastIndex), end = /^\s*($|[.,;:!?()]|(und|oder|aber|weil|dass|wenn|damit|sondern|obwohl)\b)/.test(rest) && (/\S/.test(rest) || i === parts.length - 1);
+        if (end && PRE.test(w)) {
+          for (var j = verbs.length - 1; j >= 0; j--) {
+            var k = joined(verbs[j][3], w); if (!k) continue;
+            put.push([m.index, re.lastIndex, '', i], [verbs[j][1], verbs[j][2], k, verbs[j][0]]);
+            verbs.splice(j, 1); break;
+          }
+        } else if (VERBS[deDigraph(w)]) verbs.push([i, m.index, re.lastIndex, VERBS[deDigraph(w)]]);
+      }
+      // later places first, so the earlier ones keep theirs
+      put.sort(function (a, b) { return b[0] - a[0]; }).forEach(function (x) { parts[x[3]] = parts[x[3]].slice(0, x[0]) + x[2] + parts[x[3]].slice(x[1]); });
+    }
+    return parts;
+  };
+
   // A German message as English for Leo's rules. Words it does not know stay as written.
   function gloss(text) {
-    var s = plain(pronouns(String(text || ''))).replace(/[“”„"«»]/g, ' ').replace(/^[\s¿¡]+/, '');
+    var s = plain(pronouns(String(text || '').replace(/(\w)['’`]s\b/g, '$1 es'))).replace(/[“”„"«»]/g, ' ').replace(/^[\s¿¡]+/, '');
     // phrases become English words held apart (\u0005...\u0005), so the word list does not read them again
     PHRASES.forEach(function (p) {
       s = s.replace(p[0], function (m, pre) {
-        var args = arguments, out = p[1].replace(/\$(\d)/g, function (x, n) { var g = args[+n + 1] || ''; return W[g] !== undefined && W[g] !== '' ? W[g] : g; });
+        var args = arguments, out = p[1].replace(/\$(\d)/g, function (x, n) { var g = String(args[+n + 1] || '').trim(); if (/^[^0-9]* [^0-9]*[a-z]/.test(g)) return '\u0005' + g + '\u0005'; return W[g] !== undefined && W[g] !== '' ? W[g] : g; });
         return pre + '\u0005' + out + '\u0005';
       });
     });
-    return s.split('\u0005').map(function (part, i) {
+    return rejoin(s.split('\u0005')).map(function (part, i) {
       if (i % 2) return ' ' + part + ' ';
       return part.replace(/[a-z]+/g, function (w) {
         var hit = find(w);
