@@ -19,6 +19,7 @@ const h = firm.hours;
 const fee = `RD$${num(c.dop)} (US$${num(c.usd)})`;
 const from = hour(h.startHour);
 const to = hour(h.endHour);
+const en = (t) => t.replace(/([ap])\. m\./, '$1.m.');   // 9:00 a.m.; German uses the 24-hour clock
 const weeks = Math.round(h.horizonDays / 7);
 
 const L = {
@@ -43,7 +44,7 @@ const L = {
 const groups = [
   {
     id: 'oficina-digital',
-    title: b('Cómo funciona la oficina digital', 'How the digital office works', 'So funktioniert das Digitale Büro'),
+    title: b('Cómo funciona la oficina digital', 'How the Digital Office works', 'So funktioniert das Digitale Büro'),
     items: [
       qa([`¿Qué es ${firm.name}?`, `What is ${firm.name}?`, `Was ist ${firm.name}?`],
         ['Es una firma de abogados que trabaja en línea: la consulta, la contratación, los documentos, las firmas y el seguimiento de su caso ocurren en su Oficina Digital privada. Cada caso lo dirige un abogado inscrito en el Colegio de Abogados de la República Dominicana.',
@@ -59,10 +60,10 @@ const groups = [
           'Send your case anyway. In your Digital Office you upload a photo from your phone or a file of each document, one at a time, and where one is missing you can mark “I do not have this document” and leave a note. The Juris lawyer tells you whether you need to get it.', 'Reichen Sie Ihren Fall trotzdem ein. In Ihrem Digitalen Büro laden Sie jedes Dokument einzeln als Handyfoto oder Datei hoch. Fehlt eines, markieren Sie, dass Sie es nicht haben, und hinterlassen eine Notiz. Das Juris-Anwaltsteam sagt Ihnen, ob Sie es besorgen müssen.'], L.start),
       qa(['¿En qué horario está abierta la oficina?', 'What are the office hours?', 'Wann ist das Büro geöffnet?'],
         [`La oficina digital recibe casos, documentos, firmas, comprobantes de pago y mensajes las 24 horas, todos los días. Las consultas con el abogado son de lunes a viernes, de ${from} a ${to}, hora de Santo Domingo, menos los días feriados.`,
-          `The digital office takes cases, documents, signatures, payment receipts and messages 24 hours a day, every day. Consultations with the lawyer are held Monday to Friday, ${from} to ${to}, Santo Domingo time, except public holidays.`, `Das Digitale Büro nimmt Fälle, Dokumente, Unterschriften, Zahlungsbelege und Nachrichten rund um die Uhr an, an jedem Tag. Beratungen finden montags bis freitags statt, von ${from} bis ${to}, Ortszeit Santo Domingo, außer an Feiertagen.`]),
+          `The Digital Office takes cases, documents, signatures, payment receipts and messages 24 hours a day, every day. Consultations with the lawyer are held Monday to Friday, ${en(from)} to ${en(to)}, Santo Domingo time, except public holidays.`, `Das Digitale Büro nimmt Fälle, Dokumente, Unterschriften, Zahlungsbelege und Nachrichten rund um die Uhr an, an jedem Tag. Beratungen finden montags bis freitags statt, von ${h.startHour}:00 bis ${h.endHour}:00 Uhr, Ortszeit Santo Domingo, außer an Feiertagen.`]),
       qa(['¿Cuánto tardan en responder?', 'How long do you take to reply?', 'Wie schnell antworten Sie?'],
         ['La oficina digital está abierta las 24 horas, los 7 días: su mensaje entra al momento y le respondemos en su Oficina Digital. Para proteger su confidencialidad, los detalles de su caso se tratan dentro de la Oficina Digital y no por correo.',
-          'The digital office is open 24 hours a day, 7 days a week: your message comes in at once and we answer you in your Digital Office. To protect your confidentiality, the details of your case are handled inside the Digital Office and not by email.', 'Das Digitale Büro ist rund um die Uhr geöffnet, sieben Tage die Woche: Ihre Nachricht kommt sofort an, und wir antworten Ihnen in Ihrem Digitalen Büro. Zum Schutz Ihrer Vertraulichkeit werden die Einzelheiten Ihres Falls im Digitalen Büro behandelt, nicht per E-Mail.'], L.contact),
+          'The Digital Office is open 24 hours a day, 7 days a week: your message comes in at once and we answer you in your Digital Office. To protect your confidentiality, the details of your case are handled inside the Digital Office and not by email.', 'Das Digitale Büro ist rund um die Uhr geöffnet, sieben Tage die Woche: Ihre Nachricht kommt sofort an, und wir antworten Ihnen in Ihrem Digitalen Büro. Zum Schutz Ihrer Vertraulichkeit werden die Einzelheiten Ihres Falls im Digitalen Büro behandelt, nicht per E-Mail.'], L.contact),
       qa(['¿Cómo sigo el avance de mi caso?', 'How do I follow the progress of my case?', 'Wie verfolge ich den Stand meines Falls?'],
         ['En su Oficina Digital ve el estado del caso paso a paso. Los mensajes, documentos, pagos y firmas aparecen en el historial con fecha y hora, y puede escribir al abogado de Juris de su caso cuando quiera.',
           'Your Digital Office shows the status of the case step by step. Messages, documents, payments and signatures appear in the history with date and time, and you can message the Juris lawyer on your case whenever you want.', 'Ihr Digitales Büro zeigt den Stand des Falls Schritt für Schritt. Nachrichten, Dokumente, Zahlungen und Unterschriften erscheinen im Verlauf mit Datum und Uhrzeit, und Sie können Ihrer Anwältin oder Ihrem Anwalt bei Juris jederzeit schreiben.']),
@@ -215,7 +216,7 @@ const groups = [
           `The consultation lasts ${c.minutes} minutes and costs ${fee}. It is paid when you book, before the call. If you then hire a service within ${c.creditDays} days, we take it off the first payment.`, `Die Beratung dauert ${c.minutes} Minuten und kostet ${fee}. Sie wird bei der Buchung bezahlt, vor dem Gespräch. Wenn Sie danach innerhalb von ${c.creditDays} Tagen eine Leistung beauftragen, ziehen wir sie von der ersten Zahlung ab.`], L.book),
       qa(['¿En qué días y horas hay consultas?', 'On what days and at what times are consultations held?', 'An welchen Tagen und zu welchen Zeiten finden Beratungen statt?'],
         [`De lunes a viernes, de ${from} a ${to}, hora de Santo Domingo (UTC−4), menos los días feriados. Se agendan con al menos ${h.minNoticeHours} horas de anticipación y hasta unas ${weeks} semanas por adelantado.`,
-          `Monday to Friday, ${from} to ${to}, Santo Domingo time (UTC−4), except public holidays. They are booked at least ${h.minNoticeHours} hours ahead and up to about ${weeks} weeks in advance.`, `Montags bis freitags, von ${from} bis ${to}, Ortszeit Santo Domingo (UTC−4), außer an Feiertagen. Sie werden mindestens ${h.minNoticeHours} Stunden vorher und bis zu etwa ${weeks} Wochen im Voraus gebucht.`], L.book),
+          `Monday to Friday, ${en(from)} to ${en(to)}, Santo Domingo time (UTC−4), except public holidays. They are booked at least ${h.minNoticeHours} hours ahead and up to about ${weeks} weeks in advance.`, `Montags bis freitags, von ${h.startHour}:00 bis ${h.endHour}:00 Uhr, Ortszeit Santo Domingo (UTC−4), außer an Feiertagen. Sie werden mindestens ${h.minNoticeHours} Stunden vorher und bis zu etwa ${weeks} Wochen im Voraus gebucht.`], L.book),
       qa(['¿La consulta es por videollamada o por teléfono?', 'Is the consultation by video call or by phone?', 'Findet die Beratung per Videoanruf oder per Telefon statt?'],
         ['Como usted prefiera: por videollamada, por WhatsApp o por teléfono. A la videollamada entra desde su Oficina Digital, sin instalar nada, y no se graba. Si elige WhatsApp o teléfono y está fuera del país, indique su número con el código de país.',
           'Whichever you prefer: video call, WhatsApp or phone. You join the video call from your Digital Office, with nothing to install, and it is not recorded. If you choose WhatsApp or phone and are outside the country, give your number with the country code.', 'Wie Sie möchten: per Videoanruf, WhatsApp oder Telefon. Dem Videoanruf treten Sie über Ihr Digitales Büro bei, ohne etwas zu installieren; er wird nicht aufgezeichnet. Bei WhatsApp oder Telefon aus dem Ausland geben Sie Ihre Nummer mit Ländervorwahl an.']),
@@ -277,7 +278,7 @@ const groups = [
       qa(['¿Dónde encuentro el significado de un término legal?', 'Where can I find the meaning of a legal term?', 'Wo finde ich die Bedeutung eines Rechtsbegriffs?'],
         ['En el glosario, con definiciones generales en palabras sencillas. La Biblioteca Juris explica las leyes del país, con su texto oficial, y las guías explican los trámites más comunes.',
           'In the glossary, with general definitions in plain words. The Juris library explains the country’s laws, with their official text, and the guides explain the most common procedures.', 'Im Glossar, mit allgemeinen Erklärungen in einfachen Worten. Die Juris-Bibliothek erklärt die Gesetze des Landes, mit ihrem amtlichen Text, und die Leitfäden erklären die häufigsten Verfahren.'],
-        L.glossary, L.laws, link('/guias', 'Guías legales', 'Legal guides', 'Rechtsleitfäden')),
+        L.glossary, L.laws, link('/guias', 'Guías legales', 'Legal guides', 'Rechtsratgeber')),
     ],
   },
 ];

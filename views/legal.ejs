@@ -1,120 +1,37 @@
 <%- include('partials/top') %>
-<article class="wrap narrow section prose">
-<% if (doc === 'privacy') { %>
-  <h1><%= tr('Política de privacidad', 'Privacy policy', 'Datenschutzerklärung') %></h1>
-  <% if (lang === 'de') { %>
-    <p><%= firm.name %> („die Kanzlei“) verarbeitet Ihre personenbezogenen Daten nach dem Gesetz Nr. 172-13 über den Schutz personenbezogener Daten der Dominikanischen Republik (Ley núm. 172-13 sobre Protección de Datos de Carácter Personal) und nach der beruflichen Schweigepflicht, an die ihre Anwältinnen und Anwälte gebunden sind.</p>
-    <h2>Welche Daten wir erheben</h2>
-    <p>Ihren Namen, Ihre E-Mail-Adresse, Telefonnummer und Ihr Land; die Beschreibung Ihres Anliegens; die Dokumente und Nachrichten, die Sie über das Digitale Büro senden; und Ihre Terminbuchungen für Beratungen. Wenn Sie über den Empfehlungslink eines Mandanten kamen, vermerken wir, wer uns empfohlen hat; diese Person erfährt nicht, dass Sie ihn genutzt haben. Kamen Sie über einen Link von einer anderen Website, vermerken wir bei Ihrem Konto nur deren Namen (zum Beispiel „google“), um zu wissen, wie man uns findet; bis Sie ein Konto anlegen, steht dieses eine Wort höchstens 30 Tage in einem Cookie der Kanzlei. Wir zählen außerdem, wie oft unsere Seiten aufgerufen werden, als Summen pro Tag; dazu kommt das Besuchsprofil (unten).</p>
-    <h2 id="leo">Gespräche mit der Eule Leo</h2>
-    <p>Leo antwortet aus den Texten, die die Kanzlei selbst geschrieben hat; er ist kein Anwalt und keine künstliche Intelligenz eines anderen Unternehmens. Was Sie Leo schreiben und was er antwortet, wird auf dem Server der Kanzlei gespeichert, damit die Anwältinnen und Anwälte von Juris mitlesen und sich einschalten können, um Ihnen zu helfen. Das Gespräch geht an keinen Dritten und wird 90 Tage nach der letzten Nachricht gelöscht. Wenn Sie angemeldet sind, wird es Ihrem Konto zugeordnet.</p>
-    <h2 id="perfil">Besuchsprofil</h2>
-    <p>Neben diesen Summen speichern wir bei Ihrem Besuch in Ihrem Browser einen Zufallscode (das Cookie „jv“, 6 Monate) und auf unserem eigenen Server, mit diesem Code verknüpft: jeden Besuch mit Datum, der Website oder Kampagne, über die Sie kamen, der Geräteart und der Sprache; die Seiten, die Sie geöffnet haben, wie lange sie sichtbar waren und wie weit Sie gelesen haben; die Wörter, die Sie auf der Website gesucht haben (nie solche mit Zahlen oder E-Mail-Adressen); und was Sie getan haben, etwa das Formular öffnen, einen Fall senden, eine Beratung buchen, Leo schreiben, ein Konto anlegen oder einen WhatsApp-, Telefon- oder E-Mail-Link antippen. Wir speichern weder Ihre IP-Adresse noch etwas, das Ihr Gerät erkennt. Im Digitalen Büro vermerken wir nur, dass Sie dort waren, nie welchen Fall oder welches Dokument Sie geöffnet haben. Wenn Sie in diesem Browser ein Konto anlegen oder sich anmelden, werden Ihre Besuche mit Ihrem Konto verknüpft, und das Anwaltsteam von Juris sieht, wie Sie zur Kanzlei kamen; wenn Sie Ihren ersten Fall senden, behalten wir eine Zusammenfassung (wie viele Tage und Besuche seit dem ersten und welche Seiten Sie gelesen haben). Wir nutzen es nur, um zu verstehen, was den Menschen hilft, und um Website und Service zu verbessern; es bleibt auf dem Server von Juris und wird nie verkauft oder weitergegeben. Die Einzelheiten der Besuche werden nach 90 Tagen gelöscht; ein Profil ohne Konto 90 Tage nach dem letzten Besuch. Sie können das Cookie jederzeit in Ihrem Browser löschen und uns bitten, Ihren Besuchsverlauf zu löschen, wie unter „Ihre Rechte“ beschrieben.</p>
-    <h2 id="grabacion">Aufzeichnung der Besuche</h2>
-    <p>Auf den öffentlichen Seiten zeichnen wir außerdem auf, wie Sie die Seite benutzen, damit das Anwaltsteam von Juris einen Besuch wie ein Video nachsehen und die Website verbessern kann: die Bewegung des Mauszeigers, die Stellen, die Sie antippen oder anklicken, wie weit Sie scrollen, die Größe des Fensters, aufgeklappte Abschnitte und Menüs und in Formularen, im Suchfeld und im Chat mit Leo, was Sie schreiben, auch wenn Sie es am Ende nicht absenden. Passwörter und Anmeldecodes zeichnen wir nie auf: Sie verlassen Ihren Browser nicht. Im Digitalen Büro, im Videoanruf und auf den Seiten des Anwaltsteams wird nichts aufgezeichnet. Die Aufzeichnung ist mit Ihrem Zufallscode verknüpft, bleibt auf dem Server von Juris und wird nach 30 Tagen gelöscht.</p>
-    <h2 id="terceros">Keine Tracking-Dienste Dritter</h2>
-    <p>Juris nutzt keine Tracking-, Analyse- oder Werbedienste Dritter: kein Google Analytics, keine Pixel sozialer Netzwerke und keine Schaltflächen, Schriften oder Videos, die von anderen Websites geladen werden. Was wir über Besuche zählen, zählen wir auf unserem eigenen Server. Wir erheben nur Daten, die uns helfen, Ihnen besser zu dienen.</p>
-    <p>Ihre Daten werden nie verkauft und nie für Zwecke anderer außerhalb von Juris weitergegeben. Sie werden nur von den Anbietern verarbeitet, die den Dienst für die Kanzlei betreiben, in ihrem Auftrag und für nichts anderes: Fly.io, das die Website, die Datenbank und die Dokumente beherbergt, und Brevo, das unsere E-Mails versendet (als reiner Text, ohne Zählbilder). Bei einem Videoanruf fragt Ihr Browser einen öffentlichen Server von Cloudflare nach seiner eigenen Netzwerkadresse, damit die Verbindung zustande kommt; das Gespräch selbst läuft direkt zwischen den beiden Browsern. App-Hinweise laufen verschlüsselt über den Hinweisdienst Ihres Browsers oder Telefons (Google, Apple oder Mozilla) und enthalten keine Einzelheiten Ihres Falls.</p>
-    <h2>Wofür wir sie verwenden</h2>
-    <p>Um Ihr Anliegen zu prüfen, Honorare zu bestätigen, die von Ihnen beauftragten Rechtsdienstleistungen zu erbringen, mit Ihnen zu kommunizieren und unsere gesetzlichen und beruflichen Pflichten zu erfüllen. Wir verkaufen Ihre Daten nicht und nutzen sie nicht für Werbung Dritter.</p>
-    <h2>Wer sie sieht</h2>
-    <p>Nur die Anwältinnen und Anwälte sowie die Mitarbeitenden der Kanzlei, die zur Vertraulichkeit verpflichtet sind. Wir geben Informationen an Behörden, Notare oder Gerichte nur weiter, soweit dies zur Ausführung der beauftragten Leistung nötig ist oder das Gesetz es verlangt.</p>
-    <h2>Wie wir sie schützen</h2>
-    <p>Das Digitale Büro nutzt verschlüsselte Verbindungen, persönliche Konten und Zugriffskontrollen, damit jeder Mandant nur seine eigenen Fälle und Dateien sieht.</p>
-    <h2>Wie lange wir sie aufbewahren</h2>
-    <p>Solange Ihr Anliegen offen ist und danach für die Fristen, die Gesetz und Berufsrecht vorschreiben. Eine Sprachnachricht, die Sie nicht fertig gesendet haben, bleibt nur auf Ihrem Gerät. Sie wird gelöscht, wenn Sie sie senden oder löschen, wenn Sie sich abmelden oder nach 7 Tagen.</p>
-    <h2>Ihre Rechte</h2>
-    <p>Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, soweit das Gesetz dies erlaubt, <% if (has.email) { %>indem Sie an <a href="mailto:<%= firm.email %>"><%= firm.email %></a> schreiben.<% } else { %>indem Sie der Kanzlei über die <a href="/contacto">Kontaktseite</a> schreiben.<% } %></p>
-  <% } else if (lang !== 'es') { %>
-    <p><%= firm.name %> (“the firm”) processes your personal data under Law No. 172-13 on the Protection of Personal Data of the Dominican Republic and the professional duty of confidentiality that binds its attorneys.</p>
-    <h2>What we collect</h2>
-    <p>Your name, email, phone and country; the description of your matter; the documents and messages you send through the Digital Office; and your consultation bookings. If you came through a client’s recommendation link, we note who recommended us; that person is not told that you used it. If you arrived through a link on another site, we note only that site’s name on your account (for example “google”), to learn how people find us; until you create an account, that one word stays in a cookie of the firm for at most 30 days. We also count how often our pages are visited: per day, as totals (pages, the linking site and the link’s campaign tag, the page language, the kind of device, system and browser, the screen width, the region of the browser’s language, the nearest server of our host that answered, how fast the page loaded, how long it was in view and how far down it was read, the words typed in the site’s search box when they hold no number or email, and whether a WhatsApp, phone or email link was used). The pages of one visit are grouped in memory while the visit lasts (at most 30 minutes after its last page), and then only totals are kept: how many pages, how long, the first three pages and the last. To count each visitor once a day, the connection and browser are turned into a code with a key that is kept only in memory and changes every day; neither the code nor the IP address is stored.</p>
-    <h2 id="leo">Conversations with Leo the owl</h2>
-    <p>Leo answers from text the firm wrote itself; he is not a lawyer, and not another company’s artificial intelligence. What you write to Leo and what he answers is kept on the firm’s own server so that Juris lawyers can read along and join in to help you. The conversation goes to no third party and is deleted 90 days after its last message. If you are signed in, it is linked to your account.</p>
-    <h2 id="perfil">Visit profile</h2>
-    <p>Besides those totals, when you visit the site we keep a random code in your browser (the “jv” cookie, 6 months) and, on our own server, linked to that code: each visit with its date, the site or campaign you came through, the kind of device and the language; the pages you opened, how long they were in view and how far down you read; the words you searched for on the site (never those with numbers or emails); and what you did, such as opening the form, sending a case, booking a consultation, writing to Leo, creating your account or tapping a WhatsApp, phone or email link. We do not store your IP address or anything that identifies your device. Inside the Digital Office we only note that you were there, never which case or document you opened. If you create an account or sign in from that browser, your visits are linked to your account and Juris lawyers see how you came to the firm; when you send your first case we keep a summary (how many days and visits since the first, and which pages you read). We use it only to understand what helps people and to improve the site and the service; it stays on Juris’s server and is never sold or shared. Visit details are deleted after 90 days; a profile with no account is deleted 90 days after its last visit. You can delete the cookie in your browser at any time, and ask us to delete your visit history as described under “Your rights”.</p>
-    <h2 id="grabacion">Recording of visits</h2>
-    <p>On the public pages we also record how you use the page, so that Juris lawyers can watch a visit back like a video and improve the site: the movement of the pointer, where you tap or click, how far you scroll, the size of the window, the sections and menus you open and, in forms, the search box and the chat with Leo, what you type, even if you do not send it in the end. We never record passwords or sign-in codes: they do not leave your browser. Nothing is recorded in the Digital Office, in video calls or on the lawyers’ pages. The recording is linked to your random code, stays on Juris’s server and is deleted after 30 days.</p>
-    <h2 id="terceros">No third-party tracking</h2>
-    <p>Juris uses no third-party tracking, analytics or advertising service: no Google Analytics, no social media pixels, and no buttons, fonts or videos loaded from other sites. What we count about visits we count on our own server, as described above. We only collect data that helps us serve you better.</p>
-    <p>Your data is never sold or shared outside Juris for anyone else’s purposes. It is handled only by the providers that run the service for the firm, on its behalf and for nothing else: Fly.io, which hosts the site, the database and the documents, and Brevo, which sends our emails (plain text, with no tracking images). In a video call, your browser asks a public Cloudflare server for its own network address so the call can connect; the call itself goes straight between the two browsers. App notices travel encrypted through your browser’s or phone’s own notice service (Google, Apple or Mozilla) and carry no details of your case.</p>
-    <h2>What we use it for</h2>
-    <p>To evaluate your matter, confirm fees, provide the legal services you engage, communicate with you and meet our legal and professional obligations. We do not sell your data or use it for third-party advertising.</p>
-    <h2>Who sees it</h2>
-    <p>Only the firm’s attorneys and staff bound by confidentiality. We share information with public bodies, notaries or courts only as needed to carry out the service you engaged, or when the law requires it.</p>
-    <h2>How we protect it</h2>
-    <p>The Digital Office uses encrypted connections, individual accounts and access controls so that each client sees only their own cases and files.</p>
-    <h2>How long we keep it</h2>
-    <p>For as long as your matter is open and afterwards for the periods required by law and professional rules. A voice note you did not finish sending stays on your device only. It is deleted when you send or delete it, when you sign out, or after 7 days.</p>
-    <h2>Your rights</h2>
-    <p>You may request access, correction or deletion of your data, where the law allows, <% if (has.email) { %>by writing to <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.<% } else { %>by writing to the firm from the <a href="/contacto">contact page</a>.<% } %></p>
-  <% } else { %>
-    <p><%= firm.name %> (“la firma”) trata sus datos personales conforme a la Ley núm. 172-13 sobre Protección de Datos de Carácter Personal de la República Dominicana y al deber de secreto profesional que obliga a sus abogados.</p>
-    <h2>Qué datos recogemos</h2>
-    <p>Su nombre, correo, teléfono y país; la descripción de su asunto; los documentos y mensajes que envía por la Oficina Digital; y sus reservas de consulta. Si llegó por el enlace de recomendación de un cliente, anotamos quién nos recomendó; esa persona no sabe que usted lo usó. Si llegó por un enlace de otro sitio, anotamos en su cuenta solo el nombre de ese sitio (por ejemplo, «google»), para saber cómo nos encuentran; hasta que cree su cuenta, esa palabra queda como máximo 30 días en una cookie de la firma. También contamos cuántas veces se visitan nuestras páginas: por día, como totales (páginas, el sitio que enlazó y la etiqueta de campaña del enlace, el idioma de la página, el tipo de aparato, sistema y navegador, el ancho de la pantalla, la región del idioma del navegador, el servidor más cercano de nuestro proveedor que respondió, qué tan rápido cargó la página, cuánto tiempo estuvo a la vista y hasta dónde se leyó, las palabras escritas en el buscador del sitio cuando no llevan números ni correos, y si se usó un enlace de WhatsApp, teléfono o correo). Las páginas de una misma visita se agrupan en la memoria mientras dura la visita (como mucho 30 minutos después de su última página) y luego solo quedan totales: cuántas páginas, cuánto tiempo, las tres primeras páginas y la última. Para contar a cada visitante una vez al día, la conexión y el navegador se convierten en un código con una clave que solo está en la memoria y cambia cada día; no se guardan ni el código ni la dirección IP.</p>
-    <h2 id="leo">Conversaciones con el búho Leo</h2>
-    <p>Leo responde con textos que escribió la propia firma; no es abogado ni una inteligencia artificial de otra empresa. Lo que usted le escribe a Leo y lo que él responde se guarda en el servidor de la firma para que los abogados de Juris puedan leerlo y unirse a la conversación para ayudarle. La conversación no se comparte con terceros y se borra 90 días después del último mensaje. Si usted ha ingresado a su cuenta, queda unida a ella.</p>
-    <h2 id="perfil">Perfil de visitas</h2>
-    <p>Además de esos totales, cuando usted visita el sitio guardamos en su navegador un código al azar (la cookie «jv», 6 meses) y, en nuestro servidor, unido a ese código: cada visita con su fecha, el sitio o la campaña por la que llegó, el tipo de aparato y el idioma; las páginas que abrió, cuánto tiempo estuvieron a la vista y hasta dónde las leyó; las palabras que buscó en el sitio (nunca las que llevan números o correos); y lo que hizo, como abrir el formulario, enviar un caso, reservar una consulta, escribir a Leo, crear su cuenta o tocar un enlace de WhatsApp, teléfono o correo. No guardamos su dirección IP ni nada que identifique su aparato. Dentro de la Oficina Digital solo anotamos que estuvo en ella, nunca qué caso o documento abrió. Si crea una cuenta o ingresa a ella en ese navegador, sus visitas quedan unidas a su cuenta, y los abogados de Juris ven cómo llegó a la firma; cuando envía su primer caso guardamos un resumen (cuántos días y visitas pasaron desde la primera y qué páginas leyó). Lo usamos solo para entender qué ayuda a las personas y mejorar el sitio y el servicio; queda en el servidor de Juris y nunca se vende ni se comparte. El detalle de las visitas se borra a los 90 días; un perfil sin cuenta se borra 90 días después de su última visita. Puede borrar la cookie en su navegador cuando quiera, y pedirnos que borremos su historial de visitas como indica «Sus derechos».</p>
-    <h2 id="grabacion">Grabación de las visitas</h2>
-    <p>En las páginas públicas también grabamos cómo usa la página, para que los abogados de Juris puedan ver una visita como un video y mejorar el sitio: el movimiento del puntero, dónde toca o hace clic, hasta dónde se desplaza, el tamaño de la ventana, las secciones y menús que abre y, en los formularios, el buscador y el chat con Leo, lo que escribe, aunque al final no lo envíe. Nunca grabamos contraseñas ni códigos de acceso: no salen de su navegador. En la Oficina Digital, en las videollamadas y en las páginas de los abogados no se graba nada. La grabación queda unida a su código al azar, se guarda en el servidor de Juris y se borra a los 30 días.</p>
-    <h2 id="terceros">Sin rastreadores de terceros</h2>
-    <p>Juris no usa ningún servicio de rastreo, analítica o publicidad de terceros: ni Google Analytics, ni píxeles de redes sociales, ni botones, letras o videos cargados desde otros sitios. Lo que contamos de las visitas lo contamos en nuestro propio servidor, como se explica arriba. Solo recogemos los datos que nos ayudan a darle un mejor servicio.</p>
-    <p>Sus datos nunca se venden ni se comparten fuera de Juris para fines de otros. Solo los manejan, por encargo de la firma y para nada más, los proveedores que hacen funcionar el servicio: Fly.io, que aloja el sitio, la base de datos y los documentos, y Brevo, que envía nuestros correos (en texto simple, sin imágenes de seguimiento). En una videollamada, su navegador consulta un servidor público de Cloudflare para conocer su propia dirección de red y poder conectar; la llamada va directamente entre los dos navegadores. Los avisos de la app pasan cifrados por el servicio de avisos de su navegador o teléfono (Google, Apple o Mozilla) y no llevan detalles de su caso.</p>
-    <h2>Para qué los usamos</h2>
-    <p>Para evaluar su asunto, confirmar honorarios, prestar los servicios legales que contrate, comunicarnos con usted y cumplir nuestras obligaciones legales y profesionales. No vendemos sus datos ni los usamos para publicidad de terceros.</p>
-    <h2>Quién los ve</h2>
-    <p>Solo los abogados y el personal de la firma sujetos a confidencialidad. Compartimos información con instituciones públicas, notarios o tribunales únicamente cuando es necesario para ejecutar el servicio contratado, o cuando la ley lo exige.</p>
-    <h2>Cómo los protegemos</h2>
-    <p>La Oficina Digital usa conexiones cifradas, cuentas individuales y controles de acceso para que cada cliente vea solamente sus propios casos y archivos.</p>
-    <h2>Por cuánto tiempo</h2>
-    <p>Mientras su asunto esté abierto y, después, por los plazos que exigen la ley y las normas profesionales. Una nota de voz que no terminó de enviar queda solo en su aparato. Se borra al enviarla, al borrarla, al cerrar la sesión o a los 7 días.</p>
-    <h2>Sus derechos</h2>
-    <p>Puede solicitar el acceso, la rectificación o la supresión de sus datos, en los casos que la ley permite, <% if (has.email) { %>escribiendo a <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.<% } else { %>escribiendo a la firma desde la <a href="/contacto">página de contacto</a>.<% } %></p>
-  <% } %>
-<% } else { %>
-  <h1><%= tr('Términos de servicio', 'Terms of service', 'Nutzungsbedingungen') %></h1>
-  <% if (lang === 'de') { %>
-    <h2>Allgemeine Informationen</h2>
-    <p>Der Inhalt dieser Website ist eine allgemeine Information über dominikanisches Recht und keine Rechtsberatung für Ihre konkrete Situation.</p>
-    <h2>Wann das Mandatsverhältnis beginnt</h2>
-    <p>Das Senden eines Falls oder die Buchung einer Beratung macht Sie nicht zum Mandanten der Kanzlei. Das Mandatsverhältnis beginnt, wenn Sie die Beauftragung im Digitalen Büro bestätigen und die Kanzlei Ihre Zahlung bestätigt. Die Kanzlei kann jedes Mandat ablehnen, auch wegen eines Interessenkonflikts; in diesem Fall erstattet sie das gezahlte Honorar.</p>
-    <h2>Honorare</h2>
-    <p>Die veröffentlichten Preise sind das Honorar der Kanzlei für die beschriebene Leistung, und Sie bestätigen sie bei der Beauftragung. Jede Leistung veröffentlicht ihr Honorar als festen Betrag oder als Prozentsatz; bei einem Prozentsatz nennt Ihnen die Kanzlei vor der Beauftragung schriftlich den Betrag, auf den er berechnet wird. Erfordert Ihr Anliegen Arbeit außerhalb der beschriebenen Leistung, informiert Sie die Kanzlei, und Sie entscheiden vor jeder zusätzlichen Berechnung. Steuern, staatliche Gebühren und Kosten Dritter kommen hinzu und werden Ihnen vor jeder Zahlung einzeln aufgeführt.</p>
-    <h2>Ihre Pflichten</h2>
-    <p>Sie verpflichten sich, wahrheitsgemäße und vollständige Angaben zu machen, echte Dokumente vorzulegen und das Passwort Ihres Digitalen Büros geheim zu halten.</p>
-    <h2>Ergebnisse</h2>
-    <p>Die Kanzlei verpflichtet sich zu sorgfältiger beruflicher Arbeit. Die geschätzten Fristen hängen von Behörden und Dritten ab, und ein bestimmtes Ergebnis wird nicht garantiert.</p>
-    <h2>Anwendbares Recht</h2>
-    <p>Diese Bedingungen unterliegen dem Recht der Dominikanischen Republik.</p>
-  <% } else if (lang !== 'es') { %>
-    <h2>General information</h2>
-    <p>The content of this site is general information about Dominican law and is not legal advice for your specific situation.</p>
-    <h2>When the attorney-client relationship begins</h2>
-    <p>Submitting a case or booking a consultation does not make you a client of the firm. The relationship begins when you confirm the engagement in the Digital Office and the firm confirms your payment. The firm may decline any matter, including for conflicts of interest; in that case it refunds the fee paid.</p>
-    <h2>Fees</h2>
-    <p>Published prices are the firm’s fee for the service described, and you confirm them when you hire. Every service publishes its fee as a fixed amount or as a percentage; for a percentage, the firm states in writing, before you hire, the sum it is calculated on. If your matter needs work beyond the service described, the firm tells you and you decide before any additional charge. Government taxes, fees and third-party costs are separate and are itemized before each payment.</p>
-    <h2>Your responsibilities</h2>
-    <p>You agree to provide truthful, complete information and authentic documents, and to keep your Digital Office password private.</p>
-    <h2>Outcomes</h2>
-    <p>The firm commits to diligent professional work. Time estimates depend on public institutions and third parties, and no specific outcome is guaranteed.</p>
-    <h2>Governing law</h2>
-    <p>These terms are governed by the laws of the Dominican Republic.</p>
-  <% } else { %>
-    <h2>Información general</h2>
-    <p>El contenido de este sitio es información general sobre el derecho dominicano y no constituye asesoría legal para su situación particular.</p>
-    <h2>Cuándo inicia la relación abogado-cliente</h2>
-    <p>Enviar un caso o agendar una consulta no lo convierte en cliente de la firma. La relación inicia cuando usted confirma la contratación en la Oficina Digital y la firma confirma su pago. La firma puede declinar cualquier asunto, incluso por conflicto de intereses; en ese caso le devuelve los honorarios pagados.</p>
-    <h2>Honorarios</h2>
-    <p>Los precios publicados son los honorarios de la firma por el servicio descrito, y usted los confirma al contratar. Todos los servicios publican sus honorarios como monto fijo o como porcentaje; cuando es un porcentaje, la firma le indica por escrito, antes de contratar, sobre qué suma se calcula. Si su asunto requiere trabajo fuera del servicio descrito, la firma se lo informa y usted decide antes de cualquier cobro adicional. Los impuestos, tasas del Estado y gastos de terceros son aparte y se le detallan antes de cada pago.</p>
-    <h2>Sus responsabilidades</h2>
-    <p>Usted se compromete a dar información veraz y completa, a entregar documentos auténticos y a mantener en privado la contraseña de su Oficina Digital.</p>
-    <h2>Resultados</h2>
-    <p>La firma se compromete a un trabajo profesional diligente. Los plazos estimados dependen de instituciones públicas y de terceros, y no se garantiza un resultado específico.</p>
-    <h2>Ley aplicable</h2>
-    <p>Estos términos se rigen por las leyes de la República Dominicana.</p>
-  <% } %>
-<% } %>
-  <p class="legal-more"><% if (doc === 'privacy') { %><a href="/terminos"><%= tr('Leer los términos de servicio', 'Read the terms of service', 'Nutzungsbedingungen lesen') %></a> · <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information', 'Wie wir Ihre Daten schützen') %></a><% } else { %><a href="/privacidad"><%= tr('Leer la política de privacidad', 'Read the privacy policy', 'Datenschutzerklärung lesen') %></a><% } %></p>
+<%# The words are in config/legal.js. The summary guides to the text; it never adds to it. %>
+<% const esc = escapeAttr, privacy = doc === 'privacy';
+   const write = has.email ? tr('escribiendo a', 'by writing to', 'indem Sie an') + ' <a href="mailto:' + esc(firm.email) + '">' + esc(firm.email) + '</a>'
+     : tr('escribiendo a la firma desde la', 'by writing to the firm from the', 'indem Sie der Kanzlei über die') + ' <a href="/contacto">' + tr('página de contacto', 'contact page', 'Kontaktseite') + '</a>';
+   const say = (t) => esc(L(t)).replace('{{FIRM}}', () => esc(firm.name)).replace('{{CONTACT}}', () => write + tr('.', '.', ' schreiben.')); %>
+<article class="wrap section lg">
+  <h1><%= L(text.title) %></h1>
+  <% if (text.intro) { %><p class="lg-intro"><%- say(text.intro) %></p><% } %>
+
+  <section class="lg-short" aria-labelledby="lg-short-h">
+    <h2 id="lg-short-h"><%= tr('En pocas palabras', 'In short', 'Kurz gesagt') %></h2>
+    <ul><% text.short.forEach(([id, t]) => { %><li><a href="#<%= id %>"><%= L(t) %></a></li><% }) %></ul>
+    <% if (text.keep) { %>
+    <h3><%= tr('Cuánto tiempo guardamos cada cosa', 'How long we keep each thing', 'Wie lange wir was aufbewahren') %></h3>
+    <dl><% text.keep.forEach(([id, what, time]) => { %><div><dt><a href="#<%= id %>"><%= L(what) %></a></dt><dd><%= L(time) %></dd></div><% }) %></dl>
+    <% } %>
+    <p class="hint"><%= tr('Este resumen ayuda a leer. No cambia el texto completo, que está debajo.', 'This summary is a reading aid. It does not change the full text below.', 'Diese Übersicht hilft beim Lesen. Sie ändert nichts am vollständigen Text darunter.') %></p>
+  </section>
+
+  <nav class="lg-index no-print" aria-labelledby="lg-index-h">
+    <h2 id="lg-index-h"><%= tr('En esta página', 'On this page', 'Auf dieser Seite') %></h2>
+    <ul><% text.sections.forEach((s) => { %><li><a href="#<%= s.id %>"><%= L(s.title) %></a></li><% }) %></ul>
+    <button class="btn btn-ghost" type="button" data-print><%= tr('Imprimir o guardar como PDF', 'Print or save as PDF', 'Drucken oder als PDF speichern') %></button>
+  </nav>
+
+  <div class="lg-text prose">
+    <% text.sections.forEach((s) => { %>
+    <section id="<%= s.id %>">
+      <h2><%= L(s.title) %></h2>
+      <% s.body.forEach((p) => { if (p.list) { %><ul><% p.list.forEach((x) => { %><li><%- say(x) %></li><% }) %></ul><% } else { %><p><%- say(p) %></p><% } }) %>
+    </section>
+    <% }) %>
+    <p class="legal-more no-print"><% if (privacy) { %><a href="/terminos"><%= tr('Leer los términos de servicio', 'Read the terms of service', 'Nutzungsbedingungen lesen') %></a> · <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information', 'Wie wir Ihre Daten schützen') %></a><% } else { %><a href="/privacidad"><%= tr('Leer la política de privacidad', 'Read the privacy policy', 'Datenschutzerklärung lesen') %></a><% } %></p>
+  </div>
 </article>
 <%- include('partials/bottom') %>
