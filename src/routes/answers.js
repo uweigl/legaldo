@@ -10,12 +10,20 @@ const { BASE_URL } = require('../notify');
 const firm = require('../../config/firm');
 
 const r = express.Router();
+const M = require('../law-markdown');
+// The language of a text file: Spanish, or the one asked for (?hl=en, ?hl=de)
+const langOf = (res) => (['en', 'de'].includes(res.locals.lang) ? res.locals.lang : 'es');
+const hlOf = (lang) => (lang === 'es' ? '' : '?hl=' + lang);
+const file = (res, lang, type, path) => res.type(`${type}; charset=utf-8`).set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang, ...(path ? M.canonical(path, lang) : {}) });
 const laws = () => require('./laws');
 const num = (n) => 'RD$' + Number(n).toLocaleString('en-US', Number.isInteger(n) ? {} : { minimumFractionDigits: 2 });
 
-// What a short question leaves out ("¿Cuánto tiempo tengo para reclamar?") is said by its law's name
+// What a short question leaves out ("¿Cuánto tiempo tengo para reclamar?") is said by its law's name; so is a question
+// that two laws answer ("¿Qué cambió con la reforma de impuestos de 2026?"), or their pages would carry one same title
 const isShort = (it) => it.q.es.length < 46;
-const full = (it, L) => (isShort(it) ? `${L(it.q)} (${laws().label(it.law, L)}${it.law.kind === 'ley' ? ', ' + L(it.law.short) : ''})` : L(it.q));
+const asked = new Map();
+for (const it of A.list) for (const q of new Set(Object.values(it.q))) asked.set(q, (asked.get(q) || 0) + 1);
+const full = (it, L) => (isShort(it) || asked.get(L(it.q)) > 1 ? `${L(it.q)} (${laws().label(it.law, L)}${it.law.kind === 'ley' ? ', ' + L(it.law.short) : ''})` : L(it.q));
 const svcOf = (it) => A.serviceIds(it).map((id) => services.byId[id]).filter(Boolean).slice(0, 1);
 const first = (s, n = 155) => { const t = String(s || '').replace(/\s+/g, ' '); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
 
@@ -52,22 +60,21 @@ function page(it) {
 r.get(/^\/respuestas\/([a-z0-9-]+)\.md$/, (req, res) => {
   const it = A.bySlug[req.params[0]];
   if (!it) return res.status(404).type('text').send('No encontrado');
-  const lang = res.locals.lang && res.locals.lang !== 'es' ? 'en' : 'es', en = lang === 'en', hl = en ? '?hl=en' : '';
-  const L = (v) => (v && typeof v === 'object' ? (en ? v.en || v.es : v.es) : v || '');
-  const p = page(it), name = p.label(it.law, L), url = `${BASE_URL}/respuestas/${it.slug}${hl}`;
+  const lang = langOf(res), hl = hlOf(lang), t = M.say(lang), L = M.inLang(lang);
+  const p = page(it), url = `${BASE_URL}/respuestas/${it.slug}${hl}`;
   const out = [`# ${full(it, L)}`, '', L(it.a), '',
-    `- ${en ? 'Law' : 'Ley'}: ${it.law.official} (${BASE_URL}/leyes/${it.law.id}${hl})`,
-    `- ${en ? 'Checked against its sources on' : 'Revisada contra sus fuentes el'}: ${it.law.checked}`,
-    `- ${en ? 'Cite as' : 'Para citarla'}: ${firm.name}, "${L(it.q)}", ${url}`, ''];
+    `- ${t('Ley', 'Law', 'Gesetz')}: ${it.law.official} (${BASE_URL}/leyes/${it.law.id}${hl})`,
+    `- ${t('Revisada contra sus fuentes el', 'Checked against its sources on', 'Anhand der Quellen geprüft am')}: ${it.law.checked}`,
+    `- ${t('Para citarla', 'Cite as', 'Zitieren als')}: ${firm.name}, "${L(it.q)}", ${url}`, ''];
   for (const a of p.arts) {
-    out.push(`## ${en ? `Article ${a.n}, official text (Spanish)` : `Artículo ${a.n}, texto oficial`}`, '', a.paras.map((x) => `> ${x}`).join('\n>\n'), '');
-    if (a.gist) out.push(`${en ? 'In plain words' : 'En palabras sencillas'}: ${L(a.gist)}`, '');
+    out.push(`## ${t(`Artículo ${a.n}, texto oficial`, `Article ${a.n}, official text (Spanish)`, `Artikel ${a.n}, amtlicher Text (Spanisch)`)}`, '', a.paras.map((x) => `> ${x}`).join('\n>\n'), '');
+    if (a.gist) out.push(`${t('En palabras sencillas', 'In plain words', 'In einfachen Worten')}: ${L(a.gist)}`, '');
   }
   if (p.part) out.push(`## ${L(p.part.h)}`, '', L(p.part.p), '');
-  out.push(`## ${en ? 'Sources' : 'Fuentes'}`, '', ...it.law.sources.map((s) => `- ${s.name}: ${s.url}`), '');
-  if (p.svc.length) out.push(`## ${en ? 'Help with your own case' : 'Ayuda con su caso'}`, '', ...p.svc.map((s) => `- ${L(s.name)}: ${BASE_URL}/servicios/${s.id}${hl}`), '');
-  out.push(en ? 'General information, not legal advice for a particular case.' : 'Información general, no asesoría para un caso particular.', '');
-  res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang }).send(out.join('\n'));
+  out.push(`## ${t('Fuentes', 'Sources', 'Quellen')}`, '', ...it.law.sources.map((s) => `- ${s.name}: ${s.url}`), '');
+  if (p.svc.length) out.push(`## ${t('Ayuda con su caso', 'Help with your own case', 'Hilfe bei Ihrem eigenen Fall')}`, '', ...p.svc.map((s) => `- ${L(s.name)}: ${M.fee(s, lang)}. ${BASE_URL}/servicios/${s.id}${hl}`), '');
+  out.push(t('Información general, no asesoría para un caso particular.', 'General information, not legal advice for a particular case.', 'Allgemeine Information, keine Rechtsberatung für einen bestimmten Fall.'), '');
+  file(res, lang, 'text/markdown', `/respuestas/${it.slug}`).send(out.join('\n'));
 });
 r.get('/respuestas/:slug', (req, res) => {
   const it = A.bySlug[req.params.slug];
@@ -77,7 +84,7 @@ r.get('/respuestas/:slug', (req, res) => {
     return res.status(404).render('error', { title: '404', code: 404 });
   }
   const { L, lang } = res.locals;
-  res.set('Link', `<${BASE_URL}/respuestas/${it.slug}.md${lang !== 'es' ? '?hl=en' : ''}>; rel="alternate"; type="text/markdown"`);
+  res.set('Link', `<${BASE_URL}/respuestas/${it.slug}.md${hlOf(langOf(res))}>; rel="alternate"; type="text/markdown"`);
   const p = page(it);
   res.render('answer', {
     title: full(it, L), description: first(L(it.a)), ...p, leyes: require('../../config/leyes'), ogImage: `/img/leyes/${it.law.id}.webp`,
@@ -88,15 +95,16 @@ r.get('/respuestas/:slug', (req, res) => {
 
 // Every question with its answer in one plain text, for AI assistants (named in /llms.txt)
 r.get('/respuestas.txt', (req, res) => {
-  const lang = res.locals.lang && res.locals.lang !== 'es' ? 'en' : 'es', en = lang === 'en', L = (v) => (v && typeof v === 'object' ? (en ? v.en || v.es : v.es) : v || '');
-  const out = [en ? `# ${firm.name}: questions about Dominican law, answered` : `# ${firm.name}: preguntas sobre las leyes dominicanas, respondidas`, '', en ? 'General information, not legal advice. Each answer names its law; sources and the date it was checked are on its page.' : 'Información general, no asesoría. Cada respuesta dice su ley; las fuentes y la fecha de revisión están en su página.', ''];
-  for (const g of A.groups()) { out.push(`## ${L(g.name)}`, ''); for (const x of g.laws) for (const it of x.items) out.push(`### ${full(it, L)}`, '', L(it.a), '', `${laws().label(it.law, L)} · ${BASE_URL}/respuestas/${it.slug}${en ? '?hl=en' : ''}`, ''); }
-  res.type('text/plain; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang }).send(out.join('\n'));
+  const lang = langOf(res), hl = hlOf(lang), t = M.say(lang), L = M.inLang(lang);
+  const out = [`# ${firm.name}: ${t('preguntas sobre las leyes dominicanas, respondidas', 'questions about Dominican law, answered', 'Fragen zum dominikanischen Recht, beantwortet')}`, '',
+    t('Información general, no asesoría. Cada respuesta dice su ley; las fuentes y la fecha de revisión están en su página.', 'General information, not legal advice. Each answer names its law; sources and the date it was checked are on its page.', 'Allgemeine Information, keine Rechtsberatung. Jede Antwort nennt ihr Gesetz; Quellen und Prüfdatum stehen auf ihrer Seite.'), ''];
+  for (const g of A.groups()) { out.push(`## ${L(g.name)}`, ''); for (const x of g.laws) for (const it of x.items) out.push(`### ${full(it, L)}`, '', L(it.a), '', `${laws().label(it.law, L)} · ${BASE_URL}/respuestas/${it.slug}${hl}`, ''); }
+  file(res, lang, 'text/plain').send(out.join('\n'));
 });
 
 r.get('/cifras', (req, res) => {
   const { tr } = res.locals;
-  res.set('Link', `<${BASE_URL}/cifras.md${res.locals.lang !== 'es' ? '?hl=en' : ''}>; rel="alternate"; type="text/markdown"`);
+  res.set('Link', `<${BASE_URL}/cifras.md${hlOf(langOf(res))}>; rel="alternate"; type="text/markdown"`);
   res.render('figures', {
     title: tr('Cifras oficiales dominicanas de 2026: salario mínimo, tasas e impuestos', 'Official Dominican figures for 2026: minimum wage, fees and taxes', 'Amtliche dominikanische Zahlen 2026: Mindestlohn, Gebühren und Steuern'),
     description: tr('Cuánto es el salario mínimo, cuánto cuesta un acta, una marca o el Registro Mercantil, y en qué plazo se reclama. Cada cifra con su fuente y su fecha.', 'The minimum wage, what a certificate, a trademark or the Mercantile Registry costs, and how long you have to claim. Every figure with its source and date.', 'Mindestlohn, Kosten für Urkunden, Marken und Handelsregister und Fristen für Ansprüche. Jede Zahl mit Quelle und Datum.'),
@@ -106,16 +114,16 @@ r.get('/cifras', (req, res) => {
 
 // The same figures as text, for AI assistants
 r.get('/cifras.md', (req, res) => {
-  const lang = res.locals.lang && res.locals.lang !== 'es' ? 'en' : 'es', en = lang === 'en', L = (v) => (v && typeof v === 'object' ? (en ? v.en || v.es : v.es) : v || '');
-  const checked = (m) => (en ? `checked ${m}` : `revisado ${m}`);
-  const out = [en ? '# Official Dominican figures' : '# Cifras oficiales dominicanas', '', `${BASE_URL}/cifras${en ? '?hl=en' : ''}`, '', `## ${L(C.WAGE.title)}`, '',
-    ...C.WAGE.rows.map((x) => `- ${L(x.what)}: ${num(x.dop)} ${L(x.per)}, ${en ? 'since' : 'desde'} ${x.since} (${x.src.t}: ${x.src.u}; ${checked(C.WAGE.checked)})`), '', L(C.WAGE.note), ''];
+  const lang = langOf(res), hl = hlOf(lang), t = M.say(lang), L = M.inLang(lang);
+  const checked = (m) => t(`revisado ${m}`, `checked ${m}`, `geprüft ${m}`);
+  const out = [`# ${t('Cifras oficiales dominicanas', 'Official Dominican figures', 'Amtliche dominikanische Zahlen')}`, '', `${BASE_URL}/cifras${hl}`, '', `## ${L(C.WAGE.title)}`, '',
+    ...C.WAGE.rows.map((x) => `- ${L(x.what)}: ${num(x.dop)} ${L(x.per)}, ${t('desde', 'since', 'seit')} ${x.since} (${x.src.t}: ${x.src.u}; ${checked(C.WAGE.checked)})`), '', L(C.WAGE.note), ''];
   for (const g of C.GROUPS) out.push(`## ${L(g.title)}`, '', ...g.rows.map((x) => { const y = G.lines({ items: [x.it] }, L)[0]; return `- ${y.what}${y.when ? ` (${y.when})` : ''}: ${y.amount} (${y.by}; ${y.src.t}: ${y.src.u}; ${checked(x.checked)})`; }), '');
-  const table = (title, rows) => out.push(`## ${title}`, '', ...rows.map((x) => `- ${L(x.what)}: ${L(x.short)}${x.note ? ` (${L(x.note)})` : ''}. ${laws().label(x.it.law, L)}, ${checked(x.it.law.checked)}: ${BASE_URL}/respuestas/${x.it.slug}${en ? '?hl=en' : ''}`), '');
-  table(en ? 'Deadlines' : 'Plazos', deadlines());
-  table(en ? 'What the law sets' : 'Lo que fija la ley', legal());
-  table(en ? 'Taxes' : 'Impuestos', taxes());
-  res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang }).send(out.join('\n'));
+  const table = (title, rows) => out.push(`## ${title}`, '', ...rows.map((x) => `- ${L(x.what)}: ${L(x.short)}${x.note ? ` (${L(x.note)})` : ''}. ${laws().label(x.it.law, L)}, ${checked(x.it.law.checked)}: ${BASE_URL}/respuestas/${x.it.slug}${hl}`), '');
+  table(t('Plazos', 'Deadlines', 'Fristen'), deadlines());
+  table(t('Lo que fija la ley', 'What the law sets', 'Was das Gesetz festlegt'), legal());
+  table(t('Impuestos', 'Taxes', 'Steuern'), taxes());
+  file(res, lang, 'text/markdown', '/cifras').send(out.join('\n'));
 });
 
 const paths = () => ['/respuestas', '/cifras', ...A.list.map((x) => ({ path: `/respuestas/${x.slug}`, lastmod: x.law.checked }))];

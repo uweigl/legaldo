@@ -34,7 +34,7 @@ test('every question of a law in force has its own page, with its answer, its la
   assert.strictEqual((await get('/respuestas/algo-que-nadie-pregunta')).r.status, 404);
   const hub = (await get('/respuestas')).t;
   A.list.forEach((x) => assert.ok(hub.includes(`href="/respuestas/${x.slug}"`), x.slug));
-  assert.ok((await get('/sitemap.xml')).t.includes('/respuestas/' + it.slug));
+  assert.ok((await get('/sitemap-respuestas-es.xml')).t.includes('/respuestas/' + it.slug));
   assert.ok((await get('/respuestas.txt')).t.includes(it.a.es));
 });
 

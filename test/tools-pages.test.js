@@ -52,7 +52,7 @@ test('old query links move to the page for that answer; minor country pages stay
   assert.match(await (await get('/herramientas/plazos-para-reclamar?caso=despido&fecha=2026-11-01')).text(), /02\/01\/2027/);
   assert.match((await get('/herramientas/desde-el-exterior/vender/de')).headers.get('x-robots-tag'), /noindex/);
   assert.equal((await get('/herramientas/desde-el-exterior/vender/us')).headers.get('x-robots-tag'), null);
-  const sitemap = await (await get('/sitemap.xml')).text();
+  const sitemap = await (await get('/sitemap-guias-es.xml')).text();
   assert.match(sitemap, /\/herramientas\/desde-el-exterior\/vender</);
   assert.match(sitemap, /\/herramientas\/horas-extra</);
   assert.doesNotMatch(sitemap, /desde-el-exterior\/vender\/de</);

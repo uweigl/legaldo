@@ -149,7 +149,7 @@ const CRAWLERS = [
 ];
 const crawlerOf = (ua) => { for (const [name, re, group] of CRAWLERS) if (re.test(ua)) return { name, group }; return { name: 'other', group: 'other' }; };
 const GROUP = Object.fromEntries(CRAWLERS.map(([n, , g]) => [n, g]));
-const CRAWL_FILES = /^\/(robots\.txt|sitemap\.xml|llms\.txt|llms-full\.txt)$/;
+const CRAWL_FILES = /^\/(robots\.txt|sitemap(-[a-z]+)*\.xml|llms\.txt|llms-full\.txt)$/;
 
 // Who is on the site now: the last page of each visitor in the last 30 minutes, in memory only.
 const live = new Map();   // visitor code → { at, page }

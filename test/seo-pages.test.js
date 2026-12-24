@@ -36,15 +36,82 @@ test('an English page asked for with ?hl=en keeps hl=en on its links to public p
   assert.ok(!hrefs(es).some((h) => /hl=/.test(h)));
 });
 
-test('the sitemap names the same Spanish address the page declares as its alternate', async () => {
-  const xml = await (await get('/sitemap.xml')).text();
-  assert.ok(!/hl=es/.test(xml));
-  const entry = /<url>\s*<loc>([^<]*\/servicios\/srl)<\/loc>([\s\S]*?)<\/url>/.exec(xml);
+test('the sitemap is an index of files by section and language, and each page declares the same addresses', async () => {
+  const index = await (await get('/sitemap.xml')).text();
+  const files = [...index.matchAll(/<loc>[^<]*(\/sitemap-[^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(files.includes('/sitemap-servicios-es.xml') && files.includes('/sitemap-respuestas-de.xml'));
+  const seen = new Set();
+  for (const f of files) {
+    const r = await get(f), xml = await r.text();
+    assert.equal(r.status, 200, f);
+    assert.ok(xml.length < 5e6 && !/hl=es/.test(xml), f);
+    for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) { assert.ok(!seen.has(m[1]), m[1]); seen.add(m[1]); }
+  }
+  assert.deepEqual([...seen].sort(), require('../src/indexnow').urls().sort());   // nothing is left out by the split
+  const xml = await (await get('/sitemap-servicios-en.xml')).text();
+  const entry = /<url><loc>([^<]*\/servicios\/srl)\?hl=en<\/loc>([\s\S]*?)<\/url>/.exec(xml);
   assert.ok(entry);
-  assert.match(entry[2], new RegExp(`hreflang="es" href="${entry[1]}"`));
-  assert.match(entry[2], new RegExp(`hreflang="en" href="${entry[1]}\\?hl=en"`));
+  assert.ok(entry[2].includes(`hreflang="es" href="${entry[1]}"`) && entry[2].includes(`hreflang="en" href="${entry[1]}?hl=en"`) && entry[2].includes(`hreflang="x-default" href="${entry[1]}"`));
   const page = await (await get('/servicios/srl')).text();
   assert.match(page, /<link rel="alternate" hreflang="es" href="[^"]*\/servicios\/srl">/);
+  assert.equal((await get('/sitemap-nada-es.xml')).status, 404);
+  assert.equal((await get('/sitemap-servicios-fr.xml')).status, 404);
+});
+
+test('an official text, Spanish in every language, has one address in search; structured data speaks for the page of its language', async () => {
+  const en = await (await get('/leyes/codigo-civil/texto?hl=en')).text();
+  assert.match(en, /rel="canonical" href="[^"]*\/leyes\/codigo-civil\/texto">/);
+  assert.ok(!/hreflang=/.test(en.split('</head>')[0]));
+  const xml = await (await get('/sitemap-leyes-en.xml')).text();
+  assert.ok(!xml.includes('/texto') && xml.includes('/leyes/codigo-civil?hl=en<'));
+  assert.deepEqual(ld(en).find((n) => n['@type'] === 'BreadcrumbList').itemListElement.length, 4);
+  assert.ok(ld(en).some((n) => n['@type'] === 'Legislation' && n['@id'].endsWith('/leyes/codigo-civil#ley')));
+  for (const p of ['/leyes/codigo-civil', '/servicios/srl', '/respuestas/' + require('../src/answers').list[0].slug]) {
+    const html = await (await get(p + '?hl=de')).text(), g = ld(html), canon = /rel="canonical" href="([^"]*)"/.exec(html)[1];
+    const node = g.find((n) => n['@type'] === 'Article' || n['@type'] === 'Service');
+    assert.equal(node.url, canon, p);
+    assert.equal(g.find((n) => n['@type'] === 'BreadcrumbList').itemListElement.pop().item, canon, p);
+  }
+});
+
+test('Markdown copies: in three languages, pointing at their page, found from it, and served to who asks for them', async () => {
+  const slug = require('../src/answers').list[0].slug;
+  for (const p of ['/leyes/codigo-civil', '/servicios/divorcio', '/guias/constituir-srl', '/respuestas/' + slug, '/cifras']) for (const hl of ['', '?hl=en', '?hl=de']) {
+    const r = await get(p + '.md' + hl), t = await r.text();
+    assert.equal(r.status, 200, p + hl);
+    assert.match(r.headers.get('content-type'), /text\/markdown/);
+    assert.ok(r.headers.get('link').includes(`${p}${hl}>; rel="canonical"`), p + hl);
+    assert.equal(r.headers.get('content-language'), hl.slice(4) || 'es');
+    assert.ok(t.startsWith('# ') && !/undefined|\[object|NaN/.test(t), p + hl);
+    const html = await get(p + hl);
+    assert.ok((await html.text()).includes(`<link rel="alternate" type="text/markdown" href="${/<([^>]+)>; rel="canonical"/.exec(r.headers.get('link'))[1].replace(p, p + '.md')}">`), p + hl);
+    const asked = await fetch(base + p + hl, { headers: { accept: 'text/markdown, text/html;q=0.8' } });
+    assert.equal(await asked.text(), t, p + hl);
+  }
+  assert.match((await get('/cifras')).headers.get('vary'), /Accept\b/);
+  assert.match(await (await get('/servicios/divorcio.md?hl=de')).text(), /Veröffentlichtes Honorar: RD\$/);
+});
+
+test('no two questions of the library share a title in any language', () => {
+  const { full } = require('../src/routes/answers'), { list } = require('../src/answers');
+  for (const lg of ['es', 'en', 'de']) {
+    const L = (v) => (v && typeof v === 'object' ? v[lg] || v.en || v.es : v || ''), seen = new Map();
+    for (const it of list) { const t = full(it, L); assert.ok(!seen.has(t), `${lg}: ${t} (${it.slug}, ${seen.get(t)})`); seen.set(t, it.slug); }
+  }
+});
+
+test('IndexNow is told only of the pages that are new or changed', async () => {
+  const indexnow = require('../src/indexnow'), real = global.fetch, sent = [];
+  global.fetch = async (u, o) => { sent.push(...JSON.parse(o.body).urlList); return { status: 200, text: async () => '' }; };
+  const srl = require('../config/services').byId.srl, before = srl.summary;
+  try {
+    assert.equal((await indexnow.submit()).sent, indexnow.urls().length);
+    assert.equal((await indexnow.submit()).skipped, true);
+    sent.length = 0;
+    srl.summary = { ...before, es: before.es + ' Nuevo.' };
+    assert.equal((await indexnow.submit()).sent, 3);
+    assert.ok(sent.every((u) => /\/servicios\/srl(\?hl=(en|de))?$/.test(u)), sent.join());
+  } finally { srl.summary = before; global.fetch = real; }
 });
 
 test('a service page marks up the questions it shows and links the free tools that lead to it', async () => {
@@ -86,7 +153,7 @@ test('a service merged into another sends its old address to the one kept, which
   const res = await fetch(base + '/servicios/conductores-plataformas', { redirect: 'manual' });
   assert.equal(res.status, 301);
   assert.match(res.headers.get('location'), /\/servicios\/trabajo-plataformas$/);
-  const xml = await (await get('/sitemap.xml')).text();
+  const xml = await (await get('/sitemap-servicios-es.xml')).text();
   assert.ok(!xml.includes('/servicios/conductores-plataformas<'));
   assert.ok(xml.includes('/servicios/trabajo-plataformas<'));
 });

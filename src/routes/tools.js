@@ -294,17 +294,24 @@ r.post('/herramientas/revisar-documento', sec.requireAuth, async (req, res) => {
 });
 
 // ---------- guides and contact ----------
-r.get('/guias', (req, res) => res.render('guides', { title: tr(res)('Guías legales', 'Legal guides'), description: tr(res)('Guías en lenguaje sencillo sobre los trámites legales más comunes en República Dominicana, escritas por áreas.', 'Plain-language guides to the most common legal procedures in the Dominican Republic, by area.'), guides, guide: null, services }));
+r.get('/guias', (req, res) => res.render('guides', { title: tr(res)('Guías legales', 'Legal guides', 'Rechtsratgeber'), guides, guide: null, services }));
+// The same guide as Markdown, for AI assistants (src/law-markdown.js)
+r.get(/^\/guias\/([a-z0-9-]+)\.md$/, (req, res) => {
+  const guide = guides.find((x) => x.id === req.params[0]), lang = res.locals.lang || 'es', M = require('../law-markdown');
+  if (!guide) return res.status(404).type('text').send('No encontrado');
+  res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang, ...M.canonical(`/guias/${guide.id}`, lang) }).send(M.guideMarkdown(guide, lang));
+});
 r.get('/guias/:id', (req, res) => {
   const guide = guides.find((x) => x.id === req.params.id);
   if (!guide) return res.status(404).render('error', { title: '404', code: 404 });
+  res.set('Link', `<${require('../notify').BASE_URL}/guias/${guide.id}.md${res.locals.lang !== 'es' ? '?hl=' + res.locals.lang : ''}>; rel="alternate"; type="text/markdown"`);
   // Free tools: the ones the guide names, else those whose next step is the guide's service (src/tools.js RELATED).
   const own = (guide.tools || []).map(([href, label]) => ({ href, label }));
   const derived = T.catalog.filter((t) => T.RELATED[t.id] && T.RELATED[t.id].service === guide.service).map((t) => ({ href: `/herramientas/${t.id}`, label: t.name }));
   const steps = guide.steps.map((s) => ({ text: s.text, link: s.href ? { href: s.href, label: linkName(s.href) } : null }));
   res.render('guides', { steps, guideLaws: guide.laws.map((id) => leyes.byId[id]), title: res.locals.L(guide.title), description: res.locals.L(guide.summary), guides, guide, services, guideTools: own.length ? own : derived, terms: glossary.filter((t) => t.service === guide.service) });
 });
-r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosario legal', 'Legal glossary'), description: tr(res)('Términos legales dominicanos explicados en una línea, de la A a la Z.', 'Dominican legal terms explained in one line, A to Z.'), terms: glossary, services, laws: require('../../config/leyes').byId }));
+r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosario legal', 'Legal glossary', 'Rechtsglossar'), terms: glossary, services, laws: require('../../config/leyes').byId }));
 // Real photos are optional: drop abogada.jpg and oficina.jpg (or .webp/.png) into public/img.
 const photo = (name) => ['jpg', 'webp', 'png'].map((e) => `${name}.${e}`).find((f) => fs.existsSync(path.join(__dirname, '../../public/img', f)));
 const photos = () => ({ lawyer: photo('abogada') && `/img/${photo('abogada')}`, office: photo('oficina') && `/img/${photo('oficina')}` });

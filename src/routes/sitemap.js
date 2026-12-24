@@ -1,4 +1,4 @@
-// Crawl hygiene: robots.txt, sitemap.xml and one canonical spelling per path (no trailing slash).
+// Crawl hygiene: robots.txt, the sitemaps and one canonical spelling per path (no trailing slash).
 // Mounted first in server.js, so these answer before any other router.
 const express = require('express');
 const services = require('../../config/services');
@@ -44,7 +44,10 @@ r.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(body);
 });
 
-// ---------- sitemap.xml ----------
+// ---------- sitemaps ----------
+// /sitemap.xml is an index; the pages are in /sitemap-<section>-<language>.xml. Each language version has its own <url>
+// with all its alternates, as Google asks, so one file with everything would pass 4 MB; split, a search console also
+// says how many pages of each section and language are indexed.
 // Pages for places come from config/places.js when it exists; read at request time so a missing or broken file costs nothing.
 function places() {
   try {
@@ -56,7 +59,8 @@ function places() {
   }
 }
 
-// Every indexable public page. `lastmod` is given only where a real content date is stored.
+// Every indexable public page. `lastmod` is given only where a real content date is stored; `langs` only for a page that
+// is indexed in fewer languages than the site has (a law's official text: Spanish).
 function entries() {
   const published = tpl.listTemplates({ publishedOnly: true });
   return [
@@ -82,6 +86,7 @@ function entries() {
     '/verificar',
     '/empezar',
     '/empezar/varios',
+    '/consulta',
     '/nosotros',
     '/seguridad',
     '/contacto',
@@ -93,28 +98,53 @@ function entries() {
 const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 const day = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(iso || '') ? iso.slice(0, 10) : null);
 
+// Which file a page goes in: the first that matches
+const SECTIONS = [
+  ['servicios', /^\/(servicios|areas|abogados)(\/|$)/],
+  ['leyes', /^\/leyes(\/|$)/],
+  ['respuestas', /^\/(respuestas|cifras)(\/|$)/],
+  ['plantillas', /^\/plantillas(\/|$)/],
+  ['guias', /^\/(guias|glosario|preguntas|herramientas)(\/|$)/],
+  ['firma', /./],
+];
+const sectionOf = (p) => SECTIONS.find(([, re]) => re.test(p))[0];
+const langsOf = (e) => (e.langs ? i18n.LIVE.filter((l) => e.langs.includes(l)) : i18n.LIVE);
+const once = (list) => { const seen = new Set(); return list.filter((e) => !seen.has(e.path) && seen.add(e.path)); };
+const address = (p) => BASE_URL + p.split('/').map(encodeURIComponent).join('/');
+const inLang = (loc, l) => (l === 'es' ? loc : `${loc}?hl=${l}`);
+const latest = (list) => list.map((e) => day(e.lastmod)).filter(Boolean).sort().pop();
+
 r.get('/sitemap.xml', (req, res) => {
-  const seen = new Set();
-  const urls = entries()
-    .filter((e) => !seen.has(e.path) && seen.add(e.path))
-    .map((e) => {
-      const loc = BASE_URL + e.path.split('/').map(encodeURIComponent).join('/');
-      const alt = (lang, href) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${xml(href)}"/>`;
-      const lastmod = day(e.lastmod);
-      return [
-        '  <url>',
-        `    <loc>${xml(loc)}</loc>`,
-        ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
-        // The same alternates the page itself prints (src/seo.js): Spanish is the bare address.
-        ...i18n.LIVE.map((l) => alt(l, l === 'es' ? loc : `${loc}?hl=${l}`)),
-        alt('x-default', loc),
-        '  </url>',
-      ].join('\n');
-    });
-  res
-    .type('application/xml')
+  const all = once(entries()), files = [];
+  for (const [name] of SECTIONS) for (const l of i18n.LIVE) {
+    const list = all.filter((e) => sectionOf(e.path) === name && langsOf(e).includes(l));
+    if (!list.length) continue;
+    const mod = latest(list);
+    files.push(`  <sitemap><loc>${xml(`${BASE_URL}/sitemap-${name}-${l}.xml`)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</sitemap>`);
+  }
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.join('\n')}\n</sitemapindex>\n`);
+});
+
+r.get(/^\/sitemap-([a-z]+)-([a-z]{2})\.xml$/, (req, res, next) => {
+  const [name, lang] = [req.params[0], req.params[1]];
+  const list = once(entries()).filter((e) => sectionOf(e.path) === name && langsOf(e).includes(lang));
+  if (!list.length) return next();
+  const urls = list.map((e) => {
+    const loc = address(e.path), lastmod = day(e.lastmod), langs = langsOf(e);
+    const alt = (l, href) => `<xhtml:link rel="alternate" hreflang="${l}" href="${xml(href)}"/>`;
+    return [
+      `<url><loc>${xml(inLang(loc, lang))}</loc>`,
+      ...(lastmod ? [`<lastmod>${lastmod}</lastmod>`] : []),
+      // The same alternates the page itself prints (src/seo.js): Spanish is the bare address.
+      ...(langs.length > 1 ? [...langs.map((l) => alt(l, inLang(loc, l))), alt('x-default', loc)] : []),
+      '</url>',
+    ].join('\n');
+  });
+  res.type('application/xml')
     .send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 });
 
 module.exports = r;
 module.exports.entries = entries;
+module.exports.langsOf = langsOf;
+module.exports.address = address;

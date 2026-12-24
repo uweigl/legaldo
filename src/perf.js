@@ -68,7 +68,7 @@ const STATIC_TEXT = {
   '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 // Types of route responses worth compressing. Fonts (woff2), photos, PDFs and Word files are already compressed or are downloads.
-const DYNAMIC_TEXT = /^(text\/(html|plain|css|javascript|xml|csv|calendar)|application\/(json|ld\+json|manifest\+json|javascript|xml|rss\+xml|atom\+xml|xhtml\+xml)|image\/svg\+xml)\b/i;
+const DYNAMIC_TEXT = /^(text\/(html|plain|markdown|css|javascript|xml|csv|calendar)|application\/(json|ld\+json|manifest\+json|javascript|xml|rss\+xml|atom\+xml|xhtml\+xml)|image\/svg\+xml)\b/i;
 
 // ---------- preload hints ----------
 // The stylesheet and both fonts are needed for the first paint of every page. The fonts are only discovered

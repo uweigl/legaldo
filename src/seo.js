@@ -6,6 +6,8 @@
 //   metaTitle    the full <title> when "title · Juris" is not what the page wants
 //   canonical    a path (with any content-defining query) when it differs from the requested path
 //   noindex      true to keep the page out of search engines
+//   onlyLang     'es' when the page's own text exists in Spanish alone (a law's official text): the Spanish address is the
+//                canonical in every language, so three copies of the same text never compete
 //   ogType       'article' for guides and similar (default 'website')
 //   ogImage      a path to a raster image for link previews
 //
@@ -374,8 +376,10 @@ function build(req, res, opts) {
     noindex,
     robots: noindex ? 'noindex, nofollow' : null,
     // Pages kept out of the index get no canonical and no alternates: there is nothing to consolidate.
-    canonical: noindex ? null : abs(withHl(canonPath, lang)),
-    alternates: noindex ? [] : [
+    canonical: noindex ? null : abs(withHl(canonPath, opts.onlyLang || lang)),
+    // The same page as Markdown, when its route announces one in the Link header
+    markdown: noindex ? null : (/<([^>]+)>; rel="alternate"; type="text\/markdown"/.exec(String(res.get('Link') || '')) || [])[1] || null,
+    alternates: noindex || opts.onlyLang ? [] : [
       ...i18n.LIVE.map((l) => ({ hreflang: l, href: abs(l === 'es' ? canonPath : withHl(canonPath, l)) })),
       { hreflang: 'x-default', href: abs(canonPath) },
     ],

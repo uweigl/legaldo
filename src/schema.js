@@ -7,7 +7,7 @@ const ready = require('./ready');
 const { BASE_URL } = require('./notify');
 
 const PRIVATE = /^\/(portal|admin|cuenta|documentos)(\/|$)/;
-// Sections that have a page of their own, so a crumb can link to them. /areas and /abogados have no index page.
+// Sections that have a page of their own, so a crumb can link to them. /areas has no index page.
 const SECTIONS = {
   servicios: { es: 'Servicios y precios', en: 'Services & pricing', de: 'Leistungen und Preise' },
   guias: { es: 'Guías legales', en: 'Legal guides', de: 'Rechtsratgeber' },
@@ -15,6 +15,8 @@ const SECTIONS = {
   glosario: { es: 'Glosario legal', en: 'Legal glossary', de: 'Rechtsglossar' },
   herramientas: { es: 'Herramientas gratuitas', en: 'Free tools', de: 'Kostenlose Werkzeuge' },
   plantillas: { es: 'Plantillas de documentos', en: 'Document templates', de: 'Dokumentvorlagen' },
+  respuestas: { es: 'Preguntas legales', en: 'Legal questions', de: 'Rechtsfragen' },
+  abogados: { es: 'Abogados por ciudad', en: 'Lawyers by city', de: 'Anwälte nach Stadt' },
   preguntas: { es: 'Preguntas frecuentes', en: 'Common questions', de: 'Häufige Fragen' },
 };
 
@@ -32,6 +34,8 @@ const text = (v, lang) => {
 // Drops undefined, null, '' and empty arrays so no property is emitted without a value.
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length)));
 const absolute = (path) => BASE_URL + (path === '/' ? '/' : String(path || '/').replace(/\/+$/, ''));
+// The address of a page in one language, the same its canonical gives (src/seo.js): what a node says in German belongs to ?hl=de.
+const inLang = (path, lang) => absolute(path) + (lang && lang !== 'es' ? '?hl=' + lang : '');
 
 function lawyer(has) {
   const full = String((firm.lawyer && firm.lawyer.name) || '').trim();
@@ -82,15 +86,20 @@ const webSite = () => ({
 function breadcrumbs(path, lang, title) {
   const parts = String(path || '/').split('/').filter(Boolean);
   if (!parts.length) return null;
-  const items = [{ name: lang === 'en' ? 'Home' : lang === 'de' ? 'Startseite' : 'Inicio', url: `${BASE_URL}/` }];
+  const items = [{ name: lang === 'en' ? 'Home' : lang === 'de' ? 'Startseite' : 'Inicio', url: inLang('/', lang) }];
   parts.forEach((seg, i) => {
-    const url = absolute('/' + parts.slice(0, i + 1).join('/'));
+    const url = inLang('/' + parts.slice(0, i + 1).join('/'), lang);
     const last = i === parts.length - 1;
     if (i === 0 && SECTIONS[seg] && !last) items.push({ name: text(SECTIONS[seg], lang), url });
     else if (i === 1 && parts[0] === 'herramientas' && !last) {
       // A tool's long-tail page sits under the tool itself.
       const t = require('./tools').catalog.find((x) => x.id === seg);
       if (t) items.push({ name: text(t.name, lang), url });
+    }
+    else if (i === 1 && parts[0] === 'leyes' && !last) {
+      // The full text and the video of a law sit under its explanation.
+      const l = require('../config/leyes').byId[seg];
+      if (l) items.push({ name: text(l.short, lang), url });
     }
     else if (last) {
       const name = text(title, lang) || (i === 0 && SECTIONS[seg] ? text(SECTIONS[seg], lang) : '');
@@ -100,7 +109,7 @@ function breadcrumbs(path, lang, title) {
   if (items.length < 2) return null;
   return {
     '@type': 'BreadcrumbList',
-    '@id': `${absolute(path)}#migas`,
+    '@id': `${inLang(path, lang)}#migas`,
     itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
   };
 }
@@ -141,13 +150,16 @@ function article(g, lang, url) {
     inLanguage: lang,
     url,
     mainEntityOfPage: url,
-    image: `${BASE_URL}/img/logo-mark.svg`,
+    image: `${BASE_URL}/img/social.png`,
     articleSection: Array.isArray(g.sections) ? g.sections.map((sec) => text(Array.isArray(sec) ? sec[0] : sec && sec.title, lang)).filter(Boolean) : undefined,
     author: { '@id': FIRM_ID },
     publisher: { '@id': FIRM_ID },
     isPartOf: { '@id': SITE_ID },
   });
 }
+
+// The law itself is one thing in every language: one @id, on its Spanish page.
+const lawId = (l) => `${BASE_URL}/leyes/${l.id}#ley`;
 
 // A Dominican law page: the law itself (schema.org Legislation) and our plain-words explanation of it (an Article
 // about it). Only what the page shows: number, official title, date and status when the sources give them.
@@ -156,7 +168,7 @@ function legislation(l, lang, url) {
   const status = { vigente: 'https://schema.org/InForce', modificada: 'https://schema.org/InForce', derogada: 'https://schema.org/NotInForce' }[l.status && l.status.code];
   const law = clean({
     '@type': 'Legislation',
-    '@id': `${url}#ley`,
+    '@id': lawId(l),
     name: l.official,
     alternateName: text(l.short, 'es'),
     legislationIdentifier: l.number ? `Ley ${l.number}` : undefined,
@@ -181,7 +193,7 @@ function legislation(l, lang, url) {
     url,
     mainEntityOfPage: url,
     image: `${BASE_URL}/img/leyes/${l.id}.webp`,
-    about: { '@id': `${url}#ley` },
+    about: { '@id': lawId(l) },
     articleSection: (l.parts || []).map((p) => text(p.h, lang)).filter(Boolean),
     dateModified: l.checked || undefined,
     citation: (l.sources || []).map((s) => s.url),
@@ -198,7 +210,7 @@ function answerPage(it, title, lang, url) {
   return clean({
     '@type': 'Article', '@id': `${url}#articulo`, headline: String(title).slice(0, 110), description: text(it.a, lang), inLanguage: lang === 'de' && !it.a.de ? 'en' : lang, url, mainEntityOfPage: url,
     image: `${BASE_URL}/img/leyes/${l.id}.webp`,
-    about: clean({ '@type': 'Legislation', '@id': `${BASE_URL}/leyes/${l.id}#ley`, name: l.official, legislationIdentifier: l.number ? `Ley ${l.number}` : undefined, legislationJurisdiction: COUNTRY }),
+    about: clean({ '@type': 'Legislation', '@id': lawId(l), name: l.official, legislationIdentifier: l.number ? `Ley ${l.number}` : undefined, legislationJurisdiction: COUNTRY }),
     dateModified: l.checked || undefined, citation: (l.sources || []).map((s) => s.url),
     author: { '@id': FIRM_ID }, publisher: { '@id': FIRM_ID }, isPartOf: { '@id': SITE_ID },
   });
@@ -238,17 +250,18 @@ function graph(locals = {}) {
   if (PRIVATE.test(path) || locals.code) return null;
   const lang = require('./i18n').isLive(locals.lang) ? locals.lang : 'es';
   const has = locals.has || ready();
-  const url = absolute(path);
+  const url = inLang(path, lang);
   const place = /^\/abogados\/[^/]+\/?$/.test(path) ? locals.place : null;
   const nodes = [legalService(lang, has, place), webSite(), breadcrumbs(path, lang, locals.title)];
   if (/^\/servicios\/[^/]+\/?$/.test(path)) nodes.push(service(locals.service, lang, url));
   if (/^\/guias\/[^/]+\/?$/.test(path)) nodes.push(article(locals.guide, lang, url));
   if (/^\/leyes\/[^/]+\/?$/.test(path) && locals.law) nodes.push(...(legislation(locals.law, lang, url) || []));
+  if (/^\/leyes\/[^/]+\/texto\/?$/.test(path) && locals.law) nodes.push((legislation(locals.law, lang, url) || [])[0]);
   if ((/^\/leyes\/[^/]+\/?$/.test(path) && locals.law && locals.video) || (/^\/leyes\/[^/]+\/video\/?$/.test(path) && locals.law && locals.v)) nodes.push(videoObject(locals.law, locals.video || locals.v, lang));
   if (/^\/respuestas\/[^/]+\/?$/.test(path) && locals.answer) nodes.push(answerPage(locals.answer, locals.title, lang, url));
   const toolId = (/^\/herramientas\/([a-z0-9-]+)/.exec(path) || [])[1];
   const tool = toolId && require('./tools').catalog.find((t) => t.id === toolId);
-  if (tool) nodes.push({ '@type': 'WebApplication', '@id': `${absolute('/herramientas/' + tool.id)}#app`, name: text(tool.name, lang), description: text(tool.text, lang), url: absolute('/herramientas/' + tool.id), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DOP' }, publisher: { '@id': FIRM_ID } });
+  if (tool) nodes.push({ '@type': 'WebApplication', '@id': `${inLang('/herramientas/' + tool.id, lang)}#app`, name: text(tool.name, lang), description: text(tool.text, lang), url: inLang('/herramientas/' + tool.id, lang), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DOP' }, publisher: { '@id': FIRM_ID } });
   if (/^\/glosario\/?$/.test(path)) nodes.push(termSet(locals.terms, lang, url, locals.title));
   // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
   if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/servicios\/[^/]+\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || /^\/leyes\/[^/]+\/?$/.test(path) || /^\/respuestas\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));

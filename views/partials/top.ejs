@@ -12,7 +12,8 @@
   <% if (S.robots) { %><meta name="robots" content="<%= S.robots %>"><% } %>
   <% if (S.canonical) { %><link rel="canonical" href="<%= S.canonical %>"><% } %>
   <% S.alternates.forEach((a) => { %><link rel="alternate" hreflang="<%= a.hreflang %>" href="<%= a.href %>">
-  <% }) %><meta property="og:site_name" content="<%= S.og.siteName %>">
+  <% }) %><% if (S.markdown) { %><link rel="alternate" type="text/markdown" href="<%= S.markdown %>">
+  <% } %><meta property="og:site_name" content="<%= S.og.siteName %>">
   <meta property="og:type" content="<%= S.og.type %>">
   <meta property="og:title" content="<%= S.title %>">
   <% if (S.description) { %><meta property="og:description" content="<%= S.description %>"><% } %>

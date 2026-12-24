@@ -167,12 +167,12 @@ function howItWorks(s, { tr }) {
   ];
 }
 
-// The same service as Markdown, for AI assistants (src/law-markdown.js); ?hl=en for English
+// The same service as Markdown, for AI assistants (src/law-markdown.js); ?hl=en for English, ?hl=de for German
 r.get(/^\/servicios\/([a-z0-9-]+)\.md$/, (req, res, next) => {
   const s = services.byId[req.params[0]];
   if (!s || s.id === 'otro' || !s.area) return next();
-  const lang = res.locals.lang && res.locals.lang !== 'es' ? 'en' : 'es';
-  res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang })
+  const lang = ['en', 'de'].includes(res.locals.lang) ? res.locals.lang : 'es';
+  res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang, ...require('../law-markdown').canonical(`/servicios/${s.id}`, lang) })
     .send(require('../law-markdown').serviceMarkdown(s, lang));
 });
 
@@ -184,7 +184,7 @@ r.get('/servicios/:id', (req, res, next) => {
   // Unknown ids and the catch-all "otro" fall through to the normal 404.
   if (!s || s.id === 'otro' || !s.area) return next();
   require('../funnel-stats').count(req, 'service_view', s.id);   // anonymous, for the Despacho's Embudo
-  res.set('Link', `<${require('../notify').BASE_URL}/servicios/${s.id}.md${res.locals.lang && res.locals.lang !== 'es' ? '?hl=en' : ''}>; rel="alternate"; type="text/markdown"`);
+  res.set('Link', `<${require('../notify').BASE_URL}/servicios/${s.id}.md${res.locals.lang && res.locals.lang !== 'es' ? '?hl=' + res.locals.lang : ''}>; rel="alternate"; type="text/markdown"`);
   const { L, lang } = res.locals;
   const name = L(s.name);
   // "X en República Dominicana" reads well for short names; long names, or names that already speak of

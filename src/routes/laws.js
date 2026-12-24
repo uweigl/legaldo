@@ -225,7 +225,7 @@ r.get('/leyes/:id/texto', (req, res) => {
     description: t(`El texto completo de la ${law.official.slice(0, 90)}, como lo publica ${law.fulltext.name}. Con su explicación fácil en Juris.`,
       `The full text of ${law.official.slice(0, 90)}, as published by ${law.fulltext.name}, with its plain-words explanation.`,
       `Der vollständige Text von ${law.official.slice(0, 90)}, wie ihn ${law.fulltext.name} veröffentlicht.`),
-    law, name, text, say, asked: asked.replace('-bis', ' bis').replace('-ter', ' ter'), hits, noindex: Boolean(asked),
+    law, name, text, say, asked: asked.replace('-bis', ' bis').replace('-ter', ' ter'), hits, noindex: Boolean(asked), onlyLang: 'es',
     used: (law.articles || []).filter((a) => (!a.ley || a.ley === law.id) && text.blocks.some((b) => b.id === artId(a.n))).map((a) => ({ a, id: artId(a.n) })),
     textUrl: `${require('../notify').BASE_URL}/leyes/${law.id}/texto${res.locals.lang !== 'es' ? '?hl=' + res.locals.lang : ''}`,
   });
@@ -263,7 +263,7 @@ r.get(/^\/leyes\/([a-z0-9-]+)\.md$/, (req, res) => {
   const law = leyes.byId[req.params[0]];
   if (!law) return res.status(404).type('text').send('No encontrado');
   const lang = ['en', 'de'].includes(res.locals.lang) ? res.locals.lang : 'es';
-  res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang })
+  res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang, ...require('../law-markdown').canonical(`/leyes/${law.id}`, lang) })
     .send(require('../law-markdown').lawMarkdown(law, lang, { hasText: Boolean(fullText(law)), label }));
 });
 
@@ -302,7 +302,7 @@ r.get('/leyes/:id', (req, res) => {
 // A law page's lastmod is the day it was last checked against its sources (`checked`)
 const paths = () => {
   const vids = LV().published();
-  return ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => ({ path: `/leyes/${l.id}`, lastmod: l.checked })), ...leyes.laws.filter((l) => fullText(l)).map((l) => ({ path: `/leyes/${l.id}/texto`, lastmod: l.fulltext.fetched })),
+  return ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => ({ path: `/leyes/${l.id}`, lastmod: l.checked })), ...leyes.laws.filter((l) => fullText(l)).map((l) => ({ path: `/leyes/${l.id}/texto`, lastmod: l.fulltext.fetched, langs: ['es'] })),
     ...(vids.length ? ['/leyes/videos'] : []), ...vids.map((l) => ({ path: `/leyes/${l.id}/video`, lastmod: LV().video(l.id).uploaded }))];
 };
 const forget = (id) => { textCache.delete(id); lawSearch.reset(); };

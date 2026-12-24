@@ -99,6 +99,8 @@ function searchTitle(t, L, lang) {
   if (/^(modelo|plantilla|formulario)\b/i.test(name)) return name;
   return `Modelo de ${/^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name}`;
 }
+// In search results: what the document is for, then how it is had here
+const describe = (t, { L, tr }) => `${L(t.summary).trim().replace(/([^.!?])$/, '$1.')} ${tr('Llénelo en línea y descárguelo en PDF o Word. Modelo en español para República Dominicana.', 'Fill it in online and download it as PDF or Word. Document in Spanish for the Dominican Republic.', 'Online ausfüllen und als PDF oder Word herunterladen. Dokument auf Spanisch für die Dominikanische Republik.')}`;
 // The sample's own heading is the document title, not the page's: shown as a styled paragraph so the page keeps one h1.
 // Each blank is marked (private-use characters, so escaping leaves them alone) and becomes a span the script fills in.
 const mark = (k, text, upper) => `\ue000${k}${upper ? '|' : ''}\ue001${text}\ue002`;
@@ -108,7 +110,7 @@ const sampleHtml = (t) => tpl.renderHtml(t, tpl.sampleValues(t), t.body, { mark 
 
 const formView = (req, res, status, t, values, errors, doc = null) =>
   res.status(status).render('library/template', {
-    title: doc ? res.locals.L(t.title) : searchTitle(t, res.locals.L, res.locals.lang), t, values, errors, doc,
+    title: doc ? res.locals.L(t.title) : searchTitle(t, res.locals.L, res.locals.lang), description: doc ? undefined : describe(t, res.locals), t, values, errors, doc,
     sample: doc ? '' : sampleHtml(t),
     related: doc ? [] : related(req, t),
     today: require('../i18n').dateFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date()),

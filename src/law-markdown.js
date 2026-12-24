@@ -77,41 +77,65 @@ function lawMarkdown(law, lang, { hasText = false, label } = {}) {
   return out.join('\n');
 }
 
-module.exports = { lawMarkdown, fee };
+// The Markdown copy says which page it is a copy of, so a search engine keeps the page and not the file
+const pageUrl = (path, lang) => `${BASE_URL}${path}${lang === 'es' ? '' : '?hl=' + lang}`;
+const canonical = (path, lang) => ({ Link: `<${pageUrl(path, lang)}>; rel="canonical"` });
+const say = (lang) => (es, en, de) => ({ es, en, de })[lang] || en;
 
-// A service of the catalog as Markdown (/servicios/<id>.md): what it is, its published fee and the separate
-// government costs, the documents, the time, the procedure where the firm has written it, the laws behind it.
+// A service of the catalog as Markdown (/servicios/<id>.md, ?hl=en or ?hl=de): what it is, its published fee and the
+// separate government costs, the documents, the time, how it is paid, the procedure where the firm has written it, the
+// guides and the laws behind it.
 function serviceMarkdown(s, lang) {
-  const en = lang === 'en';
-  const L = (v) => (v == null ? '' : typeof v === 'string' ? v : (en ? v.en || v.es : v.es || v.en) || '');
-  const tr = (es, e) => (en ? e : es);
-  const hl = en ? '?hl=en' : '';
+  const L = inLang(lang), tr = say(lang), hl = lang === 'es' ? '' : '?hl=' + lang;
   const steps = require('./service-steps');
   const area = services.areas.find((a) => a.id === s.area);
   const gov = steps.govFacts(s, tr, L);
-  const legal = steps.stepsFor(s.id, tr, L);
+  const how = steps.stepsFor(s.id, tr, L);
+  const legal = how && how.legal;
   const laws = leyes.laws.filter((l) => (l.services || []).includes(s.id) && l.status.code !== 'derogada');
+  const guides = require('../config/guides').filter((g) => g.service === s.id);
+  const booking = s.id === 'consulta-inicial';
   const out = [
-    `# ${L(s.name)} ${tr('en República Dominicana', 'in the Dominican Republic')}`,
+    `# ${L(s.name)} ${tr('en República Dominicana', 'in the Dominican Republic', 'in der Dominikanischen Republik')}`,
     '',
     `> ${L(s.summary)}`,
     '',
-    `- ${tr('Lo hace', 'Done by')}: ${firm.name}, ${tr('la primera firma de abogados digital de la República Dominicana, en línea desde cualquier lugar', 'the first digital law firm in the Dominican Republic, online from anywhere')}`,
-    area ? `- ${tr('Área', 'Area')}: ${L(area.name)}` : null,
-    `- ${tr('Honorarios publicados', 'Published fee')}: ${fee(s, en)}${tr(' (nada es "a cotizar")', ' (nothing is by quote)')}`,
-    gov ? `- ${tr('Costos aparte', 'Separate costs')}: ${gov}` : `- ${tr('Las tasas e impuestos del Estado, si los hay, se pagan aparte y se detallan antes de pagar.', 'Government taxes and fees, if any, are paid separately and itemised before paying.')}`,
-    s.time ? `- ${tr('Tiempo estimado', 'Estimated time')}: ${L(s.time)}` : null,
-    `- ${tr('Página', 'Page')}: ${BASE_URL}/servicios/${s.id}${hl}`,
-    `- ${tr('Empezar (gratis y sin compromiso hasta contratar)', 'Start (free and without obligation until you hire)')}: ${BASE_URL}/empezar?servicio=${s.id}${en ? '&hl=en' : ''}`,
+    `- ${tr('Lo hace', 'Done by', 'Ausgeführt von')}: ${firm.name}, ${tr('la primera firma de abogados digital de la República Dominicana, en línea desde cualquier lugar', 'the first digital law firm in the Dominican Republic, online from anywhere', 'der ersten digitalen Anwaltskanzlei der Dominikanischen Republik, online von überall aus')}`,
+    area ? `- ${tr('Área', 'Area', 'Bereich')}: ${L(area.name)}` : null,
+    `- ${tr('Honorarios publicados', 'Published fee', 'Veröffentlichtes Honorar')}: ${fee(s, lang)}${tr(' (nada es "a cotizar")', ' (nothing is by quote)', ' (nichts nach Angebot)')}`,
+    gov ? `- ${tr('Costos aparte', 'Separate costs', 'Gesonderte Kosten')}: ${gov}` : `- ${tr('Las tasas e impuestos del Estado, si los hay, se pagan aparte y se detallan antes de pagar.', 'Government taxes and fees, if any, are paid separately and itemised before paying.', 'Steuern und Gebühren des Staates, falls welche anfallen, werden gesondert gezahlt und vor der Zahlung einzeln aufgeführt.')}`,
+    s.time ? `- ${tr('Tiempo estimado', 'Estimated time', 'Geschätzte Dauer')}: ${L(s.time)}` : null,
+    `- ${tr('Página', 'Page', 'Seite')}: ${BASE_URL}/servicios/${s.id}${hl}`,
+    booking ? `- ${tr('Agendar', 'Book', 'Buchen')}: ${BASE_URL}/consulta${hl}`
+      : `- ${tr('Empezar (gratis y sin compromiso hasta contratar)', 'Start (free and without obligation until you hire)', 'Beginnen (kostenlos und unverbindlich bis zur Beauftragung)')}: ${BASE_URL}/empezar?servicio=${s.id}${hl.replace('?', '&')}`,
     '',
   ].filter((x) => x !== null);
-  if (s.docs && s.docs.length) out.push(`## ${tr('Lo que necesitamos de usted', 'What we need from you')}`, '', ...s.docs.map((d) => '- ' + L(d)), '');
-  out.push(`## ${tr('Cómo funciona', 'How it works')}`, '', tr(
-    'Usted envía su caso y sube los documentos desde su Oficina Digital; un abogado de Juris lo revisa; usted acepta el precio publicado y paga por transferencia (todo o la mitad al empezar); el abogado trabaja y usted ve cada paso en línea.',
-    'You send your case and upload the documents from your Digital Office; a Juris lawyer reviews it; you accept the published price and pay by bank transfer (all or half to start); the lawyer works and you follow every step online.'), '');
-  if (legal && legal.legal && legal.legal.text) out.push(`## ${tr('El trámite', 'The procedure')}`, '', legal.legal.text, '', `${tr('Más en la guía', 'More in the guide')}: ${legal.legal.t}, ${BASE_URL}${legal.legal.u}${hl}`, '');
-  if (laws.length) out.push(`## ${tr('Las leyes detrás de este servicio', 'The laws behind this service')}`, '', ...laws.map((l) => `- ${L(l.short)}: ${BASE_URL}/leyes/${l.id}.md${hl}`), '');
+  if (s.docs && s.docs.length) out.push(`## ${tr('Lo que necesitamos de usted', 'What we need from you', 'Was wir von Ihnen brauchen')}`, '', ...s.docs.map((d) => '- ' + L(d)), '');
+  if (!booking) out.push(`## ${tr('Cómo funciona', 'How it works', 'So funktioniert es')}`, '', tr(
+    'Usted envía su caso y sube los documentos desde su Oficina Digital; un abogado de Juris lo revisa; usted acepta el precio publicado y paga; el abogado trabaja y usted ve cada paso en línea.',
+    'You send your case and upload the documents from your Digital Office; a Juris lawyer reviews it; you accept the published price and pay; the lawyer works and you follow every step online.',
+    'Sie senden Ihren Fall und laden die Dokumente in Ihrem Digitalen Büro hoch; ein Anwalt oder eine Anwältin von Juris prüft ihn; Sie nehmen den veröffentlichten Preis an und zahlen; dann beginnt die Arbeit, und Sie verfolgen jeden Schritt online.'), '');
+  if (!booking && how && how.facts && how.facts.pay) out.push(`${tr('Cómo se paga', 'How it is paid', 'So wird gezahlt')}: ${how.facts.pay}`, '');
+  if (legal && legal.text) out.push(`## ${tr('El trámite', 'The procedure', 'Das Verfahren')}`, '', legal.text, '');
+  if (guides.length) out.push(`## ${tr('Guías', 'Guides', 'Ratgeber')}`, '', ...guides.map((g) => `- ${L(g.title)}: ${BASE_URL}/guias/${g.id}.md${hl}`), '');
+  else if (legal && legal.u) out.push(`${tr('Más en la guía', 'More in the guide', 'Mehr im Ratgeber')}: ${legal.t}, ${BASE_URL}${legal.u}${hl}`, '');
+  if (laws.length) out.push(`## ${tr('Las leyes detrás de este servicio', 'The laws behind this service', 'Die Gesetze hinter dieser Leistung')}`, '', ...laws.map((l) => `- ${L(l.short)}: ${BASE_URL}/leyes/${l.id}.md${hl}`), '');
   return out.join('\n');
 }
 
-module.exports.serviceMarkdown = serviceMarkdown;
+// A legal guide as Markdown (/guias/<id>.md): the same text, steps, laws and official pages as the page
+function guideMarkdown(g, lang) {
+  const L = inLang(lang), tr = say(lang), hl = lang === 'es' ? '' : '?hl=' + lang;
+  const s = services.byId[g.service], page = pageUrl(`/guias/${g.id}`, lang);
+  const out = [`# ${L(g.title)}`, '', `> ${L(g.summary)}`, '', `- ${tr('Página', 'Page', 'Seite')}: ${page}`, `- ${tr('Escrita por', 'Written by', 'Verfasst von')}: ${firm.name}, ${L(firm.descriptor)}, ${tr('República Dominicana', 'Dominican Republic', 'Dominikanische Republik')}`, ''];
+  for (const [h, p] of g.sections) out.push(`## ${L(h)}`, '', L(p), '');
+  if (g.steps && g.steps.length) out.push(`## ${tr('Paso a paso', 'Step by step', 'Schritt für Schritt')}`, '', ...g.steps.map((x, i) => `${i + 1}. ${L(x.text)}`), '');
+  const laws = (g.laws || []).map((id) => leyes.byId[id]).filter(Boolean);
+  if (laws.length) out.push(`## ${tr('Las leyes de esta guía', 'The laws in this guide', 'Die Gesetze zu diesem Ratgeber')}`, '', ...laws.map((l) => `- ${L(l.short)}: ${BASE_URL}/leyes/${l.id}.md${hl}`), '');
+  if (g.sources && g.sources.length) out.push(`## ${tr('Páginas oficiales consultadas', 'Official pages consulted', 'Eingesehene amtliche Seiten')}`, '', ...g.sources.map(([t, u]) => `- ${L(t)}: ${u}`), '');
+  if (s && s.area) out.push(`## ${tr('Ayuda con su caso', 'Help with your own case', 'Hilfe bei Ihrem eigenen Fall')}`, '', `- ${L(s.name)}: ${fee(s, lang)}. ${L(s.summary)} ${BASE_URL}/servicios/${s.id}${hl}`, '');
+  out.push(tr('Información general, no asesoría para un caso particular.', 'General information, not legal advice for a particular case.', 'Allgemeine Information, keine Rechtsberatung für einen bestimmten Fall.'), '');
+  return out.join('\n');
+}
+
+module.exports = { lawMarkdown, serviceMarkdown, guideMarkdown, canonical, inLang, say, fee };

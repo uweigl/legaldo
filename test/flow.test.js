@@ -807,7 +807,7 @@ test('Despacho → Textos de leyes: a lawyer corrects an OCR text and publishes 
   html = await (await pub.get(`/leyes/${law.id}/texto`)).text();
   assert.match(html, /LÍNEA CORREGIDA EN LA PRUEBA/);
   assert.match(await (await pub.get(`/leyes/${law.id}/texto.txt`)).text(), /LÍNEA CORREGIDA EN LA PRUEBA/);
-  assert.match(await (await pub.get('/sitemap.xml')).text(), new RegExp(`/leyes/${law.id}/texto`));
+  assert.match(await (await pub.get('/sitemap-leyes-es.xml')).text(), new RegExp(`/leyes/${law.id}/texto`));
   // withdrawn: hidden again
   await lw.post(`/admin/textos/${law.id}`, { action: 'retirar' });
   assert.equal((await pub.get(`/leyes/${law.id}/texto`)).status, 404);
@@ -858,7 +858,7 @@ test('every service in the catalog is complete and can be started', async () => 
   const html = await (await browser().get('/servicios')).text();
   for (const s of services.list) if (s.area) assert.ok(html.includes(`/empezar?servicio=${s.id}"`), s.id);
   assert.equal((await browser().get('/robots.txt')).status, 200);
-  assert.match(await (await browser().get('/sitemap.xml')).text(), /<urlset/);
+  assert.match(await (await browser().get('/sitemap.xml')).text(), /<sitemapindex/);
 });
 
 test('electronic signature: only the client signs, once, with a matching name', async () => {
@@ -1094,7 +1094,7 @@ test('free tools: calculations and pages', async () => {
   assert.equal((await b.get('/guias/no-existe')).status, 404);
   // AI review stays off unless explicitly enabled
   assert.equal((await b.get('/herramientas/revisar-documento')).status, 404);
-  assert.match(await (await b.get('/sitemap.xml')).text(), /\/guias\/registrar-marca/);
+  assert.match(await (await b.get('/sitemap-guias-es.xml')).text(), /\/guias\/registrar-marca/);
 });
 
 test('the lawyer gets Leo’s printable brief; clients cannot open it', async () => {

@@ -47,7 +47,7 @@ test('the library lists every law by topic, and its search works without script'
   const years = [...hist.matchAll(/class="lw-year">(\d{4})</g)].map((m) => Number(m[1]));
   assert.ok(years.length >= leyes.laws.filter((l) => l.history && l.history.length).length);
   assert.deepEqual(years, [...years].sort((a, b) => a - b));
-  assert.ok((await (await get('/sitemap.xml')).text()).includes('/leyes/historia'));
+  assert.ok((await (await get('/sitemap-leyes-es.xml')).text()).includes('/leyes/historia'));
   assert.equal((await get('/leyes/no-existe')).status, 404);
 });
 
@@ -118,7 +118,7 @@ test('a law page explains it, ends on the firm’s services and carries Legislat
   }
   const noText = leyes.laws.find((x) => !x.fulltext || (x.fulltext.ocr && !x.fulltext.checkedBy));
   if (noText) assert.equal((await get('/leyes/' + noText.id + '/texto')).status, 404);
-  const sm = await (await get('/sitemap.xml')).text();
+  const sm = await (await get('/sitemap-leyes-es.xml')).text();
   assert.ok(sm.includes('/leyes/' + l.id));
   if (withText) assert.ok(sm.includes('/leyes/' + withText.id + '/texto'));
   assert.match(await (await get('/llms.txt')).text(), /Dominican laws explained/);
@@ -278,7 +278,7 @@ test('every law has a video kit for the Despacho; a finished video gets its page
     assert.match(await vtt.text(), /^WEBVTT\n\n1\n00:00:00\.000 --> /);
     assert.match(await (await get('/leyes/' + law.id)).text(), /class="lw-video"/);
     assert.match(await (await get('/leyes/videos')).text(), new RegExp('href="/leyes/' + law.id + '/video"'));
-    assert.ok((await (await get('/sitemap.xml')).text()).includes('/leyes/' + law.id + '/video'));
+    assert.ok((await (await get('/sitemap-leyes-es.xml')).text()).includes('/leyes/' + law.id + '/video'));
     assert.match(await (await get('/leyes/' + law.id + '.md')).text(), /\/video/);
     // its own lines and another language: that language's pages play it, with its subtitles and transcript
     Object.assign(vids[law.id], { said: [[0.5, 3, 'Me botaron.']], versions: { en: { file: '/video/leyes/x-en.mp4', seconds: 61, said: [[0.5, 4, 'They fired me and I want to know what they owe me today.']] } } });
