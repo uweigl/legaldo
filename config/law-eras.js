@@ -7,6 +7,8 @@
 //   moments    { law, year, n?, big?, es, en, de }: n picks the line when a law has several in that year (0 = the first);
 //              pic: another picture of public/img/leyes when the law's own already stands in that era;
 //              the title is ours, the text that opens is the law file's own line
+//   windows    { clip, year, law, es, en, de }: a short moving scene of the law's own video, seen through wooden shutters:
+//              public/video/historia/<clip>.mp4 (540 × 960, silent, its end melts into its start) and .webp (first picture)
 const ERAS = [
   {
     id: 'republica', from: 1844, to: 1883, img: '1844', tone: 'night',
@@ -16,6 +18,10 @@ const ERAS = [
       en: 'San Cristóbal, 6 November. The country is eight months old and already writes its own rules. One of them splits history in two: slavery is abolished forever. In 1861 Spain rules again, and winning the homeland back takes a war.',
       de: 'San Cristóbal, 6. November. Das Land ist acht Monate alt und schreibt schon seine eigenen Regeln. Eine davon teilt die Geschichte in zwei: Die Sklaverei wird für immer abgeschafft. 1861 herrscht wieder Spanien, und die Heimat zurückzugewinnen kostet einen Krieg.',
     },
+    windows: [
+      { clip: '1844-pueblo', year: 1844, law: 'constitucion-dominicana', es: 'Techos de paja y un farol. En San Cristóbal, a ocho meses de la Independencia, se proclama la primera Constitución.', en: 'Thatched roofs and a lantern. In San Cristóbal, eight months after Independence, the first Constitution is proclaimed.', de: 'Strohdächer und eine Laterne. In San Cristóbal wird acht Monate nach der Unabhängigkeit die erste Verfassung verkündet.' },
+      { clip: '1844-carta', year: 1844, law: 'constitucion-dominicana', es: 'Y la pluma lo deja escrito: nadie va preso sin la orden de un juez, salvo que lo agarren en el acto.', en: 'And the quill puts it in writing: nobody is jailed without a judge’s order, unless caught in the act.', de: 'Und die Feder hält es fest: Niemand kommt ohne richterlichen Befehl in Haft, außer er wird auf frischer Tat ertappt.' },
+    ],
     moments: [
       { law: 'constitucion-dominicana', year: 1844, n: 1, big: true, es: 'Nadie vuelve a ser esclavo', en: 'No one is a slave again', de: 'Niemand ist mehr Sklave' },
       { law: 'constitucion-dominicana', year: 1844, n: 0, es: 'La primera Constitución', en: 'The first Constitution', de: 'Die erste Verfassung' },
@@ -52,6 +58,9 @@ const ERAS = [
     },
     // The closing date of Law 4314 as its own text prints it (config/leyes/texto/ley-4314-depositos-de-alquiler.txt)
     stamp: { text: 'en Ciudad Trujillo […] años 112 de la Independencia, 93 de la Restauración y 26 de la Era de Trujillo', law: 'ley-4314-depositos-de-alquiler', year: 1955 },
+    windows: [
+      { clip: '1951-cana', year: 1951, law: 'ley-16-92-codigo-de-trabajo', es: 'La caña está alta y el machete espera. Ese año el país aprueba su primer Código de Trabajo.', en: 'The cane stands tall and the machete waits. That year the country passes its first Labour Code.', de: 'Das Zuckerrohr steht hoch, die Machete wartet. In diesem Jahr verabschiedet das Land sein erstes Arbeitsgesetzbuch.' },
+    ],
     moments: [
       { law: 'ley-985-filiacion', year: 1945, big: true, es: 'Dos hijos, dos medidas', en: 'Two children, two measures', de: 'Zwei Kinder, zwei Maße' },
       { law: 'ley-387-casas-de-empeno', year: 1932, es: 'La mujer que debía llegar con un hombre', en: 'The woman who had to bring a man', de: 'Die Frau, die einen Mann mitbringen musste' },
@@ -92,6 +101,9 @@ const ERAS = [
       en: 'The city grows and the law catches up. Work gets today’s code, the ID and the voting card become one, public school is free by law, and violence inside the home begins to be punished.',
       de: 'Die Stadt wächst, und das Gesetz holt auf. Die Arbeit bekommt ihr heutiges Gesetzbuch, Ausweis und Wahlkarte werden eins, die öffentliche Schule ist laut Gesetz kostenlos, und Gewalt im eigenen Haus wird nun bestraft.',
     },
+    windows: [
+      { clip: '1992-libro', year: 1992, law: 'ley-16-92-codigo-de-trabajo', es: 'Cuarenta años de leyes sueltas le llueven a la mesa. El 29 de mayo, todo queda en un solo libro.', en: 'Forty years of loose laws rain down on the table. On 29 May, it all ends up in a single book.', de: 'Vierzig Jahre einzelner Gesetze regnen auf den Tisch. Am 29. Mai steht alles in einem einzigen Buch.' },
+    ],
     moments: [
       { law: 'ley-16-92-codigo-de-trabajo', year: 1992, big: true, es: 'El Código de Trabajo de hoy', en: 'Today’s Labour Code', de: 'Das heutige Arbeitsgesetzbuch' },
       { law: 'ley-116-80-infotep', year: 1980, es: 'Aprender un oficio', en: 'Learning a trade', de: 'Einen Beruf lernen' },

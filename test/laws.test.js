@@ -374,6 +374,12 @@ test('the visual history: eras touch and follow each other, every reference is a
     const next = ERAS[i + 1];
     assert.equal(e.to, next ? next.from - 1 : null, e.id);
     const pos = html.indexOf(`id="${e.id}"`); assert.ok(pos > at, e.id + ' in order'); at = pos;
+    // A window in time belongs to its era, rests on a history line of its law, and has its clip and first picture
+    for (const w of e.windows || []) {
+      assert.ok(w.year >= e.from && (!e.to || w.year <= e.to), w.clip); assert.ok(w.es && w.en && w.de, w.clip);
+      assert.ok((leyes.byId[w.law].history || []).some((h) => String(h.year) === String(w.year)), w.clip + ': no history line of ' + w.year);
+      for (const x of ['.mp4', '.webp']) assert.ok(fs.existsSync(path.join(__dirname, '../public/video/historia', w.clip + x)), w.clip + x);
+    }
     for (const f of [e.img, e.img + '-m']) assert.ok(fs.existsSync(path.join(__dirname, '../public/img/historia', f + '.webp')), f);
     assert.equal(e.moments.filter((m) => m.big).length, 1, e.id + ' leads with one moment');
     const pics = e.moments.filter((m) => m.pic).map((m) => m.pic); for (const x of pics) assert.ok(fs.existsSync(path.join(__dirname, '../public/img/leyes', x + '.webp')) && !e.moments.some((m) => m.law === x), x);

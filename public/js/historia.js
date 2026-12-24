@@ -176,6 +176,26 @@
     $$('.hx-cards > li, .hx-say, .hx-name, .hx-rights > li').forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('hx-wait'); io.observe(el); } });
   }
 
+  // ---------- windows in time: the shutters open and the scene moves while it is in view ----------
+  // The clip loads only when its window is near. With reduced motion or data saving nothing moves until asked.
+  var quiet = function () { var c = navigator.connection; return calm.matches || (c && c.saveData); };
+  $$('[data-hx-win]').forEach(function (win) {
+    var v = $('video', win), b = $('[data-hx-play]', win), want = !quiet(), seen = false;
+    var say = function () { var on = !v.paused; b.textContent = on ? b.dataset.on : b.dataset.off; b.classList.toggle('is-on', on); };
+    var go = function () { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p) p.catch(function () { say(); }); };
+    v.muted = true; b.hidden = false; say();
+    v.addEventListener('play', say); v.addEventListener('pause', say);
+    b.addEventListener('click', function () { win.classList.add('is-open'); want = v.paused; if (want) go(); else v.pause(); });
+    if (!('IntersectionObserver' in window) || calm.matches) return;
+    if (win.getBoundingClientRect().top > innerHeight * 0.6) win.classList.add('is-shut');
+    new IntersectionObserver(function (es) {
+      seen = es[es.length - 1].isIntersecting;
+      if (seen) win.classList.add('is-open');
+      if (seen && want) go(); else if (!seen && !v.paused) v.pause();
+    }, { threshold: 0.35 }).observe($('.hx-frame', win));
+    if (want) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; } } }, { rootMargin: '60% 0px' }).observe(win);
+  });
+
   // ---------- one thread through the whole road ----------
   var th = $('[data-hx-threads]'), live = $('[data-hx-live]'), pill = null;
   if (th) {
@@ -189,6 +209,7 @@
       eras.forEach(function (e) {
         var cards = 0, rows = 0;
         $$('.hx-cards > li', e).forEach(function (li) { var ok = !t || li.dataset.t === t; li.hidden = !ok; if (ok) { cards++; li.classList.add('in'); } });
+        $$('[data-hx-win]', e).forEach(function (w) { w.hidden = Boolean(t) && w.dataset.t !== t; });
         $$('.lw-timeline > li', e).forEach(function (li) { var ok = !t || li.dataset.t === t; li.hidden = !ok; if (ok) rows++; });
         $('[data-hx-n]', e).textContent = rows; n += rows;
         $('[data-hx-none]', e).hidden = !!cards || !rows; $('[data-hx-gone]', e).hidden = !!rows; var tip = $('.hx-m-h small', e); if (tip) tip.hidden = !cards;

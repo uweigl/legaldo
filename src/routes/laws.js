@@ -199,7 +199,7 @@ r.get('/leyes/historia', (req, res) => {
   const rows = timeline().map((x) => ({ ...x, t: E.threadOf(x.law.topic) }));
   const now = Math.max(new Date().getFullYear(), rows[rows.length - 1].year);
   const moment = (m) => ({ ...m, l: leyes.byId[m.law], h: E.lineOf(leyes, m), t: E.threadOf(leyes.byId[m.law].topic) });
-  const eras = E.ERAS.map((e) => ({ ...e, end: e.to || now, moments: e.moments.map(moment), rows: rows.filter((x) => E.eraOf(x.year) === e) }));
+  const eras = E.ERAS.map((e) => ({ ...e, end: e.to || now, moments: e.moments.map(moment), windows: (e.windows || []).map((w) => ({ ...w, l: leyes.byId[w.law], t: E.threadOf(leyes.byId[w.law].topic), film: Boolean(LV().video(w.law, res.locals.lang)) })), rows: rows.filter((x) => E.eraOf(x.year) === e) }));
   res.render('laws-history', {
     title: t('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte'),
     description: t('Un viaje visual de 1844 a hoy: la historia de la República Dominicana contada por sus leyes, época por época, en palabras sencillas.',

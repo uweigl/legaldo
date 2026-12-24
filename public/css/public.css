@@ -5727,6 +5727,41 @@ html:not(.js) .hx-odo, html:not(.js) .hx-fill, html:not(.js) .hx-thumb { display
 .hx-stamp q { display: block; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.5; margin-bottom: 0.4rem; }
 .hx-stamp a { font-weight: 600; }
 /* the light changes with the years: night, dawn, day, and dusk again */
+/* a window in time: wooden shutters that open on a short moving scene */
+.hx-wins { --hx-w: min(21rem, calc((100svh - 13rem) * 0.5625)); position: relative; display: grid; overflow-x: clip; gap: clamp(2.6rem, 6vw, 4.4rem) clamp(2rem, 6vw, 5rem); justify-content: center; padding: clamp(2.4rem, 6vw, 5rem) clamp(1.1rem, 4vw, 3rem) 0; background: #1d150e; }
+.hx-dawn .hx-wins { background: #43301f; }
+.hx-day .hx-wins { background: #f4ead8; color: var(--hx-ink); }
+.hx-dusk .hx-wins { background: #101d33; }
+.hx-win { --hx-wood: #2f8f8a; --hx-wood-2: #1f6b67; display: grid; grid-template-columns: minmax(0, max(13rem, var(--hx-w))) minmax(0, 25rem); align-items: center; gap: clamp(1.4rem, 5vw, 4rem); margin: 0; }
+.hx-wins-2 .hx-win { grid-template-columns: minmax(0, max(13rem, var(--hx-w))); align-items: start; gap: 1.6rem; }
+.hx-wins-2 { grid-template-columns: repeat(2, minmax(0, max(13rem, var(--hx-w)))); }
+#republica .hx-win { --hx-wood: #6d4a2f; --hx-wood-2: #4c3220; }
+#trabajo-y-escuela .hx-win { --hx-wood: #cf6152; --hx-wood-2: #a5463a; }
+.hx-frame { position: relative; perspective: 70rem; padding: 0.8rem; border-radius: 6px; background: linear-gradient(135deg, #fbf6ea, #ded2bb); box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
+.hx-frame::after { content: ""; position: absolute; left: -0.7rem; right: -0.7rem; bottom: -0.85rem; height: 1.15rem; border-radius: 3px; background: linear-gradient(180deg, #f6eedd, #c6b797); box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.7); }
+.hx-glass { overflow: hidden; background: #17110c; }
+.hx-glass video { display: block; width: calc(100% + 1px); height: auto; aspect-ratio: 9 / 16; }
+.hx-leaf { position: absolute; z-index: 1; top: 0.8rem; bottom: 0.8rem; left: 0.8rem; width: calc(50% - 0.8rem); box-sizing: border-box; border: 0.7rem solid var(--hx-wood); border-top-width: 1.1rem; border-bottom-width: 1.1rem; background: repeating-linear-gradient(180deg, var(--hx-wood) 0 0.62rem, var(--hx-wood-2) 0.86rem, rgba(0, 0, 0, 0.62) 0.88rem 0.96rem); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.22); transform-origin: 0 50%; visibility: hidden; transform: rotateY(-104deg); }
+.hx-leaf + .hx-leaf { left: auto; right: 0.8rem; transform-origin: 100% 50%; transform: rotateY(104deg); }
+.is-shut:not(.is-open) .hx-leaf { visibility: visible; transform: none; }
+.is-shut.is-open .hx-leaf { transition: transform 1.5s cubic-bezier(0.5, 0.05, 0.25, 1) 0.15s, visibility 0s linear 1.65s; }
+.is-shut .hx-glass video { filter: brightness(0.35); transition: filter 1.6s ease-out 0.3s; }
+.is-shut.is-open .hx-glass video { filter: none; }
+.hx-win figcaption { color: inherit; font-size: 1.12rem; line-height: 1.55; text-align: left; }
+.hx-win figcaption p { margin: 0.5rem 0 0; }
+.hx-w-y { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1; color: var(--hx-gold); font-variant-numeric: lining-nums; }
+.hx-day .hx-w-y { color: #8a5a12; }
+.hx-wins-2 .hx-w-y { font-size: 3rem; }
+.hx-win figcaption .hx-w-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; margin-top: 0.9rem; }
+.hx-w-go a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: 700; }
+.hx-w-play { min-height: 2.75rem; padding: 0.4rem 1.05rem; border: 1.5px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.hx-w-play::before { content: "▶"; margin-right: 0.5rem; font-size: 0.85em; }
+.hx-w-play.is-on::before { content: "❚❚"; letter-spacing: -0.1em; }
+@media (max-width: 760px) {
+  .hx-win, .hx-wins-2 .hx-win { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .hx-wins, .hx-wins-2 { grid-template-columns: minmax(0, 23rem); }
+  .hx-frame { box-sizing: border-box; width: min(100%, max(13rem, calc((100svh - 15rem) * 0.5625))); margin-inline: auto; }
+}
 .hx-moments { position: relative; padding: clamp(2.6rem, 7vw, 5.5rem) 0 clamp(3.4rem, 9vw, 7rem); background: #1d150e; }
 .hx-dawn .hx-moments { background: #43301f; }
 .hx-day .hx-moments { background: #f4ead8; color: var(--hx-ink); }

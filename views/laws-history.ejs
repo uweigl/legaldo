@@ -66,6 +66,15 @@
         </div>
       </div>
     </div>
+    <% if (e.windows.length) { %><div class="hx-wins<%= e.windows.length > 1 ? ' hx-wins-2' : '' %>"><% e.windows.forEach((w) => { %>
+      <figure class="hx-win" data-hx-win data-t="<%= w.t %>">
+        <div class="hx-frame"><div class="hx-glass">
+          <video width="540" height="960" muted loop playsinline preload="none" poster="<%= A('/video/historia/' + w.clip + '.webp') %>" data-src="<%= A('/video/historia/' + w.clip + '.mp4') %>" aria-label="<%= tr('Escena animada: ', 'Moving scene: ', 'Bewegte Szene: ') + L(w) %>"></video>
+        </div><i class="hx-leaf" aria-hidden="true"></i><i class="hx-leaf" aria-hidden="true"></i></div>
+        <figcaption><span class="hx-w-y"><%= w.year %></span><p><%= L(w) %></p>
+          <p class="hx-w-go"><button type="button" class="hx-w-play" data-hx-play hidden data-on="<%= tr('Parar la escena', 'Stop the scene', 'Szene anhalten') %>" data-off="<%= tr('Mover la escena', 'Play the scene', 'Szene abspielen') %>"></button><a href="/leyes/<%= w.law %><%= w.film ? '/video' : '' %>"><%= w.film ? tr('Ver el video completo', 'Watch the full video', 'Ganzes Video ansehen') : label(w.l, L) %> →</a></p></figcaption>
+      </figure><% }) %>
+    </div><% } %>
     <div class="hx-moments" data-hx-moments>
       <div class="wrap">
         <h3 class="hx-m-h"><%= span(e) %><% if (i === 0) { %> <small><%= tr('Toque un momento para abrirlo', 'Tap a moment to open it', 'Tippen Sie einen Moment an, um ihn zu öffnen') %></small><% } %></h3>
