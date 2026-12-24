@@ -281,6 +281,37 @@ test('a greeting is greeted back, and where someone is from does not change the 
   assert.equal(c.state().asked.lastSvc, svc);
 });
 
+test('severance, time limits and jail for a debt: the written answer that fits their story', async () => {
+  // someone who was fired never reads the "No" about resigning
+  for (const [l, fired, quit, q] of [['es', 'me botaron del trabajo', 'renuncié a mi trabajo', '¿me tocan prestaciones?'], ['en', 'I was just fired', 'I quit my job', 'do I get severance?'], ['de', 'mir wurde gerade gekündigt', 'ich habe gekündigt', 'Bekomme ich eine Abfindung?']]) {
+    let c = open(l); await c.say(fired); let r = await c.say(q);
+    assert.match(r.text, /desahucio/, q); assert.doesNotMatch(r.text, /\b(No|Nein)\. /, q);
+    assert.ok(r.links.includes('/herramientas/prestaciones-laborales'), q);
+    c = open(l); await c.say(quit); r = await c.say(q);
+    assert.match(r.text, /^(Si usted renunció: No|If you resigned: No|Wenn Sie selbst gekündigt haben: Nein)\./, q);
+  }
+  // the two months are said of a job that ended, and of nothing else
+  const two = /2 meses|dos meses|2 months|two months|2 Monate|zwei Monate/i;
+  for (const [l, q, fired, crash, lease] of [['es', '¿qué plazo tengo?', 'me botaron del trabajo', 'me chocaron el carro', 'mi casero no me devuelve el deposito'], ['en', 'how long do I have to claim?', 'I was just fired', 'I was in a car accident', 'my landlord will not return my deposit'], ['de', 'Welche Frist habe ich?', 'mir wurde gerade gekündigt', 'ich hatte einen Autounfall', 'mein Vermieter gibt mir die Kaution nicht zurück']]) {
+    for (const [story, is] of [[fired, true], [crash, false], [lease, false], [null, false]]) {
+      const c = open(l); if (story) await c.say(story);
+      const r = await c.say(q);
+      assert.equal(two.test(r.text), is, `${story}: ${r.text}`);
+      assert.ok(r.links.some((u) => u.startsWith(is ? '/leyes/ley-16-92' : '/herramientas/plazos-para-reclamar')), `${story}: ${r.links}`);
+    }
+  }
+  assert.doesNotMatch((await (async () => { const c = open('es'); await c.say('mi casero no me devuelve el deposito'); return c.say('¿qué plazo tengo para demandar?'); })()).text, /laboral/);
+  // the Constitution's answer about debts, and the debt's own service
+  for (const [l, q] of [['es', '¿me pueden meter preso por deudas?'], ['en', 'can I go to jail for debt?'], ['de', 'Kann ich wegen Schulden ins Gefängnis kommen?']]) {
+    const r = await first(l, q);
+    assert.ok(r.links.includes('/leyes/constitucion-dominicana'), q); assert.equal(r.services[0], 'deudas', q);
+  }
+  const c = open('en'); await c.say('I owe the bank money');
+  assert.ok((await c.say('can they put me in jail for this?')).links.includes('/leyes/constitucion-dominicana'));
+  const d = open('es'); await d.say('mi hermano esta preso');
+  assert.ok(!(await d.say('puedo ir preso yo?')).links.includes('/leyes/constitucion-dominicana'));
+});
+
 test('a signed-in client is sent to the page that shows it', async () => {
   const cases = [{ id: 7, ref: 'JR-2026-0007', service: 'Divorcio', title: 'Suba el acta', text: '', href: '/portal/casos/7', cta: 'Abrir', wait: false }];
   const c = open('es', '/', cases);

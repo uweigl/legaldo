@@ -252,7 +252,7 @@
     [/\b(de|tiene|con|is|aged?) 1[0-7]( anos)?\b.*\b(embarazad\w*|pregnant)|\b1[0-7][- ]year[- ]old\b.*\bpregnant|\b(embarazad\w*|pregnant)\b.*\b(de|tiene|is|aged?) 1[0-7]( anos)?\b(?! (semanas|weeks))/, 'agresion-sexual', 1],
     [/\b(mi ex|la (mama|madre)|el (papa|padre)|my ex\w*|(his|her|their|the) (mother|father)|she|he|ella)\b.*\b(no me (deja|dejan|permite)|won'?t let me|will not let me|doesn'?t let me)\b.*\b(ver|see)\b.*\b(hij\w*|nin[oa]s?|son|daughter|kids?|child(ren)?)\b/, 'hijos', 1],
     [/\b(estafaron|estafo|enganaron|scammed|defrauded|cheated)\b.*\b(solar|terreno|casa|apartamento|villa|land|house|condo|apartment|property)\b/, 'estafa-inmobiliaria', 1],
-    [/\bno (puedo|aguanto) mas con (las|mis|tantas) deudas\b|\bno puedo pagar (las|mis|tantas) deudas\b|^(le |les |yo )*debo (dinero|mucho|cuartos)\b|\ble debo (dinero |cuartos )?al banco\b|\bi owe (them|him|her|money|a lot)\b|^(i have|i am in|tengo) (a lot of |many |muchas |a )?(debts?|deudas?)\W*$|\b(can'?t|cannot) (pay|keep up with) (my|the) debts?\b/, 'deudas', 1],
+    [/\bno (puedo|aguanto) mas con (las|mis|tantas) deudas\b|\bno puedo pagar (las|mis|tantas) deudas\b|^(le |les |yo )*debo (dinero|mucho|cuartos)\b|\ble debo (dinero |cuartos )?al banco\b|\bi owe (them|him|her|money|a lot|the bank|my bank|the credit card|\w+ thousand)\b|^(i have|i am in|tengo) (a lot of |many |muchas |a )?(debts?|deudas?)\W*$|\b(can'?t|cannot) (pay|keep up with) (my|the) debts?\b/, 'deudas', 1],
     [/^(?!.*\b(agua|filtra\w*|gotera\w*|humedad|constru\w*|obra|water|leak\w*|build\w*)\b).*\b(problemas?|pleitos?|lio|pelea|ruidos?|bulla|musica|issues?|problems?|trouble|noise|noisy|music)\b.*\b(vecin\w*|neighbou?rs?)\b|\b(vecin\w*|neighbou?rs?)\b.*\b(ruidos?|bulla|musica|noise|noisy|music)\b/, 'vecinos', 1],
     [/\bme (asaltaron|atracaron)\b|\bi (was|got) (robbed|mugged)\b/, 'robo-recuperacion', 1],
     [/\b(landlord|caser[oa]|duen[oa])\b.*\b(evicting|to evict|kick\w* (me|us) out|throw\w* (me|us) out|wants? (me|us) out|(me|nos) quiere\w* (sacar|desalojar|botar)|sacar(me|nos))\b/, 'inquilino', 1],
@@ -559,6 +559,8 @@
       if (!hit || (hit.sure ? hit.score < (general ? 0.7 : 0.8) : hit.score < 1)) return false;
       // a law answers only when it is clearly the one asked about: a wrong law is worse than none
       if (which === '_law' && !(hit.sure && hit.score >= 0.95)) return false;
+      // "can I go to jail?" of a brother under arrest is not the one about debts
+      if (/\b(preso|jail)\b.*\b(deuda|debt)\b/.test(plain(hit.doc.q)) && !OWES.test(plain(text + ' ' + story.join(' '))) && !debtStory()) return false;
       sayDoc(hit.doc);
       return true;
     });
@@ -717,6 +719,52 @@
     return true;
   };
 
+  // ---- "Do I get severance?", "how long do I have?", "can I go to jail for this?": the written answer that fits their story ----
+  // A written question that is close in words is not always about them: someone who was fired must not read what is owed on resigning.
+  var SEVERANCE = /^(y |and |entonces |so )?(a mi )?(no )?(me )?(tocan?|tengo derecho|corresponden?|deben pagar\w*|tienen que (pagar\w*|dar\w*)|pagan|dan)\b.{0,12}\b(prestaciones|liquidacion|cesantia|preaviso)( laborales)?\W*$|^(so |and )?(do|will|would|should|can) i (get|receive|have a right to|claim) (any |my |a )?severance( pay)?\W*$|^(so |and )?am i (entitled to|owed|due|getting) (any |a )?severance( pay)?\W*$/;
+  var SEVERANCE_DE = /^(und )?(bekomme?|kriege?|erhalte|habe) ich\b.{0,30}\babfindung\W*$|^(und )?steht mir\b.{0,20}\babfindung zu\W*$/;
+  var QUIT = /\b(renunci\w*|dimiti\w*|i (just |have )?(quit|resigned)|my resignation)\b/, QUIT_DE = /\bich (habe|hab)( \w+)? (selbst )?(gekundigt|gekuendigt)\b/;
+  var JOB_ENDED = /\b(me (botaron|despidieron|cancelaron|desahuciaron|sacaron)|despid\w*|desahucio|(got|was|been|were|just) (\w+ )?(fired|dismissed|let go|laid off)|(fired|dismissed|let) me)\b/;
+  var TIME_LEFT = /^(y |and |but |pero )?((que|cual es (el|mi)|hay( algun| un)?|tengo( algun| un)?) (plazo|fecha limite)( (tengo|hay))?|(cuanto tiempo|hasta cuando) (tengo|hay|puedo))( (yo|para (hacer(lo)?|eso|reclamar(lo)?|demandar?(lo)?|poner la demanda)|reclamar(lo)?|demandar?(lo)?))*\W*$|^(so |and |but )?(how (long|much time) do i have( left)?|(is there|do i have) (a|any) (deadline|time limit)|what('?s| is) (the|my) (deadline|time limit)|until when can i|how long can i wait|when is it too late)( (for that|for this|for it|to (claim|sue|file|act|complain|do (it|something|this))( (it|this|them|him|her|a claim|a complaint|(my|the) \w+))?|claim|sue))*\W*$/;
+  var TIME_LEFT_DE = /^(und |aber )?(wie (lange|viel zeit) (habe|hab) ich\b.{0,45}|(welche|was fur eine) frist (habe ich|gilt|gibt es)\b.{0,15}|gibt es (da |hier )?eine frist\b.{0,15}|bis wann (kann|muss) ich( das| es)?( \w+)?)\W*$/;
+  var TO_JAIL = /^(y |and |pero |but )?(me |nos )?(pueden|puede|podrian|van a|va a) (\w+ )?(meter(me|nos)?|mandar(me)?|llevar(me)?) (preso|presa|presos|a la carcel)\b|^(y |pero )?((puedo|voy a) ir(me)?|ire) (preso|presa|a la carcel)\b|^(and |but |so )?(can|could|will) (i|we|they|he|she|the bank)\b.{0,16}\b(jail(ed)?|prison)\b/;
+  var TO_JAIL_DE = /^(und |aber )?(kann|konnen|muss|komme|werde) (ich|sie|die|er|man)\b.*\b(gefangnis|haft)\b/;
+  var lawQ = function (list, law, re) { return list.filter(function (d) { return d.lw && (d.u || '').split('#')[0] === '/leyes/' + law && re.test(plain(d.q)); })[0]; };
+  var ofStory = function (p) {
+    var q = p.replace(/^[¿¡\s]+/, ''), raw = LG === 'de' ? plain(heard).trim() : '';
+    var told0 = plain(story.join('. ')), kind = SEVERANCE.test(q) || SEVERANCE_DE.test(raw) ? 'severance' : TIME_LEFT.test(q) || TIME_LEFT_DE.test(raw) ? 'time' : (TO_JAIL.test(q) || TO_JAIL_DE.test(raw)) && (debtStory() || OWES.test(q + ' ' + told0) || /\bschulden\b/.test(raw)) && !/\b(arrest\w*|detuv\w*|detenid\w*|pres[oa] a|allan\w*)\b/.test(told0) ? 'jail' : null;
+    if (!kind) return false;
+    var all = told0, id = asked.lastSvc || pageSvc || '', area = (Opt.areaOf(id) || {}).id;
+    var job = area === 'trabajo' || (!id && Mind.understand(all).topic === 'trabajo');
+    resume = pending;
+    library().then(function (list) {
+      var byId = function (x) { return list.filter(function (d) { return d.id === x; })[0]; }, d = null, before = '';
+      if (kind === 'jail') d = lawQ(list, 'constitucion-dominicana', /\b(deudas?|debts?)\b/);
+      else if (kind === 'severance') {
+        var quit = QUIT.test(all) || QUIT_DE.test(plain(brief.join('. ')));
+        d = quit ? list.filter(function (x) { return x.u === '/herramientas/prestaciones-laborales' && /\b(si renuncio|if i resign)\b/.test(plain(x.q)); })[0] : lawQ(list, 'ley-16-92-codigo-de-trabajo', /\bdesahucio\b.*\bdespido\b/);
+        before = quit ? T('Si usted renunció: ', 'If you resigned: ', 'Wenn Sie selbst gekündigt haben: ') : T('Depende de cómo terminó el trabajo. ', 'It depends on how the job ended. ', 'Es kommt darauf an, wie das Arbeitsverhältnis endete. ');
+      } else {
+        d = /\b(horas extras?|overtime)\b/.test(all) ? byId('dl:horas-extra')
+          : id === 'salarios-atrasados' ? byId('dl:laboral-otro')
+          : /^(prestaciones-reclamo|despido-revision|dimision\w*)$/.test(id) || job && (JOB_ENDED.test(all) || QUIT.test(all)) ? lawQ(list, 'ley-16-92-codigo-de-trabajo', /\b(cuanto tiempo tengo|how long do i have)\b/)
+          : /^accidente-(transito|sin-seguro)$/.test(id) ? byId('dl:accidente')
+          : /^(sucesion|impuesto-sucesoral)$/.test(id) && !/reclam|demand|claim|sue/.test(q) ? lawQ(list, 'ley-2569-impuesto-sucesoral', /\b(plazo|deadline)\b/) : null;
+      }
+      if (kind !== 'time' && !d) throw 0;
+      pending = null;
+      var tool = { u: '/herramientas/plazos-para-reclamar', t: T('¿Hasta cuándo puedo reclamar?', 'How long do I have to claim?', 'Bis wann kann ich Ansprüche geltend machen?') };
+      if (!d) return leoSays([{ text: id || all ? T('El plazo cambia según el asunto, y no tengo escrito el del suyo: prefiero no adivinar. Un abogado de Juris se lo dice al leer su caso; no espere para enviarlo. Los plazos más comunes están en esta herramienta gratis:', 'The time limit changes with the matter, and I do not have yours written down: I would rather not guess. A Juris lawyer tells you on reading your case; do not wait to send it. The most common limits are in this free tool:', 'Die Frist hängt von der Angelegenheit ab, und Ihre habe ich nicht aufgeschrieben: Ich möchte nicht raten. Das Juris-Anwaltsteam nennt sie Ihnen, wenn es Ihren Fall liest; warten Sie nicht mit dem Senden. Die häufigsten Fristen stehen in diesem kostenlosen Werkzeug:')
+        : T('El plazo cambia según el asunto: un despido, un accidente y una deuda tienen cada uno el suyo. ¿De qué se trata? También puede verlo en esta herramienta gratis:', 'The time limit changes with the matter: a dismissal, an accident and a debt each have their own. What is it about? You can also see it in this free tool:', 'Die Frist hängt von der Angelegenheit ab: Entlassung, Unfall und Schulden haben jeweils eine eigene. Worum geht es? Sie finden sie auch in diesem kostenlosen Werkzeug:'), links: [tool] }], 'steady');
+      var x = d._show || d, links = linksOf(x).slice(0, 1);
+      if (kind === 'severance') { links.push({ u: '/herramientas/prestaciones-laborales', t: T(TOOLN['prestaciones-laborales'][0], TOOLN['prestaciones-laborales'][1], TOOLN['prestaciones-laborales'][2]) }); if (!id) { asked.lastSvc = 'prestaciones-reclamo'; keep(); } }
+      links = links.filter(function (l, i) { return links.findIndex(function (y) { return y.u === l.u; }) === i; });
+      if (kind === 'jail') { id = id && id !== 'amparo' ? id : 'deudas'; asked.lastSvc = id; keep(); links.push({ u: '/servicios/' + id, t: T('Ver el servicio y su precio', 'See the service and its price', 'Leistung und Preis ansehen') }, { u: '/empezar?servicio=' + id, t: T('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') }); }
+      leoSays([{ text: before + (d.lw ? T('La Biblioteca Juris lo explica así: ', 'The Juris Library explains it like this: ', 'Die Juris-Bibliothek erklärt es so: ') : '') + x.a, links: links }], 'steady');
+    }).catch(function () { resume = null; tell(heard); });
+    return true;
+  };
+
   // ---- A signed-in client asks about a payment, a paper, a date or their lawyer: the page that shows it ----
   var clientAsks = function (p) {
     var q = p.replace(/^[¿¡\s]+/, ''), say1 = null, link = null;
@@ -818,6 +866,8 @@
     [/^ich (will|mochte|kann) nicht (mehr|weiter) ?leben\W*$|^ich (will|mochte) (nur noch |einfach )?sterben\W*$/, 'i want to die'],
     [/\bich (will|mochte|werde) (mich (umbringen|toten)|mir (das|mein) leben nehmen)|\bich denke an selbstmord|\bich bin suizidal/, 'i want to kill myself'],
     [/^(ja,? )?ich bin (jetzt |wieder )?(in sicherheit|sicher)\W*$/, 'i am safe'],
+    [/^(mir|ich) (wurde|bin|wurd|werde) (\w+ )?(gekundigt|entlassen|gefeuert)( worden)?\W*$/, 'i was fired'],
+    [/^ich (habe|hab) (\w+ )?(selbst |selber )?gekundigt\W*$/, 'i quit my job'],
     [/^(er|sie) ist (schon |jetzt )?(weg|gegangen)\W*$/, 'he left'],
     [/\b(er|sie) steht (gerade |jetzt )?vor (der|meiner) (haus)?tur\b/, 'he is outside the door'],
     [/\bjemand (bricht|versucht) (gerade |jetzt )?(bei mir |in mein haus |in meine wohnung )?(ein|einzubrechen)\b/, 'someone is breaking into my house'],
@@ -862,6 +912,7 @@
     if (!answer.inner && D.client && clientAsks(p)) return;
     if (!answer.inner && CASE_Q.test(p.replace(/^[¿¡\s]+/, ''))) return myCases();
     if (!answer.inner && direct(p)) return;
+    if (!answer.inner && ofStory(p)) return;
     if (!answer.inner && /\b(en que|cual|which|what) (carcel|destacamento|cuartel|jail|prison|police station)\b|^(donde|a donde) (lo|la|los) (tienen|llevaron)|^where (is he|is she|are they|did they take (him|her|them)|are they holding (him|her|them))\W*$/.test(p.replace(/^[¿¡\s]+/, ''))) {
       if (!asked.lastSvc) asked.lastSvc = 'familiar-detenido'; keep();
       return leoSays([{ text: T('Eso no lo puedo ver yo. Escriba su nombre completo, su cédula si la tiene, y dónde y a qué hora se lo llevaron: es lo primero que un abogado pregunta.', 'I cannot see that. Write their full name, their ID number if you have it, and where and at what time they were taken: it is the first thing a lawyer asks.', 'Das kann ich nicht sehen. Schreiben Sie den vollen Namen, die Ausweisnummer, falls Sie sie haben, und wo und wann die Person mitgenommen wurde: Das ist das Erste, was ein Anwalt oder eine Anwältin fragt.'), send: true }], 'tender');
