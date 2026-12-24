@@ -10,7 +10,8 @@ const guides = require('../config/guides');
 const pay = require('./pay');
 
 const num = (n) => Number(n).toLocaleString('en-US');
-const low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+// "ID or passport" and "DGII notice" keep their capitals inside a sentence
+const low = (t) => (/^\p{Lu}\p{Lu}/u.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
 const list = (xs, and) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join('; ') + '; ' + and + ' ' + xs[xs.length - 1]);
 
 // The heading of a guide section that tells the procedure itself, in the order a person goes through it
