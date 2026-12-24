@@ -25,15 +25,17 @@ class El {
 // answers: a cache of what the site returns, shared by the conversations of one test file
 module.exports = function chats(base, answers = new Map()) {
   const finders = {};
-  return function open(lang = 'es', url = '/') {
+  // cases: what a signed-in client's /portal/leo.json returns (nobody is signed in without it)
+  return function open(lang = 'es', url = '/', cases = null) {
     let open = 0, now = [];
     const log = new El('ol'), input = new El('input'), form = new El('form'), box = new El('div'), panel = new El('details');
     form.find = { 'input:not([type=hidden])': input };
     box.find = { '[data-chat-log]': log, form };
     box.near = { details: panel };
-    box.dataset = { hello: 'hello', send: 'send', office: 'office', consult: '/consulta', name: '' };
+    box.dataset = { hello: 'hello', send: 'send', office: 'office', consult: '/consulta', name: '', ...(cases ? { client: '1' } : {}) };
     const store = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
     const fetchJson = (u) => {
+      if (cases && u === '/portal/leo.json') return Promise.resolve({ ok: true, json: async () => ({ cases }) });
       const full = u + (/[?&]hl=/.test(u) ? '' : (u.includes('?') ? '&' : '?') + 'hl=' + lang);
       if (!answers.has(full)) answers.set(full, fetch(base + full).then(async (r) => ({ ok: r.ok, text: await r.text() })));
       open++;
@@ -73,10 +75,11 @@ module.exports = function chats(base, answers = new Map()) {
       state,
       // What Leo answers: { text, links, services } of the messages after this one
       async say(text) {
-        input.value = text; form.fire('submit'); await settle();
+        const from = log.kids.length; input.value = text; form.fire('submit'); await settle();
+        const shown = log.kids.slice(from).filter((k) => /chat-leo/.test(k.className) && !/typing/.test(k.className)).flatMap((k) => k.kids.filter((x) => x.tag === 'p').map((x) => x.textContent)).join('\n');
         const turns = state().turns, at = turns.map((t) => t.who === 'me' && t.text === text).lastIndexOf(true), out = turns.slice(at + 1);
         const links = out.flatMap((t) => (t.links || []).flatMap((l) => (l.go ? [l.u, '/empezar?servicio=' + l.go] : [l.u])));
-        return { text: out.map((t) => t.text).join('\n'), links, services: [...new Set(links.map((l) => (/^\/servicios\/([a-z0-9-]+)$/.exec(l) || [])[1]).filter(Boolean))], send: out.some((t) => t.send) };
+        return { shown, text: out.map((t) => t.text).join('\n'), links, services: [...new Set(links.map((l) => (/^\/servicios\/([a-z0-9-]+)$/.exec(l) || [])[1]).filter(Boolean))], send: out.some((t) => t.send) };
       },
       // The options under his latest message, and a tap on one of them
       options: () => { const last = log.kids.filter((k) => k.kids).at(-1), ul = last && last.kids.find((k) => k.className === 'chat-opts'); return ul ? ul.kids.map((li) => li.kids[0]) : []; },

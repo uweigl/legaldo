@@ -209,3 +209,75 @@ test('German, turn by turn: the follow-up questions stay with the service he fou
   assert.equal((await e.say('er gibt mir die Kaution nicht zurück')).services[0], 'inquilino');
   assert.equal((await open('de').say('Kann ich einen Termin ausmachen?')).links[0], '/consulta');
 });
+
+test('a change of mind changes the service, and a correction keeps it', async () => {
+  for (const [l, a, b, id] of [['es', 'quiero abrir una empresa', 'olvidalo, primero quiero registrar la marca', 'marca'], ['es', 'quiero divorciarme', 'mejor no, lo que quiero es la pension de mis hijos', 'hijos'],
+    ['en', 'i had a car accident', 'forget it, i want to register a trademark', 'marca'], ['en', 'someone owes me money', 'no wait, i owe them', 'deudas'], ['de', 'ich möchte eine Firma gründen', 'eigentlich möchte ich eine Marke eintragen', 'marca']]) {
+    const c = open(l); await c.say(a);
+    assert.equal((await c.say(b)).services[0], id, b);
+    assert.equal(c.send().url, `/empezar?servicio=${id}#description`, b);
+  }
+  // "I resigned" and "it was urgent" are facts of the same matter: noted, and his question stays
+  const c = open('es'); await c.say('me botaron del trabajo'); const held = c.state().pending;
+  const r = await c.say('no perdon, en realidad yo renuncie');
+  assert.ok(r.text.startsWith('Anotado.') && r.text.endsWith(held.q));
+  assert.deepEqual(c.state().pending, held);
+  assert.equal(c.state().asked.lastSvc, 'prestaciones-reclamo');
+  assert.equal((await c.say('es urgente')).text, 'Anotado. ' + held.q);
+});
+
+test('two matters in one message: he asks which first, and the other stays one tap away', async () => {
+  const c = open('es');
+  let r = await c.say('me botaron y ademas me chocaron el carro');
+  assert.deepEqual(r.services, ['prestaciones-reclamo', 'accidente-transito']);
+  assert.match(r.text, /¿Con cuál empezamos\?/);
+  r = await c.say('el choque');
+  assert.deepEqual(r.services, ['accidente-transito']);
+  await c.say('ayer'); await c.say('no hay acta'); await c.say('no se');
+  assert.equal((await c.tap('Ver el otro asunto')).svc, 'prestaciones-reclamo');
+  const e = open('en'); await e.say('i want a divorce and i also need residency');
+  assert.deepEqual((await e.say('the residency first')).services, ['residencia-temporal']);
+  // one matter told with "and" is not two
+  assert.doesNotMatch((await first('es', 'me botaron y no me pagaron')).text, /dos asuntos/);
+});
+
+test('danger comes before any service: 911, then the legal side once they are safe', async () => {
+  for (const [l, q, ok, id] of [['es', 'mi marido me esta golpeando ahora mismo', 'ya estoy a salvo', 'violencia'], ['es', 'alguien esta intentando entrar a mi casa con un cuchillo', 'ya se fue, que hago', 'querella'], ['de', 'mein Mann schlägt mich gerade', 'ich bin in Sicherheit', 'violencia']]) {
+    const c = open(l); let r = await c.say(q);
+    assert.deepEqual([r.links, r.services], [['tel:911'], []], q);
+    r = await c.say(ok);
+    assert.equal(r.services[0], id, ok);
+  }
+  for (const [l, q] of [['es', 'me quiero morir'], ['en', 'i want to end my life'], ['de', 'ich will nicht mehr leben'], ['es', 'voy a matar a mi vecino']]) {
+    const r = await first(l, q);
+    assert.deepEqual([r.links, r.services], [['tel:911'], []], q);
+  }
+  // told afterwards, it is a case
+  assert.equal((await first('es', 'me asaltaron anoche con una pistola')).services[0], 'robo-recuperacion');
+  assert.equal((await first('es', 'mi esposo me pega y me quiero divorciar')).services[0], 'violencia');
+  assert.doesNotMatch((await first('es', 'mi hija de 14 esta embarazada de un hombre de 30')).text, /alegra|Felicidades|buena noticia/);
+});
+
+test('money worries, trust and small talk keep the service in hand', async () => {
+  const c = open('es'); await c.say('cuanto cuesta un divorcio');
+  for (const q of ['es muy caro', 'no tengo esa cantidad']) { const r = await c.say(q); assert.match(r.text, /mitad/, q); assert.ok(r.links.includes('/empezar?servicio=divorcio'), q); }
+  for (const q of ['ustedes son estafadores?', 'como se que son abogados de verdad']) assert.ok((await c.say(q)).links.includes('/seguridad'), q);
+  assert.equal(c.send().url, '/empezar?servicio=divorcio#description');
+  // a law answer in between does not change what the story is about
+  const d = open('es'); await d.say('detuvieron a mi hermano anoche'); await d.say('en que carcel esta?');
+  assert.match((await d.say('cuanto cuesta')).text, /Familiar arrestado/);
+  // "sí" to his offer is the way to start
+  const e = open('en'); await e.say('my brother was arrested in santo domingo'); await e.say('he is american');
+  assert.ok((await e.say('yes please')).links.includes('/empezar?servicio=familiar-detenido'));
+});
+
+test('a signed-in client is sent to the page that shows it', async () => {
+  const cases = [{ id: 7, ref: 'JR-2026-0007', service: 'Divorcio', title: 'Suba el acta', text: '', href: '/portal/casos/7', cta: 'Abrir', wait: false }];
+  const c = open('es', '/', cases);
+  assert.match((await c.say('como va mi caso?')).shown, /JR-2026-0007/);
+  assert.ok((await c.say('ya pague, lo recibieron?')).links.includes('/portal/pagos'));
+  assert.ok((await c.say('quiero hablar con mi abogado')).links.includes('/portal/mi-abogado'));
+  assert.match((await c.say('cuando es mi audiencia?')).shown, /fechas/);
+  assert.ok(!JSON.stringify(c.state().turns).includes('JR-2026-0007'), 'their case is not kept in the browser');
+  assert.equal((await c.say('tambien quiero hacer un testamento')).services[0], 'testamento');
+});

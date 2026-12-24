@@ -6249,6 +6249,12 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   .lia-talk .chat-face { position: static; margin: 0; padding: .25rem .5rem; }
   .lia-talk .chat-leo-stage, .lia-talk .chat-leo-stage .guide-bird, .lia-talk .chat-leo-stage .leo-live { width: 56px; height: 56px; }
 }
+/* While the phone's keyboard is open (leo-talk.js measures what is left): only the conversation and the text box */
+body .lia.lia-talk.lia-kb { transform: none; }
+body .lia.lia-talk.lia-kb .lia-panel { position: fixed; top: calc(var(--kb-top) + .3rem); right: .4rem; bottom: auto; left: .4rem; width: auto; height: calc(var(--kb-h) - .6rem); max-height: none; padding: .6rem; overflow: hidden; animation: none; }
+body .lia.lia-talk.lia-kb .chat { display: flex; flex-direction: column; gap: .5rem; height: 100%; max-height: none; }
+body .lia.lia-talk.lia-kb .chat-log { flex: 1 1 auto; min-height: 0; max-height: none; }
+.lia-kb :is(.chat-face, .chat-privacy, .chat-foot, .lia-steps, .office-chip, .lia-links, .lia-tools), .lia-kb > summary { display: none !important; }
 
 /* Long lists: the browser lays out only the areas near the screen (catalog, area pages, the intake's service picker) */
 .cat-area, .pk .pk-group { content-visibility: auto; contain-intrinsic-block-size: auto 640px; }
