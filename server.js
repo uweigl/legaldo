@@ -162,7 +162,7 @@ app.use((req, res, next) => {
     user: req.user,
     flash,
     path: req.path,
-    privatePage: sec.PRIVATE_PAGE.test(req.path) || /^\/admin(\/|$)/i.test(req.path),   // no recorder on it (top.ejs)
+    privatePage: sec.PRIVATE_PAGE.test(req.path) || /^\/admin(\/|$)/i.test(req.path) || require('./src/replays').NOT_RECORDED.test(req.path),   // no recorder on it (top.ejs)
     csrfField: `<input type="hidden" name="_csrf" value="${csrf}">`,
     year: new Date().getFullYear(),
     hasTemplates: anyPublished(),

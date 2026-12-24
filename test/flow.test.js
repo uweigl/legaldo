@@ -3108,6 +3108,16 @@ test('grabaciones: a visitor’s pointer, taps, scroll, menus and typing are rec
   // The Oficina Digital, a browser with no profile and someone else’s recording are refused.
   await send({ r: 'portal' + rid, s: 0, p: '/portal/casos/1', e: ev });
   assert.equal(g('SELECT id FROM visitor_replays WHERE rid = ?', 'portal' + rid), undefined);
+  // The free tools promise to keep nothing: no recorder on any of their pages, and a recording sent anyway is refused.
+  for (const p of ['/herramientas', ...require('../src/tools').catalog.map((x) => '/herramientas/' + x.id)]) {
+    const res = await a.get(p);
+    assert.equal(res.status, 200, p);
+    assert.doesNotMatch(await res.text(), /\/js\/replay(\.[0-9a-f]+)?\.js/, p);
+  }
+  for (const [i, p] of ['/herramientas', '/herramientas/prestaciones-laborales', '/Herramientas/cartas/', '/herramientas/bonificacion?salario=50000'].entries()) {
+    await send({ r: 'tool' + i + rid, s: 0, p, e: ev });
+    assert.equal(g('SELECT id FROM visitor_replays WHERE rid = ?', 'tool' + i + rid), undefined, p);
+  }
   await send({ r: 'nojv' + rid, s: 0, p: '/', e: ev }, 'x'.repeat(22));
   assert.equal(g('SELECT id FROM visitor_replays WHERE rid = ?', 'nojv' + rid), undefined);
   const b = browser();

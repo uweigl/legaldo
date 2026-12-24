@@ -31,8 +31,8 @@ test('the figures the pages state are the ones the code uses', async () => {
   assert.match(sec, new RegExp(`vence en ${require('../src/login-code').CODE_MINUTES} minutos`));
   assert.match(fs.readFileSync(path.join(__dirname, '../src/replays.js'), 'utf8'), /KEEP_DAYS = 30;/);
   assert.match(sec, /se borra a los 30 días/);
-  // Visits to the free tools are recorded with what is typed: the page must not say that nothing is kept.
-  assert.doesNotMatch(sec, /herramientas gratuitas no guardan/);
+  // The free tools promise to keep nothing: no recorder there, and the page says so.
+  assert.match(sec, /En las herramientas gratuitas y en la Oficina Digital no se graba nada/);
   // People the client invites, and a company's team, can open files too.
   assert.match(sec, /las personas a quienes usted dé acceso/);
   const contact = main(await page('/contacto?hl=es'));

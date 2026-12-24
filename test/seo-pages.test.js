@@ -244,8 +244,8 @@ test('each question has an address of its own, and the FAQ says what the site re
   for (const x of items) assert.ok(x.q.de && x.a.de, x.q.es);
   const html = await (await get('/preguntas')).text();
   for (const x of items) assert.ok(html.includes(`<details id="${x.id}"`), x.id);
-  // Public pages are recorded, with what is typed (public/js/replay.js): the FAQ may not say nothing is kept.
+  // Public pages are recorded, with what is typed (public/js/replay.js): the FAQ may not say nothing is kept. The free tools are not.
   const a = (id) => items.find((x) => x.id === id).a.es;
   assert.match(a('el-sitio-usa-publicidad-o-rastreadores'), /lo que se escribe/);
-  assert.match(a('las-herramientas-gratuitas-guardan-lo-que-escribo'), /grabación de la visita/);
+  assert.match(a('las-herramientas-gratuitas-guardan-lo-que-escribo'), /^No\. .*no funciona en las herramientas/);
 });

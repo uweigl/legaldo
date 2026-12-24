@@ -1,4 +1,6 @@
 // Recordings of how a visitor used a public page, to watch again in the Despacho (Estadísticas → Perfiles).
+// The free tools (/herramientas) are never recorded: they promise that nothing entered is kept (the owner's rule), and their
+// results show it as much as the typing does. NOT_RECORDED keeps the recorder off those pages, and save() refuses them.
 // public/js/replay.js sends, every few seconds and when the page is left, a list of small events:
 //   [t, 'v', width, height]      the window's size            [t, 's', y]              how far down the page
 //   [t, 'm', x, y]               the pointer (page coords)     [t, 'c', x, y]           a tap or click
@@ -71,6 +73,8 @@ function clean(e) {
   }
 }
 
+const NOT_RECORDED = /^\/herramientas(\/|$)/i;
+
 // One chunk from the browser. Returns true when it was kept.
 function save(req, body) {
   let o;
@@ -78,7 +82,7 @@ function save(req, body) {
   if (!o || !RID.test(String(o.r || '')) || !Array.isArray(o.e)) return false;
   const [path, qs] = String(o.p || '').split('?');
   let page = require('./site-stats').pageOf(path);
-  if (!page || page === '/portal') return false;
+  if (!page || page === '/portal' || NOT_RECORDED.test(page)) return false;
   const svc = /^servicio=([a-z0-9-]{1,60})$/.exec(qs || '');   // the one query kept: a chosen service changes the page
   if (svc && require('../config/services').byId[svc[1]]) page += '?servicio=' + svc[1];
   const vp = require('./visitor-profiles');
@@ -130,4 +134,4 @@ function prune() {
   for (const r of all("SELECT id FROM visitor_replays WHERE last_at < ? OR page LIKE '/documentos/%' OR page LIKE '/restablecer/%'", cut)) { run('DELETE FROM replay_chunks WHERE replay_id = ?', r.id); run('DELETE FROM visitor_replays WHERE id = ?', r.id); }
 }
 
-module.exports = { KEEP_DAYS, save, forProfile, one, prune, clean };
+module.exports = { KEEP_DAYS, NOT_RECORDED, save, forProfile, one, prune, clean };

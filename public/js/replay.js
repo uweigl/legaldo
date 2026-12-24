@@ -3,7 +3,7 @@
 // panels the page's own script opens or closes, which form field has the focus, and what is typed in it (the owner's
 // choice). Passwords and sign-in codes are never read: only that something was typed. Fields are named by their form's
 // position and the name the firm gave them.
-// Loaded only on public pages, never in the Oficina Digital or the Despacho; the server keeps it only for a browser
+// Loaded only on public pages, never in the free tools, the Oficina Digital or the Despacho; the server keeps it only for a browser
 // with a visitor profile. Runs before app.js, so it can tell the page the server sent from what scripts add later.
 // Sent every few seconds, on a link or send button, and when the page is left; stops after 30 minutes or ~1.4 MB.
 (function () {
