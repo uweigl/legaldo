@@ -2090,6 +2090,48 @@ html { scroll-padding-top: 5.5rem; scroll-padding-bottom: 5.5rem; }
 .contact-facts dt { font-weight: 700; }
 .contact-facts dd { margin: 0.15rem 0 0; max-width: 62ch; }
 .legal-more { margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+/* Privacy policy and terms: a summary, the index (beside the text on a wide screen) and the text */
+.lg { max-width: 66rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+.lg > h1, .lg-intro { margin: 0; }
+.lg-intro { max-width: 68ch; }
+.lg-short { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.6rem); overflow-wrap: anywhere; }
+.lg-short h2, .lg-index h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+.lg-short h3 { margin: 1.1rem 0 0.3rem; font-size: 1.02rem; }
+.lg-short ul { margin: 0; padding-left: 1.2rem; }
+.lg-short li { padding: 0.35rem 0; }
+.lg-short a { color: var(--ink); text-decoration-color: var(--teal); text-underline-offset: 0.2em; }
+.lg-short dl { margin: 0; }
+.lg-short dl div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0 1.2rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.lg-short dt { font-weight: 400; }
+.lg-short dd { margin: 0; font-weight: 600; }
+.lg-short .hint { margin: 0.9rem 0 0; }
+.lg-index ul { list-style: none; margin: 0 0 0.9rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); gap: 0 1rem; }
+.lg-index li a { display: flex; align-items: center; min-height: 44px; padding: 0.3rem 0; border-top: 1px solid var(--line); line-height: 1.3; overflow-wrap: anywhere; }
+.lg-text { min-width: 0; overflow-wrap: break-word; }
+.lg-text section { padding: 0; scroll-margin-top: 6.5rem; }
+.lg-text section + section { margin-top: 2rem; }
+.lg-text h2 { margin: 0 0 0.6rem; }
+.lg-text ul { max-width: 68ch; padding-left: 1.2rem; }
+.lg-text li { margin: 0.4rem 0; }
+.lg-text section:target > h2 { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+@media (min-width: 1000px) {
+  .lg { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; }
+  .lg > * { grid-column: 2; }
+  .lg-index { grid-column: 1; grid-row: 1 / span 5; align-self: start; position: sticky; top: 7.5rem; }
+  .lg-index ul { grid-template-columns: 1fr; }
+}
+@media print {
+  @page legal { margin: 16mm 18mm; }
+  .lg { display: block; page: legal; font-size: 10pt; line-height: 1.45; }
+  .lg > h1 { font-size: 20pt; }
+  .lg-short { border: 1px solid #999; margin: 0.8rem 0; padding: 0.7rem 1rem; }
+  .lg-short li, .lg-short dl div { padding: 0.15rem 0; break-inside: avoid; }
+  .lg-text p, .lg-text li, .lg-text ul { max-width: none; margin: 0.4rem 0; }
+  .lg-text section + section { margin-top: 1rem; }
+  .lg-text h2 { break-after: avoid; }
+  .lg-text p, .lg-text li { orphans: 3; widows: 3; }
+  .lg a { color: inherit; text-decoration: none; }
+}
 .err-code { margin-top: 1.5rem; }
 .err-note { max-width: 32rem; margin-inline: auto; font-size: 0.95rem; color: var(--muted); overflow-wrap: anywhere; }
 .err-h { font-size: 1.25rem; margin: 1.6rem 0 0.7rem; }
