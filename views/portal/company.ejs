@@ -7,7 +7,9 @@
   <h1>🏢 <%= tr('Mi empresa', 'My company', 'Mein Unternehmen') %></h1>
   <p class="lead"><%= tr('Abra casos a nombre de su empresa y trabaje en ellos con su equipo. Cada persona entra con su propia cuenta.', 'Open cases in your company’s name and work on them with your team. Each person signs in with their own account.', 'Eröffnen Sie Fälle im Namen Ihres Unternehmens und bearbeiten Sie sie mit Ihrem Team. Jede Person meldet sich mit ihrem eigenen Konto an.') %></p>
 
-  <% mine.forEach((co) => { const admin = co.role === 'admin'; %>
+  <% const back = (co, form) => locals.bad && bad.co === co.id && bad.form === form ? bad : null;
+     const oops = (b) => b ? '<p class="field-error" role="alert">' + escapeAttr(tr(...b.error)) + '</p>' : ''; %>
+  <% mine.forEach((co) => { const iv = back(co, 'invitar'), dt = back(co, 'datos'), typedOf = (b, k, or) => b ? String(b.typed[k] || '') : or; const admin = co.role === 'admin'; %>
   <article class="panel co-card" id="co-<%= co.id %>">
     <h2><%= co.name %></h2>
     <p class="hint"><%= co.rnc ? 'RNC ' + co.rnc + ' · ' : '' %><%= tr('Usted', 'You', 'Sie') %>: <%= roleName(co.role) %></p>
@@ -15,7 +17,7 @@
     <h3><%= tr('Casos de la empresa', 'Company cases', 'Fälle des Unternehmens') %></h3>
     <% if (co.cases.length) { %>
       <ul class="co-cases">
-        <% co.cases.forEach((c) => { %><li><a href="/portal/casos/<%= c.id %>"><strong><%= svcName(c) %></strong> <small><%= c.ref %></small></a></li><% }) %>
+        <% co.cases.forEach((c) => { %><li><a href="/portal/casos/<%= c.id %>"><strong><%= svcName(c) %></strong> <small><%= c.ref %> · <%= caseLabel(c) %></small></a></li><% }) %>
       </ul>
     <% } else { %>
       <p class="hint"><%= tr('Todavía no hay casos de la empresa.', 'No company cases yet.', 'Noch keine Fälle des Unternehmens.') %></p>
@@ -27,10 +29,12 @@
       <% co.team.forEach((m) => { const me = m.user_id === user.id; %>
         <li>
           <span class="co-who"><strong><%= m.user_name || m.name %><%= me ? ' (' + tr('usted', 'you', 'Sie') + ')' : '' %></strong>
-            <small><%= m.email %> · <%= roleName(m.role) %><%= m.accepted_at ? '' : ' · ' + tr('invitación enviada', 'invitation sent', 'Einladung gesendet') %></small></span>
+            <small><%= m.user_email || m.email %> · <%= roleName(m.role) %><%= m.accepted_at ? '' : ' · ' + tr('todavía no aceptó', 'has not accepted yet', 'noch nicht angenommen') %></small></span>
           <span class="co-acts">
-            <% if (admin && !me) { %>
-              <form method="post" action="/portal/empresa/<%= co.id %>/miembros/<%= m.id %>/rol"><%- csrfField %>
+            <% if (admin && !m.accepted_at) { %>
+              <form method="post" action="/portal/empresa/<%= co.id %>/miembros/<%= m.id %>/reenviar"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Enviar otra vez', 'Send again', 'Erneut senden') %><span class="sr-only"> · <%= m.name %></span></button></form>
+            <% } else if (admin && !me) { %>
+              <form method="post" action="/portal/empresa/<%= co.id %>/miembros/<%= m.id %>/rol" data-confirm="<%= m.role === 'admin' ? tr('¿Quitarle la administración? Seguirá viendo los casos de la empresa.', 'Remove their admin rights? They will still see the company cases.', 'Verwaltungsrechte entziehen? Die Person sieht weiterhin die Fälle des Unternehmens.') : tr('¿Hacer administrador a ' + (m.user_name || m.name) + '? Podrá invitar y quitar personas, también a usted.', 'Make ' + (m.user_name || m.name) + ' an administrator? They will be able to invite and remove people, you included.', (m.user_name || m.name) + ' zur Verwaltung ernennen? Die Person kann dann andere einladen und entfernen, auch Sie.') %>"><%- csrfField %>
                 <input type="hidden" name="role" value="<%= m.role === 'admin' ? 'member' : 'admin' %>">
                 <button class="btn btn-ghost btn-small" type="submit"><%= m.role === 'admin' ? tr('Quitar administración', 'Remove admin rights', 'Verwaltungsrechte entziehen') : tr('Hacer administrador', 'Make administrator', 'Zur Verwaltung ernennen') %></button>
               </form>
@@ -47,25 +51,26 @@
 
     <% if (admin) { %>
       <% if (co.team.length < max) { %>
-      <details class="co-more">
+      <details class="co-more"<%= iv ? ' open' : '' %>>
         <summary><%= tr('Invitar a alguien', 'Invite someone', 'Jemanden einladen') %></summary>
-        <form method="post" action="/portal/empresa/<%= co.id %>/invitar" class="co-form"><%- csrfField %>
-          <div class="field"><label for="ci-name-<%= co.id %>"><%= tr('Nombre', 'Name', 'Name') %></label><input id="ci-name-<%= co.id %>" name="name" required maxlength="80" autocomplete="off"></div>
-          <div class="field"><label for="ci-mail-<%= co.id %>"><%= tr('Correo', 'Email', 'E-Mail') %></label><input id="ci-mail-<%= co.id %>" name="email" type="email" required maxlength="120" autocomplete="off"></div>
+        <form method="post" action="/portal/empresa/<%= co.id %>/invitar" class="co-form"><%- csrfField %><%- oops(iv) %>
+          <div class="field"><label for="ci-name-<%= co.id %>"><%= tr('Nombre', 'Name', 'Name') %></label><input id="ci-name-<%= co.id %>" name="name" required maxlength="80" autocomplete="off" value="<%= typedOf(iv, 'name', '') %>"></div>
+          <div class="field"><label for="ci-mail-<%= co.id %>"><%= tr('Correo', 'Email', 'E-Mail') %></label><input id="ci-mail-<%= co.id %>" name="email" type="email" required maxlength="120" autocomplete="off" inputmode="email" autocapitalize="off" value="<%= typedOf(iv, 'email', '') %>"></div>
           <div class="field"><label for="ci-role-<%= co.id %>"><%= tr('Puede', 'Can', 'Darf') %></label>
             <select id="ci-role-<%= co.id %>" name="role">
-              <option value="member"><%= tr('Ver y trabajar en los casos de la empresa', 'See and work on the company cases', 'Die Fälle des Unternehmens sehen und bearbeiten') %></option>
-              <option value="admin"><%= tr('Eso, y además administrar el equipo', 'That, and also manage the team', 'Das und außerdem das Team verwalten') %></option>
+              <option value="member"><%= tr('Trabajar en los casos', 'Work on the cases', 'Fälle bearbeiten') %></option>
+              <option value="admin"<%= typedOf(iv, 'role', '') === 'admin' ? ' selected' : '' %>><%= tr('Eso y administrar el equipo', 'That and manage the team', 'Auch das Team verwalten') %></option>
             </select></div>
+          <p class="hint"><%= tr('Verá todos los casos de la empresa, con sus mensajes, documentos y pagos. Para que alguien siga solo un caso, invítelo desde ese caso, en «Personas de confianza».', 'They will see all the company cases, with their messages, documents and payments. For someone to follow just one case, invite them from that case, under “Trusted people”.', 'Die Person sieht alle Fälle des Unternehmens, mit Nachrichten, Dokumenten und Zahlungen. Soll jemand nur einen Fall verfolgen, laden Sie die Person in diesem Fall unter „Vertrauenspersonen“ ein.') %></p>
           <button class="btn" type="submit"><%= tr('Enviar invitación', 'Send invitation', 'Einladung senden') %></button>
         </form>
       </details>
       <% } %>
-      <details class="co-more">
+      <details class="co-more"<%= dt ? ' open' : '' %>>
         <summary><%= tr('Cambiar nombre o RNC', 'Change name or RNC', 'Name oder RNC ändern') %></summary>
-        <form method="post" action="/portal/empresa/<%= co.id %>/datos" class="co-form"><%- csrfField %>
-          <div class="field"><label for="cd-name-<%= co.id %>"><%= tr('Nombre o razón social', 'Name or registered name', 'Name oder Firma') %></label><input id="cd-name-<%= co.id %>" name="name" value="<%= co.name %>" required maxlength="120"></div>
-          <div class="field"><label for="cd-rnc-<%= co.id %>">RNC <small><%= tr('(opcional)', '(optional)', '(optional)') %></small></label><input id="cd-rnc-<%= co.id %>" name="rnc" value="<%= co.rnc || '' %>" inputmode="numeric" maxlength="14"></div>
+        <form method="post" action="/portal/empresa/<%= co.id %>/datos" class="co-form"><%- csrfField %><%- oops(dt) %>
+          <div class="field"><label for="cd-name-<%= co.id %>"><%= tr('Nombre o razón social', 'Name or registered name', 'Name oder Firma') %></label><input id="cd-name-<%= co.id %>" name="name" value="<%= typedOf(dt, 'name', co.name) %>" required maxlength="120"></div>
+          <div class="field"><label for="cd-rnc-<%= co.id %>">RNC <small><%= tr('(opcional)', '(optional)', '(optional)') %></small></label><input id="cd-rnc-<%= co.id %>" name="rnc" value="<%= typedOf(dt, 'rnc', co.rnc || '') %>" inputmode="numeric" maxlength="14"></div>
           <button class="btn btn-ghost" type="submit"><%= tr('Guardar', 'Save', 'Speichern') %></button>
         </form>
       </details>
@@ -82,7 +87,7 @@
   <% }; %>
   <section class="panel" id="crear">
     <% if (mine.length) { %>
-      <details<%= typed.name || typed.rnc ? ' open' : '' %>><summary><%= tr('Crear otra empresa', 'Create another company', 'Ein weiteres Unternehmen anlegen') %></summary><% create() %></details>
+      <details class="co-more"<%= typed.name || typed.rnc ? ' open' : '' %>><summary><%= tr('Crear otra empresa', 'Create another company', 'Ein weiteres Unternehmen anlegen') %></summary><% create() %></details>
     <% } else { %>
       <h2><%= tr('Crear la cuenta de su empresa', 'Create your company account', 'Das Konto Ihres Unternehmens anlegen') %></h2>
       <% create() %>

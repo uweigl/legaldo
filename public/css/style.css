@@ -2388,6 +2388,15 @@ html { scroll-padding-top: 5.5rem; scroll-padding-bottom: 5.5rem; }
 .acct-add { margin-top: 0.4rem; }
 .acct-open { margin-top: 0; }
 .acct-out { margin-top: 0.5rem; }
+.acct legend h2 .acct-state { display: block; margin-top: 0.1rem; font-family: var(--sans, 'Public Sans', sans-serif); font-weight: 400; font-size: 0.92rem; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.calm4-acc-btn > span { min-width: 0; padding: 0.55rem 0; }
+.acct-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.acct-inline { margin-bottom: 1.1rem; }
+.acct-more { margin: 1.8rem 0 1rem; }
+.acct-more h2 { font-size: 1.15rem; margin: 0 0 0.3rem; }
+.acct-more ul { list-style: none; margin: 0; padding: 0; }
+.acct-more li + li { border-top: 1px solid var(--line); }
+.acct-more a { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; font-weight: 600; }
 .acct abbr { text-decoration: none; }
 
 /* ---- Contact, legal, error ---- */
@@ -5931,7 +5940,9 @@ body:has(.call.is-in) :is(.lia, .tabbar) { display: none; }
 .co-who small, .co-cases small { display: block; color: var(--muted, #5a6170); }
 .co-acts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .co-acts form { margin: 0; }
-.co-more { margin-top: 0.8rem; }
+.co-acts .btn, .shr-list .link { min-height: 44px; }
+details.co-more, details.co-more:last-of-type { margin-top: 0.4rem; border: 0; padding: 0; }
+.co-more > summary { margin: 0; min-height: 44px; display: list-item; padding: 0.6rem 0; color: var(--teal); }
 .co-form { margin-top: 0.6rem; }
 .co-form select { max-width: 100%; }
 .co-line { margin: 0.3rem 0 0; font-size: 0.92rem; overflow-wrap: anywhere; }
@@ -6335,9 +6346,8 @@ body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 2
 .case-drop-why { border: 0; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
 .case-drop-why legend { font-weight: 600; margin-bottom: 0.3rem; }
 
-/* "Cerrar mi cuenta": a quiet fold at the end of Mi cuenta; the lawyer's decision on the client page */
-.acct-close { margin: 2rem 0 1rem; }
-.acct-close > summary { color: var(--muted); font-weight: 600; }
+/* "Cerrar mi cuenta": the last section of Mi cuenta; the lawyer's decision on the client page */
+.acct-close legend h2 { color: var(--muted); }
 .cl-close { border-left: 4px solid var(--gold); }
 .cl-close-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .cl-invite { border-left: 4px solid var(--teal); display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }

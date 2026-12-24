@@ -74,6 +74,11 @@ r.post('/bienvenida', (req, res) => {
 
 // Sign in with a code: on /ingresar itself (src/routes/public.js, src/login-code.js).
 
+// A new password ends every link and code sent before it: a change of email someone else asked for must not go through later.
+const endLinks = (userId) => { for (const t of ['password_resets', 'login_codes', 'email_changes']) run(`DELETE FROM ${t} WHERE user_id = ?`, userId); };
+// An account opened by a lawyer has no password until the client chooses one: they sign in with a code.
+const hasPassword = (userId) => get('SELECT password_hash FROM users WHERE id = ?', userId).password_hash !== '!';
+
 const findReset = (token) =>
   /^[a-f0-9]{64}$/.test(token) ? get('SELECT * FROM password_resets WHERE token_hash = ? AND expires_at > ?', sha256(token), now()) : null;
 const resetView = (res, status, token, valid, errors) =>
@@ -90,7 +95,7 @@ r.post('/restablecer/:token', (req, res) => {
   const password = String(req.body.password || '');
   if (!pwRule.ok(password)) return resetView(res, 400, req.params.token, true, [{ field: 'password', ...shortPw }]);
   run('UPDATE users SET password_hash = ? WHERE id = ?', sec.hashPassword(password), reset.user_id);
-  run('DELETE FROM password_resets WHERE user_id = ?', reset.user_id);
+  endLinks(reset.user_id);
   run('DELETE FROM sessions WHERE user_id = ?', reset.user_id); // sign out everywhere
   res.flash('ok', 'Contraseña actualizada. Ya puede ingresar.', 'Password updated. You can sign in now.', 'Passwort aktualisiert. Sie können sich jetzt anmelden.');
   res.redirect('/ingresar');
@@ -119,13 +124,18 @@ const EMAIL_HOURS = 24;
 const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 120;
 r.post('/cuenta/correo', sec.requireAuth, (req, res) => {
   if (req.user.role !== 'client') return res.redirect('/cuenta');
+  if (req.body.do === 'cancelar') {
+    run('DELETE FROM email_changes WHERE user_id = ?', req.user.id);
+    res.flash('ok', 'Cambio cancelado. Su correo sigue siendo el mismo.', 'Change cancelled. Your email stays the same.', 'Änderung abgebrochen. Ihre E-Mail-Adresse bleibt dieselbe.');
+    return res.redirect('/cuenta#correo');
+  }
   const email = clean(req.body.email, 120).toLowerCase();
   const u = get('SELECT password_hash FROM users WHERE id = ?', req.user.id);
-  const fail = (es, en, de) => { res.flash('error', es, en, de); res.redirect('/cuenta#correo'); };
+  const fail = (es, en, de, field = 'email') => accountView(req, res, 400, [{ field, es, en, de }], { new_email: clean(req.body.email, 120) });
   if (sec.rateLimited('email:' + req.user.id, 5, 60 * 60e3)) return fail('Demasiados intentos. Vuelva a intentarlo en una hora.', 'Too many tries. Try again in an hour.', 'Zu viele Versuche. Versuchen Sie es in einer Stunde erneut.');
   if (!validEmail(email)) return fail('Escriba un correo válido, por ejemplo nombre@correo.com.', 'Enter a valid email, for example name@mail.com.', 'Geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@mail.com.');
   if (email === String(req.user.email).toLowerCase()) return fail('Ese ya es su correo.', 'That is already your email.', 'Das ist bereits Ihre E-Mail-Adresse.');
-  if (!sec.verifyPassword(String(req.body.password || ''), u.password_hash)) return fail('La contraseña no es correcta.', 'The password is not correct.', 'Das Passwort ist nicht korrekt.');
+  if (!sec.verifyPassword(String(req.body.mail_password || req.body.password || ''), u.password_hash)) return fail('La contraseña no es correcta.', 'The password is not correct.', 'Das Passwort ist nicht korrekt.', 'mail_password');
   if (get('SELECT 1 FROM users WHERE email = ?', email)) return fail('Ese correo ya tiene una cuenta en Juris. Use otro o escriba a la firma.', 'That email already has a Juris account. Use another or write to the firm.', 'Diese E-Mail-Adresse hat bereits ein Juris-Konto. Verwenden Sie eine andere oder schreiben Sie der Kanzlei.');
   const token = crypto.randomBytes(32).toString('hex');
   run('DELETE FROM email_changes WHERE user_id = ? OR expires_at < ?', req.user.id, now());
@@ -164,6 +174,7 @@ r.post('/cuenta/cerrar', sec.requireAuth, (req, res) => {
     ac.cancel(req.user.id);
     res.flash('ok', 'Listo, su cuenta sigue abierta.', 'Done, your account stays open.', 'Erledigt, Ihr Konto bleibt bestehen.');
   } else {
+    if (req.user.close_requested_at) return res.redirect('/cuenta#cerrar');   // sent twice: one request, one notice
     ac.request(req.user.id, req.body.note);
     require('../notify').notify(require('../cases').lawyerEmail(req.user), 'account_close_request', {});
     res.flash('ok', 'Recibimos su pedido. Un abogado de Juris lo revisa y le confirma por correo cuando la cuenta quede cerrada.', 'We received your request. A Juris lawyer reviews it and confirms by email when the account is closed.', 'Wir haben Ihre Anfrage erhalten. Ein Anwalt oder eine Anwältin von Juris prüft sie und bestätigt Ihnen per E-Mail, wenn das Konto geschlossen ist.');
@@ -171,10 +182,22 @@ r.post('/cuenta/cerrar', sec.requireAuth, (req, res) => {
   res.redirect('/cuenta#cerrar');
 });
 
+// What only a client's account shows: an email change waiting for its link, who can open their cases, what is still open.
+const clientExtras = (user) => {
+  const co = require('../companies');
+  return {
+    pendingMail: get('SELECT new_email FROM email_changes WHERE user_id = ? AND expires_at > ?', user.id, now()) || null,
+    access: require('../case-shares').givenBy(user.id), teams: co.forUser(user.id).map((c) => ({ ...c, n: co.members(c.id).filter((m) => m.accepted_at).length })),
+    openCases: get(`SELECT COUNT(*) AS n FROM cases WHERE ${co.seeSql(user.id, '')} AND company_id IS NULL AND status NOT IN ('completed','closed')`).n,
+    services: require('../../config/services'),
+  };
+};
+
 const accountView = (req, res, status, errors, form = {}) =>
   res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account', 'Mein Konto'), errors, form,
     notices: { groups: require('../notice-prefs').GROUPS, settings: require('../notice-prefs').settings(req.user.notice_prefs) },
     law: req.user.role === 'admin' ? get('SELECT law_title, bar_no, law_langs, law_bio, law_email, law_phone, away_until FROM users WHERE id = ?', req.user.id) : null, maxContacts: MAX_CONTACTS, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
+    hasPw: hasPassword(req.user.id), ...(req.user.role === 'client' ? clientExtras(req.user) : {}),
     logins: all('SELECT at, ip, agent FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 5', req.user.id).map((l) => ({ ...l, device: device(l.agent) })),
     sessionCount: get('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ? AND expires_at > ?', req.user.id, new Date().toISOString()).n });
 
@@ -225,8 +248,16 @@ r.post('/cuenta', sec.requireAuth, (req, res) => {
 
 // When the client's own passport and cédula expire (src/id-expiry.js), optional.
 r.post('/cuenta/vencimientos', sec.requireAuth, (req, res) => {
-  require('../id-expiry').save(req.user.id, req.body, req.user);
-  res.flash('ok', 'Guardado. Le avisaremos antes de que venzan.', 'Saved. We will remind you before they expire.', 'Gespeichert. Wir erinnern Sie vor dem Ablauf.');
+  const { bad, dates } = require('../id-expiry').save(req.user.id, req.body, req.user);
+  if (bad.length) return accountView(req, res, 400, bad.map((k) => ({ field: k + '_expires', ...{
+    passport: { es: 'Revise la fecha de su pasaporte: ese día no existe.', en: 'Check your passport date: that day does not exist.', de: 'Prüfen Sie das Datum Ihres Reisepasses: Diesen Tag gibt es nicht.' },
+    cedula: { es: 'Revise la fecha de su cédula: ese día no existe.', en: 'Check your ID card date: that day does not exist.', de: 'Prüfen Sie das Datum Ihres Personalausweises: Diesen Tag gibt es nicht.' } }[k] })));
+  // Say only what will happen: no reminder is promised for a day gone by, or with the reminders turned off
+  const ahead = dates.filter((d) => d >= require('../slots').todayDR()), rem = require('../notice-prefs').settings(req.user.notice_prefs).reminders;
+  if (!dates.length) res.flash('ok', 'Guardado. No tiene fechas anotadas.', 'Saved. You have no dates noted.', 'Gespeichert. Sie haben keine Daten eingetragen.');
+  else if (!ahead.length) res.flash('ok', 'Guardado. Esa fecha ya pasó: cuando renueve el documento, anote la nueva.', 'Saved. That date has passed: once you renew the document, note the new one.', 'Gespeichert. Dieses Datum liegt in der Vergangenheit: Tragen Sie nach der Verlängerung das neue ein.');
+  else if (!rem.email && !rem.push) res.flash('ok', 'Guardado. Tiene apagados los recordatorios: para que le avisemos, enciéndalos en Avisos.', 'Saved. Your reminders are off: to hear from us, turn them on under Notices.', 'Gespeichert. Ihre Erinnerungen sind ausgeschaltet: Schalten Sie sie unter Benachrichtigungen ein, damit wir Sie erinnern.');
+  else res.flash('ok', 'Guardado. Le avisaremos antes de que venza.', 'Saved. We will remind you before it expires.', 'Gespeichert. Wir erinnern Sie vor dem Ablauf.');
   res.redirect('/cuenta#vencimientos');
 });
 
@@ -244,6 +275,7 @@ r.post('/cuenta/clave', sec.requireAuth, (req, res) => {
     return accountView(req, res, 400, [{ field: 'current', es: 'La contraseña actual no es correcta. No se cambió nada.', en: 'The current password is not correct. Nothing was changed.', de: 'Das aktuelle Passwort ist nicht richtig. Es wurde nichts geändert.' }]);
   if (!pwRule.ok(next)) return accountView(req, res, 400, [{ field: 'password', ...shortPw }]);
   run('UPDATE users SET password_hash = ? WHERE id = ?', sec.hashPassword(next), req.user.id);
+  endLinks(req.user.id);
   // Sign out every other device, keep this one.
   run('DELETE FROM sessions WHERE user_id = ?', req.user.id);
   sec.createSession(res, req.user.id);
