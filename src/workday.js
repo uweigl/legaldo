@@ -14,7 +14,12 @@
 //   A time that passed .......... a reminder waits for "Hecho"; a consultation, to be marked held or cancelled
 //   Percentage case finished .... record the amount recovered, so the balance can be asked for
 //   NCF invoice asked for ....... within 2 working days
-//   Renewal noted on a case ..... offer it to the client 30 days before it expires (until started or removed)
+//   Renewal noted on a case ..... offer it to the client 30 days before it expires (until started or removed); it is
+//                                 late only once it has expired
+//   Order of the day ............ consultations, money, answers and the lawyer's own reminders; then what is already
+//                                 late, then the rest by kind. An appointment that starts within the half hour goes first
+//   "Mañana" .................... never for money, answers or consultations (KEEP_TODAY): a case has one key, so one of
+//                                 these arriving after another task of that case was put off is shown all the same
 const firm = require('../config/firm');
 const Mind = require('../public/js/leo-mind');
 const pay = require('./pay');
@@ -31,6 +36,13 @@ const RULES = {
   newsEveryDays: 7,
   quietDays: 7,
 };
+// What cannot be put off to tomorrow, whatever was put off before on the same case.
+const KEEP_TODAY = ['pay', 'confirm', 'call', 'reply'];
+const canMove = (t) => !KEEP_TODAY.includes(t.kind);
+// The day a task is put off to when it must not come back ("No es una fecha del caso").
+const NEVER = '9999-12-31';
+// An appointment this close is the thing to do now, whatever else is waiting.
+const SOON_MINUTES = 30;
 // What fits in a working day before Leo marks the rest "if there is time". Money and overdue work are never deferred.
 const DAY_MINUTES = (firm.workday && firm.workday.minutes) || 360;
 
@@ -70,9 +82,18 @@ function finishDay(c, blocked) {
 // ---------- tasks ----------
 // A task: { key, kind, icon, title, who, href, due, mins, pri, time?, caseId?, asap? }
 //   asap: in today's plan as soon as it appears (someone is waiting); `due` then only says when it becomes late.
+//   by: the day that really counts when `due` is only when to begin (a renewal); late is counted from it.
 //   A case has one main task at a time (key do:<id>), so a task that changes kind is not counted as done.
 //   pri: 0 consultations to confirm, 1 money, 2 answers and the lawyer's own reminders, 3 prices and deadlines,
 //        4 updates to look at, 5 work, 7 optional.
+// What the client did, said on the task itself, so seven of them are not seven times the same line.
+const SEEN = {
+  created: b('Caso nuevo: léalo', 'New case: read it'),
+  accepted: b('El cliente contrató: véalo', 'The client hired the firm: take a look'),
+  signed: b('El cliente firmó un documento: véalo', 'The client signed a document: take a look'),
+  upload: b('El cliente subió un documento: revíselo', 'The client uploaded a document: check it'),
+  other: b('Revise la novedad', 'Look at the update'),
+};
 function caseTasks(c, today, blocked) {
   const out = [];
   const who = `${c.client_name} · ${c.ref}`;
@@ -80,12 +101,15 @@ function caseTasks(c, today, blocked) {
   const href = (hash) => `/admin/casos/${c.id}${hash}`;
   const add = (t) => out.push({ caseId: c.id, who, svc, ...t });
   const lastClient = dayOf(c.updated_at) || today;
+  // Late counts from when the client began waiting, not from the last thing that moved on the case: a second message
+  // or a new document does not give the firm another day.
+  const asked = dayOf(c.waiting_since) || lastClient;
 
   if (c.step === 'pay') {
     add({ key: `do:${c.id}`, kind: 'pay', asap: true, icon: '💳', title: c.balance_status === 'reported' ? b('Verifique el pago del saldo', 'Verify the balance payment') : b('Verifique el pago', 'Verify the payment'),
-      href: href('#honorarios'), due: addWorkdays(lastClient, RULES.verifyDays, blocked), mins: 5, pri: 1 });
+      href: href('#honorarios'), due: addWorkdays(c.receipt_at > (c.paid_at || '') ? dayOf(c.receipt_at) : lastClient, RULES.verifyDays, blocked), mins: 5, pri: 1 });
   } else if (c.step === 'reply') {
-    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(lastClient, RULES.answerDays, blocked), mins: 10, pri: 2 });
+    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(asked, RULES.answerDays, blocked), mins: 10, pri: 2 });
   } else if (c.step === 'price') {
     add({ key: `do:${c.id}`, kind: 'price', asap: true, icon: '🧮', title: b('Envíe los honorarios', 'Send the fee'), href: href('#honorarios'), due: addWorkdays(dayOf(c.created_at), RULES.priceDays, blocked), mins: 10, pri: 3 });
   } else if (c.step === 'work') {
@@ -110,9 +134,9 @@ function caseTasks(c, today, blocked) {
     add({ key: `do:${c.id}`, kind: 'follow', icon: '🏛️', title: b(`Pregunte por el trámite en ${name}`, `Follow up on the filing at ${nameEn}`), href: href('#tramite'), due: addDays(from, office.FOLLOW_DAYS), mins: 15, pri: 4 });
   } else if (c.news === 'message' || c.waits_reply) {
     // The client wrote last, even on a finished case: that is an answer owed, not just an update to look at.
-    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(lastClient, RULES.answerDays, blocked), mins: 10, pri: 2 });
+    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(asked, RULES.answerDays, blocked), mins: 10, pri: 2 });
   } else if (c.news && c.turn !== 'done') {
-    add({ key: `do:${c.id}`, kind: 'seen', asap: true, icon: '👀', title: b('Revise la novedad', 'Look at the update'), href: href(''), due: today, mins: 3, pri: 4 });
+    add({ key: `do:${c.id}`, kind: 'seen', asap: true, icon: '👀', title: SEEN[c.news] || SEEN.other, href: href(''), due: today, mins: 3, pri: 4 });
   }
   // A finished percentage case whose amount was never recorded: without it nobody asks the client for the balance.
   if (['completed', 'closed'].includes(c.status) && c.advance_pct && c.payment_status === 'paid' && pay.plan(c).owed == null) {
@@ -141,14 +165,22 @@ function caseTasks(c, today, blocked) {
   return out;
 }
 
-function consultationTasks(k, today) {
+function consultationTasks(k, today, nowHM = '') {
   const day = dayOf(k.starts_at);
   const time = new Date(Date.parse(k.starts_at) + OFF).toISOString().slice(11, 16);
   const who = k.client_name;
   if (k.status === 'requested' && k.pay_status === 'due') return [];
-  if (k.status === 'requested' && k.pay_status === 'reported') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '💳', title: b(`Verifique el pago y confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Verify the payment and confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: '/admin/consultas', due: today < day ? today : day, mins: 3, pri: 0, asap: true }];
-  if (k.status === 'requested') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '📅', title: b(`Confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: '/admin/consultas', due: today < day ? today : day, mins: 2, pri: 0, asap: true }];
-  if (k.status === 'confirmed') return [{ key: `call:${k.id}`, kind: 'call', icon: '📞', title: b('Consulta', 'Consultation'), who, href: '/admin/consultas', due: day, mins: (firm.consultation && firm.consultation.minutes) || 30, pri: 0, time, timed: true }];
+  const at = `/admin/consultas#k-${k.id}`;
+  if (k.status === 'requested' && (day < today || (day === today && nowHM && time <= nowHM))) {
+    // Its hour came and nobody confirmed it: there is nothing left to confirm, there is a client to speak to.
+    const es = `la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, en = `the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`;
+    return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '📅', title: k.pay_status === 'reported'
+      ? b(`Pasó la hora de ${es} con el pago sin verificar: hable con el cliente`, `The time of ${en} passed with the payment not verified: speak to the client`)
+      : b(`Pasó la hora de ${es} sin confirmarla: hable con el cliente`, `The time of ${en} passed without being confirmed: speak to the client`), who, href: at, due: day, mins: 10, pri: 0, asap: true }];
+  }
+  if (k.status === 'requested' && k.pay_status === 'reported') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '💳', title: b(`Verifique el pago y confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Verify the payment and confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: at, due: today < day ? today : day, mins: 3, pri: 0, asap: true }];
+  if (k.status === 'requested') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '📅', title: b(`Confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: at, due: today < day ? today : day, mins: 2, pri: 0, asap: true }];
+  if (k.status === 'confirmed') return [{ key: `call:${k.id}`, kind: 'call', icon: '📞', title: b('Consulta', 'Consultation'), who, href: at, due: day, mins: (firm.consultation && firm.consultation.minutes) || 30, pri: 0, time, timed: true }];
   return [];
 }
 
@@ -185,7 +217,7 @@ function refundTasks(k, today) {
 function renewalTasks(x) {
   const dmy = x.due_on.split('-').reverse().join('/');
   return [{ key: `renew:${x.id}`, kind: 'renew', icon: '🔁', title: b(`Ofrezca la renovación: vence el ${dmy}`, `Offer the renewal: it expires on ${dmy}`), who: `${x.client_name} · ${x.ref}`,
-    href: `/admin/casos/${x.case_id}#renovacion`, due: addDays(x.due_on, -30), mins: 10, pri: 5 }];
+    href: `/admin/casos/${x.case_id}#renovacion`, due: addDays(x.due_on, -30), by: x.due_on, mins: 10, pri: 5 }];
 }
 
 // The official non-working days change every year (Ley 139-97 moves some of them), so Leo does not guess them: while a
@@ -206,11 +238,11 @@ function holidayTasks(today, blocked) {
 const isMine = (c, userId) => !c.lawyer_id || c.lawyer_id === userId;
 
 // Everything Leo has for a lawyer, on any day.
-function allTasks({ cases, consultations, reminders, renewals = [], closings = [], dates = [], invoices = [], refunds = [], userId, today, blocked }) {
+function allTasks({ nowHM, cases, consultations, reminders, renewals = [], closings = [], dates = [], invoices = [], refunds = [], userId, today, blocked }) {
   const out = [];
   for (const c of cases) if (isMine(c, userId)) out.push(...caseTasks(c, today, blocked));
   const mineIds = new Set(cases.filter((c) => isMine(c, userId)).map((c) => c.id));
-  for (const k of consultations) if (!k.case_id || mineIds.has(k.case_id) || !cases.some((c) => c.id === k.case_id)) out.push(...consultationTasks(k, today));
+  for (const k of consultations) if (!k.case_id || mineIds.has(k.case_id) || !cases.some((c) => c.id === k.case_id)) out.push(...consultationTasks(k, today, nowHM));
   for (const r of reminders) if (r.user_id === userId && !r.done_at) out.push(...reminderTasks(r));
   for (const x of renewals) if (isMine(x, userId)) out.push(...renewalTasks(x));
   for (const d of dates) if (isMine(d, userId)) out.push(...dateTasks(d));
@@ -222,7 +254,8 @@ function allTasks({ cases, consultations, reminders, renewals = [], closings = [
 }
 
 // When a timed task is over, as HH:MM (a task that runs past midnight ends with the day).
-const endOf = (t) => { const [h, m] = t.time.split(':').map(Number), e = Math.min(h * 60 + m + t.mins, 23 * 60 + 59); return String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(e % 60).padStart(2, '0'); };
+const minOf = (hm) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+const endOf = (t) => { const e = Math.min(minOf(t.time) + t.mins, 23 * 60 + 59); return String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(e % 60).padStart(2, '0'); };
 
 // Today's plan: what is due today or overdue, in the order to do it.
 function planFor(input) {
@@ -232,25 +265,33 @@ function planFor(input) {
   const over = (t) => t.timed && (t.due < today || (t.due === today && Boolean(t.time) && endOf(t) <= nowHM));
   const agenda = tasks.filter((t) => t.timed && t.due === today && (t.kind === 'case_date' || !over(t)))
     .map((t) => ({ ...t, past: over(t) })).sort((a, c) => (a.time || '').localeCompare(c.time || ''));
+  // Consultations, money and answers in that order; of the rest, what is already late goes before what is not.
+  const rank = (t) => (t.pri <= 2 ? t.pri : t.late ? 3 : 4);
   const todo = tasks
     .filter((t) => (t.timed ? t.kind !== 'case_date' && over(t) : t.due <= today || t.asap))
     .map((t) => (t.kind === 'call' ? { ...t, title: b('Cierre la consulta: realizada o cancelada', 'Close the consultation: held or cancelled'), mins: 2 } : t))
-    .filter((t) => !(snoozed.get(t.key) > today) && !(t.hold > today))
-    .map((t) => ({ ...t, late: Math.max(0, diffDays(today, t.due)) }))
+    .filter((t) => !(canMove(t) && snoozed.get(t.key) > today) && !(t.hold > today))
+    .map((t) => ({ ...t, late: Math.max(0, diffDays(today, t.by || t.due)) }))
     .map((t) => (t.kind === 'finish' ? { ...t, title: t.late ? b('Pasó el plazo estimado: termine o explíquele al cliente', 'The estimated time has passed: finish or explain to the client') : b('Hoy vence el plazo estimado: termine o avise al cliente', 'The estimated time ends today: finish or tell the client') } : t))
-    .sort((a, c) => (a.optional ? 1 : 0) - (c.optional ? 1 : 0) || a.pri - c.pri || c.late - a.late || a.key.localeCompare(c.key));
+    .sort((a, c) => (a.optional ? 1 : 0) - (c.optional ? 1 : 0) || rank(a) - rank(c) || a.pri - c.pri || c.late - a.late || a.key.localeCompare(c.key));
   // Leo keeps the day to a working day. Overdue work and anything about money or a client waiting on an answer
   // stays; the rest beyond the day's time goes to "if there is time".
   let used = agenda.reduce((m, t) => m + t.mins, 0);
   for (const t of todo) {
-    const must = t.pri <= 2 || t.late > 0;
+    const must = t.pri <= 2 || t.late > 0 || (t.by && diffDays(t.by, today) <= 7);
     if (!t.optional && (must || used + t.mins <= DAY_MINUTES)) { t.main = true; used += t.mins; } else t.main = false;
   }
+  // What the lawyer put off, so that it is seen (and can be brought back) instead of vanishing for a day.
+  const later = tasks.filter((t) => canMove(t) && !t.timed && (t.due <= today || t.asap) && snoozed.get(t.key) > today && snoozed.get(t.key) !== NEVER)
+    .map((t) => ({ ...t, until: snoozed.get(t.key) })).sort((a, c) => a.until.localeCompare(c.until) || a.pri - c.pri);
   const main = todo.filter((t) => t.main), extra = todo.filter((t) => !t.main);
   const soon = tasks.filter((t) => t.due > today && t.due <= addDays(today, 7) && !t.optional && !t.asap).sort((a, c) => a.due.localeCompare(c.due) || (a.time || '').localeCompare(c.time || ''));
   // left: what is still to do today, the number on the Despacho's badge
   const left = main.length + agenda.filter((t) => t.kind !== 'case_date').length;
-  return { today, agenda, main, extra, soon, left, minutes: main.reduce((m, t) => m + t.mins, 0) + agenda.reduce((m, t) => m + t.mins, 0) };
+  // The appointment that is on or about to start: it comes before the list.
+  const next = nowHM ? agenda.find((t) => t.time && !t.past && minOf(t.time) - minOf(nowHM) <= SOON_MINUTES) : null;
+  if (next) next.inMin = minOf(next.time) - minOf(nowHM);
+  return { today, next: next || null, agenda, main, extra, later, soon, left, minutes: main.reduce((m, t) => m + t.mins, 0) + agenda.reduce((m, t) => m + t.mins, 0) };
 }
 
 // Calendar: Leo's tasks and deadlines on their due day, for a range of days.
@@ -265,4 +306,4 @@ function calendar(input, from, to) {
   return days;
 }
 
-module.exports = { planFor, calendar, allTasks, caseTasks, serviceSpan, addWorkdays, addDays, dayOf, diffDays, isWorkday, RULES, DAY_MINUTES, isMine };
+module.exports = { planFor, calendar, allTasks, caseTasks, serviceSpan, addWorkdays, addDays, dayOf, diffDays, isWorkday, RULES, DAY_MINUTES, isMine, canMove, NEVER };

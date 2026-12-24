@@ -4123,10 +4123,20 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .plan-t small { color: #5b6577; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .plan-done li { padding: 0.45rem 0; color: #5b6577; }
 .plan-list li.is-done { opacity: 0.6; }
-.plan-fold { margin-top: 0.9rem; }
-.plan-fold > summary { cursor: pointer; font-weight: 600; color: #002d62; padding: 0.3rem 0; }
+details.plan-fold { margin: 0.6rem 0 0; padding: 0; border: 0; }
+.plan-fold > summary { cursor: pointer; font-weight: 600; color: #002d62; padding: 0.3rem 0; margin: 0; min-height: 44px; display: flex; align-items: center; gap: 0.45rem; list-style: none; }
+.plan-fold > summary::-webkit-details-marker { display: none; }
+.plan-fold > summary::after { content: ''; flex: none; width: 0.5rem; height: 0.5rem; margin: -0.2rem 0.3rem 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.plan-fold[open] > summary::after { transform: rotate(-135deg); margin-top: 0.2rem; }
+.dash-notes { list-style: none; padding: 0; margin: 0.5rem 0 0.8rem; display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; }
+.dash-notes li { margin: 0; }
+.dash-notes a { display: flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid #cdd9ee; border-radius: 14px; background: #eef3fb; color: #002d62; font-size: 0.92rem; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.dash-notes .is-due a { background: #fff6e0; border-color: #e8c770; color: #5c3d00; }
+.dash-notes a:hover span:first-of-type { text-decoration: underline; }
 .plan-foot { margin-top: 1rem; border-top: 1px solid #eef1f6; padding-top: 0.6rem; }
-.plan-soon { margin: 0 0 0.3rem; font-size: 0.9rem; color: #4a5568; }
+.plan-soon { margin: 0 0 0.5rem; font-size: 0.92rem; }
+.plan-soon time { flex: none; min-width: 6.4rem; color: #4a5568; font-variant-numeric: tabular-nums; }
+.plan-soon time b { display: block; color: #002d62; }
 .plan-links { margin: 0; font-size: 0.92rem; }
 .plan-strip { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; background: #eef3fb; border: 1px solid #cdd9ee; border-radius: 12px; padding: 0.6rem 0.9rem; font-size: 0.92rem; }
 .plan-strip > span:nth-child(2) { flex: 1; min-width: 12rem; }
@@ -4178,7 +4188,10 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 @media (max-width: 700px) {
   .plan-list li > a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.1rem; align-items: start; }
   .plan-list li > a .plan-due { grid-column: 2; font-size: 0.8rem; }
-  .plan-t strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .plan-soon li > a { display: flex; }
+  .plan-soon time { min-width: 5.2rem; }
+  .plan-t strong { overflow-wrap: anywhere; }
+  .plan-t small { white-space: normal; }
 }
 @media (max-width: 430px) { .secure-strip { font-size: 0.75rem; } .secure-strip .wrap { gap: 0.5rem; padding-block: 0.3rem; } }
 .dash-overview { margin: 0 0 1.5rem; } .dash-overview > summary { font-size: 1.05rem; } .dash-overview[open] > summary { margin-bottom: 0.6rem; }
