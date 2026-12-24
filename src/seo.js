@@ -95,7 +95,7 @@ const DESCRIPTIONS = {
   ),
   '/herramientas/cartas': b(
     'Modelos gratis de carta de renuncia, para reclamar prestaciones o el salario de Navidad y para cobrar un alquiler en República Dominicana. Llene e imprima.',
-    'Free Dominican letter models: resignation, severance claim, rent demand and Christmas salary claim. Fill in your details and print.',
+    'Free Dominican letter templates: resignation, severance claim, rent demand and Christmas salary claim. Fill in your details and print.',
     'Kostenlose dominikanische Briefvorlagen: Kündigung, Abfindung, Mietmahnung und Weihnachtsgehalt. Daten eintragen und drucken.'
   ),
   '/herramientas/vacaciones-preaviso': b(

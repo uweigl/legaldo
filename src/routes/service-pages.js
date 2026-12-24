@@ -105,7 +105,7 @@ function faqs(s, name, locals) {
   // "el servicio de constitución de SRL": lower case only when the name does not start with an acronym.
   const inSentence = /^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
   out.push({
-    q: tr('¿Cuánto cuesta el servicio de ' + inSentence + '?', 'How much does ' + name + ' cost?', 'Was kostet ' + name + '?'),
+    q: tr('¿Cuánto cuesta el servicio de ' + inSentence + '?', 'How much does the service “' + name + '” cost?', 'Was kostet die Leistung „' + name + '“?'),
     a: s.price
       ? tr('Los honorarios de la firma son ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. ', 'The firm’s fee is ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. ', 'Das Honorar der Kanzlei beträgt ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. ') + third + tr(' Usted ve el precio por escrito antes de contratar.', ' You see the price in writing before you hire.', ' Sie sehen den Preis schriftlich, bevor Sie beauftragen.')
       : s.pct

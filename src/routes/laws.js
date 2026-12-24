@@ -17,7 +17,7 @@ function label(l, L) {
 const { escapeXML } = require('ejs');
 const say = (v) => escapeXML(String(v || '')).replace(/(?<![\w-])\d{1,5}-\d{2,4}(?![\w-])/g, '<span class="lw-nb">$&</span>');
 // A heading: also, a long German compound may break between its words ("Räumungs-gesetz"), never inside one
-const TAILS = /(\p{L}{4,})((?:gesetz(?:buch|es)?|ordnung|versicherung|erklärung(?:en)?|verfahren|gericht|ministerium|haft|gesellschaften|verwaltung|sicherheiten|souveränität|sicherheit|register|registers|geschenke|punkte|erlaubnis|gründung|berechtigung|fähigkeit|auskunfteien|mannschaft|verteidiger|förderung|gemeinschaft|beauftragten|investitionen|vereinbarungen|vermögen|kammern?|händler|mittel|schaft|plan))(?!\p{L})/giu;
+const TAILS = /(\p{L}{4,})((?:gesetz(?:buch|es)?|ordnung|versicherung|erklärung(?:en)?|verfahren|gericht|ministerium|(?<!sc)haft|gesellschaften|verwaltung|sicherheiten|souveränität|sicherheit|register|registers|geschenke|punkte|erlaubnis|gründung|berechtigung|fähigkeit|auskunfteien|mannschaft|verteidiger|förderung|gemeinschaft|beauftragten|investitionen|vereinbarungen|vermögen|kammern?|händler|mittel|schaft|plan))(?!\p{L})/giu;
 const head = (v, lang) => (lang === 'de' ? say(v).replace(/\p{L}{13,}/gu, (w) => w.replace(TAILS, '$1\u00ad$2').replace(/^(Telekommu)(?=nikation)/i, '$1\u00ad')) : say(v));
 // Accent-blind words of a law, for the search box: its names first (number with and without "ley", names, summary,
 // topic), then what it says (what it gives and asks, its parts' headings, the questions people ask), which count for less.
