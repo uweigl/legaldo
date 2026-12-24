@@ -489,6 +489,8 @@ fieldset[hidden] { display: none; }
 .celebrate { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; background: var(--gold-soft); border: 1px solid #f3d48a; border-radius: var(--radius); padding: 1.2rem 1.5rem; margin: 1rem 0 1.5rem; }
 .celebrate h2 { margin: 0 0 0.3rem; }
 .celebrate p { margin: 0; }
+.celebrate + .next, .next + .cf-card { margin-top: 1.2rem; }
+@media (max-width: 600px) { .celebrate { flex-wrap: nowrap; gap: 0.9rem; padding: 1rem; } .celebrate > img { width: 92px; height: 92px; flex: none; } } /* beside the text, so the next step stays in sight */
 .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; background: var(--coral); animation: fall 2.6s ease-in 0.2s 2 both; }
 .confetti i:nth-child(3n) { background: var(--teal); }
 .confetti i:nth-child(3n+1) { background: #f2b400; }

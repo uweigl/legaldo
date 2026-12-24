@@ -1375,6 +1375,8 @@ const openCase = async (email, more = {}) => {
   const url = (await c.post('/empezar', { ...intake(email), ...more })).headers.get('location').split('#')[0];
   return { c, url, id: Number(url.split('/').pop()) };
 };
+// Leo's own questions answered, so the next step is what comes after them
+const answerFacts = (id) => { const cases = require('../src/cases'), c = cases.loadCase(id); require('../src/leo-file').prepare(c, require('../config/services').allById[c.service_id], cases.checklist(c)).info.facts.filter((f) => !f.done).forEach((f) => run('INSERT OR REPLACE INTO case_facts (case_id, key, value, created_at) VALUES (?,?,?,?)', id, f.key, 'No lo sé', new Date().toISOString())); };
 const portalStep = (id) => { const cases = require('../src/cases'), p = require('../src/routes/portal'), c = cases.loadCase(id); return p.nextStep(c, p.checklistFor(c)); };
 const sentTo = (key, from) => require('../src/notify').outbox.slice(from).filter((m) => m.key === key);
 const outboxNow = () => require('../src/notify').outbox.length;
@@ -1411,6 +1413,7 @@ test('what the lawyer asks for comes first until the client answers; then the ca
   // Paid, with everything else in; the lawyer asks for one more paper
   const cases = require('../src/cases');
   run("UPDATE cases SET payment_status = 'paid' WHERE id = ?", id);
+  answerFacts(id);
   cases.checklist(cases.loadCase(id)).forEach((x) => require('../src/leo-file').skipDocument(cases.loadCase(id), null, String(x.i), 'no'));
   await law.post(`/admin/casos/${id}/pedir`, { what: 'Copia del  registro mercantil', as_doc: '1' });
   const item = cases.checklist(cases.loadCase(id)).pop();
@@ -1485,6 +1488,48 @@ test('a closed case asks for no payment and cannot be hired from a page left ope
   const html = await (await two.c.get('/portal/pagos')).text();
   assert.match(html, /Caso cerrado/);
   assert.doesNotMatch(html, /Por pagar ahora<\/small><strong>RD|Ver cómo pagar/);
+});
+
+test('the case page has one next step in every state, the same one as the dashboard', async () => {
+  const { c, url, id } = await openCase('of-estados@test.local');
+  const cases = require('../src/cases'), page = async () => (await c.get(url)).text();
+  const now = async () => /class="leo-now[^]*?<div class="leo-parts">/.exec(await page())[0];
+  await c.post(`${url}/aceptar`, { currency: 'DOP', pay: 'half' });
+  // Work under way with a question still open: the page and the dashboard ask for the same thing
+  run("UPDATE cases SET payment_status = 'paid', status = 'in_progress' WHERE id = ?", id);
+  assert.equal(portalStep(id).icon, '📝');
+  assert.match(await page(), /para completar su expediente/);
+  answerFacts(id);
+  cases.checklist(cases.loadCase(id)).forEach((x) => require('../src/leo-file').skipDocument(cases.loadCase(id), null, String(x.i), 'no'));
+  run("UPDATE users SET phone = '+1 809 555 0123' WHERE email = 'of-estados@test.local'");
+  assert.match(await now(), /Su abogado tiene todo para trabajar/);
+  // A hearing the client must go to is said in the card too
+  const day = require('../src/workday').addDays(require('../src/case-dates').todayDR(), 3);
+  run("INSERT INTO case_dates (case_id, kind, on_date, at_time, attend, created_at) VALUES (?, 'audiencia', ?, '09:30', 1, ?)", id, day, new Date().toISOString());
+  assert.match(await now(), /Recuerde esta fecha[^]*Usted debe ir en persona/);
+  // With an outside office: where it is, not "we are working on it"
+  run("UPDATE cases SET outside_at = 'dgii', outside_since = '2026-12-01' WHERE id = ?", id);
+  assert.match(await now(), /Ahora le toca a esa oficina[^]*Su expediente está en: DGII/);
+  assert.match(portalStep(id).title.es, /DGII/);
+  // Money recovered: the card asks for the balance instead of saying there is nothing to do
+  run('UPDATE cases SET outside_at = NULL, pay_split = 0, advance_pct = 20, quote_amount = 10000, recovered_amount = 300000 WHERE id = ?', id);
+  assert.match(await now(), /Ahora, solo esto[^]*pague el saldo[^]*href="[^"]*#honorarios"/);
+  assert.doesNotMatch(await now(), /No tiene que hacer nada ahora/);
+  // Finished with the second half due: that comes before the closing file and the opinion
+  run("UPDATE cases SET advance_pct = NULL, recovered_amount = NULL, pay_split = 1, status = 'completed' WHERE id = ?", id);
+  let html = await page();
+  assert.ok(html.indexOf('Su caso terminó: pague el saldo') > 0 && html.indexOf('Su caso terminó: pague el saldo') < html.indexOf('id="cf-h"'));
+  // Closed after hiring: no payment is asked for
+  run("UPDATE cases SET status = 'closed', payment_status = 'none' WHERE id = ?", id);
+  html = await page();
+  assert.match(html, /aquí no se le pide ningún pago/);
+  assert.doesNotMatch(html, new RegExp(`action="${url}/pago"`));
+  // Withdrawn before hiring: start again, nothing to hire or pay
+  const two = await openCase('of-retira@test.local');
+  await two.c.post(`${two.url}/retirar`, { why: 'ahora_no' });
+  html = await (await two.c.get(two.url)).text();
+  assert.match(html, /Usted retiró este caso[^]*Empezar de nuevo/);
+  assert.doesNotMatch(html, new RegExp(`action="${two.url}/aceptar"|Ver el expediente final`));
 });
 
 test('one file may answer two papers of the list; the same file twice for one paper is kept once', async () => {
@@ -1604,6 +1649,7 @@ test('the dashboard shows the lawyer\'s latest message with a reply box, and the
 
   // Hired and paid: a document is next, and its upload box sits under the first task
   await c.post(`${caseUrl}/aceptar`);
+  answerFacts(Number(id));
   const paid = await c.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
   assert.equal(paid.status, 302);
   assert.match(await (await c.get(caseUrl)).text(), /class="flash-now"[^<]*<span[^>]*><svg class="ico"[^]*?<\/svg><\/span> Lo siguiente: Mientras verificamos su pago, suba sus documentos\./); // what happens now, under the message
