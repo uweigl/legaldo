@@ -124,6 +124,7 @@ module.exports = {
     },
   ],
   services: ['violencia'],
+  noBar: true,   // read in fear or in danger: no price bar over the page
   related: ['ley-24-97-violencia-intrafamiliar', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-74-25-codigo-penal', 'ley-137-03-trata-de-personas'],
   sources: [
     { name: 'Senado: resolución que pide al Ministerio de la Mujer una casa de acogida en La Romana (2011), con la fecha, los fines y la dirección de las casas según la Ley 88-03 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/af636834-524c-4655-91f8-0219c7e4fce0/content' },

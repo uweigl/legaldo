@@ -130,6 +130,7 @@ module.exports = {
     },
   ],
   services: ['violencia', 'victimas', 'acusado-violencia'],
+  noBar: true,   // read in fear or in danger: no price bar over the page
   related: ['ley-74-25-codigo-penal', 'ley-88-03-casas-de-acogida', 'ley-97-25-codigo-procesal-penal', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-1306-bis-divorcio'],
   sources: [
     { name: 'DGII: Código Penal, Ley núm. 74-25 consolidada con la Ley núm. 44-26 (edición oficial de la Gaceta, 14 de agosto de 2026), arts. 124 a 133, 391 y 393 (PDF)', url: 'https://dgii.gov.do/transparencia/CIGCN/Marco%20Legal%20CIGCN/Codigo%20Penal%20de%20la%20Rep%C3%BAblica%20Dominicana%20-%20Consolidado%20con%20modificaciones.pdf' },
