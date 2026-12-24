@@ -2102,6 +2102,35 @@ test('search my office: the client finds words in their own cases, messages and 
   assert.match(await (await other.get('/portal/buscar?q=notaria')).text(), new RegExp(`href="${otherUrl}"`));
   assert.doesNotMatch(await (await other.get('/portal/buscar?q=cedula')).text(), /cedula-frente|Pérez/);
   assert.match(await (await c.get('/portal')).text(), /href="\/portal\/buscar"/);
+  // A sentence and a plural find the same; a document made from a template is found too, and only by its owner.
+  assert.match(await (await c.get('/portal/buscar?q=' + encodeURIComponent('¿dónde está mi cédula?'))).text(), /<mark>cedula<\/mark>-frente/);
+  assert.match(await (await other.get('/portal/buscar?q=poderes')).text(), /<mark>poder<\/mark> especial/);
+  run("INSERT INTO generated_docs (user_id, template_id, title, data, html, created_at, updated_at) VALUES (?, 'x', 'Contratos de alquiler', '{}', '', ?, ?)", u.id, new Date().toISOString(), new Date().toISOString());
+  assert.match(await (await c.get('/portal/buscar?q=contrato+alquiler')).text(), /href="\/documentos\/\d+"><strong><mark>Contratos<\/mark> de <mark>alquiler/);
+  assert.doesNotMatch(await (await other.get('/portal/buscar?q=alquiler')).text(), /Contratos/);
+});
+
+test('the front page of the office never says "all done" with something waiting: a consultation to pay, a message, an old case', async () => {
+  const { run } = require('../src/db');
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('portada@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop()), u = get('SELECT id FROM users WHERE email = ?', 'portada@test.local');
+  run("UPDATE cases SET quote_amount = NULL, quote_accepted_at = NULL WHERE id = ?", id);
+  assert.match(await (await c.get('/portal')).text(), /Usted está al día/);
+  const law = get("SELECT id FROM users WHERE role = 'admin'");
+  run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', id, law.id, '¿Tiene socios?', new Date().toISOString());
+  let html = await (await c.get('/portal')).text();
+  assert.match(html, /id="pd-todo-h">Tiene un mensaje</); assert.doesNotMatch(html, /Usted está al día|No tiene nada pendiente\. Su caso/);
+  const k = run("INSERT INTO consultations (user_id, starts_at, mode, topic, status, pay_status, created_at) VALUES (?,?,'video','x','requested','due',?)", u.id, new Date(Date.now() + 40 * 864e5 + 123).toISOString(), new Date().toISOString());
+  html = await (await c.get('/portal')).text();
+  assert.match(html, new RegExp(`id="pd-todo-h">Hoy le toca 1 cosa<[^]*class="pd-lead">\\s*<a href="/portal/consultas/${k.id}/pago"`));
+  run("UPDATE consultations SET status = 'cancelled' WHERE id = ?", k.id);
+  // Twenty-five newer cases do not hide that the oldest one needs a decision; past the first five they fold.
+  run("UPDATE cases SET quote_amount = 1000, updated_at = '2020-01-01T00:00:00.000Z' WHERE id = ?", id);
+  for (let i = 0; i < 25; i++) run("INSERT INTO cases (ref, user_id, service_id, description, status, created_at, updated_at) VALUES (?,?,'srl','x','received',?,?)", 'PORT-' + i, u.id, new Date().toISOString(), new Date().toISOString());
+  html = await (await c.get('/portal')).text();
+  assert.match(html, new RegExp(`Hoy le toca 1 cosa<[^]*class="pd-lead">\\s*<a href="${caseUrl}`));
+  assert.match(html, /Ver los otros 20 casos/);
 });
 
 test('en trámite: the lawyer notes the file is with an outside office; the case waits on it, the client sees where, Leo plans a follow-up', async () => {

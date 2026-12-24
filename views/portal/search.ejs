@@ -1,7 +1,16 @@
 <%- include('../partials/top') %>
 <%# Buscar en mi oficina (GET /portal/buscar, src/office-search.js). Results are the client's own; hl() escapes. %>
 <% const svcName = (c) => { const s = services.allById[c.service_id]; return s ? L(s.name) : c.ref; };
-   const n = found ? found.cases.length + found.messages.length + found.documents.length : 0; %>
+   const n = found ? found.cases.length + found.messages.length + found.documents.length + found.made.length : 0;
+   const nameOf = (c) => { const n = svcName(c); return n === c.ref ? c.ref : n + ' · ' + c.ref; }; %>
+<%# Where the rest is, when there is nothing to list yet or nothing was found %>
+<% const goTo = () => { %>
+  <nav class="osr-go" aria-label="<%= tr('Otras páginas de su oficina', 'Other pages of your office', 'Andere Seiten Ihres Büros') %>">
+    <a href="/portal"><%= tr('Mis casos', 'My cases', 'Meine Fälle') %></a>
+    <a href="/portal/documentos"><%= tr('Mis documentos', 'My documents', 'Meine Dokumente') %></a>
+    <a href="/portal/pagos"><%= tr('Mis pagos', 'My payments', 'Meine Zahlungen') %></a>
+  </nav>
+<% }; %>
 <section class="wrap section md-page osr-page">
   <p class="md-back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
   <h1>🔎 <%= tr('Buscar en mi oficina', 'Search my office', 'In meinem Büro suchen') %></h1>
@@ -12,28 +21,36 @@
   </form>
   <p class="hint"><%= tr('Busca en sus casos, en sus mensajes con ' + firm.name + ' y en sus documentos (por su nombre o por lo que son). Solo usted ve estos resultados.', 'Searches your cases, your messages with ' + firm.name + ' and your documents (by file name or by what they are). Only you see these results.', 'Sucht in Ihren Fällen, in Ihren Nachrichten mit ' + firm.name + ' und in Ihren Dokumenten (nach Dateiname oder danach, was sie sind). Nur Sie sehen diese Ergebnisse.') %></p>
 
+  <% if (!found) goTo(); %>
   <% if (found && !found.words.length) { %>
     <p class="panel osr-none"><%= tr('Escriba al menos una palabra de dos letras.', 'Type at least one word of two letters.', 'Geben Sie mindestens ein Wort mit zwei Buchstaben ein.') %></p>
   <% } else if (found && !n) { %>
     <p class="panel osr-none"><%= tr('No encontramos «' + q + '» en su oficina. Pruebe con otra palabra o pregúntele a Leo.', 'We did not find “' + q + '” in your office. Try another word or ask Leo.', '„' + q + '“ wurde in Ihrem Büro nicht gefunden. Versuchen Sie ein anderes Wort oder fragen Sie Leo.') %></p>
+    <% goTo(); %>
   <% } else if (found) { %>
     <p class="osr-count" role="status"><%= n === 1 ? tr('1 resultado', '1 result', '1 Ergebnis') : tr(n + ' resultados', n + ' results', n + ' Ergebnisse') %><%= found.more ? ' · ' + tr('se muestran los más recientes', 'showing the most recent', 'die neuesten werden gezeigt') : '' %></p>
     <% if (found.cases.length) { %>
     <h2 class="osr-h"><%= tr('Casos', 'Cases', 'Fälle') %></h2>
     <ul class="osr-list">
-      <% found.cases.forEach((c) => { %><li><a href="/portal/casos/<%= c.id %>"><strong><%- hl(svcName(c), found.words) %></strong><small><%- hl(c.ref, found.words) %> · <%= fmtDate(c.created_at) %></small><span><%- hl(c.description.slice(0, 160), found.words) %></span></a></li><% }) %>
+      <% found.cases.forEach((c) => { %><li><a href="/portal/casos/<%= c.id %>"><strong><%- hl(svcName(c), found.words) %></strong><small><%- hl(c.ref, found.words) %> · <%= caseLabel(c) %> · <%= fmtDate(c.created_at) %></small><span><%- hl(c.snippet, found.words) %></span></a></li><% }) %>
     </ul>
     <% } %>
     <% if (found.messages.length) { %>
     <h2 class="osr-h"><%= tr('Mensajes', 'Messages', 'Nachrichten') %></h2>
     <ul class="osr-list">
-      <% found.messages.forEach((m) => { const c = found.refOf[m.case_id]; %><li><a href="/portal/casos/<%= m.case_id %>#m<%= m.id %>"><small><%= m.role === 'admin' ? firm.name : tr('Usted', 'You', 'Sie') %> · <%= fmtDate(m.created_at) %> · <%= c.ref %></small><span><%- hl(m.snippet, found.words) %></span></a></li><% }) %>
+      <% found.messages.forEach((m) => { const c = found.refOf[m.case_id]; %><li><a href="/portal/casos/<%= m.case_id %>#m<%= m.id %>"><small><%= m.role === 'admin' ? firm.name : m.author_id === user.id ? tr('Usted', 'You', 'Sie') : m.author %> · <%= fmtDate(m.created_at) %> · <%= nameOf(c) %></small><span><%- hl(m.snippet, found.words) %></span></a></li><% }) %>
     </ul>
     <% } %>
     <% if (found.documents.length) { %>
     <h2 class="osr-h"><%= tr('Documentos', 'Documents', 'Dokumente') %></h2>
     <ul class="osr-list">
-      <% found.documents.forEach((d) => { const c = found.refOf[d.case_id]; %><li><a href="/portal/archivos/<%= d.id %>"><strong><%- hl(d.listLabel ? L(d.listLabel) : d.original_name, found.words) %></strong><small><% if (d.listLabel) { %><%- hl(d.original_name, found.words) %> · <% } %><%= fmtDate(d.created_at) %> · <%= c.ref %></small></a></li><% }) %>
+      <% found.documents.forEach((d) => { const c = found.refOf[d.case_id]; %><li><a href="/portal/archivos/<%= d.id %>"><strong><%- hl(d.listLabel ? L(d.listLabel) : d.original_name, found.words) %></strong><small><% if (d.listLabel) { %><%- hl(d.original_name, found.words) %> · <% } %><%= fmtDate(d.created_at) %> · <%= nameOf(c) %></small></a></li><% }) %>
+    </ul>
+    <% } %>
+    <% if (found.made.length) { %>
+    <h2 class="osr-h"><%= tr('Documentos que creó', 'Documents you made', 'Von Ihnen erstellte Dokumente') %></h2>
+    <ul class="osr-list">
+      <% found.made.forEach((d) => { %><li><a href="/documentos/<%= d.id %>"><strong><%- hl(d.title, found.words) %></strong><small><%= fmtDate(d.updated_at) %></small></a></li><% }) %>
     </ul>
     <% } %>
   <% } %>

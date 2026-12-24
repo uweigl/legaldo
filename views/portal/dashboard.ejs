@@ -11,8 +11,15 @@
   const svcName = (c) => (svc(c) ? L(svc(c).name) : c.ref);
   const today = fmtDate(new Date().toISOString()), yesterday = fmtDate(new Date(Date.now() - 864e5).toISOString()), tomorrow = fmtDate(new Date(Date.now() + 864e5).toISOString());
   const dayWord = (iso) => { const d = fmtDate(iso); return d === today ? tr('hoy', 'today', 'heute') : d === yesterday ? tr('ayer', 'yesterday', 'gestern') : d === tomorrow ? tr('mañana', 'tomorrow', 'morgen') : d; };
-  const stepText = (c) => tr('Paso ' + (stepIndex(c.status) + 1) + ' de ' + STEPS.length, 'Step ' + (stepIndex(c.status) + 1) + ' of ' + STEPS.length, 'Schritt ' + (stepIndex(c.status) + 1) + ' von ' + STEPS.length);
   const newsTitle = (e) => e.kind === 'message' ? tr('Nuevo mensaje de su abogado', 'New message from your lawyer', 'Neue Nachricht von Ihrer Anwältin oder Ihrem Anwalt') : e.kind === 'status' ? tr('Su caso pasó a: ', 'Your case moved to: ', 'Ihr Fall ist jetzt: ') + eventLabel(e) : eventLabel(e);
+  // A consultation whose time is held until it is paid is the client's to do too, and the first one: the time is let go.
+  const dues = consultations.filter((k) => k.status !== 'confirmed' && k.pay_status === 'due');
+  const todoN = dues.length + mine.length;
+  // How long the service usually takes, only when it reads inside the line ("4–8 semanas", not "Según el caso…").
+  const usual = (s) => { const x = L(s.time); return /^\d/.test(x) ? (lang === 'de' ? x : x.toLowerCase()) : ''; };
+  // Many cases: the first ones in view, the rest behind one tap; the ones with something new come first.
+  const SHOW = 5; ours.sort((a, b) => (b.unread_client ? 1 : 0) - (a.unread_client ? 1 : 0));
+  const oursTop = ours.length > SHOW + 1 ? ours.slice(0, SHOW) : ours, oursRest = ours.slice(oursTop.length);
   const sideFirst = consultations.length || news.length;
 %>
 <section class="wrap section pd" data-pd>
@@ -21,20 +28,19 @@
       <p class="eyebrow"><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></p>
       <h1><%= hi %>, <%= user.name.split(' ')[0] %> <span class="wave" aria-hidden="true">👋</span></h1>
       <% if (myLawyer) { %><a class="pd-lw-chip" href="/portal/mi-abogado" data-tip="<%= tr('Vea el perfil de ' + lawyerWord(user.lawyer_title) + ' y cómo contactarle.', 'See ' + lawyerWord(user.lawyer_title) + '’s profile and how to reach them.', 'Profil und Kontakt: ' + lawyerWord(user.lawyer_title) + '.') %>"><span class="ml-seal ml-seal-sm" aria-hidden="true"><%= myLawyer.initials %></span><span><small><%= myLawyer.title === 'abogada' ? tr('Su abogada', 'Your lawyer', 'Ihre Anwältin') : myLawyer.title === 'abogado' ? tr('Su abogado', 'Your lawyer', 'Ihr Anwalt') : tr('Su abogado o abogada', 'Your lawyer', 'Ihre Anwältin oder Ihr Anwalt') %></small><strong><%= myLawyer.name %></strong></span><span aria-hidden="true">→</span></a><% } %>
-      <% if (myCases.length) { %>
-      <% { %>
       <p class="pd-sum">
         <% if (ours.length) { %><a class="pd-chip pd-chip-us" href="#en-nuestras-manos" data-tip="<%= tr('Casos en los que trabajamos nosotros. Por ahora usted no tiene que hacer nada; si necesitamos algo, aparecerá en lo que le toca a usted.', 'Cases we are working on. You do not need to do anything for now; if we need something, it will appear in your to-do list.', 'Fälle, an denen wir arbeiten. Sie müssen im Moment nichts tun; wenn wir etwas brauchen, erscheint es bei Ihren Aufgaben.') %>"><b><%= ours.length %></b> <%= tr('en nuestras manos', 'in our hands', 'in unseren Händen') %></a><% } %>
         <% if (finished.length) { %><a class="pd-chip pd-chip-done" href="#terminados" data-tip="<%= tr('Casos terminados. Sus documentos finales quedan guardados aquí.', 'Finished cases. Your final documents stay saved here.', 'Abgeschlossene Fälle. Ihre endgültigen Dokumente bleiben hier gespeichert.') %>"><b><%= finished.length %></b> <%= finished.length === 1 ? tr('terminado', 'finished', 'abgeschlossen') : tr('terminados', 'finished', 'abgeschlossen') %></a><% } %>
         <% if (nextDates.length) { const nd = nextDates[0], nk = dateKinds[nd.kind] || dateKinds.otro; %><a class="pd-chip pd-chip-cal" href="/portal/casos/<%= nd.case_id %>#fechas" data-tip="<%= tr('La próxima fecha de su caso: audiencia, firma, cita o fecha límite. Ábrala para ver la hora y el lugar.', 'The next date of your case: hearing, signing, appointment or deadline. Open it to see the time and place.', 'Der nächste Termin Ihres Falls: Gerichtstermin, Unterzeichnung, Termin oder Frist. Öffnen Sie ihn für Uhrzeit und Ort.') %>"><%= nk.icon %> <%= L(nk) %> · <%= fmtDay(nd.on_date) %></a><% } %>
         <% if (consultations.length) { %><a class="pd-chip pd-chip-cal" href="#consultas" data-tip="<%= tr('Su próxima consulta. Ábrala para ver la fecha, la hora y el idioma de la llamada.', 'Your next consultation. Open it to see the date, the time and the language of the call.', 'Ihre nächste Beratung. Öffnen Sie sie, um Datum, Uhrzeit und Sprache des Gesprächs zu sehen.') %>">📅 <%= tr('Consulta', 'Consultation', 'Beratung') %> <%= dayWord(consultations[0].starts_at) %></a><% } %>
       </p>
-      <% } %>
+      <% if (myCases.length) { %>
       <%# Leo is here every time the client comes in, and says what is true about their cases today %>
-      <% if (!mine.length) { %><%- include('../partials/guide', { small: true, pose: ours.length ? 'hola' : 'ok', say:
-        ours.length ? tr('No tiene nada pendiente. Su caso está en nuestras manos y yo estoy pendiente de él.', 'You have nothing pending. Your case is in our hands and I am keeping an eye on it.', 'Bei Ihnen ist nichts offen. Ihr Fall ist in unseren Händen, und ich behalte ihn im Blick.')
+      <% if (!todoN) { %><%- include('../partials/guide', { small: true, pose: ours.length || waitingMsg ? 'hola' : 'ok', say:
+        waitingMsg ? tr('Tiene un mensaje de ' + firm.name + '. Aquí abajo puede leerlo y contestar.', 'You have a message from ' + firm.name + '. You can read it and answer just below.', 'Sie haben eine Nachricht von ' + firm.name + '. Gleich hier unten können Sie sie lesen und beantworten.')
+        : ours.length ? tr('No tiene nada pendiente. Su caso está en nuestras manos y yo estoy pendiente de él.', 'You have nothing pending. Your case is in our hands and I am keeping an eye on it.', 'Bei Ihnen ist nichts offen. Ihr Fall ist in unseren Händen, und ich behalte ihn im Blick.')
         : tr('Todo quedó terminado. Aquí sigo para lo que necesite.', 'Everything is finished. I am still here for whatever you need.', 'Alles ist erledigt. Ich bin weiter für Sie da, wenn Sie etwas brauchen.') }) %><% } %>
-      <% } else { %>
+      <% } else if (!todoN) { %>
       <%# A new client: Leo's welcome and one big button, right in the welcome banner %>
       <%- include('../partials/guide', { small: true, pose: 'hola', say: tr('Soy Leo. Cuénteme qué necesita y le guío paso a paso.', 'I am Leo. Tell me what you need and I will guide you step by step.', 'Ich bin Leo. Sagen Sie mir, was Sie brauchen, und ich begleite Sie Schritt für Schritt.') }) %>
       <% } %>
@@ -76,8 +82,6 @@
       <p class="hint"><%= tr('Lo renueva la oficina que lo emitió, no la firma. Si algo se complica,', 'The office that issued it renews it, not the firm. If something gets complicated,', 'Die Verlängerung macht die Stelle, die es ausgestellt hat, nicht die Kanzlei. Wenn es kompliziert wird,') %> <a href="/servicios/cedula-pasaporte"><%= tr('le orientamos', 'we can guide you', 'beraten wir Sie') %></a>. <a href="/cuenta#vencimientos"><%= tr('Cambiar fechas', 'Change dates', 'Daten ändern') %></a></p>
     </section>
     <% } %>
-    <%# Install the Oficina Digital as an app (hidden inside the installed app itself: html.is-app) %>
-    <p class="pd-appcard"><a href="/portal/app"><span aria-hidden="true">📲</span> <span><strong><%= tr('Instalar como app', 'Install as an app', 'Als App installieren') %></strong><small><%= tr('Y reciba un aviso cuando haya algo nuevo.', 'And get a notice when there is something new.', 'Und erhalten Sie eine Nachricht, wenn es etwas Neues gibt.') %></small></span> <span aria-hidden="true">→</span></a></p>
     <% if (consultations.length) { %>
     <section id="consultas" class="pd-block">
       <h2><%= tr('Próximas consultas', 'Upcoming consultations', 'Nächste Beratungen') %></h2>
@@ -128,8 +132,8 @@
     <section class="panel pd-block pd-short" aria-labelledby="pd-short-h">
       <h2 id="pd-short-h"><%= tr('Atajos', 'Shortcuts', 'Schnellzugriff') %></h2>
       <ul>
-        <li><a href="/empezar" data-tip="<%= tr('Enviar un caso y subir sus documentos es gratis y sin compromiso. Usted ve el precio antes de decidir si contrata.', 'Sending a case and uploading your documents is free, with no obligation. You see the price before deciding whether to hire.', 'Einen Fall zu senden und Dokumente hochzuladen ist kostenlos und unverbindlich. Sie sehen den Preis, bevor Sie sich entscheiden.') %>"><span aria-hidden="true">➕</span> <%= tr('Empezar un caso nuevo', 'Start a new case', 'Einen neuen Fall beginnen') %> <small class="pd-free-tag"><%= tr('gratis', 'free', 'kostenlos') %></small></a></li>
-        <li><a href="/portal/documentos" data-tip="<%= tr('Todos los papeles de sus casos en un solo lugar: lo que falta, lo que le envió la firma y lo que usted entregó.', 'All the papers of your cases in one place: what is missing, what the firm sent you and what you delivered.', 'Alle Unterlagen Ihrer Fälle an einem Ort: was fehlt, was Ihnen die Kanzlei geschickt hat und was Sie geliefert haben.') %>"><span aria-hidden="true">📁</span> <%= tr('Mis documentos', 'My documents', 'Meine Dokumente') %></a></li>
+        <li class="pd-short-tab"><a href="/empezar" data-tip="<%= tr('Enviar un caso y subir sus documentos es gratis y sin compromiso. Usted ve el precio antes de decidir si contrata.', 'Sending a case and uploading your documents is free, with no obligation. You see the price before deciding whether to hire.', 'Einen Fall zu senden und Dokumente hochzuladen ist kostenlos und unverbindlich. Sie sehen den Preis, bevor Sie sich entscheiden.') %>"><span aria-hidden="true">➕</span> <%= tr('Empezar un caso nuevo', 'Start a new case', 'Einen neuen Fall beginnen') %> <small class="pd-free-tag"><%= tr('gratis', 'free', 'kostenlos') %></small></a></li>
+        <li class="pd-short-tab"><a href="/portal/documentos" data-tip="<%= tr('Todos los papeles de sus casos en un solo lugar: lo que falta, lo que le envió la firma y lo que usted entregó.', 'All the papers of your cases in one place: what is missing, what the firm sent you and what you delivered.', 'Alle Unterlagen Ihrer Fälle an einem Ort: was fehlt, was Ihnen die Kanzlei geschickt hat und was Sie geliefert haben.') %>"><span aria-hidden="true">📁</span> <%= tr('Mis documentos', 'My documents', 'Meine Dokumente') %></a></li>
         <li><a href="/portal/pagos" data-tip="<%= tr('Lo que cuesta cada caso, lo que ya está confirmado y lo que queda por pagar.', 'What each case costs, what is already confirmed and what is left to pay.', 'Was jeder Fall kostet, was schon bestätigt ist und was noch zu zahlen ist.') %>"><span aria-hidden="true">💳</span> <%= tr('Mis pagos', 'My payments', 'Meine Zahlungen') %></a></li>
         <li><a href="/portal/buscar" data-tip="<%= tr('Encuentre una palabra en sus casos, sus mensajes y sus documentos.', 'Find a word in your cases, messages and documents.', 'Finden Sie ein Wort in Ihren Fällen, Nachrichten und Dokumenten.') %>"><span aria-hidden="true">🔎</span> <%= tr('Buscar en mi oficina', 'Search my office', 'In meinem Büro suchen') %></a></li>
         <li><a href="/portal/empresa" data-tip="<%= tr('Abra casos a nombre de su empresa y trabaje en ellos con su equipo.', 'Open cases in your company’s name and work on them with your team.', 'Eröffnen Sie Fälle im Namen Ihres Unternehmens und bearbeiten Sie sie mit Ihrem Team.') %>"><span aria-hidden="true">🏢</span> <%= tr('Mi empresa', 'My company', 'Mein Unternehmen') %></a></li>
@@ -139,6 +143,8 @@
       <p class="pd-short-foot"><%= tr('Su Oficina Digital está abierta las 24 horas. Lo que envíe aquí lo recibe un abogado de Juris.', 'Your Digital Office is open 24 hours a day. What you send here reaches a Juris lawyer.', 'Ihr Digitales Büro ist rund um die Uhr geöffnet. Was Sie hier senden, erhält das Juris-Anwaltsteam.') %></p>
     </section>
     <% } %>
+    <%# Install the Oficina Digital as an app (hidden inside the installed app itself: html.is-app) %>
+    <p class="pd-appcard"><a href="/portal/app"><span aria-hidden="true">📲</span> <span><strong><%= tr('Instalar como app', 'Install as an app', 'Als App installieren') %></strong><small><%= tr('Y reciba un aviso cuando haya algo nuevo.', 'And get a notice when there is something new.', 'Und erhalten Sie eine Nachricht, wenn es etwas Neues gibt.') %></small></span> <span aria-hidden="true">→</span></a></p>
   </aside>
   <% }; %>
   <%# Leo's first-visit tour: three short stops, once per device (public/js/app.js, localStorage ld-tour). A stop whose target is missing is skipped. %>
@@ -157,34 +163,48 @@
   <p class="tip-hint" data-tip-hint hidden><span><span aria-hidden="true">💡</span> <span class="tip-mouse"><%= tr('Pase el ratón por un botón o un dato para ver qué hace.', 'Hover over a button or a detail to see what it does.', 'Fahren Sie mit der Maus über eine Schaltfläche oder eine Angabe, um zu sehen, was sie bedeutet.') %></span><span class="tip-touch"><%= tr('Mantenga el dedo sobre un botón o un dato para ver qué hace.', 'Press and hold a button or a detail to see what it does.', 'Halten Sie den Finger auf eine Schaltfläche oder eine Angabe, um zu sehen, was sie bedeutet.') %></span></span><button type="button" class="btn btn-small btn-ghost"><%= tr('Entendido', 'Got it', 'Verstanden') %></button></p>
   <div class="pd-grid">
   <div class="pd-main">
-  <% if (!myCases.length) { %>
+  <% if (!myCases.length && !todoN) { %>
     <% followedCases(); %>
     <section class="panel pd-first" aria-labelledby="pd-first-h">
       <h2 id="pd-first-h"><%= tr('Empiece su primer caso', 'Start your first case', 'Beginnen Sie Ihren ersten Fall') %></h2>
       <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita, a cualquier hora, y un abogado de Juris le responde aquí.', 'You have no cases yet. Tell us what you need, at any hour, and a Juris lawyer answers you here.', 'Sie haben noch keine Fälle. Sagen Sie uns, was Sie brauchen, zu jeder Uhrzeit, und ein Anwalt oder eine Anwältin von Juris antwortet Ihnen hier.') %></p>
+      <p class="pd-start"><a class="btn btn-xl btn-block" href="/empezar"><%= tr('Empezar mi primer caso', 'Start my first case', 'Meinen ersten Fall beginnen') %>&nbsp;→</a></p>
+      <p class="pd-free"><span aria-hidden="true">✓</span> <%= tr('Gratis y sin compromiso: usted ve el precio antes de decidir.', 'Free, with no obligation: you see the price before deciding.', 'Kostenlos und unverbindlich: Sie sehen den Preis, bevor Sie sich entscheiden.') %></p>
       <ol class="pd-how">
         <li><strong><%= tr('Usted nos cuenta', 'You tell us', 'Sie erzählen es uns') %></strong> <span><%= tr('Elija el servicio y describa su situación con sus palabras. Enviarlo es gratis.', 'Choose the service and describe your situation in your own words. Sending it is free.', 'Wählen Sie die Leistung und beschreiben Sie Ihre Lage in eigenen Worten. Das Senden ist kostenlos.') %></span></li>
         <li><strong><%= tr('Ve el precio antes de contratar', 'You see the price before hiring', 'Sie sehen den Preis vor der Beauftragung') %></strong> <span><%= tr('Cada servicio tiene su precio publicado: un monto fijo o un porcentaje.', 'Every service has its price published: a fixed amount or a percentage.', 'Jede Leistung hat einen veröffentlichten Preis: einen festen Betrag oder einen Prozentsatz.') %></span></li>
         <li><strong><%= tr('Lo sigue desde aquí', 'You follow it from here', 'Sie verfolgen alles von hier aus') %></strong> <span><%= tr('Esta página le dirá siempre qué le toca a usted y qué estamos haciendo nosotros.', 'This page will always tell you what is yours to do and what we are doing.', 'Diese Seite zeigt Ihnen immer, was Sie zu tun haben und was wir gerade tun.') %></span></li>
       </ol>
-      <p class="pd-start"><a class="btn btn-xl btn-block" href="/empezar"><%= tr('Empezar mi primer caso', 'Start my first case', 'Meinen ersten Fall beginnen') %> →</a></p>
-      <p class="pd-free"><span aria-hidden="true">✓</span> <%= tr('Gratis y sin compromiso: usted ve el precio antes de decidir.', 'Free, with no obligation: you see the price before deciding.', 'Kostenlos und unverbindlich: Sie sehen den Preis, bevor Sie sich entscheiden.') %></p>
       <p class="pd-alt"><%= tr('¿No sabe qué servicio necesita?', 'Not sure which service you need?', 'Nicht sicher, welche Leistung Sie brauchen?') %> <a href="/portal/consulta"><%= tr('Agende una consulta', 'Book a consultation', 'Beratung buchen') %></a> <%= tr('o', 'or', 'oder') %> <a href="/servicios"><%= tr('vea los servicios y precios', 'see services and prices', 'sehen Sie sich Leistungen und Preise an') %></a>.</p>
     </section>
-  <% } else if (mine.length) { %>
+  <% } else if (todoN) { %>
+    <% if (!myCases.length) followedCases(); %>
     <section class="todo pd-todo" id="le-toca" aria-labelledby="pd-todo-h">
       <div class="pd-todo-head">
         <img class="pd-todo-leo" src="/img/mascota-guia.svg" alt="" width="56" height="56">
         <div>
-          <h2 id="pd-todo-h"><%= mine.length === 1 ? tr('Hoy le toca 1 cosa', 'You have 1 thing to do', 'Sie haben 1 Aufgabe') : tr('Hoy le tocan ' + mine.length + ' cosas', 'You have ' + mine.length + ' things to do', 'Sie haben ' + mine.length + ' Aufgaben') %></h2>
-          <p class="hint"><%= mine.length === 1 ? tr('Al terminar, el resto lo hacemos nosotros.', 'Once done, we take care of the rest.', 'Danach kümmern wir uns um den Rest.') : tr('Empiece por la primera. Al terminar, el resto lo hacemos nosotros.', 'Start with the first one. Once done, we take care of the rest.', 'Beginnen Sie mit der ersten. Danach kümmern wir uns um den Rest.') %></p>
+          <h2 id="pd-todo-h"><%= todoN === 1 ? tr('Hoy le toca 1 cosa', 'You have 1 thing to do', 'Sie haben 1 Aufgabe') : tr('Hoy le tocan ' + todoN + ' cosas', 'You have ' + todoN + ' things to do', 'Sie haben ' + todoN + ' Aufgaben') %></h2>
+          <p class="hint"><%= todoN === 1 ? tr('Al terminar, el resto lo hacemos nosotros.', 'Once done, we take care of the rest.', 'Danach kümmern wir uns um den Rest.') : tr('Empiece por la primera. Al terminar, el resto lo hacemos nosotros.', 'Start with the first one. Once done, we take care of the rest.', 'Beginnen Sie mit der ersten. Danach kümmern wir uns um den Rest.') %></p>
         </div>
       </div>
       <ol class="todo-list pd-todo-list">
-        <% mine.forEach((c, i) => { const nx = nexts[c.id]; %>
+        <% dues.forEach((k, i) => { %>
           <li class="<%= i === 0 ? 'pd-lead' : '' %>">
+            <a href="/portal/consultas/<%= k.id %>/pago">
+              <span class="todo-n pd-ico" aria-hidden="true">💳<b><%= i + 1 %></b></span>
+              <span class="todo-t">
+                <strong><%= tr('Su consulta', 'Your consultation', 'Ihre Beratung') %></strong>
+                <small><span class="pd-task"><%= tr('Falta el pago', 'Payment due', 'Zahlung offen') %></span> · <%= fmtDateTime(k.starts_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Uhrzeit Santo Domingo') %>)</small>
+                <span class="pd-why"><%= tr('El horario está guardado por poco tiempo. Pague para reservarlo.', 'The time is held only briefly. Pay to book it.', 'Die Uhrzeit wird nur kurz gehalten. Bezahlen Sie, um sie zu buchen.') %></span>
+              </span>
+              <span class="pd-go"><%= tr('Pagar para reservar', 'Pay to book', 'Bezahlen und buchen') %> <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        <% }) %>
+        <% mine.forEach((c, i) => { const nx = nexts[c.id]; %>
+          <li class="<%= i + dues.length === 0 ? 'pd-lead' : '' %>">
             <a href="<%= nx.href || '/portal/casos/' + c.id %>">
-              <span class="todo-n pd-ico" aria-hidden="true" data-tip="<%= tr('El número marca el orden: empiece por la primera.', 'The number shows the order: start with the first one.', 'Die Zahl zeigt die Reihenfolge: Beginnen Sie mit der ersten.') %>"><%= nx.icon || '👉' %><b><%= i + 1 %></b></span>
+              <span class="todo-n pd-ico" aria-hidden="true" data-tip="<%= tr('El número marca el orden: empiece por la primera.', 'The number shows the order: start with the first one.', 'Die Zahl zeigt die Reihenfolge: Beginnen Sie mit der ersten.') %>"><%= nx.icon || '👉' %><b><%= dues.length + i + 1 %></b></span>
               <span class="todo-t">
                 <strong><%= svcName(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></strong>
                 <small><span class="pd-task"><%= L(nx.title) %></span> · <% if (c.company_id && companyOf[c.company_id]) { %><span class="pd-co">🏢 <%= companyOf[c.company_id] %></span> · <% } %><span class="pd-ref"><%= c.ref %></span></small>
@@ -214,8 +234,8 @@
     </section>
   <% } else { %>
     <section class="todo todo-clear pd-todo" aria-labelledby="pd-todo-h">
-      <h2 id="pd-todo-h"><%= tr('Usted está al día', 'You are all caught up', 'Sie sind auf dem neuesten Stand') %></h2>
-      <p><%= ours.length ? tr('No tiene nada pendiente. Nosotros seguimos trabajando y le avisamos por correo cuando haya novedades: puede cerrar esta página con tranquilidad.', 'Nothing is waiting on you. We keep working and will email you when there is news: you can close this page with peace of mind.', 'Bei Ihnen ist nichts offen. Wir arbeiten weiter und schreiben Ihnen eine E-Mail, sobald es Neuigkeiten gibt: Sie können diese Seite beruhigt schließen.') : tr('No tiene nada pendiente.', 'Nothing is waiting on you.', 'Bei Ihnen ist nichts offen.') %></p>
+      <h2 id="pd-todo-h"><%= waitingMsg ? tr('Tiene un mensaje', 'You have a message', 'Sie haben eine Nachricht') : tr('Usted está al día', 'You are all caught up', 'Bei Ihnen ist alles erledigt') %></h2>
+      <p><%= waitingMsg ? tr('Léalo aquí abajo. Si le preguntan algo, conteste ahí mismo; no tiene nada más pendiente.', 'Read it just below. If it asks you something, answer right there; nothing else is waiting on you.', 'Lesen Sie sie gleich hier unten. Wenn Sie etwas gefragt werden, antworten Sie direkt dort; sonst ist bei Ihnen nichts offen.') : ours.length ? tr('No tiene nada pendiente. Nosotros seguimos trabajando y le avisamos por correo cuando haya novedades: puede cerrar esta página con tranquilidad.', 'Nothing is waiting on you. We keep working and will email you when there is news: you can close this page with peace of mind.', 'Bei Ihnen ist nichts offen. Wir arbeiten weiter und schreiben Ihnen eine E-Mail, sobald es Neuigkeiten gibt: Sie können diese Seite beruhigt schließen.') : tr('No tiene nada pendiente.', 'Nothing is waiting on you.', 'Bei Ihnen ist nichts offen.') %></p>
     </section>
   <% } %>
   <% if (waitingMsg) { const wm = waitingMsg; const short = wm.body.length > 320 ? wm.body.slice(0, 300).replace(/\s+\S*$/, '') + '…' : wm.body; %>
@@ -242,8 +262,8 @@
     <section id="en-nuestras-manos" aria-labelledby="pd-ours-h">
       <h2 id="pd-ours-h"><%= tr('En nuestras manos', 'In our hands', 'In unseren Händen') %> <small class="pd-count"><%= ours.length %></small></h2>
       <p class="hint pd-sub"><%= tr('Aquí no tiene que hacer nada: le avisamos por correo en cuanto haya un avance.', 'Nothing for you to do here: we email you as soon as there is progress.', 'Hier müssen Sie nichts tun: Wir schreiben Ihnen eine E-Mail, sobald es vorangeht.') %></p>
-      <ul class="pd-list">
-        <% ours.forEach((c) => { const nx = nexts[c.id]; const s = svc(c); %>
+      <% const oursList = (list) => { %><ul class="pd-list">
+        <% list.forEach((c) => { const nx = nexts[c.id]; const s = svc(c); %>
           <li><a class="pd-row" href="/portal/casos/<%= c.id %>">
             <img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40">
             <span class="pd-row-t">
@@ -251,13 +271,19 @@
               <span class="pd-doing" tabindex="0" data-tip="<%= tr('Lo que está pasando ahora en este caso. Abra el caso para ver todos los pasos.', 'What is happening now in this case. Open the case to see every step.', 'Was gerade in diesem Fall passiert. Öffnen Sie den Fall, um alle Schritte zu sehen.') %>"><%= nx && nx.icon ? nx.icon : '⏳' %> <%= nx ? L(nx.title) : caseLabel(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></span>
               <%# Where the case stands, in words: step of the four, and documents delivered %>
                 <% { const si = stepIndex(c.status), dc = docsOf[c.id]; %><span class="pd-prog"><span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, k) => { %><i class="<%= k <= si ? 'on' : '' %>"></i><% }) %></span> <%= tr('Paso', 'Step', 'Schritt') %> <%= si + 1 %> <%= tr('de', 'of', 'von') %> <%= STEPS.length %><% if (dc) { %> <span class="pd-prog-docs">· 📄 <%= tr('Documentos', 'Documents', 'Dokumente') %> <%= dc[0] %>/<%= dc[1] %></span><% } %><% if (planOf[c.id]) { %> <span class="pd-prog-docs">· 🗺️ <%= tr('Plan', 'Plan', 'Plan') %> <%= planOf[c.id][0] %>/<%= planOf[c.id][1] %></span><% } %></span><% } %>
-              <small><% if (c.company_id && companyOf[c.company_id]) { %><span class="pd-co">🏢 <%= companyOf[c.company_id] %></span> · <% } %><span class="pd-ref"><%= c.ref %></span> · <%= stepText(c) %><% if (s && s.time && ['in_progress'].includes(c.status)) { %> · <%= tr('suele tomar', 'usually takes', 'dauert meist') %> <%= L(s.time).toLowerCase() %><% } %> · <%= tr('actualizado', 'updated', 'aktualisiert') %> <%= dayWord(c.updated_at) %></small>
+              <small><% if (c.company_id && companyOf[c.company_id]) { %><span class="pd-co">🏢 <%= companyOf[c.company_id] %></span> · <% } %><span class="pd-ref"><%= c.ref %></span><% if (s && s.time && c.status === 'in_progress' && usual(s)) { %> · <%= tr('suele tomar', 'usually takes', 'dauert meist') %> <%= usual(s) %><% } %> · <%= tr('actualizado', 'updated', 'aktualisiert') %> <%= dayWord(c.updated_at) %></small>
               <% if (c.quote_amount && c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c, inline: true }) %><% } %>
             </span>
             <span class="badge badge-<%= c.status %>"><%= caseLabel(c) %></span>
           </a></li>
         <% }) %>
-      </ul>
+      </ul><% }; oursList(oursTop); %>
+      <% if (oursRest.length) { %>
+      <details class="pd-rest">
+        <summary><%= tr('Ver los otros ' + oursRest.length + ' casos', 'See the other ' + oursRest.length + ' cases', 'Die anderen ' + oursRest.length + ' Fälle ansehen') %></summary>
+        <% oursList(oursRest); %>
+      </details>
+      <% } %>
     </section>
     <% } %>
     <% if (finished.length) { %>

@@ -49,7 +49,9 @@ r.get('/', (req, res) => {
   );
   const myDocs = all('SELECT id, title, updated_at FROM generated_docs WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
   const nexts = {}, quickDoc = {}, docsOf = {};
-  for (const row of myCases.slice(0, 20)) {
+  // Every open case is asked for its next step, however long ago it moved: an old one waiting for papers must not read
+  // as "in our hands". Of the finished ones, a balance or a signature may be left.
+  for (const row of myCases.filter((x, i) => i < 20 || x.status !== 'closed')) {
     const c = cases.loadCase(row.id);
     const cl = c && checklistFor(c);
     const n = c && nextStep(c, cl);
