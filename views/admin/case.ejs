@@ -39,7 +39,7 @@
   </p>
 
   <nav class="jump c6-tabs" data-c6-tabs aria-label="<%= tr('Secciones del caso', 'Case sections') %>">
-    <a href="#resumen" data-c6-tab="resumen">🦉 <%= tr('Resumen', 'Summary') %></a><a href="#mensajes" data-c6-tab="mensajes">💬 <%= tr('Mensajes', 'Messages') %></a><a href="#honorarios" data-c6-tab="honorarios">💰 <%= tr('Honorarios', 'Fees') %></a><a href="#estado" data-c6-tab="estado">🚦 <%= tr('Estado', 'Status') %></a><a href="#documentos" data-c6-tab="documentos">📁 <%= tr('Documentos', 'Documents') %></a><a href="#cliente" data-c6-tab="cliente">👤 <%= tr('Cliente y notas', 'Client and notes') %></a>
+    <a href="#resumen" data-c6-tab="resumen">🦉 <%= tr('Resumen', 'Summary') %></a><a href="#mensajes" data-c6-tab="mensajes">💬 <%= tr('Mensajes', 'Messages') %></a><a href="#honorarios" data-c6-tab="honorarios">💰 <%= tr('Honorarios', 'Fees') %></a><a href="#estado" data-c6-tab="estado">🚦 <%= tr('Estado', 'Status') %></a><a href="#documentos" data-c6-tab="documentos">📁 <%= tr('Documentos', 'Documents') %></a><a href="#cliente" data-c6-tab="cliente">👤 <%= tr('Cliente', 'Client') %><span class="c6-tab-more">&nbsp;<%= tr('y notas', 'and notes') %></span></a>
   </nav>
 
   <% if (next) { %>
@@ -50,7 +50,10 @@
       <h2><%= L(next.title) %></h2>
       <p><%= L(next.text) %></p>
     </div>
-    <% if (next.href) { %><a class="btn btn-xl" href="<%= next.href %>"><%= L(next.cta) %> →</a><% } %>
+    <% if (next.step) { %><form method="post" action="<%= base %>/plan" class="inline"><%- csrfField %><input type="hidden" name="step" value="<%= next.step %>"><input type="hidden" name="action" value="done"><input type="hidden" name="back" value="resumen"><button class="btn btn-xl" type="submit">✓ <%= tr('Marcar como cumplido', 'Mark as done') %></button></form><% } %>
+    <% if (next.href) { %><a class="btn <%= next.wait || next.resume ? 'btn-ghost' : 'btn-xl' %>" href="<%= next.href %>"><%= L(next.cta) %> →</a><% } %>
+    <% if (next.write) { %><a class="btn btn-ghost" href="#mensajes">💬 <%= tr('Escribirle', 'Write to them') %></a><% } %>
+    <% if (next.resume) { %><form method="post" action="<%= base %>/estado" class="inline" data-confirm="<%= tr('¿Seguir con el caso? Pasa a «En proceso» y se le avisa a ' + c.client_name + ' por correo, sin detalles.', 'Carry on with the case? It moves to “In progress” and ' + c.client_name + ' is notified by email, with no details.') %>"><%- csrfField %><input type="hidden" name="was" value="<%= c.status %>"><input type="hidden" name="status" value="in_progress"><button class="btn<%= next.wait ? ' btn-ghost' : ' btn-xl' %>" type="submit">⚖️ <%= tr('Seguir con el caso', 'Carry on with the case') %></button></form><% } %>
     <% if (next.settle) { %><form method="post" action="/admin/mensajes/<%= c.id %>/resuelto" class="inline"><%- csrfField %><input type="hidden" name="back" value="caso"><button class="link" type="submit" data-tip="<%= tr('Para un «gracias» o algo que no espera respuesta. Si el cliente vuelve a escribir, aparece de nuevo.', 'For a “thank you” or anything that expects no answer. If the client writes again, it shows up again.') %>">✓ <%= tr('No necesita respuesta', 'Needs no reply') %></button></form><% } %>
   </section>
   <% } %>
@@ -125,7 +128,7 @@
         <% if (c.payment_status !== 'paid' && !c.advance_pct) { %>
         <% const ft = locals.feeTyped; %><details class="req-more" <%= c.quote_amount && !ft ? '' : 'open' %>><summary><%= c.quote_amount ? tr('Cambiar honorarios', 'Change the fee') : tr('Enviar honorarios', 'Send the fee') %></summary>
         <form method="post" action="<%= base %>/cotizacion" class="stack" data-ux6-fee data-client="<%= c.client_name %>" data-prev="<%= c.quote_amount || '' %>" data-prev-cur="<%= c.quote_currency || 'DOP' %>" data-published="<%= service && service.price ? service.price.dop : '' %>" data-accepted="<%= c.quote_accepted_at ? 1 : '' %>">
-          <%- csrfField %>
+          <%- csrfField %><input type="hidden" name="hired" value="<%= c.quote_accepted_at ? 1 : 0 %>">
           <div class="field-row">
             <div class="field">
               <label for="amount"><%= tr('Monto', 'Amount') %></label>
@@ -158,7 +161,7 @@
         <% if (c.feedback) { %><p class="fb-line fb-s<%= c.feedback.score %>"><a href="/admin/opiniones#op-<%= c.id %>">⭐ <%= tr('Opinión del cliente', 'Client’s opinion') %>: <strong><%= c.feedback.score %>/5</strong></a><% if (c.feedback.comment) { %> · «<%= c.feedback.comment %>»<% } %></p><% } %>
         <details class="c6-fold" data-c6-auto><summary><%= tr('Cambiar el estado o dejar una nota', 'Change the status or leave a note') %></summary>
         <form method="post" action="<%= base %>/estado" class="stack" data-ux6-status data-current="<%= c.status %>" data-client="<%= c.client_name %>">
-          <%- csrfField %>
+          <%- csrfField %><input type="hidden" name="was" value="<%= c.status %>">
           <div class="status-grid">
             <% Object.keys(STATUSES).forEach((s) => { %>
               <label><input type="radio" name="status" value="<%= s %>" data-sees="<%= L(STATUSES[s]) %>" <%= c.status === s ? 'checked' : '' %>>
@@ -166,6 +169,13 @@
             <% }) %>
           </div>
           <p class="hint ux6-status-hint" data-ux6-status-hint aria-live="polite">👁 <%= tr(firstName + ' ve este estado como', firstName + ' sees this status as') %> «<b><%= statusLabel(c.status) %></b>». <%= tr('Cualquier cambio o nota se le avisa por correo (sin detalles) y se puede cambiar de nuevo después.', 'Any change or note is announced by email (no details) and can be changed again later.') %></p>
+          <% if (!finished) { %>
+          <div class="c6-ends" data-c6-ends aria-live="polite">
+            <p><strong><%= tr('Completado', 'Completed') %></strong>: <%= tr('el trabajo se hizo. Se pide el saldo, si queda, y la opinión del cliente.', 'the work is done. The balance, if any, and the client’s opinion are asked for.') %><br><strong><%= tr('Cerrado', 'Closed') %></strong>: <%= tr('el caso termina sin más. No se piden pagos que falten.', 'the case simply ends. Missing payments are not asked for.') %></p>
+            <% if (openEnds.length) { %><p class="c6-ends-h">⚠️ <strong><%= tr('Todavía queda abierto', 'Still open') %></strong></p>
+            <ul><% openEnds.forEach((x) => { %><li<%- x.only ? ' data-only="' + x.only + '"' : '' %>><span><%= L(x.text) %></span> <a href="<%= x.hash %>"><%= tr('Ver', 'See') %></a></li><% }) %></ul><% } %>
+          </div>
+          <% } %>
           <label for="note"><%= tr('Nota para el cliente', 'Note for the client') %> <span class="optional"><%= tr('(opcional, la verá en su historial)', '(optional, shown in their history)') %></span></label>
           <textarea id="note" name="note" rows="2" maxlength="2000"></textarea>
           <div><button class="btn btn-large" type="submit"><%= tr('Guardar y avisar al cliente', 'Save and notify the client') %></button></div>
@@ -321,7 +331,7 @@
           <% checklist.forEach((x) => { %>
           <li class="req <%= x.files.length ? 'req-done' : '' %>"><span class="req-mark" aria-hidden="true"><%= x.files.length ? '✓' : x.n %></span>
             <div class="req-body"><h3><%= L(x.label) %></h3>
-              <p class="req-files"><% if (!x.files.length) { %><span class="empty"><%= tr('Pendiente', 'Pending') %></span><% } %><% x.files.forEach((d) => { %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> <% }) %></p>
+              <p class="req-files"><% if (!x.files.length) { const no = leoFile.docs.items.find((y) => y.i === x.i && y.skipped); %><span class="empty"><%= no ? tr('El cliente dice que no lo tiene', 'The client says they do not have it') + (no.skipped !== '-' ? ': «' + no.skipped + '»' : '') : tr('Pendiente', 'Pending') %></span><% } %><% x.files.forEach((d) => { %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> <% }) %></p>
               <% if (x.extra) { %><p class="req-extra"><small><%= tr('Pedido aparte', 'Asked separately') %></small><% if (!x.files.length) { %> <form method="post" action="<%= base %>/pedidos/<%= x.extra %>/quitar" class="req-extra-f" data-confirm="<%= tr('¿Quitarlo de la lista del cliente?', 'Remove it from the client’s list?') %>"><%- csrfField %><button class="link" type="submit"><%= tr('Quitar', 'Remove') %></button></form><% } %></p><% } %></div></li>
           <% }) %>
         </ol>

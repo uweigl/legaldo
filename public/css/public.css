@@ -1772,6 +1772,7 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .ux6-fee-warn { display: block; margin-top: 0.35rem; font-size: 0.95rem; font-weight: 600; }
 .ux6-restored { margin: 0; padding: 0.5rem 0.9rem; border-radius: 10px; background: #eaf3fb; border: 1px dashed rgba(0, 45, 98, 0.35); font-size: 0.92rem; }
 .ux6-restored .link { min-height: 44px; padding: 0 0.4rem; }
+.c6-ends .c6-ends-h { margin-top: 0.7rem; }
 /* Ask for a document */
 .ux6-picks { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .ux6-picks legend { padding: 0; margin-bottom: 0.5rem; font-size: 0.92rem; color: var(--muted); }
@@ -3499,6 +3500,8 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .leo-file-admin .leo-remind .hint { margin: 0; flex: 1 1 14rem; }
 .c6-case #estado .c6-fold[open], .c6-ask[open] { padding-bottom: 0; }
 @media (max-width: 700px) {
+  .c6-tabs.is-on { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); }
+  .c6-tabs.is-on a { justify-content: center; padding: 0.35rem 0.3rem; }
   .c6-tabs.is-on + .c6-next, .c6-tabs.is-on ~ [data-c6-pane] .leo-file-admin { margin-top: 0.6rem; }
   .c6-tabs.is-on ~ .c6-case { margin-top: 0.8rem; }
   .c6-tabs.is-on ~ .c6-case .panel { margin-top: 0; }

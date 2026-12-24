@@ -284,4 +284,4 @@ function threadJson(req, res) {
   res.set('Cache-Control', 'no-store').json({ messages, seen: rc && { id: rc.id, seen: rc.seen, when: rc.at ? res.locals.fmtDateTime(rc.at) : '' }, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s, (c.events.find((e) => e.kind === 'status' || e.kind === 'note') || {}).id].join('|') });
 }
 
-module.exports = { changeService, docsFor, checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, sentBefore, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail, lawyerEmail, settleRequest };
+module.exports = { changeService, docsFor, checklist, onlyIf, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, sentBefore, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail, lawyerEmail, settleRequest };

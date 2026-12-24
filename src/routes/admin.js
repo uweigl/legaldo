@@ -64,27 +64,61 @@ r.get('/casos', (req, res) => {
 function nextAction(c, checklist) {
   const b = (es, en, de) => (de ? { es, en, de } : { es, en });
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
-  const wait = (icon, title, text) => ({ icon, title, text, wait: true });
+  const wait = (icon, title, text) => ({ icon, title, text, wait: true, write: true });
   const pp = pay.plan(c);
+  // The same order as stepOf (admin-extra.js), so the card and the case list agree.
   if (pp.phase === 'balance' && pp.state === 'reported') return act('💳', b('Verifique el pago del saldo', 'Verify the balance payment'), b('El cliente subió el comprobante del saldo. Revíselo en su banco y confirme.', 'The client uploaded the receipt for the second half. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
-  if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), pp.deal ? b('El cliente tiene las instrucciones para pagar el saldo de sus honorarios.', 'The client has the instructions to pay the balance of the fee.') : pp.advance ? b('El cliente tiene las instrucciones para pagar su saldo sobre lo recuperado.', 'The client has the instructions to pay the balance on the amount recovered.') : b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
   if (c.payment_status === 'reported') return act('💳', b('Verifique el pago', 'Verify the payment'), b('El cliente subió su comprobante. Revíselo en su banco y confirme.', 'The client uploaded a receipt. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
+  if (waitsReply(c)) return Object.assign(act('💬', b('Responda al cliente', 'Reply to the client'), b('El último mensaje es del cliente y espera su respuesta.', 'The last message is the client’s and waits for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply')), { settle: true });
+  if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), pp.deal ? b('El cliente tiene las instrucciones para pagar el saldo de sus honorarios.', 'The client has the instructions to pay the balance of the fee.') : pp.advance ? b('El cliente tiene las instrucciones para pagar su saldo sobre lo recuperado.', 'The client has the instructions to pay the balance on the amount recovered.') : b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
   if (c.status === 'closed' || c.status === 'completed') return null;
-  if (c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin' && !(c.msg_settled_id >= c.messages[c.messages.length - 1].id)) return Object.assign(act('💬', b('Responda al cliente', 'Reply to the client'), b('El último mensaje es del cliente y espera su respuesta.', 'The last message is the client’s and waits for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply')), { settle: true });
   if (!c.quote_amount) return act('🧮', b('Envíe los honorarios', 'Send the fee'), b('Este servicio cobra un porcentaje publicado. Calcule el monto y envíeselo al cliente; él lo espera.', 'This service charges a published percentage. Work out the amount and send it to the client; they are waiting.'), '#honorarios', b('Poner precio', 'Set the price'));
   if (!c.quote_accepted_at) return wait('⏳', b('Esperando que el cliente contrate', 'Waiting for the client to hire'), b('Ya ve el precio en su Oficina Digital. Puede escribirle si tarda.', 'They can see the price in their Digital Office. You can message them if it takes long.'));
-  const missing = checklist.filter((x) => !x.files.length).length;
-  // From here on, the same order as stepOf (admin-extra.js), so the card and the case list agree.
+  // A paper the client says they do not have is settled on their side: what to do about it is the lawyer's call.
+  // Once paid, a paper needed only in some cases ("…, si ya la tiene") does not hold the case back either.
+  const missing = checklist.filter((x) => !x.files.length && !x.skipped && !(c.payment_status === 'paid' && cases.onlyIf(x))).length;
   if (c.payment_status === 'none' && !missing) return wait('⏳', b('Esperando el pago', 'Waiting for payment'), b('El cliente contrató y tiene las instrucciones de pago.', 'The client hired and has the payment instructions.'));
   const unsigned = c.documents.filter((d) => d.sign_requested && !d.signed_at).length;
-  if (unsigned) return wait('✍️', b('Esperando la firma del cliente', 'Waiting for the client’s signature'), b(`${unsigned} documento(s) pendiente(s) de firma.`, `${unsigned} document(s) awaiting signature.`));
-  if (c.status === 'waiting_client') return wait('🙋', b('Esperando la respuesta del cliente', 'Waiting for the client’s answer'), missing ? b(`Le pidió algo y faltan ${missing} documento(s). Cuando la lista esté completa, el caso vuelve a sus manos.`, `You asked for something and ${missing} document(s) are missing. Once the list is complete, the case comes back to you.`) : b('Le pidió algo. Si ya se lo dio, cambie el estado para seguir con el caso.', 'You asked for something. If they already gave it to you, change the status to carry on with the case.'));
-  if (missing) return wait('📤', b(`Faltan ${missing} documento(s) del cliente`, `${missing} client document(s) missing`), c.payment_status === 'none' ? b('Contrató; Leo le pide los documentos y, cuando estén todos, el pago.', 'They hired; Leo asks for the documents and, once all are in, the payment.') : b('Puede empezar con lo recibido o recordárselo por mensaje.', 'You can start with what you have or remind them by message.'));
+  if (unsigned) return wait('✍️', b('Esperando la firma del cliente', 'Waiting for the client’s signature'), b(unsigned === 1 ? 'Hay 1 documento pendiente de firma.' : `Hay ${unsigned} documentos pendientes de firma.`, unsigned === 1 ? '1 document is awaiting signature.' : `${unsigned} documents are awaiting signature.`));
+  const papers = b(missing === 1 ? 'falta 1 documento' : `faltan ${missing} documentos`, missing === 1 ? '1 document is missing' : `${missing} documents are missing`);
+  const rq = require('../client-request'), ask = rq.open(c, checklist), answered = Boolean(ask) && rq.answered(c, ask);
+  if (c.status === 'waiting_client' && !answered) return Object.assign(wait('🙋', b('Esperando la respuesta del cliente', 'Waiting for the client’s answer'), missing ? b(`Le pidió algo y ${papers.es}. Cuando la lista esté completa, el caso vuelve a sus manos.`, `You asked for something and ${papers.en}. Once the list is complete, the case comes back to you.`) : b('Le pidió algo. Si ya se lo dio por otra vía, siga con el caso.', 'You asked for something. If they already gave it to you some other way, carry on with the case.')), { resume: !missing });
+  if (missing) return wait('📤', b(missing === 1 ? 'Falta 1 documento del cliente' : `Faltan ${missing} documentos del cliente`, missing === 1 ? '1 client document missing' : `${missing} client documents missing`), c.payment_status === 'none' ? b('Contrató; Leo le pide los documentos y, cuando estén todos, el pago.', 'They hired; Leo asks for the documents and, once all are in, the payment.') : b('Puede empezar con lo recibido o recordárselo por mensaje.', 'You can start with what you have or remind them by message.'));
   if (c.outside_at) {
     const out = require('../outside'), name = out.nameEs(c);
-    return Object.assign(wait('🏛️', b(`En trámite en ${name}`, `Filed with ${name}`), b('El expediente está en esa oficina. Leo le recuerda preguntar; cuando respondan, anótelo en «Trámite afuera».', 'The file is with that office. Leo reminds you to ask; when they reply, note it under “Outside filing”.')), { out: true });
+    return Object.assign(wait('🏛️', b(`En trámite en ${name}`, `Filed with ${name}`), b('El expediente está en esa oficina. Leo le recuerda preguntar; cuando respondan, anótelo en «Trámite afuera».', 'The file is with that office. Leo reminds you to ask; when they reply, note it under “Outside filing”.')), { out: true, write: false, href: '#tramite', cta: b('Ver el trámite', 'See the filing') });
   }
-  return act('⚖️', b('Trabaje el caso', 'Work the case'), b('Tiene pago y documentos. Cuando avance, actualice el estado para que el cliente lo vea.', 'Payment and documents are in. As you progress, update the status so the client sees it.'), '#estado', b('Actualizar estado', 'Update status'));
+  const none = checklist.filter((x) => x.skipped).length;
+  if (c.status === 'waiting_client') return Object.assign(act('🔎', b('Revise lo que envió el cliente', 'Review what the client sent'), b('Ya respondió lo que usted le pidió. Si está completo, siga con el caso; si falta algo, pídaselo.', 'They answered what you asked for. If it is complete, carry on with the case; if something is missing, ask for it.'), '#documentos', b('Ver documentos', 'See documents')), { resume: true });
+  // The lawyer's own plan says what comes next.
+  const step = c.steps.find((x) => !x.done_at), at = c.steps.filter((x) => x.done_at).length;
+  if (step) return Object.assign(act('🗺️', b(step.text, step.text), b(`Paso ${at + 1} de ${c.steps.length} de su plan. Al marcarlo, el cliente lo ve en su historial.`, `Step ${at + 1} of ${c.steps.length} of your plan. When you tick it, the client sees it in their history.`)), { step: step.id });
+  if (c.steps.length) return act('🏁', b('Plan cumplido: ¿termina el caso?', 'Plan done: finish the case?'), b('Marcó todos los pasos. Cambie el estado a «Completado», o añada un paso si queda algo.', 'You ticked every step. Change the status to “Completed”, or add a step if something is left.'), '#estado', b('Ir a terminar', 'Go to finish'));
+  return act('⚖️', b('Trabaje el caso', 'Work the case'), none ? b(`Tiene el pago. El cliente dice que no tiene ${none === 1 ? '1 documento' : none + ' documentos'} de la lista: decida si sigue sin eso o pídale otra cosa.`, `The payment is in. The client says they do not have ${none === 1 ? '1 document' : none + ' documents'} on the list: decide whether to go on without, or ask for something else.`)
+    : b('Tiene el pago y los documentos necesarios. Cuando avance, actualice el estado para que el cliente lo vea.', 'The payment and the necessary documents are in. As you progress, update the status so the client sees it.'), '#estado', b('Actualizar estado', 'Update status'));
+}
+
+const waitsReply = (c) => { const m = c.messages[c.messages.length - 1]; return Boolean(m) && m.author_role !== 'admin' && !(c.msg_settled_id >= m.id); };
+
+// What is still open when the lawyer is about to finish the case, listed next to the status buttons. It never stops them.
+// only: 'closed' when it matters for that status alone (a closed case asks for no more money, src/pay.js over()).
+function openEnds(c) {
+  const out = [], pp = pay.plan(c), amount = (n) => fmtMoney(n, c.quote_currency);
+  const add = (hash, es, en, only) => out.push({ hash, text: { es, en }, only: only || '' });
+  const n = (k, es1, esN, en1, enN) => [k === 1 ? es1 : esN.replace('#', k), k === 1 ? en1 : enN.replace('#', k)];
+  if (waitsReply(c)) add('#mensajes', 'El último mensaje del cliente espera respuesta.', 'The client’s last message is waiting for a reply.');
+  if (c.payment_status === 'reported' || c.balance_status === 'reported') add('#honorarios', 'Hay un comprobante de pago por verificar.', 'There is a payment receipt to verify.');
+  if (c.quote_accepted_at && c.payment_status === 'none') add('#honorarios', `El cliente contrató y no ha pagado (${amount(pp.first)}).`, `The client hired and has not paid (${amount(pp.first)}).`);
+  if (pp.phase === 'between' && !pp.advance) add('#honorarios', `Si lo cierra, no se le pide la segunda mitad (${amount(pp.balance)}). Para cobrarla, elija «Completado».`, `If you close it, the second half (${amount(pp.balance)}) is not asked for. To collect it, choose “Completed”.`, 'closed');
+  if (pp.advance && c.payment_status === 'paid' && pp.recovered == null) add('#honorarios', pp.deal ? 'Falta anotar el valor de la operación: sin eso no se cobra el saldo.' : 'Falta anotar cuánto se recuperó: sin eso no se cobra el saldo.', pp.deal ? 'The value of the transaction is not recorded: without it the balance is not collected.' : 'The amount recovered is not recorded: without it the balance is not collected.');
+  const unsigned = c.documents.filter((d) => d.sign_requested && !d.signed_at).length;
+  if (unsigned) add('#documentos', ...n(unsigned, 'Hay 1 documento sin firmar.', 'Hay # documentos sin firmar.', '1 document is not signed.', '# documents are not signed.'));
+  const steps = c.steps.filter((x) => !x.done_at).length;
+  if (steps) add('#plan-caso', ...n(steps, 'Queda 1 paso del plan sin marcar.', 'Quedan # pasos del plan sin marcar.', '1 step of the plan is not ticked.', '# steps of the plan are not ticked.'));
+  if (c.outside_at) add('#tramite', 'Figura en trámite en una oficina de afuera.', 'It still shows as filed with an outside office.');
+  const dates = c.dates.filter((d) => d.on_date >= todayDR()).length;
+  if (dates) add('#fechas', ...n(dates, 'Hay 1 fecha por venir para el cliente.', 'Hay # fechas por venir para el cliente.', '1 date for the client is still ahead.', '# dates for the client are still ahead.'));
+  return out;
 }
 
 // Leo's brief: everything he gathered on one printable page, flags first.
@@ -111,7 +145,7 @@ r.get('/casos/:id', anyCase, (req, res) => {
   res.render('admin/case', { company, companyTeam, feeTyped: typed.take(req.user.id, 'fee:' + c.id), title: c.ref, c, service, checklist, authorized, planFrom, today: todayDR(),
     shares: require('../case-shares').forCase(c.id), renewSuggest: require('../renewals').suggest(c.service_id), renewServices: require('../renewals').choices(c.service_id), services,
     team: all(`SELECT id, name FROM users WHERE role = 'admin' ORDER BY id`),
-    caseReminders: all('SELECT * FROM reminders WHERE case_id = ? AND user_id = ? ORDER BY done_at IS NOT NULL, due_on, at_time', c.id, req.user.id), next: nextAction(c, checklist),
+    caseReminders: all('SELECT * FROM reminders WHERE case_id = ? AND user_id = ? ORDER BY done_at IS NOT NULL, due_on, at_time', c.id, req.user.id), next: nextAction(c, require('./portal').checklistFor(c)), openEnds: openEnds(c),
     clientSees: require('./portal').nextStep(c, require('./portal').checklistFor(c)), leoFile: require('../leo-file').prepare(c, service, checklist) });
 });
 
@@ -122,8 +156,18 @@ r.get('/casos/:id/contratacion', anyCase, (req, res) => {
 
 r.post('/casos/:id/estado', anyCase, (req, res) => {
   const c = req.case;
-  const status = STATUSES[req.body.status] ? req.body.status : c.status;
+  const was = STATUSES[req.body.was] ? req.body.was : c.status;   // what the lawyer's page showed
+  let status = STATUSES[req.body.status] ? req.body.status : c.status;
   const note = String(req.body.note || '').trim().slice(0, 2000);
+  if (was !== c.status) {
+    // The page was open while the case moved (a payment confirmed, documents in, another lawyer). A note alone must not
+    // push the old status back to the client; a new status chosen on old information is looked at again first.
+    if (status === was) status = c.status;
+    else if (status !== c.status) {
+      res.flash('error', `Mientras tenía la página abierta, el caso pasó a «${STATUSES[c.status].es}». No se cambió nada ni se avisó al cliente: revíselo y elija otra vez.`, `While you had the page open, the case moved to “${STATUSES[c.status].en}”. Nothing was changed and the client was not notified: check it and choose again.`);
+      return res.redirect(back(req, '#estado'));
+    }
+  }
   if (status !== c.status) {
     run('UPDATE cases SET status = ?, unread_client = unread_client + 1 WHERE id = ?', status, c.id);
     cases.addEvent(c.id, 'status', { status, body: note || null });
@@ -159,7 +203,7 @@ r.post('/casos/:id/pedir', anyCase, (req, res) => {
   const service = services.allById[c.service_id];
   const list = cases.checklist(c);
   const picked = [].concat(req.body.items || []).map(Number).map((i) => list.find((x) => x.i === i)).filter(Boolean);
-  const lang = c.client_lang === 'en' ? 'en' : 'es';
+  const lang = ['en', 'de'].includes(c.client_lang) ? c.client_lang : 'es';
   const what = String(req.body.what || '').trim().slice(0, 1500);
   const parts = picked.map((x) => x.label[lang] || x.label.es);
   if (what) parts.push(what);
@@ -237,6 +281,12 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   }
   if (c.payment_status === 'paid') {
     res.flash('error', 'Este caso ya fue pagado; los honorarios no se pueden cambiar.', 'This case is already paid; the fee cannot be changed.');
+    return res.redirect(back(req, '#honorarios'));
+  }
+  // The client hired while this form was open: a new fee would undo that without the lawyer knowing.
+  if (req.body.hired === '0' && c.quote_accepted_at) {
+    keepFee();
+    res.flash('error', 'El cliente contrató mientras usted tenía esta página abierta. No se envió nada. Si aun así quiere cambiar los honorarios, tendrá que aceptarlos otra vez: revise y envíe de nuevo.', 'The client hired while you had this page open. Nothing was sent. If you still want to change the fee, they must accept it again: check it and send once more.');
     return res.redirect(back(req, '#honorarios'));
   }
   // The published fee is a promise: a percentage's minimum is never undercut, and charging less than a fixed
@@ -427,7 +477,8 @@ r.post('/casos/:id/plan', anyCase, (req, res) => {
   } else if (step && action === 'edit' && text) {
     run('UPDATE case_steps SET text = ? WHERE id = ?', text, step.id);
   }
-  res.redirect(back(req, '#plan-caso'));
+  // Ticked on the "next step" card: stay there, where the following step is now
+  res.redirect(back(req, req.body.back === 'resumen' ? '#resumen' : '#plan-caso'));
 });
 
 // "En trámite": the file is with an outside office. Setting it and taking it back each go to the client's history

@@ -118,7 +118,7 @@ function caseTasks(c, today, blocked) {
     // By the moment, not the day: a message the lawyer sent in the morning is not the start of a case paid in the afternoon.
     if (!firmDay || (c.ready_at && c.last_firm_at < c.ready_at)) {
       const again = c.paid_at && c.last_firm_at > c.paid_at;   // already under way: what arrived is something asked for later
-      add({ key: `do:${c.id}`, kind: 'start', asap: true, icon: '⚖️', title: again ? b('Siga con el caso: el cliente ya entregó sus documentos', 'Carry on with the case: the client delivered their documents') : b('Empiece el caso: el expediente está completo', 'Start the case: the file is complete'), href: href('#leo-file'), due: addWorkdays(ready, RULES.startDays, blocked), mins: 45, pri: 5 });
+      add({ key: `do:${c.id}`, kind: 'start', asap: true, icon: '⚖️', title: again ? b('Siga con el caso: el cliente ya entregó sus documentos', 'Carry on with the case: the client delivered their documents') : b('Empiece el caso: el expediente está completo', 'Start the case: the file is complete'), href: href('#expediente'), due: addWorkdays(ready, RULES.startDays, blocked), mins: 45, pri: 5 });
     } else {
       add({ key: `do:${c.id}`, kind: 'news', icon: '📣', title: b('Dé noticias al cliente sobre su caso', 'Give the client news on their case'), href: href('#estado'), due: addDays(firmDay, RULES.newsEveryDays), mins: 10, pri: 4 });
     }

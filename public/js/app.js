@@ -2390,7 +2390,7 @@ try {
     // 3. Status: say what the client will read, and ask before finishing a case
     var st = document.querySelector('[data-ux6-status]');
     if (st) {
-      var hint = st.querySelector('[data-ux6-status-hint] b'), sbtn = st.querySelector('button[type=submit]'), note = st.querySelector('#note'), label = sbtn.textContent;
+      var hint = st.querySelector('[data-ux6-status-hint] b'), sbtn = st.querySelector('button[type=submit]'), note = st.querySelector('#note'), label = sbtn.textContent, ends = st.querySelector('[data-c6-ends]');
       var sync = function () {
         var r = st.querySelector('input[name="status"]:checked'); if (!r) return;
         if (hint) hint.textContent = r.dataset.sees;
@@ -2398,7 +2398,14 @@ try {
         sbtn.textContent = changed ? label : hasNote ? ldT('Publicar nota y avisar al cliente', 'Post note and notify the client', 'Notiz veröffentlichen und Mandanten benachrichtigen') : label;
         sbtn.disabled = !changed && !hasNote;
         sbtn.title = sbtn.disabled ? ldT('Elija otro estado o escriba una nota', 'Choose another status or write a note', 'Wählen Sie einen anderen Status oder schreiben Sie eine Notiz') : '';
-        if (changed && (r.value === 'closed' || r.value === 'completed')) st.dataset.confirm = ldT('¿Marcar el caso como «' + r.dataset.sees + '»? ' + st.dataset.client + ' lo verá así y recibe un correo. Puede volver a cambiarlo después.', 'Mark the case as “' + r.dataset.sees + '”? ' + st.dataset.client + ' will see it and gets an email. You can change it back later.', 'Den Fall als „' + r.dataset.sees + '“ markieren? ' + st.dataset.client + ' sieht ihn so und erhält eine E-Mail. Sie können es später wieder ändern.');
+        var finishing = changed && (r.value === 'closed' || r.value === 'completed'), open = [];
+        // What is still open shows only when the lawyer picks a status that finishes the case
+        if (ends) {
+          ends.hidden = !finishing;
+          [].forEach.call(ends.querySelectorAll('li'), function (li) { li.hidden = !!li.dataset.only && li.dataset.only !== r.value; if (!li.hidden) open.push(li.querySelector('span').textContent); });
+          var h = ends.querySelector('.c6-ends-h'); if (h) h.hidden = !open.length;
+        }
+        if (finishing) st.dataset.confirm = (open.length ? ldT('Todavía queda abierto:', 'Still open:', 'Noch offen:') + '\n• ' + open.join('\n• ') + '\n\n' : '') + ldT('¿Marcar el caso como «' + r.dataset.sees + '»? ' + st.dataset.client + ' lo verá así y recibe un correo. Puede volver a cambiarlo después.', 'Mark the case as “' + r.dataset.sees + '”? ' + st.dataset.client + ' will see it and gets an email. You can change it back later.', 'Den Fall als „' + r.dataset.sees + '“ markieren? ' + st.dataset.client + ' sieht ihn so und erhält eine E-Mail. Sie können es später wieder ändern.');
         else delete st.dataset.confirm;
       };
       st.addEventListener('change', sync); st.addEventListener('input', sync); sync();
