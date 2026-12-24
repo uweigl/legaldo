@@ -22,7 +22,7 @@
     <h2>Wie wir sie schützen</h2>
     <p>Das Digitale Büro nutzt verschlüsselte Verbindungen, persönliche Konten und Zugriffskontrollen, damit jeder Mandant nur seine eigenen Fälle und Dateien sieht.</p>
     <h2>Wie lange wir sie aufbewahren</h2>
-    <p>Solange Ihr Anliegen offen ist und danach für die Fristen, die Gesetz und Berufsrecht vorschreiben.</p>
+    <p>Solange Ihr Anliegen offen ist und danach für die Fristen, die Gesetz und Berufsrecht vorschreiben. Eine Sprachnachricht, die Sie nicht fertig gesendet haben, bleibt nur auf Ihrem Gerät. Sie wird gelöscht, wenn Sie sie senden oder löschen, wenn Sie sich abmelden oder nach 7 Tagen.</p>
     <h2>Ihre Rechte</h2>
     <p>Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, soweit das Gesetz dies erlaubt, <% if (has.email) { %>indem Sie an <a href="mailto:<%= firm.email %>"><%= firm.email %></a> schreiben.<% } else { %>indem Sie der Kanzlei über die <a href="/contacto">Kontaktseite</a> schreiben.<% } %></p>
   <% } else if (lang !== 'es') { %>
@@ -45,7 +45,7 @@
     <h2>How we protect it</h2>
     <p>The Digital Office uses encrypted connections, individual accounts and access controls so that each client sees only their own cases and files.</p>
     <h2>How long we keep it</h2>
-    <p>For as long as your matter is open and afterwards for the periods required by law and professional rules.</p>
+    <p>For as long as your matter is open and afterwards for the periods required by law and professional rules. A voice note you did not finish sending stays on your device only. It is deleted when you send or delete it, when you sign out, or after 7 days.</p>
     <h2>Your rights</h2>
     <p>You may request access, correction or deletion of your data, where the law allows, <% if (has.email) { %>by writing to <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.<% } else { %>by writing to the firm from the <a href="/contacto">contact page</a>.<% } %></p>
   <% } else { %>
@@ -68,7 +68,7 @@
     <h2>Cómo los protegemos</h2>
     <p>La Oficina Digital usa conexiones cifradas, cuentas individuales y controles de acceso para que cada cliente vea solamente sus propios casos y archivos.</p>
     <h2>Por cuánto tiempo</h2>
-    <p>Mientras su asunto esté abierto y, después, por los plazos que exigen la ley y las normas profesionales.</p>
+    <p>Mientras su asunto esté abierto y, después, por los plazos que exigen la ley y las normas profesionales. Una nota de voz que no terminó de enviar queda solo en su aparato. Se borra al enviarla, al borrarla, al cerrar la sesión o a los 7 días.</p>
     <h2>Sus derechos</h2>
     <p>Puede solicitar el acceso, la rectificación o la supresión de sus datos, en los casos que la ley permite, <% if (has.email) { %>escribiendo a <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.<% } else { %>escribiendo a la firma desde la <a href="/contacto">página de contacto</a>.<% } %></p>
   <% } %>
