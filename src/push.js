@@ -73,7 +73,7 @@ const list = (userId) => all('SELECT id, device, created_at, last_ok_at FROM pus
 const remove = (userId, id) => run('DELETE FROM push_subs WHERE user_id = ? AND id = ?', userId, Number(id) || 0).changes;
 const count = (userId) => get('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?', userId).n;
 
-// msg: { title, body, url, tag }. Fire and forget; a subscription the push service no longer knows is removed.
+// msg: { title, body, url, tag, ttl }: ttl (seconds) only for what matters right now, like a call; it is also sent at once. Fire and forget; a subscription the push service no longer knows is removed.
 function send(userId, msg) {
   if (!userId) return;
   const subs = all('SELECT * FROM push_subs WHERE user_id = ?', userId);
@@ -85,8 +85,8 @@ function send(userId, msg) {
   for (const s of subs) {
     webpush()
       .sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, {
-        TTL: 3 * 24 * 3600,
-        urgency: 'normal',
+        TTL: msg.ttl || 3 * 24 * 3600,
+        urgency: msg.ttl ? 'high' : 'normal',
         vapidDetails: { subject: subject(), publicKey: k.publicKey, privateKey: k.privateKey },
       })
       .then(() => run('UPDATE push_subs SET last_ok_at = ? WHERE id = ?', now(), s.id))

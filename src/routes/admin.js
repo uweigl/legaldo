@@ -171,7 +171,7 @@ r.post('/casos/:id/estado', anyCase, (req, res) => {
   if (status !== c.status) {
     run('UPDATE cases SET status = ?, unread_client = unread_client + 1 WHERE id = ?', status, c.id);
     cases.addEvent(c.id, 'status', { status, body: note || null });
-    notify(c.client_email, 'case_status', { ref: c.ref, caseId: c.id });
+    notify(c.client_email, status === 'waiting_client' ? 'case_request' : 'case_status', { ref: c.ref, caseId: c.id });
   } else if (note) {
     run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
     cases.addEvent(c.id, 'note', { body: note });
@@ -227,11 +227,11 @@ r.post('/casos/:id/pedir', anyCase, (req, res) => {
   if (c.status !== 'waiting_client') {
     run(`UPDATE cases SET status = 'waiting_client', unread_client = unread_client + 1 WHERE id = ?`, c.id);
     cases.addEvent(c.id, 'status', { status: 'waiting_client', body });
-    notify(c.client_email, 'case_status', { ref: c.ref, caseId: c.id });
+    notify(c.client_email, 'case_request', { ref: c.ref, caseId: c.id });
   } else {
     run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
     cases.addEvent(c.id, 'note', { body });
-    notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
+    notify(c.client_email, 'case_request', { ref: c.ref, caseId: c.id });
   }
   res.flash('ok', 'Solicitud enviada. El cliente la ve en su Oficina Digital y se le avisó por correo. El caso queda en «Esperando al cliente».', 'Request sent. The client sees it in their Digital Office and was notified by email. The case is now “Waiting on client”.');
   res.redirect(back(req, '#documentos'));
@@ -398,12 +398,14 @@ r.post('/casos/:id/pago/deshacer', anyCase, (req, res) => {
   if ((c.pay_split || c.advance_pct) && c.balance_status === 'paid') {
     run(`UPDATE cases SET balance_status = 'reported', unread_client = unread_client + 1 WHERE id = ?`, c.id);
     cases.addEvent(c.id, 'balance_unpaid');
-    res.flash('ok', 'Confirmación del saldo retirada. El cliente lo verá en su historial.', 'Balance confirmation withdrawn. The client will see it in their history.');
+    notify(c.client_email, 'payment_review', { ref: c.ref, caseId: c.id });
+    res.flash('ok', 'Confirmación del saldo retirada. Se avisó al cliente.', 'Balance confirmation withdrawn. The client was notified.');
   } else if (c.payment_status === 'paid') {
     const proof = c.documents.some((d) => d.label === 'payment');
     run('UPDATE cases SET payment_status = ?, unread_client = unread_client + 1 WHERE id = ?', proof ? 'reported' : 'none', c.id);
     cases.addEvent(c.id, 'unpaid');
-    res.flash('ok', 'Confirmación de pago retirada. El cliente lo verá en su historial.', 'Payment confirmation withdrawn. The client will see it in their history.');
+    notify(c.client_email, 'payment_review', { ref: c.ref, caseId: c.id });
+    res.flash('ok', 'Confirmación de pago retirada. Se avisó al cliente.', 'Payment confirmation withdrawn. The client was notified.');
   }
   res.redirect(back(req, '#honorarios'));
 });
@@ -437,7 +439,7 @@ r.post('/casos/:id/videollamada', anyCase, (req, res) => {
   const { room, fresh } = require('../calls').forCase(req.case, req.user.id);
   if (fresh) {
     cases.addEvent(req.case.id, 'video_call');
-    notify(req.case.client_email, 'video_call', { path: `/sala/${room.token}` });
+    notify(req.case.client_email, 'video_call', { caseId: req.case.id, path: `/sala/${room.token}` });
   }
   res.redirect(`/sala/${room.token}`);
 });

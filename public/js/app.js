@@ -5025,6 +5025,11 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
 // código" rests for 30 seconds so the first email has time to arrive.
 (function () {
   var doc = document;
+  // A link from a notice opens a part of a page (…/casos/3#mensajes). The server never sees that part, so the forms
+  // here carry it: after signing in, the person lands on the message or the document, not at the top.
+  if (location.pathname === '/ingresar' && location.hash.length > 1 && location.hash !== '#password') {
+    doc.querySelectorAll('form input[name=next]').forEach(function (i) { if (i.value && i.value.indexOf('#') < 0) i.value += location.hash; });
+  }
   var login = doc.querySelector('form[data-lc-login]');
   if (login) {
     var pw = login.querySelector('#password'), btn = login.querySelector('button[type=submit]');

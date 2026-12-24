@@ -9,7 +9,7 @@ const GROUPS = {
     keys: ['new_message'] },
   news: { name: b('Novedades de sus casos', 'News on your cases', 'Neuigkeiten zu Ihren Fällen'),
     hint: b('Un cambio de estado, un documento nuevo, una fecha, el precio listo.', 'A change of status, a new document, a date, the price ready.', 'Eine Statusänderung, ein neues Dokument, ein Termin, der Preis steht fest.'),
-    keys: ['case_status', 'case_service', 'case_update', 'new_document', 'case_date', 'case_date_cancelled', 'renewal_added', 'share_uploaded', 'file_ready', 'quote_ready', 'case_received'] },
+    keys: ['case_status', 'case_request', 'case_service', 'case_update', 'new_document', 'case_date', 'case_date_cancelled', 'renewal_added', 'share_uploaded', 'file_ready', 'quote_ready', 'case_received'] },
   reminders: { name: b('Recordatorios', 'Reminders', 'Erinnerungen'),
     hint: b('Lo que falta en su expediente, una fecha mañana, una renovación que se acerca.', 'What your file still needs, a date tomorrow, a renewal coming up.', 'Was Ihrer Akte noch fehlt, ein Termin morgen, eine anstehende Verlängerung.'),
     keys: ['hire_reminder', 'leo_reminder', 'case_date_soon', 'renewal_soon', 'consult_hold_soon', 'balance_due', 'id_expiry'] },
