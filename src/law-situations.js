@@ -72,7 +72,9 @@ const LIST = [
   [['82-25'], 'bien de familia', /\b(bien de familia|quitar\w*\b.*\bcasa\b.*\b(deuda|prestamo)|family homestead)\b/],
   [['189-11'], 'vivienda de bajo costo hipotecario', /\b(bono (de )?vivienda|vivienda de bajo costo|en planos|fideicomiso|hipoteca\w*|mortgage|low.?cost housing|off.?plan|hypothek\w*|wohnbaukredit)\b/, /\b(registro|conservaduria)\b/],
   [['344'], 'expropiacion pagar terreno', /\b(expropi\w*|estado\b.*\bquit\w*\b.*\bterreno|enteign\w*|eminent domain)\b/],
-  [['5852'], 'pozo agua rio', /\b(pozo|agua del rio|dig a well|water well|brunnen)\b/],
+  [['487', '5852'], 'pozo vecino permiso', /\b(pozos?|dig (a )?wells?|water wells?|well permit|brunnen\w*)\b/, /\b(septic\w*|petroleo|oil)\b/],
+  [['5852'], 'agua rio', /\bagua del rio\b/],
+  [['5933'], 'arriendo finca escrito', /\b(arrend\w*|arriend\w*|alquil\w*|lease\w*|rent\w*|pacht\w*)\b.*\b(finca|conuco|parcela|tierras?|terreno (rural|agricola)|farm\w*|farmland|ackerland)\b|\b(finca|conuco|parcela|farm)\b.*\b(arrend\w*|arriend\w*|alquil\w*|lease\w*|rented)\b/, /\b(estado|iad|reforma agraria|turis\w*|vacacion\w*|airbnb|impuesto\w*)\b/],
 
   // ---------- transito ----------
   [['492-08'], 'traspaso vehiculo venta', /\b(traspas\w*)\b.*\b(carro|vehiculo|motor|jeepeta|auto)\b|\b(carro|vehiculo|motor|jeepeta|auto)\b.*\btraspas\w*|\b(vend\w*|compr\w*)\b.*\b(carro|vehiculo|jeepeta|motor)( usad\w*)?\b|\b(buy\w*|sell\w*|sold|bought|transfer\w*|used)\b.*\b(car|vehicle|motorcycle|motorbike)\b|\bgebrauchtwagen\w*|\b(auto|wagen|motorrad|fahrzeug)\b.*\b(kauf\w*|verkauf\w*|gekauft|ummeld\w*|umschreib\w*)/, /\b(exonera\w*|discapac\w*|gun|arma)\b/],
@@ -137,6 +139,7 @@ const LIST = [
   [['153-98'], 'quejo compañía teléfono', /\b((claro|altice|telefonica|indotel|compania de (telefono|internet))\b.*|(phone|internet|mobile) (company|bill|provider)|telefonrechnung|internetanbieter|handyvertrag|(internet|handy|telefon)\w* ?vertrag)\b/],
   [['225-20'], 'quemar basura', /\b(quem\w*|burn\w*|verbrenn\w*)\b.*\b(basura|trash|garbage|rubbish|mull|abfall\w*)\b|\b(basura|trash|garbage|rubbish|mull|abfall\w*)\b.*\b(quem\w*|burn\w*|verbrenn\w*)\b/],
   [['225-20'], 'multa tirar basura', /\b(basura\w*|trash|garbage|rubbish|mull\w*|abfall\w*)\b/],
+  [['632', '57-18', '64-00'], 'árboles nacimiento río', /\b(cort\w*|tumb\w*|tal\w*|cut\w*|fell\w*|fall\w*)\b.*\b(rios?|arroyos?|nacimiento|cabecera\w*|manantial\w*|river\w*|stream|spring|fluss\w*|bach|quelle)\b|\b(rios?|arroyos?|river)\b.*\b(cort\w*|tumb\w*|tal\w*|cut\w*)\b.*\b(arbol\w*|matas?|trees?)\b/, /\b(agua|luz)\b.*\bcort\w*|\bcort\w* (el |la )?(agua|luz)\b/],
   [['57-18', '64-00'], 'cortar árbol permiso', /\b(cort\w*|tumb\w*)\b.*\b(arbol\w*|mata|palo)\b|\bcut\w*\b.*\btrees?\b|\bbaum\w* (fall\w*|schneid\w*)/],
   [['86-00'], 'colegio privado aumentar mensualidad', /\b(colegio\w*)\b.*\b(car[oa]|aument\w*|sub\w*|cobr\w*|mensualidad|tarifa)\b|\b(cobr\w*|aument\w*)\b.*\bcolegio\w*|\b(school)\b.*\b(fees?|tuition|expensive|increase)\b|\bschulgeld\w*|\bprivatschul\w*/, /\babogad\w*/],
   [['42-01'], 'emergencia hospital negar', /\b(hospital\w*|clinica\w*|emergencia|emergency room|krankenhaus\w*|notaufnahme|klinik\w*)\b/, /\b(leche|senas|formula)\b/],
