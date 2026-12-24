@@ -478,7 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = el.type === 'radio' ? (host.querySelector('[data-pk-find]:not([hidden]) input') || el) : el;
       host.scrollIntoView({ block: 'center' }); target.focus({ preventScroll: true });
     });
-    const clear = () => { p.remove(); host.classList.remove('has-error'); el.removeAttribute('aria-invalid'); };
+    const clear = () => { p.remove(); host.classList.remove('has-error'); el.removeAttribute('aria-invalid'); if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby'); };
     (el.type === 'radio' ? host : el).addEventListener(el.type === 'radio' || el.type === 'checkbox' ? 'change' : 'input', clear, { once: true });
   });
   const again = document.getElementById('pw-again');   // "type your password again" goes once it is being typed
@@ -1044,7 +1044,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Leo's help bubble: close with Escape or a tap outside
   const lia = document.querySelector('[data-lia]');
   if (lia) {
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lia.open) { lia.open = false; lia.querySelector('summary').focus(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lia.open) { lia.open = false; document.body.classList.remove('ux10-typing'); lia.querySelector('summary').focus(); } });
     document.addEventListener('click', (e) => { if (lia.open && !lia.contains(e.target)) lia.open = false; });
   }
 
@@ -1056,7 +1056,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const show = (date) => {
       days.forEach((d) => {
         d.hidden = d.dataset.day !== date;
-        d.querySelector('h3').hidden = true;
+        d.querySelector('h2').hidden = true;
       });
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.day === date)));
     };
@@ -2092,7 +2092,7 @@ try {
     const buttons = tabs ? [...tabs.querySelectorAll('.day-tab')] : [];
     const days = [...form.querySelectorAll('.day')];
     const showDay = (date) => {
-      days.forEach((d) => { d.hidden = d.dataset.day !== date; const h = d.querySelector('h3'); if (h) h.hidden = true; });
+      days.forEach((d) => { d.hidden = d.dataset.day !== date; const h = d.querySelector('h2'); if (h) h.hidden = true; });
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.day === date)));
     };
     let more = null;
@@ -4411,6 +4411,12 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   next.addEventListener('click', go);
   box.querySelector('[data-tour-skip]').addEventListener('click', end);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) end(); });
+  // Someone moving with Tab who reaches something under Leo's card has left the tour: it must not hide where they are
+  document.addEventListener('focusin', (e) => {
+    if (box.hidden || box.contains(e.target)) return;
+    const a = e.target.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right) end();
+  });
   // Start once the page has settled, so the first stop is where the client is looking
   setTimeout(() => { box.hidden = false; document.documentElement.classList.add('has-tour'); go(); }, 700);
 })();

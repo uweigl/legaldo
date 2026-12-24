@@ -9,7 +9,7 @@
     <video controls<% if (!locals.tile) { %> playsinline poster="<%= pPic %>"<% } %> preload="none" src="<%= pv.file %>" aria-label="<%= pTitle %>">
       <track kind="captions" src="/leyes/<%= pl.id %>/video.vtt?v=<%= pv.lang %>" srclang="<%= pv.lang %>" label="<%= { es: 'Español', en: 'English', de: 'Deutsch' }[pv.lang] %>"<%= pv.captioned ? '' : ' default' %>>
     </video>
-    <button class="vp-play" type="button" data-vp-play hidden aria-label="<%= tr('Ver el video', 'Play the video', 'Video abspielen') %>: <%= pTitle %>"><span class="vp-tri" aria-hidden="true"></span><span class="vp-len"><%= LVP.clock(pv.seconds) %></span></button>
+    <button class="vp-play" type="button" data-vp-play hidden aria-label="<%= tr('Ver el video', 'Play the video', 'Video abspielen') %>: <%= pTitle %>, <%= LVP.clock(pv.seconds) %>"><span class="vp-tri" aria-hidden="true"></span><span class="vp-len"><%= LVP.clock(pv.seconds) %></span></button>
   </div>
   <p class="vp-err" data-vp-err role="status" data-msg="<%= tr('El video no cargó. Revise su conexión y tóquelo otra vez.', 'The video did not load. Check your connection and tap it again.', 'Das Video wurde nicht geladen. Prüfen Sie Ihre Verbindung und tippen Sie es noch einmal an.') %>"></p>
   <% if (locals.tile) { %><figcaption><a href="/leyes/<%= pl.id %>/video"><strong><%= pTitle %></strong> <em><%= L(pl.summary) %></em><% if (pIn) { %> <small><%= pIn %></small><% } %> <span><%= tr('Ver y compartir', 'Watch and share', 'Ansehen und teilen') %> →</span></a></figcaption><% } %>

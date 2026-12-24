@@ -158,7 +158,7 @@
        const isLawyer = user && user.role === 'admin'; %>
     <% if (user) { %>
     <div class="dd me-dd no-print" data-dd>
-      <button class="dd-btn me-dd-btn<%= /^\/(cuenta|portal\/app)/.test(path) ? ' is-current' : '' %>" type="button" aria-expanded="false" aria-controls="dd-me" aria-label="<%= tr('Mi cuenta', 'My account', 'Mein Konto') %>: <%= user.name || user.email %><% if (!isLawyer && pending) { %> · <%= pending %> <%= (pending === 1 ? tr('pendiente', 'pending', 'offen') : tr('pendientes', 'pending', 'offen')) %><% } %>"><span class="me-seal" aria-hidden="true"><%= meIni %></span><% if (!isLawyer && pending) { %><span class="me-dot" aria-hidden="true"></span><% } %><svg class="dd-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="dd-btn me-dd-btn<%= /^\/(cuenta|portal\/app)/.test(path) ? ' is-current' : '' %>" type="button" aria-expanded="false" aria-controls="dd-me" aria-label="<%= tr('Mi cuenta', 'My account', 'Mein Konto') %>: <%= user.name || user.email %>, <%= meIni %><% if (!isLawyer && pending) { %> · <%= pending %> <%= (pending === 1 ? tr('pendiente', 'pending', 'offen') : tr('pendientes', 'pending', 'offen')) %><% } %>"><span class="me-seal" aria-hidden="true"><%= meIni %></span><% if (!isLawyer && pending) { %><span class="me-dot" aria-hidden="true"></span><% } %><svg class="dd-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-me">
         <p class="dd-who"><span class="me-seal" aria-hidden="true"><%= meIni %></span><span><strong><%= user.name %></strong><small><%= user.email %></small></span></p>
         <% if (!isLawyer) { %>
@@ -167,7 +167,7 @@
         <% } %>
         <a class="dd-item" href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">👤</span><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
         <a class="dd-item" href="/portal/app" <%- path === '/portal/app' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">📲</span><%= tr('App y avisos', 'App and notices', 'App und Benachrichtigungen') %></a>
-        <p class="dd-langs" aria-label="<%= tr('Idioma', 'Language', 'Sprache') %>"><% i18n.LIVE.forEach((l) => { %><a href="/lang/<%= l %>?next=<%= encodeURIComponent(locals.url || '/') %>" lang="<%= l %>" hreflang="<%= l %>"<%- l === lang ? ' aria-current="true"' : '' %>><img src="/img/flags/<%= i18n.ALL[l].flag %>.svg" alt="" width="18" height="18"><%= l.toUpperCase() %></a><% }) %></p>
+        <p class="dd-langs" role="group" aria-label="<%= tr('Idioma', 'Language', 'Sprache') %>"><% i18n.LIVE.forEach((l) => { %><a href="/lang/<%= l %>?next=<%= encodeURIComponent(locals.url || '/') %>" lang="<%= l %>" hreflang="<%= l %>"<%- l === lang ? ' aria-current="true"' : '' %>><img src="/img/flags/<%= i18n.ALL[l].flag %>.svg" alt="" width="18" height="18"><%= l.toUpperCase() %></a><% }) %></p>
         <form method="post" action="/salir" class="dd-out"><%- csrfField %><button class="dd-item" type="submit"><span class="dd-ico" aria-hidden="true">↪</span><%= tr('Salir', 'Sign out', 'Abmelden') %></button></form>
       </div>
     </div>
