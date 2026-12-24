@@ -173,6 +173,15 @@ const T = {
     es: [(p) => `Documento firmado en ${p.ref}`, (p) => `El cliente firmó un documento del caso ${p.ref}.`],
     en: [(p) => `Document signed on ${p.ref}`, (p) => `The client signed a document on case ${p.ref}.`],
   },
+  consult_soon: {
+    es: [() => 'Mañana tiene una consulta', () => 'Mañana tiene una consulta con un abogado de Juris. La hora y cómo entrar están en su Oficina Digital.'],
+    en: [() => 'You have a consultation tomorrow', () => 'Tomorrow you have a consultation with a Juris lawyer. The time and how to join are in your Digital Office.'],
+    de: [() => 'Morgen haben Sie eine Beratung', () => 'Morgen haben Sie eine Beratung mit einem Mitglied des Juris-Anwaltsteams. Uhrzeit und wie Sie teilnehmen, finden Sie in Ihrem Digitalen Büro.'],
+  },
+  case_dates_lawyer: {
+    es: [(p) => `Su agenda del ${p.day}`, (p) => `Recordatorio de Leo: el ${p.day} tiene ${p.n === 1 ? 'una fecha de un caso' : p.n + ' fechas de casos'} en su agenda. Ábrala para ver la hora y el lugar.`],
+    en: [(p) => `Your calendar for ${p.dayEn}`, (p) => `Reminder from Leo: on ${p.dayEn} you have ${p.n === 1 ? 'a case date' : p.n + ' case dates'} in your calendar. Open it to see the time and place.`],
+  },
   consult_confirmed: {
     es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y cómo entrar están en su Oficina Digital.'],
     en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and how to join are in your Digital Office.'],

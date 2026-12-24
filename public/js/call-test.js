@@ -16,11 +16,30 @@
   var stunOnly = ice.map(function (s) { var u = [].concat(s.urls).filter(function (x) { return /^stuns?:/.test(x); }); return u.length ? { urls: u } : null; }).filter(Boolean);
   var turns = ice.filter(function (s) { return [].concat(s.urls).some(function (x) { return /^turns?:/.test(x); }); });
 
+  // The camera stays on after the test so the lawyer sees the picture, until "Apagar la cámara" or leaving the page.
+  // The bar shows the microphone's level: a permission given to a muted or wrong microphone also says "yes".
+  var self = root.querySelector('[data-vt-self]'), mic = root.querySelector('[data-vt-mic]'), bar = mic.querySelector('meter'), stream = null, ear = null, timer = 0;
+  function off() {
+    clearInterval(timer);
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    if (ear) ear.close().catch(function () {});
+    stream = ear = self.srcObject = null; mic.hidden = true;
+  }
+  function listen() {
+    mic.hidden = false;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) { bar.hidden = true; mic.querySelector('label').hidden = true; return; }
+    ear = new Ctx(); var a = ear.createAnalyser(), data = new Uint8Array(512); a.fftSize = 512;
+    ear.createMediaStreamSource(stream).connect(a);
+    timer = setInterval(function () { a.getByteTimeDomainData(data); var top = 0; for (var i = 0; i < data.length; i++) top = Math.max(top, Math.abs(data[i] - 128)); bar.value = Math.min(1, top / 40); }, 100);
+  }
+  root.querySelector('[data-vt-off]').addEventListener('click', off);
+
   function media() {
-    mark('media', 'run');
+    off(); mark('media', 'run');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mark('media', 'bad'); return Promise.resolve(); }
     return navigator.mediaDevices.getUserMedia({ video: true, audio: true })
-      .then(function (s) { root.querySelector('[data-vt-self]').srcObject = s; mark('media', 'ok'); })
+      .then(function (s) { stream = s; self.srcObject = s; mark('media', 'ok'); try { listen(); } catch (e) { bar.hidden = true; } })
       .catch(function () { mark('media', 'bad'); });
   }
 

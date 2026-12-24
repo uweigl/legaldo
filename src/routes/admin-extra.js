@@ -464,8 +464,7 @@ r.get('/pulso.json', (req, res) => {
 });
 
 const lawyers = () => all(`SELECT id, name, email FROM users WHERE role = 'admin' ORDER BY id`);
-const dayParam = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? String(s) : null);
-const timeParam = (s) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || '')) ? String(s) : null);
+const { dayParam, timeParam, calendarFile, KINDS: DATE_KINDS } = require('../case-dates');
 
 r.post('/plan/posponer', (req, res) => {
   const key = String(req.body.key || '').slice(0, 60);
@@ -488,9 +487,31 @@ r.post('/plan/posponer', (req, res) => {
   res.redirect('/admin#plan');
 });
 
+const AHEAD_DAYS = 30;
+const FIXED = ['call', 'case_date', 'rem'];   // what happens on that day, not Leo's to-do list
+const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+// Two things at the same hour: a consultation over a hearing, two hearings. Reminders are notes, not appointments.
+function markClashes(list) {
+  const at = list.filter((t) => t.time && !t.done && (t.kind === 'call' || t.kind === 'case_date'));
+  for (const t of at) t.clash = at.some((o) => o !== t && toMin(o.time) < toMin(t.time) + t.mins && toMin(t.time) < toMin(o.time) + o.mins);
+}
+
+// One item of the agenda as a file for the lawyer's own calendar: what kind, when and where, never the client or the
+// words of a reminder, since calendars sync through outside services.
+r.get('/agenda/evento.ics', (req, res) => {
+  const key = String(req.query.k || ''), tr = res.locals.tr;
+  const t = /^(rem|call|cdate):\d+$/.test(key) && work.allTasks(leoInput(req.user.id)).find((x) => x.key === key);
+  if (!t) return res.status(404).render('error', { title: '404', code: 404 });
+  const d = t.kind === 'case_date' ? get('SELECT kind, place FROM case_dates WHERE id = ?', Number(key.slice(6))) : null, k = d && (DATE_KINDS[d.kind] || DATE_KINDS.otro);
+  res.set({ 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': `attachment; filename="agenda-juris-${key.replace(':', '-')}.ics"`, 'Cache-Control': 'private, no-store' });
+  res.send(calendarFile({ uid: 'agenda-' + key.replace(':', '-'), name: k ? tr(k.es, k.en) : t.kind === 'call' ? tr('Consulta', 'Consultation') : tr('Recordatorio', 'Reminder'),
+    on_date: t.due, at_time: t.time, mins: t.mins || 30, alarm: k ? 120 : 30, place: d && d.place, say: tr('Los detalles están en su agenda: ', 'The details are in your calendar: '),
+    url: `${require('../notify').BASE_URL}/admin/agenda?dia=${t.due}#dia` }));
+});
+
 r.get('/agenda', (req, res) => {
   const today = todayDR();
-  const mes = /^\d{4}-\d{2}$/.test(String(req.query.mes || '')) ? String(req.query.mes) : (dayParam(req.query.dia) || today).slice(0, 7);
+  const mes = dayParam(String(req.query.mes || '') + '-01') ? String(req.query.mes) : (dayParam(req.query.dia) || today).slice(0, 7);
   const sel = dayParam(req.query.dia) || (mes === today.slice(0, 7) ? today : mes + '-01');
   const first = mes + '-01';
   const lead = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7; // weeks start on Monday
@@ -499,19 +520,35 @@ r.get('/agenda', (req, res) => {
   const weeks = cells.slice(35).some((d) => d.slice(0, 7) === mes) ? 6 : 5;
   const grid = cells.slice(0, weeks * 7);
   const input = leoInput(req.user.id);
-  const days = work.calendar(input, grid[0], grid[grid.length - 1]);
+  const until = work.addDays(today, AHEAD_DAYS);
+  const lo = grid[0] < today ? grid[0] : today, hi = grid[grid.length - 1] > until ? grid[grid.length - 1] : until;
+  const days = work.calendar(input, lo, hi);
+  // A paid consultation still to confirm also shows on its own day and hour: that time is not free.
+  for (const k of input.consultations) {
+    if (k.status !== 'requested' || k.pay_status === 'due' || (k.case_id && !input.cases.some((c) => c.id === k.case_id && work.isMine(c, req.user.id)))) continue;
+    const at = new Date(Date.parse(k.starts_at) + firm.utcOffsetHours * 3600e3).toISOString(), d = at.slice(0, 10);
+    if (d < today || d > hi) continue;
+    (days[d] = days[d] || []).push({ key: 'ask:' + k.id, kind: 'call', icon: '📅', title: { es: 'Consulta por confirmar', en: 'Consultation to confirm' }, who: k.client_name, href: '/admin/consultas#k-' + k.id,
+      due: d, time: at.slice(11, 16), timed: true, mins: firm.consultation.minutes });
+  }
   // The lawyer's own reminders, done ones included, so the calendar shows what was noted.
   for (const x of all(`SELECT r.*, c.ref AS case_ref, u.name AS client_name FROM reminders r LEFT JOIN cases c ON c.id = r.case_id LEFT JOIN users u ON u.id = c.user_id
       WHERE r.user_id = ? AND r.done_at IS NOT NULL AND r.due_on BETWEEN ? AND ?`, req.user.id, grid[0], grid[grid.length - 1])) {
     (days[x.due_on] = days[x.due_on] || []).push({ key: 'rem:' + x.id, kind: 'rem', icon: '✅', title: { es: x.text, en: x.text }, who: x.case_ref ? `${x.client_name} · ${x.case_ref}` : '', time: x.at_time, reminderId: x.id, done: true, href: x.case_id ? '/admin/casos/' + x.case_id : '' });
   }
-  for (const d of Object.keys(days)) days[d].sort((a, c) => (a.time || '99').localeCompare(c.time || '99'));
+  for (const d of Object.keys(days)) {
+    days[d].sort((a, c) => (a.time || '99').localeCompare(c.time || '99'));
+    markClashes(days[d]);
+  }
+  // What has a day of its own in the next weeks: hearings, signings, consultations and the lawyer's reminders.
+  const ahead = Object.keys(days).filter((d) => d > today && d <= until).sort().flatMap((d) => days[d].filter((t) => FIXED.includes(t.kind) && !t.done).map((t) => ({ ...t, day: d })));
   const blocked = { ...Object.fromEntries([...offDays()].map((d) => [d, res.locals.tr('feriado oficial', 'public holiday')])),
     ...Object.fromEntries(all('SELECT date, note FROM blocked_days WHERE date BETWEEN ? AND ?', grid[0], grid[grid.length - 1]).map((x) => [x.date, x.note || ''])) };
+  const ownBlock = Boolean(get('SELECT 1 AS x FROM blocked_days WHERE date = ?', sel));
   const fechas = require('../../config/fechas').FECHAS;
   const myCases = loadCases().filter((c) => work.isMine(c, req.user.id) && c.turn !== 'done').sort((a, c) => a.client_name.localeCompare(c.client_name));
   res.render('admin/agenda', {
-    title: res.locals.tr('Agenda', 'Calendar'), today, mes, sel, grid, days, blocked, fechas, myCases,
+    title: res.locals.tr('Agenda', 'Calendar'), today, mes, sel, grid, days, blocked, fechas, myCases, FIXED, ahead, aheadDays: AHEAD_DAYS, ownBlock,
     prev: work.addDays(first, -1).slice(0, 7), next: work.addDays(first, 32).slice(0, 7),
     isWorkday: (d) => work.isWorkday(d, new Set(Object.keys(blocked))),
   });
@@ -523,10 +560,23 @@ r.post('/recordatorios', (req, res) => {
   const back2 = String(req.body.back || '').startsWith('/admin') ? String(req.body.back).slice(0, 200) : '/admin/agenda';
   if (!due || !text) { res.flash('error', 'Escriba qué hay que hacer y elija el día.', 'Write what needs doing and choose the day.'); return res.redirect(back2); }
   if (caseId && !get('SELECT id FROM cases WHERE id = ?', caseId)) return res.redirect(back2);
-  run('INSERT INTO reminders (user_id, case_id, due_on, at_time, text, created_at) VALUES (?,?,?,?,?,?)', req.user.id, caseId, due, timeParam(req.body.at_time), text, now());
-  res.flash('ok', 'Anotado. Leo se lo pone en su plan ese día' + (timeParam(req.body.at_time) ? ' y le avisa media hora antes.' : '.'), 'Noted. Leo puts it in your plan that day' + (timeParam(req.body.at_time) ? ' and reminds you half an hour before.' : '.'));
-  res.redirect(back2);
+  const time = timeParam(req.body.at_time);
+  run('INSERT INTO reminders (user_id, case_id, due_on, at_time, text, created_at) VALUES (?,?,?,?,?,?)', req.user.id, caseId, due, time, text, now());
+  noted(res, due, time);
+  res.redirect(agendaDay(back2, due));
 });
+
+// What the lawyer reads after noting or moving a reminder: exactly what will happen with that day and hour.
+function noted(res, due, time) {
+  const dmy = due.split('-').reverse().join('/'), today = todayDR();
+  const left = time ? (Date.parse(`${due}T${time}:00Z`) - firm.utcOffsetHours * 3600e3 - Date.now()) / 60e3 : null;
+  if (due < today) return res.flash('warn', `Anotado para el ${dmy}, un día que ya pasó: queda como pendiente en su plan de hoy.`, `Noted for ${due}, a day that has passed: it stays to do in today's plan.`);
+  if (left != null && left <= 0) return res.flash('warn', `Anotado. Las ${time} de hoy ya pasaron: queda como pendiente en su plan.`, `Noted. ${time} today has passed: it stays to do in your plan.`);
+  const mail = left == null ? ['.', '.'] : left > 30 ? [' y le avisa por correo media hora antes.', ' and emails you half an hour before.'] : [' y le avisa por correo en unos minutos.', ' and emails you in a few minutes.'];
+  res.flash('ok', `Anotado para ${due === today ? 'hoy' : 'el ' + dmy}${time ? ' a las ' + time : ''}. Leo se lo pone en su plan${mail[0]}`, `Noted for ${due === today ? 'today' : due}${time ? ' at ' + time : ''}. Leo puts it in your plan${mail[1]}`);
+}
+// From the agenda, the lawyer lands on the day the reminder is on.
+const agendaDay = (to, day) => (to.startsWith('/admin/agenda') ? `/admin/agenda?dia=${day}#dia` : to);
 
 r.post('/recordatorios/:id/:what', (req, res) => {
   const x = get('SELECT * FROM reminders WHERE id = ? AND user_id = ?', Number(req.params.id), req.user.id);
@@ -535,6 +585,18 @@ r.post('/recordatorios/:id/:what', (req, res) => {
   if (req.params.what === 'hecho') run('UPDATE reminders SET done_at = ? WHERE id = ?', now(), x.id);
   else if (req.params.what === 'reabrir') run('UPDATE reminders SET done_at = NULL WHERE id = ?', x.id);
   else if (req.params.what === 'borrar') run('DELETE FROM reminders WHERE id = ?', x.id);
+  else if (req.params.what === 'cambiar' && !x.done_at) {
+    const due = dayParam(req.body.due_on), time = timeParam(req.body.at_time), text = String(req.body.text || '').trim().slice(0, 200);
+    if (!due || !text) res.flash('error', 'No se cambió: escriba qué hay que hacer y elija el día.', 'Not changed: write what needs doing and choose the day.');
+    else {
+      // A new day or hour is notified again, unless that hour is already behind.
+      const moved = due !== x.due_on || time !== x.at_time;
+      const behind = time && Date.parse(`${due}T${time}:00Z`) - firm.utcOffsetHours * 3600e3 <= Date.now();
+      run('UPDATE reminders SET due_on = ?, at_time = ?, text = ?, notified_at = ? WHERE id = ?', due, time, text, moved ? (behind ? now() : null) : x.notified_at, x.id);
+      if (moved) noted(res, due, time); else res.flash('ok', 'Recordatorio cambiado.', 'Reminder changed.');
+      return res.redirect(agendaDay(back2, due));
+    }
+  }
   res.redirect(back2);
 });
 
@@ -619,24 +681,24 @@ r.get('/', (req, res) => {
 // Probar el correo: what is set up for sending (never the password) and a button that sends a test to the lawyer.
 r.get('/correo', (req, res) => {
   const n = require('../notify');
-  res.render('admin/mail', { title: res.locals.tr('Probar el correo', 'Test email'), mail: n.mailStatus(), result: null,
+  res.render('admin/mail', { title: res.locals.tr('Probar el correo', 'Test email'), mail: n.mailStatus(), pass: Boolean(process.env.SMTP_PASS), result: null,
     smtp: { host: process.env.SMTP_HOST || '', port: process.env.SMTP_PORT || '', user: process.env.SMTP_USER || '', from: process.env.MAIL_FROM || '' }, ...viewHelpers(res) });
 });
 r.post('/correo/probar', async (req, res, next) => {
   try {
     const n = require('../notify');
     const result = await n.sendTest(req.user.email);
-    res.render('admin/mail', { title: res.locals.tr('Probar el correo', 'Test email'), mail: n.mailStatus(), result, to: req.user.email, smtp: { ...result.settings, from: process.env.MAIL_FROM || '' }, ...viewHelpers(res) });
+    res.render('admin/mail', { title: res.locals.tr('Probar el correo', 'Test email'), mail: n.mailStatus(), pass: Boolean(process.env.SMTP_PASS), result, to: req.user.email, smtp: { ...result.settings, from: process.env.MAIL_FROM || '' }, ...viewHelpers(res) });
   } catch (e) { next(e); }
 });
 r.get('/respaldo', (req, res) => {
   const b = require('../backup');
-  res.render('admin/backup', { title: res.locals.tr('Copia de seguridad', 'Backup'), size: b.size(), last: b.last(), history: b.history(), remindDays: b.REMIND_DAYS, ...viewHelpers(res) });
+  res.render('admin/backup', { title: res.locals.tr('Copia de seguridad', 'Backup'), size: b.size(), last: b.last(), history: b.history(), due: b.due(), remindDays: b.REMIND_DAYS, ...viewHelpers(res) });
 });
 r.post('/respaldo/descargar', async (req, res, next) => {
   const b = require('../backup');
   if (b.size().tooBig) { res.flash('error', 'La copia pasa de 3.5 GB: descárguela desde el servidor.', 'The backup is over 3.5 GB: download it from the server.'); return res.redirect('/admin/respaldo'); }
-  const day = new Date().toISOString().slice(0, 10);
+  const day = todayDR();
   res.set({ 'Content-Type': 'application/zip', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
   res.attachment(`juris-copia-${day}.zip`);
   try { await b.write(res, req.user, require('../../config/firm').name); res.end(); } catch (e) { if (!res.headersSent) return next(e); res.destroy(e); }

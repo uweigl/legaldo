@@ -642,6 +642,10 @@ r.get('/consultas', (req, res) => {
   const live = rows.filter((k) => k.status === 'requested' || k.status === 'confirmed');
   const owedIds = new Set(require('../consult-credit').owedBack().map((k) => k.id));
   rows.forEach((k) => { k.owedBack = owedIds.has(k.id); k.day = dayDR(k.starts_at); k.minutes = Math.round((Date.parse(k.starts_at) - nowMs) / 60e3); });
+  // Hearings and signings of the same day, so a consultation is not confirmed over one of them
+  const dates = require('../case-dates'), sameDay = dates.forLawyer(req.user.id, [...new Set(live.filter((k) => k.day >= today).map((k) => k.day))]);
+  for (const k of live) k.sameDay = sameDay.filter((d) => d.on_date === k.day).map((d) => ({ ...d, name: dates.KINDS[d.kind] || dates.KINDS.otro,
+    clash: Boolean(d.at_time) && Math.abs(Date.parse(dates.isoOf(d)) - Date.parse(k.starts_at)) < 60 * 60e3 }));
   const groups = {
     // Today's agenda, in order; then what is still to come; then calls whose time passed without being closed.
     today: live.filter((k) => k.day === today),
@@ -652,33 +656,45 @@ r.get('/consultas', (req, res) => {
     past: rows.filter((k) => !live.includes(k) && !k.owedBack).reverse().slice(0, 100),
   };
   const blocked = all('SELECT * FROM blocked_days WHERE date >= ? ORDER BY date', today);
+  // Days in a row with the same reason (a vacation) are one line, removed together; weekends and holidays do not break it.
+  const work = require('../workday'), off = require('../slots').offDays(), runs = [];
+  for (const b of blocked) {
+    const last = runs.at(-1);
+    let next = last && work.addDays(last.until, 1);
+    while (next && next < b.date && !blocked.some((x) => x.date === next) && !work.isWorkday(next, off)) next = work.addDays(next, 1);
+    if (last && next === b.date && (last.note || '') === (b.note || '')) { last.until = b.date; last.n++; } else runs.push({ date: b.date, until: b.date, note: b.note, n: 1 });
+  }
   const official = Object.values(require('../../config/feriados')).flat().filter((d) => d >= today && !blocked.some((b) => b.date === d)).sort();
   // After a rejected link the lawyer gets back what she typed, on the right card.
   const retry = { id: Number(req.query.k) || 0, link: String(req.query.link || '').slice(0, 500) };
-  res.render('admin/consultations', { title: res.locals.tr('Consultas', 'Consultations'), rows, groups, blocked, official, today, retry, blockedToday: blocked.some((b) => b.date === today) || official.includes(today) });
+  res.render('admin/consultations', { title: res.locals.tr('Consultas', 'Consultations'), rows, groups, blocked, blockedRuns: runs, official, today, retry, blockedToday: blocked.some((b) => b.date === today) || official.includes(today) });
 });
 
-// Days off: no consultation slots are offered on blocked dates.
+// Days off: no consultation slots are offered on blocked dates. One day, or every working day up to `until`.
+const BLOCK_MAX = 120;
 r.post('/consultas/bloqueos', (req, res) => {
-  const date = String(req.body.date || '');
+  const { dayParam } = require('../case-dates'), work = require('../workday');
+  const date = dayParam(req.body.date), until = req.body.until ? dayParam(req.body.until) : date;
+  const to = String(req.body.back || '').startsWith('/admin/agenda?dia=') ? String(req.body.back).slice(0, 60) : '/admin/consultas#disponibilidad';
   if (req.body.action === 'remove') {
-    run('DELETE FROM blocked_days WHERE date = ?', date);
-    res.flash('ok', 'Día desbloqueado: vuelve a ofrecerse a los clientes.', 'Day unblocked: it is offered to clients again.');
-    return res.redirect('/admin/consultas#disponibilidad');
+    const n = date && until ? run('DELETE FROM blocked_days WHERE date BETWEEN ? AND ?', date, until).changes : 0;
+    if (n > 1) res.flash('ok', `${n} días desbloqueados: vuelven a ofrecerse a los clientes.`, `${n} days unblocked: they are offered to clients again.`);
+    else res.flash('ok', 'Día desbloqueado: vuelve a ofrecerse a los clientes.', 'Day unblocked: it is offered to clients again.');
+    return res.redirect(to);
   }
-  else if (/^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && date >= todayDR()) {
-    run('INSERT OR REPLACE INTO blocked_days (date, note) VALUES (?,?)', date, String(req.body.note || '').trim().slice(0, 120));
-    const n = get(`SELECT COUNT(*) AS n FROM consultations WHERE status IN ('requested','confirmed') AND starts_at >= ? AND starts_at < ?`, dayStartUtc(date, 0), dayStartUtc(date, 1)).n;
-    if (n) {
-      res.flash('error', `Día bloqueado, pero ya hay ${n} consulta(s) ese día. Cancélelas o atiéndalas.`, `Day blocked, but ${n} consultation(s) are already booked that day. Cancel or keep them.`);
-      return res.redirect('/admin/consultas#disponibilidad');
-    }
-  } else {
-    res.flash('error', 'Fecha no válida.', 'Invalid date.');
-    return res.redirect('/admin/consultas#disponibilidad');
-  }
-  res.flash('ok', 'Día bloqueado: los clientes ya no pueden reservar esa fecha.', 'Day blocked: clients can no longer book that date.');
-  res.redirect('/admin/consultas#disponibilidad');
+  if (!date || !until || date < todayDR()) { res.flash('error', 'Fecha no válida.', 'Invalid date.'); return res.redirect(to); }
+  if (until < date) { res.flash('error', 'El último día es anterior al primero. No se bloqueó nada.', 'The last day is before the first. Nothing was blocked.'); return res.redirect(to); }
+  if (work.diffDays(until, date) > BLOCK_MAX) { res.flash('error', `Bloquee como máximo ${BLOCK_MAX} días de una vez. No se bloqueó nada.`, `Block at most ${BLOCK_MAX} days at a time. Nothing was blocked.`); return res.redirect(to); }
+  const official = new Set(Object.values(require('../../config/feriados')).flat()), note = String(req.body.note || '').trim().slice(0, 120);
+  const days = date === until ? [date] : [];
+  if (!days.length) for (let d = date; d <= until; d = work.addDays(d, 1)) if (work.isWorkday(d, official)) days.push(d);
+  for (const d of days) run('INSERT OR REPLACE INTO blocked_days (date, note) VALUES (?,?)', d, note);
+  const n = get(`SELECT COUNT(*) AS n FROM consultations WHERE status IN ('requested','confirmed') AND starts_at >= ? AND starts_at < ?`, dayStartUtc(date, 0), dayStartUtc(until, 1)).n;
+  const es = days.length === 1 ? 'Día bloqueado' : `${days.length} días de trabajo bloqueados`, en = days.length === 1 ? 'Day blocked' : `${days.length} working days blocked`;
+  if (!days.length) res.flash('warn', 'Entre esas fechas no hay días de trabajo: ya no se ofrecían.', 'There are no working days between those dates: they were not offered anyway.');
+  else if (n) res.flash('error', `${es}, pero ya hay ${n} consulta(s) en esas fechas. Cancélelas o atiéndalas.`, `${en}, but ${n} consultation(s) are already booked on those dates. Cancel or keep them.`);
+  else res.flash('ok', `${es}: los clientes ya no pueden reservar ${days.length === 1 ? 'esa fecha' : 'esas fechas'}.`, `${en}: clients can no longer book ${days.length === 1 ? 'that date' : 'those dates'}.`);
+  res.redirect(to);
 });
 
 // A meeting link the client can actually open: https, a real host, no spaces or credentials.
@@ -710,13 +726,26 @@ r.post('/consultas/:id', (req, res) => {
   const action = req.body.action;
   const here = `/admin/consultas#k-${k.id}`;
   const liveNow = ['requested', 'confirmed'].includes(k.status);
+  const begun = Date.parse(k.starts_at) <= Date.now(), over = Date.parse(k.starts_at) < Date.now() - 30 * 60e3;   // 30 minutes past, as the cards say
+  // The usual case in one step: the transfer is in the bank, so the consultation is on. It takes place in the Juris
+  // video room or by phone; another platform's link can be added afterwards.
+  if (action === 'paid_confirm' && k.status === 'requested' && k.pay_status !== 'paid' && !over) {
+    run(`UPDATE consultations SET pay_status = 'paid', paid_at = ?, status = 'confirmed' WHERE id = ?`, now(), k.id);
+    notify(k.client_email, 'consult_confirmed');
+    res.flash('ok', `Pago verificado y consulta con ${k.client_name} confirmada. Se le avisó por correo.`, `Payment verified and consultation with ${k.client_name} confirmed. They were notified by email.`);
+    return res.redirect(here);
+  }
   if (action === 'paid' && liveNow && k.pay_status !== 'paid') {
     run(`UPDATE consultations SET pay_status = 'paid', paid_at = ? WHERE id = ?`, now(), k.id);
-    res.flash('ok', `Pago de ${k.client_name} verificado. Ahora confirme la consulta.`, `${k.client_name}'s payment verified. Now confirm the consultation.`);
+    res.flash('ok', `Pago de ${k.client_name} verificado. ${over ? 'Su hora ya pasó: márquela como realizada, o cancélela.' : 'Ahora confirme la consulta.'}`, `${k.client_name}'s payment verified. ${over ? 'Its time has passed: mark it completed, or cancel it.' : 'Now confirm the consultation.'}`);
     return res.redirect(here);
   }
   if (action === 'confirm' && liveNow && k.pay_status !== 'paid') {
     res.flash('error', 'Primero verifique el pago de la consulta. No se confirmó nada ni se avisó al cliente.', 'Verify the consultation payment first. Nothing was confirmed and the client was not notified.');
+    return res.redirect(here);
+  }
+  if (action === 'confirm' && k.status === 'requested' && over) {
+    res.flash('error', 'La hora de esta consulta ya pasó: no se confirmó ni se avisó al cliente. Márquela como realizada, o cancélela.', 'The time of this consultation has passed: it was not confirmed and the client was not notified. Mark it completed, or cancel it.');
     return res.redirect(here);
   }
   if (action === 'confirm' && liveNow) {
@@ -745,7 +774,7 @@ r.post('/consultas/:id', (req, res) => {
   } else if (action === 'refund_undo' && k.refund_done_at) {
     run('UPDATE consultations SET refund_done_at = NULL WHERE id = ?', k.id);
     res.flash('ok', 'Vuelve a quedar pendiente de devolver o acreditar.', 'It is pending a refund or credit again.');
-  } else if (action === 'done' && k.status === 'confirmed') {
+  } else if (action === 'done' && (k.status === 'confirmed' || (k.status === 'requested' && k.pay_status === 'paid' && begun))) {
     run(`UPDATE consultations SET status = 'done' WHERE id = ?`, k.id);
     res.flash('ok', 'Consulta marcada como realizada. No se envía correo al cliente.', 'Consultation marked as completed. No email is sent to the client.');
   } else if (action === 'undone' && k.status === 'done') {

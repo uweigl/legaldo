@@ -527,6 +527,87 @@ test('Leo plans the lawyer’s day: reminders in the plan and the calendar, done
   assert.equal(get(`SELECT COUNT(*) AS n FROM reminders WHERE text NOT LIKE '%consulta C-%'`).n, 1);
 });
 
+test('agenda: reminders are moved, clashes and the next days are shown, days are blocked in a row, and each date is reminded', async () => {
+  const work = require('../src/workday'), slots = require('../src/slots'), jobs = require('../src/office-jobs'), dates = require('../src/case-dates'), { outbox } = require('../src/notify');
+  const { todayDR } = slots, today = todayDR();
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const page = async (url) => (await law.get(url)).text();
+  // An address with a day that does not exist opens the calendar, never an error; the reminder form refuses it.
+  for (const q of ['dia=2026-13-45', 'dia=2026-02-31', 'mes=2026-99']) assert.equal((await law.get('/admin/agenda?' + q)).status, 200, q);
+  assert.equal(dates.dayParam('2026-02-31'), null);
+
+  // A reminder noted for one day is moved to another, with a time, and is notified for the new one.
+  const d9 = work.addDays(today, 9), d10 = work.addDays(today, 10);
+  await law.post('/admin/recordatorios', { text: 'Llevar el acta', due_on: d9 });
+  const rem = get(`SELECT * FROM reminders WHERE text = 'Llevar el acta'`);
+  run('UPDATE reminders SET notified_at = ? WHERE id = ?', new Date().toISOString(), rem.id);
+  const r = await law.post(`/admin/recordatorios/${rem.id}/cambiar`, { text: 'Llevar el acta original', due_on: d10, at_time: '10:00', back: `/admin/agenda?dia=${d9}#dia` });
+  assert.equal(r.headers.get('location'), `/admin/agenda?dia=${d10}#dia`);
+  const moved = get('SELECT * FROM reminders WHERE id = ?', rem.id);
+  assert.deepEqual([moved.text, moved.due_on, moved.at_time, moved.notified_at], ['Llevar el acta original', d10, '10:00', null]);
+  await law.post(`/admin/recordatorios/${rem.id}/cambiar`, { text: '', due_on: d10 });
+  assert.equal(get('SELECT text FROM reminders WHERE id = ?', rem.id).text, 'Llevar el acta original');
+  // The file for the lawyer's own calendar says neither the words nor whose it is.
+  const ics = await page('/admin/agenda/evento.ics?k=rem:' + rem.id);
+  assert.match(ics, /SUMMARY:Recordatorio · Juris/); assert.doesNotMatch(ics, /acta/);
+  assert.match(ics, /DTSTART:\d{8}T140000Z/);
+
+  // A server that was down at the hour still sends the reminder within the hour, once.
+  const at = (hm, day = d10) => new Date(Date.parse(`${day}T${hm}:00Z`) + 4 * 3600e3);
+  const count = (key, to) => outbox.filter((m) => m.key === key && (!to || m.to === to)).length;
+  let before = count('reminder_due');
+  jobs.tick(at('10:40')); jobs.tick(at('10:45'));
+  assert.equal(count('reminder_due'), before + 1);
+
+  // A hearing over a consultation: shown on both pages before anything is confirmed.
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('agenda44@test.local'))).headers.get('location').split('#')[0], caseId = Number(caseUrl.split('/').pop());
+  const uid = get(`SELECT id FROM users WHERE email = 'agenda44@test.local'`).id, lawyerId = get(`SELECT id FROM users WHERE email = 'lawyer@test.local'`).id;
+  run('UPDATE cases SET lawyer_id = ? WHERE id = ?', lawyerId, caseId);
+  let mon = work.addDays(today, 14); while (new Date(mon + 'T12:00Z').getUTCDay() !== 1) mon = work.addDays(mon, 1);
+  while (slots.offDays().has(mon) || slots.offDays().has(work.addDays(mon, -3))) mon = work.addDays(mon, 7);
+  const start = new Date(Date.parse(mon + 'T14:00:00Z')).toISOString();   // 10:00 in Santo Domingo
+  const kid = Number(run(`INSERT INTO consultations (user_id, starts_at, mode, topic, created_at, pay_status, status, lang) VALUES (?,?,'video','Un contrato',?,'reported','requested','es')`, uid, start, new Date().toISOString()).id);
+  dates.add(caseId, lawyerId, { kind: 'audiencia', on_date: mon, at_time: '10:15', title: 'Primera audiencia' });
+  const did = get('SELECT id FROM case_dates WHERE case_id = ?', caseId).id;
+  assert.match(await page('/admin/agenda?dia=' + mon), /Consulta por confirmar[^]*Se cruza con otra cita/);
+  assert.match(await page('/admin/consultas'), /Se cruza con: <a[^>]*>Audiencia 10:15/);
+  // The receipt is in the bank: one button verifies and confirms.
+  await law.post('/admin/consultas/' + kid, { action: 'paid_confirm' });
+  assert.deepEqual({ ...get('SELECT status, pay_status FROM consultations WHERE id = ?', kid) }, { status: 'confirmed', pay_status: 'paid' });
+  assert.equal(count('consult_confirmed', 'agenda44@test.local'), 1);
+  // Monday's hearing: the lawyer hears of it on Friday, the client of both on Sunday, each once and without details.
+  run('UPDATE case_dates SET created_at = ? WHERE id = ?', '2026-01-01T12:00:00.000Z', did);
+  before = count('case_dates_lawyer', 'lawyer@test.local');
+  const fri = work.addDays(mon, -3), sun = work.addDays(mon, -1);
+  jobs.tick(at('08:30', fri)); assert.equal(count('case_dates_lawyer', 'lawyer@test.local'), before);
+  jobs.tick(at('09:05', fri)); jobs.tick(at('09:10', fri)); jobs.tick(at('09:05', sun)); jobs.tick(at('09:10', sun));
+  assert.equal(count('case_dates_lawyer', 'lawyer@test.local'), before + 1);
+  assert.ok(!/audiencia|Prueba|contrato/i.test(outbox.filter((m) => m.key === 'case_dates_lawyer').at(-1).text));
+  assert.equal(count('consult_soon', 'agenda44@test.local'), 1);
+  assert.equal(count('case_date_soon', 'agenda44@test.local'), 1);
+
+  // A paid consultation whose hour passed is closed, never confirmed to the client.
+  run(`UPDATE consultations SET status = 'requested', starts_at = ? WHERE id = ?`, new Date(Date.now() - 2 * 3600e3).toISOString(), kid);
+  await law.post('/admin/consultas/' + kid, { action: 'confirm' });
+  assert.equal(get('SELECT status FROM consultations WHERE id = ?', kid).status, 'requested');
+  await law.post('/admin/consultas/' + kid, { action: 'done' });
+  assert.equal(get('SELECT status FROM consultations WHERE id = ?', kid).status, 'done');
+
+  // Two weeks away in one step: working days only, shown as one line, removed together.
+  const from = work.addDays(mon, 7), until = work.addDays(mon, 18);
+  await law.post('/admin/consultas/bloqueos', { action: 'add', date: from, until, note: 'Vacaciones 44' });
+  const n = get(`SELECT COUNT(*) AS n FROM blocked_days WHERE note = 'Vacaciones 44'`).n;
+  assert.ok(n >= 6 && n <= 10, String(n));
+  assert.equal((await page('/admin/consultas')).split('Vacaciones 44').length - 1, 1);
+  await law.post('/admin/consultas/bloqueos', { action: 'add', date: until, until: from });
+  await law.post('/admin/consultas/bloqueos', { action: 'remove', date: from, until });
+  assert.equal(get(`SELECT COUNT(*) AS n FROM blocked_days WHERE note = 'Vacaciones 44'`).n, 0);
+  // Leave nothing behind for the other tests.
+  run('DELETE FROM reminders WHERE id = ?', rem.id); run('DELETE FROM case_dates WHERE id = ?', did); run('DELETE FROM consultations WHERE id = ?', kid);
+});
+
 test('password reset by emailed link, and account settings', async () => {
   const { outbox } = require('../src/notify');
   const u = browser();

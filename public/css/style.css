@@ -345,7 +345,7 @@ tr:last-child td { border-bottom: 0; }
 .record h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .record h2 { font-size: 1.15rem; }
 .record .kv { margin-block: 1.5rem; gap: 0.6rem 1.5rem; }
-.blocked-row { display: flex !important; justify-content: space-between; gap: 1rem; align-items: center; text-transform: capitalize; }
+.blocked-row { display: flex !important; justify-content: space-between; gap: 1rem; align-items: center; }
 @media print {
   .site-header, .site-footer, .no-print, .skip, .flash { display: none !important; }
   body { background: #fff; font-size: 11pt; }
@@ -2072,6 +2072,8 @@ a.ux5-pill { min-height: 44px; display: inline-flex; align-items: center; }
 .ux6-linkhelp { margin: 0; }
 .ux6-linkhelp.is-bad { color: var(--err, #96091c); font-weight: 600; }
 .ux6-consults input[aria-invalid="true"] { border-color: var(--coral); }
+.ux6-same { list-style: none; margin: 0.4rem 0; padding: 0; font-size: 0.95rem; }
+.ux6-same .is-clash { color: #b42318; font-weight: 700; }
 .ux6-past { margin: 1.6rem 0; }
 .ux6-past > summary { cursor: pointer; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 0.6rem; color: var(--teal); }
 .ux6-past > summary::before { content: "▸"; }
@@ -4188,14 +4190,37 @@ details.plan-fold { margin: 0.6rem 0 0; padding: 0; border: 0; }
 .cal-dots { display: none; }
 .cal-dayview { margin-top: 1.4rem; }
 .cal-dayview h2 { text-transform: none; font-size: 1.2rem; }
-.cal-why { color: #6b7280; }
+.cal-items .plan-t small, .cal-ahead .plan-t small { white-space: normal; overflow: visible; }
+.cal-why { color: #5b6577; }
+.cal-dayview .plan-t .cal-clash, .cal-ahead .plan-t .cal-clash { color: #b42318; font-weight: 700; }
+.cal-item { flex-wrap: wrap; }
+.cal-item > a { flex: 1 1 16rem; }
+.cal-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; }
+.cal-acts .link, .cal-block .link { font-size: 0.95rem; min-height: 44px; display: inline-flex; align-items: center; gap: 0.3rem; }
+.cal-dayview .cal-edit { margin: 0; padding: 0; border: 0; }
+.cal-dayview .cal-edit > summary { cursor: pointer; list-style: none; padding: 0; margin: 0; }
+.cal-edit > summary::-webkit-details-marker { display: none; }
+.cal-dayview .cal-edit[open] { flex: 1 1 100%; padding-bottom: 0.8rem; }
+.cal-dayview .plan-fold { margin: 0; padding: 0.6rem 0; }
+.cal-block { margin-top: 0.4rem; }
+.cal-ahead { margin-top: 1.8rem; }
+.cal-ahead h2 { text-transform: none; font-size: 1.2rem; }
 @media (max-width: 700px) {
   .leo-plan { padding: 1rem 0.9rem; border-radius: 14px; }
   .plan-head { grid-template-columns: 1fr; }
   .plan-meta { text-align: left; }
   .cal-day { min-height: 3.1rem; align-items: center; padding: 0.25rem 0.1rem; }
   .cal-chips { display: none; }
-  .cal-dots { display: inline-block; font-size: 0.7rem; min-width: 1.2rem; text-align: center; background: #002d62; color: #fff; border-radius: 99px; line-height: 1.2rem; }
+  .cal-dots { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.1rem; font-size: 0.8rem; line-height: 1.2rem; color: #002d62; }
+  .cal-dots b { font-size: 0.7rem; min-width: 1.2rem; text-align: center; background: #002d62; color: #fff; border-radius: 99px; line-height: 1.2rem; }
+  .cal-dots.has-own b { background: #e3eaf5; color: #002d62; }
+  .cal-item > a, .cal-acts { flex: 1 1 100%; }
+  .cal-acts { padding-left: 1.7rem; margin-top: -0.5rem; }
+}
+@media (max-width: 340px) {
+  .cal-nav { flex-wrap: wrap; gap: 0.4rem; }
+  .cal-month { order: -1; flex: 1 1 100%; text-align: left; }
+  .cal-day.is-today .cal-n { padding: 0 0.3rem; font-size: 0.8rem; }
   .cal-n { align-self: center; }
   .cal-month { min-width: 0; font-size: 1.1rem; }
 }
@@ -5620,6 +5645,9 @@ body.in-call :is(.lia, .tabbar) { display: none; }
 .vt-list { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.7rem; }
 .vt-list li { overflow-wrap: anywhere; }
 .vt-list .hint { margin: 0.2rem 0 0; }
+.vt-mic { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; }
+.vt-mic[hidden] { display: none; }
+.vt-mic .link { min-height: 44px; }
 
 /* Read receipts under the latest message of each side */
 .msg-seen { margin: .35rem 0 0; font-size: .82em; color: var(--muted, #5b6472); }

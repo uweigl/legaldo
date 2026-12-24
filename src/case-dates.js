@@ -30,7 +30,8 @@ function nextForUser(userId) {
     WHERE ${require('./companies').seeSql(userId)} AND d.cancelled_at IS NULL AND d.on_date >= ? ORDER BY d.on_date, COALESCE(d.at_time, '99') LIMIT 3`, todayDR());
 }
 
-const dayParam = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && !isNaN(Date.parse(v)) ? String(v) : null);
+// A real calendar day: 2026-02-31 is refused, never read as the 3rd of March.
+const dayParam = (v) => { const s = String(v || ''), t = /^\d{4}-\d{2}-\d{2}$/.test(s) ? Date.parse(s + 'T00:00:00Z') : NaN; return !isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
 const timeParam = (v) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v || '')) ? String(v) : null);
 
 function add(caseId, by, body) {
@@ -52,27 +53,37 @@ function line(d) {
   return `${k.icon} ${d.on_date.split('-').reverse().join('/')}${d.at_time ? ' ' + d.at_time : ''}${d.title ? ' · ' + d.title : ''}`;
 }
 
+// The dates noted on these days in cases of this lawyer or of nobody yet, to show beside a consultation.
+const forLawyer = (userId, days) => (days.length ? all(`SELECT d.*, c.ref, u.name AS client_name FROM case_dates d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id
+    WHERE d.cancelled_at IS NULL AND (c.lawyer_id IS NULL OR c.lawyer_id = ?) AND d.on_date IN (${days.map(() => '?').join(',')}) ORDER BY COALESCE(d.at_time, '99'), d.id`, userId, ...days) : []);
+
 // A calendar file. Calendars sync through outside services, so it carries the kind, the time and the place the
 // client needs to get there, never the lawyer's title or anything else about the case.
 function ics(d, tr, base) {
   const k = KINDS[d.kind] || KINDS.otro;
+  return calendarFile({ uid: `fecha-${d.id}`, name: tr(k.es, k.en, k.de), on_date: d.on_date, at_time: d.at_time, mins: 60, alarm: 120, place: d.place,
+    say: tr('Los detalles están en su Oficina Digital: ', 'The details are in your Digital Office: ', 'Die Einzelheiten finden Sie in Ihrem Digitalen Büro: '),
+    url: `${base}/portal/casos/${d.case_id}#fechas` });
+}
+// One event: { uid, name, on_date, at_time, mins, alarm (minutes before, when it has a time), place, say, url }
+function calendarFile(d) {
   const esc = (t) => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   const stamp = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const name = tr(k.es, k.en, k.de) + ' · Juris';
+  const name = d.name + ' · Juris';
   const when = d.at_time
-    ? [`DTSTART:${stamp(Date.parse(isoOf(d)))}`, `DTEND:${stamp(Date.parse(isoOf(d)) + 3600e3)}`]
+    ? [`DTSTART:${stamp(Date.parse(isoOf(d)))}`, `DTEND:${stamp(Date.parse(isoOf(d)) + d.mins * 60e3)}`]
     : [`DTSTART;VALUE=DATE:${d.on_date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${new Date(Date.parse(d.on_date + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10).replace(/-/g, '')}`];
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Juris//Oficina Digital//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT', `UID:fecha-${d.id}@leodo`, `DTSTAMP:${stamp(Date.now())}`, ...when,
+    'BEGIN:VEVENT', `UID:${d.uid}@leodo`, `DTSTAMP:${stamp(Date.now())}`, ...when,
     `SUMMARY:${esc(name)}`,
     d.place ? `LOCATION:${esc(d.place)}` : null,
-    `DESCRIPTION:${esc(tr('Los detalles están en su Oficina Digital: ', 'The details are in your Digital Office: ', 'Die Einzelheiten finden Sie in Ihrem Digitalen Büro: ') + base + '/portal/casos/' + d.case_id + '#fechas')}`,
-    `URL:${base}/portal/casos/${d.case_id}#fechas`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', d.at_time ? 'TRIGGER:-PT2H' : 'TRIGGER:-PT15H', `DESCRIPTION:${esc(name)}`, 'END:VALARM',
+    `DESCRIPTION:${esc(d.say + d.url)}`,
+    `URL:${d.url}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', d.at_time ? `TRIGGER:-PT${d.alarm}M` : 'TRIGGER:-PT15H', `DESCRIPTION:${esc(name)}`, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ].filter(Boolean);
   return lines.join('\r\n') + '\r\n';
 }
 
-module.exports = { KINDS, isoOf, todayDR, forCase, ahead, nextForUser, add, cancel, line, ics, dayParam, timeParam };
+module.exports = { KINDS, isoOf, todayDR, forCase, ahead, nextForUser, add, cancel, line, ics, calendarFile, forLawyer, dayParam, timeParam };

@@ -5,7 +5,38 @@
    const longDay = (d) => i18n.dateFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
    const wk = lang === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : lang === 'de' ? ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] : ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
    const items = days[sel] || [];
-   const fecha = fechas[sel.slice(5)]; %>
+   const fecha = fechas[sel.slice(5)];
+   // What happens on the day itself first; Leo's to-do list after it.
+   const fixed = items.filter((t) => FIXED.includes(t.kind)), todo = items.filter((t) => !FIXED.includes(t.kind));
+   const inDays = (d) => { const n = Math.round((Date.parse(d) - Date.parse(today)) / 864e5); return n === 1 ? tr('mañana', 'tomorrow') : tr('en ' + n + ' días', 'in ' + n + ' days'); };
+   const CLASH = tr('Se cruza con otra cita a esa hora', 'Clashes with another appointment at that time');
+   const why = (t) => t.done ? '' : t.kind === 'rem' ? (t.due < today && !t.timed ? tr('Era para el ' + longDay(t.due), 'It was for ' + longDay(t.due)) : '')
+     : t.kind === 'call' && !t.key.startsWith('ask') && t.due < today ? tr('Sin cerrar: márquela como realizada o cancélela', 'Not closed: mark it completed or cancel it')
+     : t.timed ? '' : t.soft ? tr('Según el tiempo publicado del servicio', 'From the service’s published time')
+     : t.due < today ? tr('Atrasada: venció el ' + longDay(t.due), 'Late: it was due ' + longDay(t.due)) : t.due > today ? tr('Plazo que vigila Leo', 'A deadline Leo watches') : '';
+   const item = (t) => { %>
+          <li class="cal-item<%= t.done ? ' is-done' : '' %>">
+            <a href="<%= t.href || '#dia' %>"><span aria-hidden="true"><%= t.icon %></span>
+              <span class="plan-t"><strong><%= t.time ? t.time + ' · ' : '' %><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %>
+                <% if (t.clash) { %><small class="cal-clash">⚠️ <%= CLASH %></small><% } %><% if (why(t)) { %><small class="cal-why"><%= why(t) %></small><% } %></span></a>
+            <% if (FIXED.includes(t.kind) && !t.done) { %>
+            <div class="cal-acts">
+              <% if (t.kind === 'rem') { %>
+              <form method="post" action="/admin/recordatorios/<%= t.reminderId %>/hecho" class="plan-move"><%- csrfField %><input type="hidden" name="back" value="/admin/agenda?dia=<%= sel %>#dia"><button class="link" type="submit">✓ <%= tr('Hecho', 'Done') %></button></form>
+              <% } %>
+              <% if (t.due >= today && !t.key.startsWith('ask')) { %><a class="link" href="/admin/agenda/evento.ics?k=<%= t.key %>" title="<%= tr('Lo pone en el calendario de su teléfono, sin nombres ni detalles', 'Puts it in your phone’s calendar, with no names or details') %>">📅 <%= tr('A mi calendario', 'To my calendar') %></a><% } %>
+              <% if (t.kind === 'rem') { %>
+              <details class="cal-edit"><summary class="link">✏️ <%= tr('Cambiar', 'Change') %></summary>
+                <%- include('reminder-form', { edit: t, dueDefault: t.due, back: '/admin/agenda?dia=' + sel + '#dia', caseId: null }) %>
+                <form method="post" action="/admin/recordatorios/<%= t.reminderId %>/borrar" class="plan-move" data-confirm="<%= tr('¿Borrar este recordatorio?', 'Delete this reminder?') %>"><%- csrfField %><input type="hidden" name="back" value="/admin/agenda?dia=<%= sel %>#dia"><button class="link" type="submit"><%= tr('Borrar', 'Delete') %></button></form>
+              </details>
+              <% } %>
+            </div>
+            <% } else if (t.kind === 'rem') { %>
+              <form method="post" action="/admin/recordatorios/<%= t.reminderId %>/reabrir" class="plan-move"><%- csrfField %><input type="hidden" name="back" value="/admin/agenda?dia=<%= sel %>#dia"><button class="link" type="submit"><%= tr('Reabrir', 'Reopen') %></button></form>
+            <% } %>
+          </li>
+<% }; %>
 <section class="wrap section agenda-page">
   <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <h1><%= tr('Agenda', 'Calendar') %></h1>
@@ -18,47 +49,57 @@
     <% if (mes !== today.slice(0, 7) || sel !== today) { %><a class="link cal-today" href="/admin/agenda"><%= tr('Hoy', 'Today') %></a><% } %>
   </div>
 
-  <div class="cal" role="grid" aria-label="<%= monthName %>">
-    <% wk.forEach((w) => { %><div class="cal-wd" role="columnheader"><%= w %></div><% }) %>
-    <% grid.forEach((d) => { const list = days[d] || []; const out = d.slice(0, 7) !== mes; %>
-      <a role="gridcell" href="/admin/agenda?dia=<%= d %>#dia" class="cal-day<%= out ? ' is-out' : '' %><%= d === today ? ' is-today' : '' %><%= d === sel ? ' is-sel' : '' %><%= !isWorkday(d) ? ' is-off' : '' %><%= list.some((t) => t.late || (t.due < today && !t.done && !t.soft)) ? ' is-late' : '' %>"<%- d === sel ? ' aria-current="date"' : '' %>>
+  <div class="cal" role="group" aria-label="<%= monthName %>">
+    <% wk.forEach((w) => { %><div class="cal-wd" aria-hidden="true"><%= w %></div><% }) %>
+    <% grid.forEach((d) => { const list = days[d] || []; const out = d.slice(0, 7) !== mes; const own = list.filter((t) => FIXED.includes(t.kind) && !t.done); %>
+      <a aria-label="<%= longDay(d) %><%= own.length ? ': ' + own.map((t) => (t.time ? t.time + ' ' : '') + L(t.title)).join(', ') : '' %><%= list.length > own.length ? '. ' + (list.length - own.length === 1 ? tr('1 tarea', '1 task') : (list.length - own.length) + ' ' + tr('tareas', 'tasks')) : '' %>" href="/admin/agenda?dia=<%= d %>#dia" class="cal-day<%= out ? ' is-out' : '' %><%= d === today ? ' is-today' : '' %><%= d === sel ? ' is-sel' : '' %><%= !isWorkday(d) ? ' is-off' : '' %><%= list.some((t) => t.late || (t.due < today && !t.done && !t.soft)) ? ' is-late' : '' %>"<%- d === sel ? ' aria-current="date"' : '' %>>
         <span class="cal-n"><%= Number(d.slice(8)) %></span>
         <% if (list.length) { %>
           <span class="cal-chips">
             <% list.slice(0, 3).forEach((t) => { %><span class="cal-chip cal-<%= t.kind %><%= t.done ? ' is-done' : '' %>"><%= t.icon %><span class="cal-chip-t"> <%= t.time ? t.time + ' ' : '' %><%= t.who ? t.who.split(' · ')[0] : L(t.title) %></span></span><% }) %>
             <% if (list.length > 3) { %><span class="cal-more">+<%= list.length - 3 %></span><% } %>
           </span>
-          <span class="cal-dots" aria-hidden="true"><%= list.length %></span>
+          <span class="cal-dots<%= own.length ? ' has-own' : '' %>" aria-hidden="true"><% if (own.length) { %><%= own[0].icon %><% } %><% if (list.length > 1 || !own.length) { %><b><%= list.length %></b><% } %></span>
         <% } %>
       </a>
     <% }) %>
   </div>
 
   <div class="cal-dayview" id="dia">
-    <h2 class="cal-dh"><%= sel === today ? tr('Hoy', 'Today') + ', ' : '' %><%= longDay(sel) %></h2>
+    <h2 class="cal-dh"><%= sel === today ? tr('Hoy', 'Today') + ', ' + longDay(sel) : longDay(sel).charAt(0).toUpperCase() + longDay(sel).slice(1) %></h2>
     <% if (blocked[sel] !== undefined) { %><p class="hint">🌴 <%= tr('Día libre', 'Day off') %><%= blocked[sel] ? ': ' + blocked[sel] : '' %></p><% } else if (!isWorkday(sel)) { %><p class="hint">🌙 <%= tr('No es día de trabajo. La oficina digital sigue abierta; Leo atiende a los clientes.', 'Not a working day. The digital office stays open; Leo looks after clients.') %></p><% } %>
     <% if (fecha) { %><p class="hint">🇩🇴 <%= L(fecha) %></p><% } %>
     <% if (!items.length) { %>
       <p class="empty"><%= tr('Nada anotado para este día.', 'Nothing noted for this day.') %></p>
     <% } else { %>
-      <ul class="plan-list cal-items">
-        <% items.forEach((t) => { %>
-          <li class="<%= t.done ? 'is-done' : '' %>">
-            <a href="<%= t.href || '#dia' %>"><span aria-hidden="true"><%= t.icon %></span>
-              <span class="plan-t"><strong><%= t.time ? t.time + ' · ' : '' %><%= t.done ? '' : '' %><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %>
-                <% if (!t.timed && !t.done && t.kind !== 'rem') { %><small class="cal-why"><%= t.soft ? tr('Según el tiempo publicado del servicio', 'From the service’s published time') : t.due < today ? tr('Venció el ' + longDay(t.due) + ': está en su plan de hoy', 'Was due ' + longDay(t.due) + ': it is in today’s plan') : tr('Plazo que vigila Leo', 'A deadline Leo watches') %></small><% } %></span></a>
-            <% if (t.kind === 'rem') { %>
-              <form method="post" action="/admin/recordatorios/<%= t.reminderId %>/<%= t.done ? 'reabrir' : 'hecho' %>" class="plan-move"><%- csrfField %><input type="hidden" name="back" value="/admin/agenda?dia=<%= sel %>#dia"><button class="link" type="submit"><%= t.done ? tr('Reabrir', 'Reopen') : '✓ ' + tr('Hecho', 'Done') %></button></form>
-              <form method="post" action="/admin/recordatorios/<%= t.reminderId %>/borrar" class="plan-move" data-confirm="<%= tr('¿Borrar este recordatorio?', 'Delete this reminder?') %>"><%- csrfField %><input type="hidden" name="back" value="/admin/agenda?dia=<%= sel %>#dia"><button class="link" type="submit"><%= tr('Borrar', 'Delete') %></button></form>
-            <% } %>
-          </li>
-        <% }) %>
-      </ul>
+      <% if (fixed.length) { %><ul class="plan-list cal-items"><% fixed.forEach(item) %></ul><% } %>
+      <% if (todo.length > 4) { %>
+      <details class="plan-fold cal-todo"<%- fixed.length ? '' : ' open' %>>
+        <summary><%= todo.length %> <%= sel === today ? tr('tareas de su plan de hoy', 'tasks in today’s plan') : tr('tareas y plazos', 'tasks and deadlines') %></summary>
+        <ul class="plan-list cal-items"><% todo.forEach(item) %></ul>
+      </details>
+      <% } else if (todo.length) { %><ul class="plan-list cal-items"><% todo.forEach(item) %></ul><% } %>
     <% } %>
-    <details class="plan-fold plan-add"<%- items.length ? '' : ' open' %>>
-      <summary>＋ <%= tr('Anotar algo para este día', 'Note something for this day') %></summary>
-      <%- include('reminder-form', { dueDefault: sel, back: '/admin/agenda?dia=' + sel + '#dia', caseId: null }) %>
+    <details class="plan-fold plan-add"<%- items.length || sel < today ? '' : ' open' %>>
+      <summary>＋ <%= sel < today ? tr('Anotar algo', 'Note something') : tr('Anotar algo para este día', 'Note something for this day') %></summary>
+      <%- include('reminder-form', { dueDefault: sel < today ? today : sel, back: '/admin/agenda?dia=' + sel + '#dia', caseId: null }) %>
     </details>
+    <% if (sel >= today && (ownBlock || isWorkday(sel))) { %>
+    <form method="post" action="/admin/consultas/bloqueos" class="cal-block"><%- csrfField %>
+      <input type="hidden" name="date" value="<%= sel %>"><input type="hidden" name="back" value="/admin/agenda?dia=<%= sel %>#dia">
+      <button class="link" name="action" value="<%= ownBlock ? 'remove' : 'add' %>" type="submit"><%= ownBlock ? '↩️ ' + tr('Volver a ofrecer consultas este día', 'Offer consultations on this day again') : '🚫 ' + tr('No ofrecer consultas este día', 'Do not offer consultations on this day') %></button>
+    </form>
+    <% } %>
   </div>
+
+  <section class="cal-ahead" aria-labelledby="viene">
+    <h2 id="viene"><%= tr('Lo que viene en ' + aheadDays + ' días', 'The next ' + aheadDays + ' days') %></h2>
+    <% if (ahead.length) { %>
+    <ul class="plan-list">
+      <% ahead.forEach((t) => { %><li><a href="/admin/agenda?dia=<%= t.day %>#dia"><span aria-hidden="true"><%= t.icon %></span>
+        <span class="plan-t"><strong><%= L(t.title) %></strong><small><%= longDay(t.day) %><%= t.time ? ', ' + t.time : '' %> · <b><%= inDays(t.day) %></b></small><% if (t.who) { %><small><%= t.who %></small><% } %><% if (t.clash) { %><small class="cal-clash">⚠️ <%= CLASH %></small><% } %></span></a></li><% }) %>
+    </ul>
+    <% } else { %><p class="empty"><%= tr('Ninguna audiencia, firma, consulta ni recordatorio con fecha.', 'No hearing, signing, consultation or reminder with a date.') %></p><% } %>
+  </section>
 </section>
 <%- include('../partials/bottom') %>

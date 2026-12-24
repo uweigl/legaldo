@@ -9,6 +9,7 @@
   <section class="panel">
     <% if (last) { %><p><%= tr('Última copia', 'Last backup') %>: <strong><%= fmtDateTime(last.created_at) %></strong> · <%= last.user_name %> · <%= mb(last.bytes || 0) %></p>
     <% } else { %><p><strong><%= tr('Todavía no se ha descargado ninguna copia.', 'No backup has been downloaded yet.') %></strong></p><% } %>
+    <% if (due) { %><p class="bk-due">⚠️ <%= last ? tr('Han pasado más de ' + remindDays + ' días: lo nuevo desde entonces no está en ninguna copia. Descargue una ahora.', 'More than ' + remindDays + ' days have passed: anything new since then is in no backup. Download one now.') : tr('Lo que guarda la firma no está en ninguna copia. Descargue la primera ahora.', 'What the firm keeps is in no backup. Download the first one now.') %></p><% } %>
     <p class="hint"><%= tr('Ahora mismo la copia tendría unos', 'Right now the backup would be about') %> <%= mb(size.bytes) %> · <%= size.files %> <%= tr('documentos', 'documents') %>.</p>
     <% if (size.tooBig) { %>
       <p class="big-warn"><%= tr('La copia pasa de 3.5 GB y no cabe en un archivo ZIP normal: hay que sacarla desde el servidor.', 'The backup is over 3.5 GB and does not fit a plain ZIP file: it has to be taken from the server.') %></p>

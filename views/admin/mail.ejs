@@ -40,7 +40,7 @@
     <h2><%= tr('Lo que tiene configurado el servidor', 'What the server has set up') %></h2>
     <dl class="ml-set">
       <% rows.forEach(([k, v]) => { %><div><dt><code><%= k %></code></dt><dd><%= v || tr('— falta', '— missing') %></dd></div><% }) %>
-      <div><dt><code>SMTP_PASS</code></dt><dd><%= mail.configured ? tr('guardada (no se muestra)', 'stored (not shown)') : '—' %></dd></div>
+      <div><dt><code>SMTP_PASS</code></dt><dd><%= pass ? tr('guardada (no se muestra)', 'stored (not shown)') : tr('— falta', '— missing') %></dd></div>
     </dl>
     <% if (!mail.configured) { %><p class="hint"><%= tr('Sin SMTP_HOST los correos solo se escriben en el registro del servidor. Se configuran como secretos del servidor (fly secrets set).', 'Without SMTP_HOST emails are only written to the server log. They are set as server secrets (fly secrets set).') %></p><% } %>
     <form method="post" action="/admin/correo/probar"><%- csrfField %>

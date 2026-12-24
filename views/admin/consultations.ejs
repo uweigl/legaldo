@@ -5,13 +5,12 @@
   <% const MODE_ICON = { video: '🎥', whatsapp: '💬', phone: '📞' };
      const until = (m) => m <= 0 ? '' : m < 60 ? tr('en ' + m + ' min', 'in ' + m + ' min') : m < 1440 ? tr('en ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : ''), 'in ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '')) : '';
      const toConfirm = groups.today.concat(groups.upcoming).filter((k) => k.status === 'requested' && k.pay_status !== 'due').length;
-     const noLink = 0; // video consultations without a link use the built-in video room %>
+  %>
 
   <% if (rows.length) { %>
   <ul class="ux6-summary" aria-label="<%= tr('Resumen', 'Summary') %>">
     <li><a href="#hoy"><strong><%= groups.today.length %></strong> <%= tr('hoy', 'today') %></a></li>
     <li class="<%= toConfirm ? 'is-attn' : '' %>"><a href="#<%= groups.today.some((k) => k.status === 'requested') ? 'hoy' : 'proximas' %>"><strong><%= toConfirm %></strong> <%= tr('por confirmar', 'to confirm') %></a></li>
-    <li class="<%= noLink ? 'is-attn' : '' %>"><a href="#<%= groups.today.some((k) => k.status === 'confirmed' && k.mode === 'video' && !k.meeting_link) ? 'hoy' : 'proximas' %>"><strong><%= noLink %></strong> <%= tr('sin enlace', 'without a link') %></a></li>
     <% if (groups.overdue.length) { %><li class="is-attn"><a href="#sin-cerrar"><strong><%= groups.overdue.length %></strong> <%= tr('sin cerrar', 'not closed') %></a></li><% } %>
   </ul>
   <% } else { %>
@@ -30,6 +29,9 @@
             <% if (k.client_contact_pref) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('la Oficina Digital', 'the Digital Office') }[k.client_contact_pref] %></span><% } %>
           </p><% } %>
           <p class="pre"><%= k.topic %></p>
+          <% if (live && k.sameDay.length) { %><ul class="ux6-same">
+            <% k.sameDay.forEach((d) => { %><li class="<%= d.clash ? 'is-clash' : '' %>"><%= d.clash ? '⚠️ ' + tr('Se cruza con', 'Clashes with') : tr('Ese día también tiene', 'That day you also have') %>: <a href="/admin/casos/<%= d.case_id %>#fechas"><%= L(d.name) %><%= d.at_time ? ' ' + d.at_time : '' %></a> · <%= d.client_name %></li><% }) %>
+          </ul><% } %>
           <p class="actions"><a class="btn btn-ghost btn-small" href="mailto:<%= k.client_email %>">✉️ <%= tr('Correo', 'Email') %></a>
             <% if (wa) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp</a><% } %>
             <% if (k.mode === 'phone' && k.client_phone) { %><a class="btn btn-ghost btn-small" href="tel:<%= k.client_phone.replace(/[^\d+]/g, '') %>">📞 <%= k.client_phone %></a><% } %>
@@ -44,8 +46,21 @@
             <p><strong>💳 <%= tr('Comprobante recibido', 'Receipt received') %>:</strong> <a href="/admin/consultas/<%= k.id %>/comprobante" target="_blank" rel="noopener"><%= k.receipt_name || tr('ver', 'view') %></a></p>
             <p class="hint"><%= tr('Revise en su banco que llegó ', 'Check in your bank that ') + price(firm.consultation) + tr(' con el concepto C-', ' arrived with reference C-') + k.id %>.</p>
           <% } %>
+          <% if (passed) { %>
           <button class="btn btn-large btn-block" name="action" value="paid" type="submit">✅ <%= tr('El pago llegó: marcar pagada', 'Payment arrived: mark paid') %></button>
+          <% } else { %>
+          <button class="btn btn-large btn-block" name="action" value="paid_confirm" type="submit">✅ <%= tr('El pago llegó: confirmar y avisar', 'Payment arrived: confirm and notify') %></button>
+          <p class="hint"><%= k.mode === 'video' ? tr('Será en la sala de video de Juris. Si prefiere otra plataforma, ponga su enlace después.', 'It will be in the Juris video room. If you prefer another platform, add its link afterwards.') : k.client_phone ? tr('Será por el número del cliente: ', 'It will be on the client’s number: ') + k.client_phone : tr('El cliente no dejó un número: escríbale para pedirlo.', 'The client left no number: write to ask for it.') %></p>
+          <button class="link" name="action" value="paid" type="submit"><%= tr('Solo marcar pagada, sin confirmar todavía', 'Only mark paid, do not confirm yet') %></button>
+          <% } %>
           <div class="actions"><button class="btn btn-ghost btn-danger" name="action" value="cancel" type="submit" data-confirm="<%= tr('¿Cancelar esta reserva de ' + k.client_name + '? Se le avisa por correo y el horario queda libre.', 'Cancel this booking by ' + k.client_name + '? They are notified by email and the time becomes free.') %>"><%= tr('Cancelar y avisar', 'Cancel and notify') %></button></div>
+        </form>
+        <% } else if (live && k.status === 'requested' && passed) { %>
+        <form method="post" action="/admin/consultas/<%= k.id %>" class="stack consult-actions">
+          <%- csrfField %>
+          <p class="hint"><strong><%= tr('Pagada, pero su hora pasó sin confirmarse.', 'Paid, but its time passed without being confirmed.') %></strong> <%= tr('Si hablaron, márquela como realizada. Si no, escríbale al cliente.', 'If you spoke, mark it completed. If not, write to the client.') %></p>
+          <button class="btn btn-large btn-block" name="action" value="done" type="submit">✓ <%= tr('Realizada', 'Completed') %></button>
+          <div class="actions"><button class="btn btn-ghost btn-danger" name="action" value="cancel" type="submit" data-confirm="<%= tr('¿Cancelar esta consulta con ' + k.client_name + '? Se le avisa por correo. Lo pagado queda en «Devolver o acreditar».', 'Cancel this consultation with ' + k.client_name + '? They are notified by email. What they paid stays under “Refund or credit”.') %>"><%= tr('Cancelar consulta y avisar', 'Cancel consultation and notify') %></button></div>
         </form>
         <% } else if (live) { %>
         <form method="post" action="/admin/consultas/<%= k.id %>" class="stack consult-actions" data-ux6-consult data-mode="<%= k.mode %>" data-status="<%= k.status %>" data-client="<%= k.client_name %>">
@@ -60,7 +75,7 @@
           <% } %>
           <button class="btn btn-large btn-block" name="action" value="confirm" type="submit"><%= k.status === 'confirmed' ? tr('Guardar enlace y avisar', 'Save link and notify') : '✅ ' + tr('Confirmar y avisar al cliente', 'Confirm and notify the client') %></button>
           <div class="actions">
-            <% if (k.status === 'confirmed') { %><button class="btn btn-ghost" name="action" value="done" type="submit" formnovalidate>🎉 <%= tr('Realizada', 'Completed') %></button><% } %>
+            <% if (k.status === 'confirmed') { %><button class="btn btn-ghost" name="action" value="done" type="submit" formnovalidate<% if (k.minutes > 0) { %> data-confirm="<%= tr('Esta consulta todavía no ha empezado. ¿Marcarla como realizada?', 'This consultation has not started yet. Mark it completed?') %>"<% } %>>🎉 <%= tr('Realizada', 'Completed') %></button><% } %>
             <button class="btn btn-ghost btn-danger" name="action" value="cancel" type="submit" formnovalidate data-confirm="<%= tr('¿Cancelar esta consulta con ' + k.client_name + '? Se le avisa por correo, el horario queda libre y no se puede reabrir.', 'Cancel this consultation with ' + k.client_name + '? They are notified by email, the time becomes free and it cannot be reopened.') %>"><%= tr('Cancelar consulta y avisar', 'Cancel consultation and notify') %></button>
           </div>
         </form>
@@ -127,13 +142,13 @@
     <% if (official.length) { %><p class="hint"><strong><%= tr('Feriados oficiales, ya bloqueados', 'Public holidays, already blocked') %>:</strong> <%= official.map((d) => fmtDay(d) + ' ' + d.slice(0, 4)).join(' · ') %></p><% } %>
     <% if (blocked.length) { %>
       <ul class="doc-list">
-        <% blocked.forEach((b) => { %>
+        <% blockedRuns.forEach((b) => { const range = b.until === b.date ? fmtDay(b.date) + ' ' + b.date.slice(0, 4) : fmtDay(b.date) + (b.date.slice(0, 4) === b.until.slice(0, 4) ? '' : ' ' + b.date.slice(0, 4)) + ' – ' + fmtDay(b.until) + ' ' + b.until.slice(0, 4); %>
           <li class="blocked-row">
-            <span><strong><%= fmtDay(b.date) %> <%= b.date.slice(0, 4) %></strong><%= b.note ? ' · ' + b.note : '' %></span>
-            <form method="post" action="/admin/consultas/bloqueos" class="inline">
+            <span><strong><%= range %></strong><%= b.n > 1 ? ' (' + b.n + ' ' + tr('días de trabajo', 'working days') + ')' : '' %><%= b.note ? ' · ' + b.note : '' %></span>
+            <form method="post" action="/admin/consultas/bloqueos" class="inline"<% if (b.n > 1) { %> data-confirm="<%= tr('¿Volver a ofrecer estos ' + b.n + ' días?', 'Offer these ' + b.n + ' days again?') %>"<% } %>>
               <%- csrfField %>
-              <input type="hidden" name="date" value="<%= b.date %>">
-              <button class="link" name="action" value="remove" type="submit" aria-label="<%= tr('Quitar bloqueo del', 'Unblock') %> <%= b.date %>"><%= tr('Quitar', 'Remove') %></button>
+              <input type="hidden" name="date" value="<%= b.date %>"><input type="hidden" name="until" value="<%= b.until %>">
+              <button class="link" name="action" value="remove" type="submit" aria-label="<%= tr('Quitar bloqueo del', 'Unblock') %> <%= range %>"><%= tr('Quitar', 'Remove') %></button>
             </form>
           </li>
         <% }) %>
@@ -143,15 +158,19 @@
       <%- csrfField %>
       <div class="field-row">
         <div class="field">
-          <label for="block-date"><%= tr('Fecha', 'Date') %></label>
+          <label for="block-date"><%= tr('Desde', 'From') %></label>
           <input id="block-date" name="date" type="date" required min="<%= today %>">
+        </div>
+        <div class="field">
+          <label for="block-until"><%= tr('Hasta', 'To') %> <span class="optional"><%= tr('(opcional, para varios días)', '(optional, for several days)') %></span></label>
+          <input id="block-until" name="until" type="date" min="<%= today %>">
         </div>
         <div class="field">
           <label for="block-note"><%= tr('Motivo', 'Reason') %> <span class="optional"><%= tr('(opcional, solo para usted)', '(optional, only for you)') %></span></label>
           <input id="block-note" name="note" maxlength="120">
         </div>
       </div>
-      <div><button class="btn btn-large" name="action" value="add" type="submit"><%= tr('Bloquear día', 'Block day') %></button></div>
+      <div><button class="btn btn-large" name="action" value="add" type="submit"><%= tr('Bloquear', 'Block') %></button></div>
     </form>
   </details>
 </section>

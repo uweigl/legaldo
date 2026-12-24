@@ -457,6 +457,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS case_dates (
   reminded_at TEXT
 )`);
 db.exec('CREATE INDEX IF NOT EXISTS case_dates_case ON case_dates(case_id, on_date)');
+addColumn('case_dates', 'lawyer_reminded_at', 'TEXT');   // the lawyer's own reminder, the working day before
+addColumn('consultations', 'reminded_for', 'TEXT');        // the starts_at the client was reminded of: a moved consultation is reminded again
 // Family access (src/case-shares.js): someone the client invited to follow one case.
 db.exec(`CREATE TABLE IF NOT EXISTS case_shares (
   id INTEGER PRIMARY KEY,

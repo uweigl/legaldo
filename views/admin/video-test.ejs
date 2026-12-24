@@ -6,6 +6,8 @@
   <div class="panel vt" data-vt data-ice="<%= ice %>" data-relay="<%= relay ? '1' : '' %>"
     data-t-ok="<%= tr('Bien', 'OK') %>" data-t-bad="<%= tr('Falla', 'Fails') %>" data-t-skip="<%= tr('Sin configurar', 'Not set up') %>" data-t-run="<%= tr('Probando…', 'Testing…') %>">
     <video class="vt-self" data-vt-self autoplay playsinline muted></video>
+    <p class="vt-mic" data-vt-mic hidden><label for="vt-level">🎙️ <%= tr('Hable: la barra debe moverse', 'Speak: the bar should move') %></label> <meter id="vt-level" min="0" max="1" value="0"></meter>
+      <button class="link" type="button" data-vt-off><%= tr('Apagar la cámara', 'Turn the camera off') %></button></p>
     <ol class="vt-list">
       <li data-vt-step="media"><strong><%= tr('Cámara y micrófono', 'Camera and microphone') %></strong> <span class="vt-res">—</span>
         <p class="hint" data-vt-why hidden><%= tr('El navegador no dio permiso o no encontró cámara. Revise el candado junto a la dirección.', 'The browser gave no permission or found no camera. Check the padlock next to the address.') %></p></li>
