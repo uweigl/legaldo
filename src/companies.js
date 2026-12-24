@@ -61,7 +61,7 @@ function seeSql(userId, a = 'c') {
 }
 
 // The team, pending invitations included (the newest invitation last).
-const members = (companyId) => all(`SELECT m.*, u.name AS user_name FROM company_members m LEFT JOIN users u ON u.id = m.user_id
+const members = (companyId) => all(`SELECT m.*, u.name AS user_name, u.email AS user_email FROM company_members m LEFT JOIN users u ON u.id = m.user_id
   WHERE m.company_id = ? AND m.removed_at IS NULL ORDER BY m.accepted_at IS NULL, m.role, m.id`, companyId);
 
 function invite(company, by, body) {
@@ -135,4 +135,7 @@ function teamFor(caseId, toEmail) {
 
 const byId = (id) => get('SELECT * FROM companies WHERE id = ?', Number(id));
 
-module.exports = { MAX_MEMBERS, ROLES, rncOk, cleanRnc, create, update, forUser, membership, isAdmin, ids, canUse, seeSql, members, invite, byToken, accept, remove, setRole, teamFor, byId };
+// An invitation not accepted yet, to send again.
+const pending = (companyId, memberId) => get('SELECT * FROM company_members WHERE id = ? AND company_id = ? AND removed_at IS NULL AND accepted_at IS NULL', Number(memberId), companyId);
+
+module.exports = { MAX_MEMBERS, pending, ROLES, rncOk, cleanRnc, create, update, forUser, membership, isAdmin, ids, canUse, seeSql, members, invite, byToken, accept, remove, setRole, teamFor, byId };

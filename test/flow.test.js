@@ -2107,7 +2107,7 @@ test('family access: the client invites someone they trust, who signs up with th
   assert.equal(sh.email, 'hermana@test.local'); assert.equal(sh.can_upload, 1);
   const mail = outbox.slice(before).find((m) => m.to === 'hermana@test.local');
   assert.ok(mail && mail.key === 'share_invite' && !/SRL|socios/.test(mail.text + mail.subject));
-  assert.match(await (await c.get(caseUrl)).text(), /id="familia"[^]*Rosa[^]*invitación enviada/);
+  assert.match(await (await c.get(caseUrl)).text(), /id="familia"[^]*Rosa[^]*todavía no aceptó/);
   // Signed out, the invitation explains; another account cannot take it.
   const rosa = browser();
   assert.match(await (await rosa.get('/invitacion/' + sh.token)).text(), /hermana@test\.local/);

@@ -3759,7 +3759,9 @@ try {
     if (start < 0) start = which(location.hash);
     acct.classList.add('calm4-acc');
     var nav = acct.querySelector('.acct-jump'); if (nav) nav.classList.add('calm-off'); // the section headings are the menu now
-    open(start < 0 ? 0 : start, false);
+    // On a phone the page opens as a list, each heading with how it stands; a wide screen shows the first section too
+    open(start < 0 ? (matchMedia('(max-width: 700px)').matches ? -1 : 0) : start, false);
+    if (start >= 0) setTimeout(function () { rows[start].part.scrollIntoView(); }, 0);
     rows.forEach(function (r, i) {
       r.btn.addEventListener('click', function () {
         var isOpen = r.btn.getAttribute('aria-expanded') === 'true';

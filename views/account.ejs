@@ -6,7 +6,26 @@
   const full = isClient && contacts.length >= maxContacts;
   const sections = [['datos', tr('Mis datos', 'My details', 'Meine Daten')], ['preferencias', tr('Preferencias', 'Preferences', 'Einstellungen')]].concat(isClient ? [['avisos', tr('Avisos', 'Notices', 'Benachrichtigungen')], ['vencimientos', tr('Vencimientos', 'Expiry dates', 'Ablaufdaten')]] : []).concat([['clave', tr('Contraseña', 'Password', 'Passwort')]])
     .concat(isClient ? [['contactos', tr('Con quién podemos hablar', 'Who we may talk to', 'Mit wem wir sprechen dürfen')]] : [])
+    .concat(isClient ? [['acceso', tr('Quién ve mis casos', 'Who sees my cases', 'Wer meine Fälle sieht')]] : [])
     .concat([['actividad', tr('Actividad', 'Activity', 'Aktivität')]]);
+  // Under each heading, how it stands now: the closed list already answers most questions
+  const people = (n) => n === 1 ? tr('1 persona', '1 person', '1 Person') : tr(n + ' personas', n + ' people', n + ' Personen');
+  const alone = tr('Nadie más que usted', 'Nobody but you', 'Niemand außer Ihnen');
+  const state = { datos: user.phone || tr('Falta su WhatsApp o teléfono', 'Your WhatsApp or phone is missing', 'Ihre WhatsApp- oder Telefonnummer fehlt'),
+    preferencias: { en: 'English', de: 'Deutsch' }[user.lang] || 'Español',
+    actividad: sessionCount > 1 ? tr('Abierta en ' + sessionCount + ' dispositivos', 'Open on ' + sessionCount + ' devices', 'Auf ' + sessionCount + ' Geräten geöffnet') : tr('Abierta solo en este dispositivo', 'Open on this device only', 'Nur auf diesem Gerät geöffnet') };
+  if (!hasPw) state.clave = tr('Entra con un código a su correo', 'You sign in with an emailed code', 'Anmeldung mit Code per E-Mail');
+  if (isClient) {
+    const all = Object.values(notices.settings), off = all.some((x) => !x.email && !x.push), some = all.some((x) => !x.email || !x.push);
+    const day = [['passport_expires', tr('Pasaporte', 'Passport', 'Reisepass')], ['cedula_expires', tr('Cédula', 'ID card', 'Personalausweis')]].filter(([k]) => user[k]).map(([k, n]) => n + ': ' + fmtDate(user[k] + 'T16:00:00Z'));
+    Object.assign(state, { correo: pendingMail ? tr('Falta abrir el enlace que enviamos', 'The link we sent is still to be opened', 'Der gesendete Link ist noch zu öffnen') : user.email,
+      avisos: off ? tr('Tiene avisos apagados', 'Some notices are off', 'Einige sind ausgeschaltet') : some ? tr('Encendidos, como usted eligió', 'On, the way you chose', 'Eingeschaltet, wie Sie gewählt haben') : tr('Todos encendidos', 'All on', 'Alle eingeschaltet'),
+      vencimientos: day.length ? day.join(' · ') : tr('Sin fechas anotadas', 'No dates noted', 'Keine Daten eingetragen'),
+      contactos: contacts.length ? people(contacts.length) : alone,
+      acceso: access.length ? people(new Set(access.map((x) => x.email)).size) : teams.length ? tr('Usted y el equipo de su empresa', 'You and your company team', 'Sie und das Team Ihres Unternehmens') : alone,
+      cerrar: user.close_requested_at ? tr('Pedido enviado', 'Request sent', 'Anfrage gesendet') : '' });
+  }
+  const st = (k) => state[k] ? ' <span class="acct-state">' + escapeAttr(state[k]) + '</span>' : '';
 %>
 <section class="wrap narrow section acct">
   <p><a href="<%= isClient ? '/portal' : '/admin' %>"><span aria-hidden="true">← </span><%= isClient ? tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') : tr('Volver al Despacho', 'Back to the firm office', 'Zurück zur Kanzlei') %></a></p>
@@ -21,7 +40,7 @@
     <%- csrfField %>
     <input type="hidden" name="section" value="datos">
     <fieldset>
-      <legend><h2><%= tr('Mis datos', 'My details', 'Meine Daten') %></h2></legend>
+      <legend><h2><%= tr('Mis datos', 'My details', 'Meine Daten') %><%- st('datos') %></h2></legend>
       <div class="field">
         <label for="name"><%= tr('Nombre completo', 'Full name', 'Vollständiger Name') %></label>
         <input id="name" name="name" required minlength="3" maxlength="120" autocomplete="name" value="<%= val('name') %>">
@@ -43,17 +62,27 @@
       <div><button class="btn" type="submit"><%= tr('Guardar datos', 'Save details', 'Daten speichern') %></button></div>
     </fieldset>
   </form>
-  <% if (user.role === 'client') { %>
+  <% if (isClient) { %>
   <%# Cambiar mi correo: a link to the new address confirms it (src/routes/account.js) %>
-  <details class="fold acct-mailchange" id="correo">
-    <summary><%= tr('Cambiar mi correo', 'Change my email', 'Meine E-Mail-Adresse ändern') %></summary>
-    <form method="post" action="/cuenta/correo" class="stack"><%- csrfField %>
-      <label><%= tr('Correo nuevo', 'New email', 'Neue E-Mail-Adresse') %><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-      <label><%= tr('Su contraseña actual', 'Your current password', 'Ihr aktuelles Passwort') %><input type="password" name="password" required autocomplete="current-password"></label>
-      <p class="hint"><%= tr('Le enviamos un enlace al correo nuevo. El cambio se hace cuando lo abre, y le avisamos también a su correo de ahora.', 'We send a link to the new email. The change happens when you open it, and we also let your current email know.', 'Wir senden einen Link an die neue Adresse. Die Änderung gilt, sobald Sie ihn öffnen, und wir informieren auch Ihre jetzige Adresse.') %></p>
-      <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Enviar el enlace', 'Send the link', 'Link senden') %></button></div>
-    </form>
-  </details>
+  <div class="form" id="correo">
+    <fieldset>
+      <legend><h2><%= tr('Cambiar mi correo', 'Change my email', 'Meine E-Mail-Adresse ändern') %><%- st('correo') %></h2></legend>
+      <% if (pendingMail) { %>
+      <p class="acct-note"><%= tr('Falta un paso: abra el enlace que enviamos a', 'One step left: open the link we sent to', 'Noch ein Schritt: Öffnen Sie den Link, den wir gesendet haben an') %> <strong class="acct-mail"><%= pendingMail.new_email %></strong>. <%= tr('Hasta entonces entra con su correo de siempre. ¿No llegó? Revise el correo no deseado, o pídalo otra vez aquí abajo.', 'Until then you sign in with your current email. Not there? Check your spam folder, or ask for it again below.', 'Bis dahin melden Sie sich mit Ihrer bisherigen Adresse an. Nicht angekommen? Sehen Sie im Spam-Ordner nach, oder fordern Sie ihn unten erneut an.') %></p>
+      <form method="post" action="/cuenta/correo" class="acct-inline"><%- csrfField %><input type="hidden" name="do" value="cancelar"><button class="btn btn-ghost btn-small" type="submit"><%= tr('Cancelar el cambio', 'Cancel the change', 'Änderung abbrechen') %></button></form>
+      <% } %>
+      <% if (!hasPw) { %>
+      <p><%= tr('Para cambiar su correo hace falta una contraseña, y su cuenta todavía no tiene: usted entra con un código.', 'Changing your email needs a password, and your account does not have one yet: you sign in with a code.', 'Um Ihre E-Mail-Adresse zu ändern, brauchen Sie ein Passwort. Ihr Konto hat noch keines: Sie melden sich mit einem Code an.') %> <a href="#clave"><%= tr('Crear mi contraseña', 'Create my password', 'Mein Passwort erstellen') %></a></p>
+      <% } else { %>
+      <form method="post" action="/cuenta/correo"><%- csrfField %>
+        <div class="field"><label for="new-email"><%= tr('Correo nuevo', 'New email', 'Neue E-Mail-Adresse') %></label><input id="new-email" type="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="<%= f.new_email || (pendingMail ? pendingMail.new_email : '') %>"></div>
+        <div class="field"><label for="mail-pw"><%= tr('Su contraseña actual', 'Your current password', 'Ihr aktuelles Passwort') %></label><input id="mail-pw" type="password" name="mail_password" required autocomplete="current-password"></div>
+        <p class="hint"><%= tr('Le enviamos un enlace al correo nuevo. El cambio se hace cuando lo abre, y le avisamos también a su correo de ahora.', 'We send a link to the new email. The change happens when you open it, and we also let your current email know.', 'Wir senden einen Link an die neue Adresse. Die Änderung gilt, sobald Sie ihn öffnen, und wir informieren auch Ihre jetzige Adresse.') %></p>
+        <div><button class="btn" type="submit"><%= pendingMail ? tr('Enviar el enlace otra vez', 'Send the link again', 'Link erneut senden') : tr('Enviar el enlace', 'Send the link', 'Link senden') %></button></div>
+      </form>
+      <% } %>
+    </fieldset>
+  </div>
   <% } %>
 
   <% if (user.role === 'admin' && locals.law) { const myLangs = String(law.law_langs || '').split(','); %>
@@ -107,7 +136,7 @@
     <%- csrfField %>
     <input type="hidden" name="section" value="prefs">
     <fieldset>
-      <legend><h2><%= tr('Preferencias', 'Preferences', 'Einstellungen') %></h2></legend>
+      <legend><h2><%= tr('Preferencias', 'Preferences', 'Einstellungen') %><%- st('preferencias') %></h2></legend>
       <% if (isClient) { %><p class="hint"><%= tr('Todo es opcional. Sirve para mostrarle primero lo que le interesa y para que la firma sepa cómo prefiere que le contacten.', 'All optional. It lets the Digital Office show what matters to you first and tells the firm how you prefer to be contacted.', 'Alles ist freiwillig. So zeigt Ihnen das Digitale Büro zuerst, was Sie interessiert, und die Kanzlei weiß, wie Sie kontaktiert werden möchten.') %></p><% } %>
       <div class="field">
         <label for="lang"><%= tr('Idioma de la Oficina Digital, los correos y los avisos', 'Language for the Digital Office, emails and notices', 'Sprache des Digitalen Büros, der E-Mails und Benachrichtigungen') %></label>
@@ -161,7 +190,7 @@
   <form method="post" action="/cuenta/avisos" class="form" id="avisos">
     <%- csrfField %>
     <fieldset>
-      <legend><h2><%= tr('Avisos', 'Notices', 'Benachrichtigungen') %></h2></legend>
+      <legend><h2><%= tr('Avisos', 'Notices', 'Benachrichtigungen') %><%- st('avisos') %></h2></legend>
       <p class="hint"><%= tr('Elija cómo quiere enterarse. Los correos y avisos nunca llevan detalles del caso. Siempre le avisamos de lo importante: su contraseña, pagos, consultas, documentos para firmar y videollamadas.', 'Choose how you want to hear. Emails and notices never carry case details. We always tell you about what matters: your password, payments, consultations, documents to sign and video calls.', 'Wählen Sie, wie Sie informiert werden möchten. E-Mails und Benachrichtigungen enthalten nie Einzelheiten zum Fall. Über Wichtiges informieren wir Sie immer: Ihr Passwort, Zahlungen, Beratungen, Dokumente zum Unterschreiben und Videoanrufe.') %></p>
       <% Object.entries(notices.groups).forEach(([g, x]) => { %>
       <fieldset class="field np-group"><legend><strong><%= L(x.name) %></strong> <span class="hint"><%= L(x.hint) %></span></legend>
@@ -179,7 +208,7 @@
   <form method="post" action="/cuenta/vencimientos" class="form" id="vencimientos">
     <%- csrfField %>
     <fieldset>
-      <legend><h2><%= tr('Vencimiento de sus documentos', 'When your documents expire', 'Ablauf Ihrer Dokumente') %></h2></legend>
+      <legend><h2><%= tr('Vencimiento de sus documentos', 'When your documents expire', 'Ablauf Ihrer Dokumente') %><%- st('vencimientos') %></h2></legend>
       <p class="hint"><%= tr('Opcional. Copie la fecha que dice su documento y le avisamos 90 y 30 días antes, para que lo renueve a tiempo.', 'Optional. Copy the date shown on your document and we remind you 90 and 30 days before, so you can renew it in time.', 'Optional. Übernehmen Sie das Datum aus Ihrem Dokument, und wir erinnern Sie 90 und 30 Tage vorher, damit Sie es rechtzeitig verlängern.') %></p>
       <div class="field-row">
         <div class="field">
@@ -196,6 +225,17 @@
   </form>
   <% } %>
 
+  <% if (!hasPw) { %>
+  <%# An account a lawyer opened, with no password chosen: the link goes to the mailbox, like a forgotten password %>
+  <form method="post" action="/recuperar" class="form" id="clave">
+    <%- csrfField %><input type="hidden" name="email" value="<%= user.email %>">
+    <fieldset>
+      <legend><h2><%= tr('Crear una contraseña', 'Create a password', 'Passwort erstellen') %><%- st('clave') %></h2></legend>
+      <p><%= tr('No es obligatoria: hoy entra con un código que le llega a su correo. Si prefiere una contraseña, le enviamos un enlace a', 'It is not required: today you sign in with a code sent to your email. If you prefer a password, we send a link to', 'Es ist nicht nötig: Sie melden sich derzeit mit einem Code an, der per E-Mail kommt. Wenn Sie lieber ein Passwort möchten, senden wir einen Link an') %> <strong class="acct-mail"><%= user.email %></strong>.</p>
+      <div><button class="btn" type="submit"><%= tr('Enviarme el enlace', 'Send me the link', 'Link an mich senden') %></button></div>
+    </fieldset>
+  </form>
+  <% } else { %>
   <form method="post" action="/cuenta/clave" class="form" id="clave">
     <%- csrfField %>
     <fieldset>
@@ -213,18 +253,19 @@
       <div><button class="btn" type="submit"><%= tr('Cambiar contraseña', 'Change password', 'Passwort ändern') %></button></div>
     </fieldset>
   </form>
+  <% } %>
 
   <% if (isClient) { %>
   <div class="form" id="contactos">
     <fieldset>
-      <legend><h2><%= tr('Con quién podemos hablar', 'Who we may talk to', 'Mit wem wir sprechen dürfen') %></h2></legend>
+      <legend><h2><%= tr('Con quién podemos hablar', 'Who we may talk to', 'Mit wem wir sprechen dürfen') %><%- st('contactos') %></h2></legend>
       <p><%= tr('Por el secreto profesional, la firma solo habla de sus asuntos con usted. Si quiere que también podamos informar a un familiar, socio o asistente, agréguelo aquí.', 'Because of professional secrecy, the firm discusses your matters only with you. If you want us to be able to inform a relative, business partner or assistant too, add them here.', 'Wegen der anwaltlichen Schweigepflicht spricht die Kanzlei nur mit Ihnen über Ihre Angelegenheiten. Wenn wir auch einen Angehörigen, Geschäftspartner oder eine Assistenz informieren dürfen, fügen Sie die Person hier hinzu.') %></p>
-      <p class="hint"><%= tr('Estas personas no reciben acceso a su Oficina Digital, y puede retirarlas cuando quiera. Para que alguien vea un caso y suba documentos, invítelo desde ese caso, en «Personas de confianza».', 'These people do not get access to your Digital Office, and you can remove them at any time. For someone to see a case and upload documents, invite them from that case, under “Trusted people”.', 'Diese Personen erhalten keinen Zugang zu Ihrem Digitalen Büro, und Sie können sie jederzeit entfernen. Damit jemand einen Fall sieht und Dokumente hochlädt, laden Sie die Person in diesem Fall unter „Vertrauenspersonen“ ein.') %></p>
+      <p class="hint"><%= tr('Estas personas no reciben acceso a su Oficina Digital, y puede retirarlas cuando quiera. Para que alguien vea un caso en línea, invítelo desde ese caso, en «Personas de confianza».', 'These people do not get access to your Digital Office, and you can remove them at any time. For someone to see a case online, invite them from that case, under “Trusted people”.', 'Diese Personen erhalten keinen Zugang zu Ihrem Digitalen Büro, und Sie können sie jederzeit entfernen. Damit jemand einen Fall online sieht, laden Sie die Person in diesem Fall unter „Vertrauenspersonen“ ein.') %></p>
       <% if (contacts.length) { %>
       <h3><%= tr('Autorizadas ahora', 'Authorized now', 'Derzeit bevollmächtigt') %> <span class="acct-count">(<%= contacts.length %> <%= tr('de', 'of', 'von') %> <%= maxContacts %>)</span></h3>
       <ul class="plain contact-list"><% contacts.forEach((c) => { %>
         <li><span class="acct-person"><strong><%= c.name %></strong><span><%= c.relation %> · <%= c.contact %></span></span>
-          <form method="post" action="/cuenta/contactos/<%= c.id %>/eliminar" data-confirm="<%= tr('¿Retirar la autorización de ' + c.name + '? La firma ya no le dará información.', 'Remove the authorization for ' + c.name + '? The firm will no longer give them information.', 'Die Vollmacht für ' + c.name + ' entfernen? Die Kanzlei gibt dieser Person dann keine Auskunft mehr.') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Retirar', 'Remove', 'Entfernen') %><span class="sr-only"> <%= tr('a', '') %> <%= c.name %></span></button></form></li>
+          <form method="post" action="/cuenta/contactos/<%= c.id %>/eliminar" data-confirm="<%= tr('¿Retirar la autorización de ' + c.name + '? La firma ya no le dará información.', 'Remove the authorization for ' + c.name + '? The firm will no longer give them information.', 'Die Vollmacht für ' + c.name + ' entfernen? Die Kanzlei gibt dieser Person dann keine Auskunft mehr.') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Retirar', 'Remove', 'Entfernen') %><span class="sr-only"> <%= c.name %></span></button></form></li>
       <% }) %></ul>
       <% } %>
       <% if (full) { %>
@@ -244,9 +285,32 @@
   </div>
   <% } %>
 
+  <% if (isClient) { %>
+  <%# Quién ve mis casos: everyone who can open one, in one place, with the way to end it (src/case-shares.js, src/companies.js) %>
+  <div class="form" id="acceso">
+    <fieldset>
+      <legend><h2><%= tr('Quién ve mis casos', 'Who sees my cases', 'Wer meine Fälle sieht') %><%- st('acceso') %></h2></legend>
+      <% if (access.length) { %>
+      <p><%= tr('Estas personas ven el avance, las fechas y los documentos del caso al que las invitó. No ven los mensajes ni los pagos.', 'These people see the progress, dates and documents of the case you invited them to. They do not see the messages or payments.', 'Diese Personen sehen Fortschritt, Termine und Dokumente des Falls, zu dem Sie sie eingeladen haben, aber weder Nachrichten noch Zahlungen.') %></p>
+      <ul class="plain contact-list"><% access.forEach((x) => { const sv = services.allById[x.service_id]; %>
+        <li><span class="acct-person"><strong><%= x.name %></strong><span><a href="/portal/casos/<%= x.case_id %>#familia"><%= sv ? L(sv.name) : x.ref %></a> · <%= x.ref %></span><span><%= x.email %></span><span><%= x.can_upload ? tr('Ve y sube documentos', 'Sees and uploads documents', 'Sieht den Fall und lädt Dokumente hoch') : tr('Solo ve', 'Can only see', 'Kann nur sehen') %><%= x.user_id ? '' : ' · ' + tr('todavía no aceptó', 'has not accepted yet', 'noch nicht angenommen') %></span></span>
+          <span class="acct-acts">
+          <% if (!x.user_id) { %><form method="post" action="/portal/casos/<%= x.case_id %>/familia"><%- csrfField %><input type="hidden" name="action" value="resend"><input type="hidden" name="back" value="cuenta"><input type="hidden" name="share" value="<%= x.id %>"><button class="btn btn-ghost btn-small" type="submit"><%= tr('Enviar otra vez', 'Send again', 'Erneut senden') %><span class="sr-only"> · <%= x.name %></span></button></form><% } %>
+          <form method="post" action="/portal/casos/<%= x.case_id %>/familia" data-confirm="<%= tr('¿Quitarle el acceso a ' + x.name + '? Deja de ver el caso ahora mismo.', 'Remove ' + x.name + '’s access? They stop seeing the case right away.', x.name + ' den Zugang entziehen? Der Fall ist dann sofort nicht mehr sichtbar.') %>"><%- csrfField %><input type="hidden" name="action" value="remove"><input type="hidden" name="back" value="cuenta"><input type="hidden" name="share" value="<%= x.id %>"><button class="btn btn-ghost btn-small" type="submit"><%= tr('Quitar acceso', 'Remove access', 'Zugang entziehen') %><span class="sr-only"> · <%= x.name %></span></button></form>
+          </span></li>
+      <% }) %></ul>
+      <% } else { %>
+      <p><%= tr('Sus casos personales los ven solo usted y Juris. No ha invitado a nadie.', 'Only you and Juris see your personal cases. You have not invited anyone.', 'Ihre persönlichen Fälle sehen nur Sie und Juris. Sie haben niemanden eingeladen.') %></p>
+      <% } %>
+      <% teams.forEach((t) => { %><p class="acct-note"><%= t.n === 1 ? tr('Los casos de ' + t.name + ' los ve su equipo: por ahora, solo usted.', 'The cases of ' + t.name + ' are seen by its team: for now, only you.', 'Die Fälle von ' + t.name + ' sieht das Team: im Moment nur Sie.') : tr('Los casos de ' + t.name + ' los ven las ' + t.n + ' personas de su equipo, con mensajes y pagos.', 'The cases of ' + t.name + ' are seen by the ' + t.n + ' people on its team, with messages and payments.', 'Die Fälle von ' + t.name + ' sehen die ' + t.n + ' Personen des Teams, mit Nachrichten und Zahlungen.') %> <a href="/portal/empresa#co-<%= t.id %>"><%= tr('Ver el equipo', 'See the team', 'Team ansehen') %></a></p><% }) %>
+      <p class="hint"><%= tr('Para invitar a alguien, abra el caso y busque «Personas de confianza».', 'To invite someone, open the case and look for “Trusted people”.', 'Um jemanden einzuladen, öffnen Sie den Fall und suchen Sie „Vertrauenspersonen“.') %></p>
+    </fieldset>
+  </div>
+  <% } %>
+
   <div class="form" id="actividad">
     <fieldset>
-      <legend><h2><%= tr('Actividad de su cuenta', 'Your account activity', 'Aktivität Ihres Kontos') %></h2></legend>
+      <legend><h2><%= tr('Actividad de su cuenta', 'Your account activity', 'Aktivität Ihres Kontos') %><%- st('actividad') %></h2></legend>
       <p class="acct-open"><span aria-hidden="true"><%= sessionCount > 1 ? '⚠️' : '✅' %> </span><strong><%= sessionCount > 1 ? tr('Su cuenta está abierta en ' + sessionCount + ' dispositivos o navegadores.', 'Your account is open on ' + sessionCount + ' devices or browsers.', 'Ihr Konto ist auf ' + sessionCount + ' Geräten oder Browsern geöffnet.') : tr('Su cuenta solo está abierta en este dispositivo.', 'Your account is open on this device only.', 'Ihr Konto ist nur auf diesem Gerät geöffnet.') %></strong></p>
       <% if (sessionCount > 1) { %><form method="post" action="/cuenta/sesiones"><%- csrfField %><button class="btn btn-ghost" type="submit"><span aria-hidden="true">🔒 </span><%= tr('Cerrar sesión en los demás dispositivos', 'Sign out all other devices', 'Auf allen anderen Geräten abmelden') %></button></form><% } %>
       <h3><%= tr('Últimos ingresos', 'Latest sign-ins', 'Letzte Anmeldungen') %></h3>
@@ -268,21 +332,39 @@
   </div>
   <% } %>
 
-  <% if (user.role === 'client') { %>
+  <% if (isClient) { %>
   <%# Cerrar mi cuenta: a request a Juris lawyer reviews (src/account-close.js); nothing is deleted at once %>
-  <details class="fold acct-close" id="cerrar"<%= user.close_requested_at ? ' open' : '' %>>
-    <summary><%= tr('Cerrar mi cuenta', 'Close my account', 'Mein Konto schließen') %></summary>
+  <div class="form acct-close" id="cerrar">
+    <fieldset>
+      <legend><h2><%= tr('Cerrar mi cuenta', 'Close my account', 'Mein Konto schließen') %><%- st('cerrar') %></h2></legend>
     <% if (user.close_requested_at) { %>
-      <p><%= tr('Pidió cerrar su cuenta el', 'You asked to close your account on', 'Sie haben am') %> <%= fmtDate(user.close_requested_at) %><%= tr('. Un abogado de Juris lo revisa y le confirma por correo cuando quede cerrada.', '. A Juris lawyer reviews it and confirms by email when it is closed.', ' gebeten, Ihr Konto zu schließen. Ein Anwalt oder eine Anwältin von Juris prüft das und bestätigt Ihnen per E-Mail, wenn es geschlossen ist.') %></p>
-      <form method="post" action="/cuenta/cerrar"><%- csrfField %><input type="hidden" name="do" value="no"><button class="btn btn-ghost btn-small" type="submit"><%= tr('Ya no quiero cerrarla', 'I no longer want to close it', 'Ich möchte es doch nicht schließen') %></button></form>
+      <p><%= tr('Pidió cerrar su cuenta el', 'You asked to close your account on', 'Sie haben am') %> <%= fmtDate(user.close_requested_at) %><%= tr('. Un abogado de Juris lo revisa y le confirma por correo cuando quede cerrada. Hasta entonces todo sigue funcionando igual.', '. A Juris lawyer reviews it and confirms by email when it is closed. Until then everything keeps working as before.', ' gebeten, Ihr Konto zu schließen. Ein Anwalt oder eine Anwältin von Juris prüft das und bestätigt Ihnen per E-Mail, wenn es geschlossen ist. Bis dahin funktioniert alles wie bisher.') %></p>
+      <form method="post" action="/cuenta/cerrar"><%- csrfField %><input type="hidden" name="do" value="no"><button class="btn btn-ghost" type="submit"><%= tr('Ya no quiero cerrarla', 'I no longer want to close it', 'Ich möchte es doch nicht schließen') %></button></form>
     <% } else { %>
-      <p class="hint"><%= tr('Puede pedirnos que cerremos su cuenta. Un abogado de Juris revisa el pedido y le confirma por correo qué se borra y qué debe conservar la firma de sus casos. Antes, si quiere, descargue una copia de sus datos.', 'You can ask us to close your account. A Juris lawyer reviews the request and confirms by email what is deleted and what the firm must keep from your cases. Before that, if you like, download a copy of your data.', 'Sie können uns bitten, Ihr Konto zu schließen. Ein Anwalt oder eine Anwältin von Juris prüft die Anfrage und bestätigt Ihnen per E-Mail, was gelöscht wird und was die Kanzlei von Ihren Fällen aufbewahren muss. Laden Sie vorher, wenn Sie möchten, eine Kopie Ihrer Daten herunter.') %></p>
-      <form method="post" action="/cuenta/cerrar" class="stack" data-confirm="<%= tr('¿Pedir que cierren su cuenta?', 'Ask to close your account?', 'Die Schließung Ihres Kontos anfragen?') %>"><%- csrfField %>
-        <label><%= tr('¿Algo que quiera decirnos? (opcional)', 'Anything you want to tell us? (optional)', 'Möchten Sie uns etwas sagen? (optional)') %><input name="note" maxlength="500" autocomplete="off"></label>
-        <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Pedir el cierre de mi cuenta', 'Ask to close my account', 'Schließung meines Kontos anfragen') %></button></div>
+      <% if (openCases) { %><p class="acct-note"><%= openCases === 1 ? tr('Tiene 1 caso sin terminar.', 'You have 1 unfinished case.', 'Sie haben 1 nicht abgeschlossenen Fall.') : tr('Tiene ' + openCases + ' casos sin terminar.', 'You have ' + openCases + ' unfinished cases.', 'Sie haben ' + openCases + ' nicht abgeschlossene Fälle.') %> <%= tr('Con la cuenta cerrada no podrá verlos aquí.', 'With the account closed you will not be able to see them here.', 'Wenn das Konto geschlossen ist, sehen Sie sie hier nicht mehr.') %></p><% } %>
+      <p><%= tr('Nada se cierra al instante: un abogado de Juris revisa su pedido, y puede retirarlo mientras tanto. Cuando la cuenta quede cerrada:', 'Nothing closes at once: a Juris lawyer reviews your request, and you can take it back in the meantime. Once the account is closed:', 'Nichts wird sofort geschlossen: Ein Anwalt oder eine Anwältin von Juris prüft Ihre Anfrage, und Sie können sie so lange zurückziehen. Wenn das Konto geschlossen ist:') %></p>
+      <ul>
+        <li><%= tr('Ya no podrá entrar a la Oficina Digital ni recibirá avisos.', 'You can no longer sign in to the Digital Office or get notices.', 'Sie können sich nicht mehr im Digitalen Büro anmelden und erhalten keine Benachrichtigungen.') %></li>
+        <li><%= tr('Las personas a quienes dio acceso a sus casos dejan de verlos, y usted sale de los equipos de empresa.', 'The people you gave access to your cases stop seeing them, and you leave your company teams.', 'Personen, denen Sie Zugang zu Ihren Fällen gegeben haben, sehen sie nicht mehr, und Sie verlassen Ihre Unternehmensteams.') %></li>
+        <li><%= tr('El abogado le confirma por correo qué se borra y qué debe conservar la firma de sus casos.', 'The lawyer confirms by email what is deleted and what the firm must keep from your cases.', 'Die Kanzlei bestätigt Ihnen per E-Mail, was gelöscht wird und was sie von Ihren Fällen aufbewahren muss.') %></li>
+      </ul>
+      <p><%= tr('Antes, si quiere,', 'Before that, if you like,', 'Wenn Sie möchten,') %> <a href="#mis-datos"><%= tr('descargue una copia de sus datos', 'download a copy of your data', 'laden Sie vorher eine Kopie Ihrer Daten herunter') %></a>.</p>
+      <form method="post" action="/cuenta/cerrar" data-confirm="<%= tr('¿Pedir que cierren su cuenta? Un abogado de Juris lo revisa antes de cerrarla.', 'Ask to close your account? A Juris lawyer reviews it before closing.', 'Die Schließung Ihres Kontos anfragen? Ein Anwalt oder eine Anwältin von Juris prüft das vorher.') %>"><%- csrfField %>
+        <div class="field"><label for="close-note"><%= tr('¿Algo que quiera decirnos?', 'Anything you want to tell us?', 'Möchten Sie uns etwas sagen?') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label><input id="close-note" name="note" maxlength="500" autocomplete="off"></div>
+        <div><button class="btn btn-ghost" type="submit"><%= tr('Pedir el cierre de mi cuenta', 'Ask to close my account', 'Schließung meines Kontos anfragen') %></button></div>
       </form>
     <% } %>
-  </details>
+    </fieldset>
+  </div>
+
+  <nav class="acct-more" aria-label="<%= tr('Más de su Oficina Digital', 'More of your Digital Office', 'Mehr aus Ihrem Digitalen Büro') %>">
+    <h2><%= tr('Más de su Oficina Digital', 'More of your Digital Office', 'Mehr aus Ihrem Digitalen Büro') %></h2>
+    <ul>
+      <li><a href="/portal/mi-abogado"><span aria-hidden="true">⚖️</span> <%= tr('Quién lleva mis casos', 'Who handles my cases', 'Wer meine Fälle betreut') %></a></li>
+      <li><a href="/portal/empresa"><span aria-hidden="true">🏢</span> <%= tr('Mi empresa', 'My company', 'Mein Unternehmen') %></a></li>
+      <li><a href="/portal/recomendar"><span aria-hidden="true">💌</span> <%= tr('Recomendar ' + firm.name, 'Recommend ' + firm.name, firm.name + ' empfehlen') %></a></li>
+    </ul>
+  </nav>
   <% } %>
 
   <form method="post" action="/salir" class="acct-out"><%- csrfField %><button class="btn btn-ghost" type="submit"><%= tr('Cerrar sesión en este dispositivo', 'Sign out on this device', 'Auf diesem Gerät abmelden') %></button></form>

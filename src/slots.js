@@ -74,7 +74,7 @@ function book(user, f) {
   const caseId = Number(f.caseId) || null;
   if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return { error: ['Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.', 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.'] };
   if (topic.length < 5) return { error: ['Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.', 'Beschreiben Sie kurz, worum es in der Beratung geht.'] };
-  if (caseId && !get('SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ?', caseId, user.id)) return { error: ['Caso no válido.', 'Invalid case.', 'Ungültiger Fall.'] };
+  if (caseId && !get(`SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ? AND ${require('./companies').seeSql(user.id, '')}`, caseId, user.id)) return { error: ['Caso no válido.', 'Invalid case.', 'Ungültiger Fall.'] };
   if (get(`SELECT COUNT(*) AS n FROM consultations WHERE user_id = ? AND status = 'requested' AND pay_status = 'due'`, user.id).n >= MAX_UNPAID) return { error: [
     'Ya tiene dos consultas apartadas sin pagar. Pague o cancele una en su Oficina Digital y podrá apartar otra.',
     'You already have two unpaid consultations on hold. Pay or cancel one in your Digital Office and you can book another.',

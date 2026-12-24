@@ -96,7 +96,7 @@ r.get('/', (req, res) => {
 r.get('/mi-abogado', (req, res) => {
   const lw = require('../lawyers').cardFor(req.user);
   if (!lw) return res.redirect('/portal');
-  const theirCases = all('SELECT * FROM cases WHERE user_id = ? AND lawyer_id = ? ORDER BY updated_at DESC', req.user.id, lw.id);
+  const theirCases = all(`SELECT * FROM cases c WHERE ${require('../companies').seeSql(req.user.id)} AND lawyer_id = ? ORDER BY updated_at DESC`, lw.id);
   const t = res.locals.tr;
   res.render('portal/lawyer', { title: lw.title === 'abogada' ? t('Mi abogada', 'My lawyer', 'Meine Anwältin') : lw.title === 'abogado' ? t('Mi abogado', 'My lawyer', 'Mein Anwalt') : t('Mi abogado o abogada', 'My lawyer', 'Meine Anwältin oder mein Anwalt'), lw, theirCases, services, hours: firm.hours });
 });
@@ -285,8 +285,16 @@ r.get('/buscar', (req, res) => {
 
 // Cuentas de empresa (src/companies.js): the company, its team, and the invitations. Administrators manage the team;
 // anyone may leave it. Cases opened for the company are the team's (ownCase).
+// "Enviar otra vez" on an invitation (company team, trusted person): a few an hour at most.
+const resendOk = (req, res) => {
+  if (!sec.rateLimited('reinvite:' + req.user.id, 10, 60 * 60e3)) return true;
+  res.flash('error', 'Ya reenvió varias invitaciones. Vuelva a intentarlo en una hora.', 'You have already resent several invitations. Try again in an hour.', 'Sie haben schon mehrere Einladungen erneut gesendet. Versuchen Sie es in einer Stunde wieder.');
+  return false;
+};
+const resent = (res, email) => res.flash('ok', `Invitación enviada otra vez a ${email}. Dígale que revise también el correo no deseado.`, `Invitation sent again to ${email}. Ask them to check their spam folder too.`, `Einladung erneut an ${email} gesendet. Bitten Sie die Person, auch im Spam-Ordner nachzusehen.`);
 const coErr = {
   name: ['Escriba el nombre de la empresa.', 'Enter the company name.', 'Geben Sie den Namen des Unternehmens ein.'],
+  person: ['Escriba el nombre de la persona.', 'Enter the person’s name.', 'Geben Sie den Namen der Person ein.'],
   rnc: ['El RNC tiene 9 dígitos (o la cédula 11). Revise el número, o déjelo en blanco.', 'An RNC has 9 digits (or a cédula 11). Check the number, or leave it blank.', 'Eine RNC hat 9 Ziffern (oder eine Cédula 11). Prüfen Sie die Nummer oder lassen Sie das Feld leer.'],
   email: ['Escriba un correo electrónico válido.', 'Enter a valid email address.', 'Geben Sie eine gültige E-Mail-Adresse ein.'],
   dup: ['Esa persona ya está en el equipo o ya tiene una invitación.', 'That person is already on the team or already has an invitation.', 'Diese Person ist schon im Team oder hat bereits eine Einladung.'],
@@ -294,12 +302,14 @@ const coErr = {
   'last-admin': ['El equipo necesita al menos un administrador. Nombre a otra persona administradora primero.', 'The team needs at least one administrator. Make someone else an administrator first.', 'Das Team braucht mindestens eine Person mit Verwaltungsrechten. Ernennen Sie zuerst jemand anderen.'],
 };
 const coFlash = (res, k) => res.flash('error', ...(coErr[k] || coErr.name));
-r.get('/empresa', (req, res) => {
+// `bad`: the form that came back with an error ({ co, form, error, typed }), open and as it was typed.
+const companyView = (req, res, status = 200, bad = null) => {
   const co = require('../companies');
   const mine = co.forUser(req.user.id).map((x) => ({ ...x, team: co.members(x.id),
     cases: all('SELECT id, ref, service_id, status, user_id FROM cases WHERE company_id = ? ORDER BY updated_at DESC', x.id) }));
-  res.render('portal/company', { title: res.locals.tr('Mi empresa', 'My company', 'Mein Unternehmen'), mine, services, max: co.MAX_MEMBERS, typed: { name: String(req.query.nombre || '').slice(0, 120), rnc: String(req.query.rnc || '').slice(0, 14) } });
-});
+  res.status(status).render('portal/company', { bad, title: res.locals.tr('Mi empresa', 'My company', 'Mein Unternehmen'), mine, services, max: co.MAX_MEMBERS, typed: { name: String(req.query.nombre || '').slice(0, 120), rnc: String(req.query.rnc || '').slice(0, 14) } });
+};
+r.get('/empresa', (req, res) => companyView(req, res));
 r.post('/empresa', (req, res) => {
   const out = require('../companies').create(req.user, req.body);
   if (out.error) { coFlash(res, out.error); return res.redirect('/portal/empresa?' + new URLSearchParams({ nombre: String(req.body.name || '').slice(0, 120), rnc: String(req.body.rnc || '').slice(0, 14) }) + '#crear'); }
@@ -314,20 +324,30 @@ const coAdmin = (req, res, next) => {
 };
 r.post('/empresa/:cid/datos', coAdmin, (req, res) => {
   const out = require('../companies').update(req.company.id, req.body);
-  if (out.error) coFlash(res, out.error);
-  else res.flash('ok', 'Datos de la empresa guardados.', 'Company details saved.', 'Unternehmensdaten gespeichert.');
+  if (out.error) return companyView(req, res, 400, { co: req.company.id, form: 'datos', error: coErr[out.error], typed: req.body });
+  res.flash('ok', 'Datos de la empresa guardados.', 'Company details saved.', 'Unternehmensdaten gespeichert.');
   res.redirect('/portal/empresa#co-' + req.company.id);
 });
 r.post('/empresa/:cid/invitar', coAdmin, (req, res) => {
   const out = require('../companies').invite(req.company, req.user, req.body);
-  if (out.error) { coFlash(res, out.error); return res.redirect('/portal/empresa#co-' + req.company.id); }
+  if (out.error) return companyView(req, res, 400, { co: req.company.id, form: 'invitar', error: out.error === 'name' ? coErr.person : coErr[out.error], typed: req.body });
   notify(out.member.email, 'company_invite', { name: req.user.name.split(' ')[0], path: '/empresa/invitacion/' + out.member.token, lang: req.user.lang });
   res.flash('ok', 'Invitación enviada a ' + out.member.email + '. Entrará al equipo cuando la acepte con ese correo.', 'Invitation sent to ' + out.member.email + '. They join the team when they accept it with that email.', 'Einladung an ' + out.member.email + ' gesendet. Die Person kommt ins Team, sobald sie mit dieser E-Mail-Adresse annimmt.');
   res.redirect('/portal/empresa#co-' + req.company.id);
 });
 r.post('/empresa/:cid/miembros/:mid/rol', coAdmin, (req, res) => {
-  const out = require('../companies').setRole(req.company.id, req.params.mid, req.body.role);
-  if (out !== 'ok') coFlash(res, out === 'last-admin' ? out : 'name');
+  const co = require('../companies'), out = co.setRole(req.company.id, req.params.mid, req.body.role);
+  const m = out === 'ok' && co.members(req.company.id).find((x) => x.id === Number(req.params.mid)), who = m && (m.user_name || m.name);
+  if (out === 'last-admin') coFlash(res, out);
+  else if (!m) res.flash('error', 'Esa persona ya no está en el equipo.', 'That person is no longer on the team.', 'Diese Person ist nicht mehr im Team.');
+  else if (m.role === 'admin') res.flash('ok', `${who} ahora también administra el equipo.`, `${who} now manages the team too.`, `${who} verwaltet jetzt auch das Team.`);
+  else res.flash('ok', `${who} ya no administra el equipo. Sigue viendo los casos de la empresa.`, `${who} no longer manages the team, but still sees the company cases.`, `${who} verwaltet das Team nicht mehr, sieht aber weiterhin die Fälle des Unternehmens.`);
+  res.redirect('/portal/empresa#co-' + req.company.id);
+});
+// The same invitation again: the email got lost, the link did not change.
+r.post('/empresa/:cid/miembros/:mid/reenviar', coAdmin, (req, res) => {
+  const m = require('../companies').pending(req.company.id, req.params.mid);
+  if (m && resendOk(req, res)) { notify(m.email, 'company_invite', { name: req.user.name.split(' ')[0], path: '/empresa/invitacion/' + m.token, lang: req.user.lang }); resent(res, m.email); }
   res.redirect('/portal/empresa#co-' + req.company.id);
 });
 // An administrator removes someone; anyone removes themself (leaves the team).
@@ -522,13 +542,19 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
 // Family access (src/case-shares.js): the client invites someone they trust to follow this case.
 r.post('/casos/:id/familia', ownCase, (req, res) => {
   const sh = require('../case-shares'), c = req.case, t = res.locals.tr;
+  const back = req.body.back === 'cuenta' ? '/cuenta#acceso' : `/portal/casos/${c.id}#familia`;   // from Mi cuenta → Quién ve mis casos
+  if (req.body.action === 'resend') {
+    const x = sh.forCase(c.id).find((y) => y.id === Number(req.body.share) && !y.user_id);
+    if (x && resendOk(req, res)) { notify(x.email, 'share_invite', { name: req.user.name.split(' ')[0], path: '/invitacion/' + x.token, lang: req.user.lang }); resent(res, x.email); }
+    return res.redirect(back);
+  }
   if (req.body.action === 'remove') {
     const x = get('SELECT * FROM case_shares WHERE id = ? AND case_id = ? AND revoked_at IS NULL', Number(req.body.share), c.id);
     if (x && sh.revoke(c.id, x.id)) {
       cases.addEvent(c.id, 'share_removed', { body: x.name });
       res.flash('ok', `${x.name} ya no tiene acceso a este caso.`, `${x.name} no longer has access to this case.`, `${x.name} hat keinen Zugang mehr zu diesem Fall.`);
     }
-    return res.redirect(`/portal/casos/${c.id}#familia`);
+    return res.redirect(back);
   }
   const out = sh.invite(c, req.user, req.body);
   if (out.error) {
@@ -562,6 +588,12 @@ r.get('/compartidos/:id', sharedCase, (req, res) => {
   const owner = get('SELECT name FROM users WHERE id = ?', c.user_id);
   const docs = c.documents.filter((d) => !d.removed_at && !SHARED_HIDDEN.has(d.label));
   res.render('portal/shared-case', { title: c.ref, c, share: req.share, ownerName: owner ? owner.name.split(' ')[0] : '', service: services.allById[c.service_id], checklist: checklistFor(c), docs, VIEWABLE });
+});
+// The person who follows the case stops following it: their access ends now, and the case history says so.
+r.post('/compartidos/:id/salir', sharedCase, (req, res) => {
+  if (require('../case-shares').revoke(req.case.id, req.share.id)) cases.addEvent(req.case.id, 'share_removed', { body: req.share.name });
+  res.flash('ok', 'Listo: ya no sigue ese caso.', 'Done: you no longer follow that case.', 'Erledigt: Sie verfolgen diesen Fall nicht mehr.');
+  res.redirect('/portal');
 });
 r.post('/compartidos/:id/documentos', sharedCase, cases.receiveFile, (req, res) => {
   const c = req.case;
@@ -864,7 +896,7 @@ r.get('/consulta', (req, res) => {
     lang: String(req.query.idioma || ''), caseId: Number(req.query.caso) || null };
   // The time picked before signing in may have gone meanwhile: say so instead of losing it silently
   if (res.locals.prefill.slot && !require('../slots').isOpenSlot(res.locals.prefill.slot)) res.locals.slotGone = true;
-  const myCases = all('SELECT id, ref, service_id FROM cases WHERE user_id = ? ORDER BY id DESC', req.user.id);
+  const myCases = all(`SELECT id, ref, service_id FROM cases WHERE user_id = ? AND ${require('../companies').seeSql(req.user.id, '')} ORDER BY id DESC`, req.user.id);
   res.render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation', 'Beratung buchen'), days: listSlots(), myCases, services,
     // Times already held and not paid: shown before the form, not as a refusal after filling it in
     held: res.locals.resched ? [] : all(`SELECT * FROM consultations WHERE user_id = ? AND status = 'requested' AND pay_status = 'due' ORDER BY starts_at`, req.user.id),

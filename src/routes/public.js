@@ -137,7 +137,10 @@ r.get('/invitacion/:token', (req, res) => {
   const share = sh.byToken(req.params.token);
   if (req.user && share) {
     const out = sh.accept(share, req.user);
-    if (out === 'ok') return res.redirect('/portal/compartidos/' + share.case_id);
+    if (out === 'ok') {
+      if (!share.accepted_at) res.flash('ok', 'Listo: ya puede seguir este caso. Lo encuentra siempre en su Oficina Digital, en «Casos que usted sigue».', 'Done: you can now follow this case. It is always in your Digital Office, under “Cases you follow”.', 'Fertig: Sie können diesen Fall jetzt verfolgen. Sie finden ihn immer in Ihrem Digitalen Büro unter „Fälle, die Sie verfolgen“.');
+      return res.redirect('/portal/compartidos/' + share.case_id);
+    }
     return res.status(403).render('invite', { title: res.locals.tr('Invitación', 'Invitation', 'Einladung'), share, state: out });
   }
   res.status(share ? 200 : 404).render('invite', { title: res.locals.tr('Invitación', 'Invitation', 'Einladung'), share, state: share ? 'signin' : 'gone' });
@@ -286,7 +289,7 @@ r.get('/r/:code', (req, res) => {
 
 r.get('/registro', (req, res) => {
   if (req.user) return res.redirect(sec.safeNext(clean(req.query.next, 300), '/portal'));
-  res.render('register', { title: res.locals.tr('Crear cuenta', 'Create account', 'Konto erstellen'), next: clean(req.query.next, 300), form: {}, errors: [] });
+  res.render('register', { title: res.locals.tr('Crear cuenta', 'Create account', 'Konto erstellen'), next: clean(req.query.next, 300), form: { email: clean(req.query.correo, 200).toLowerCase() }, errors: [] });
 });
 
 r.post('/registro', (req, res) => {
@@ -353,7 +356,7 @@ r.post('/consulta', (req, res) => {
 
 r.post('/salir', (req, res) => {
   sec.destroySession(req, res);
-  res.redirect('/');
+  res.redirect(sec.safeNext(clean(req.body.next, 300), '/'));   // an invitation for another email comes back to itself
 });
 
 // ---------- case intake (creates the account too when needed) ----------

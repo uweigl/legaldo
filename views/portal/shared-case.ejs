@@ -60,5 +60,11 @@
     <% }) %></ul>
     <% } else if (!missing.length) { %><p class="empty"><%= tr('Todavía no hay documentos.', 'No documents yet.', 'Noch keine Dokumente.') %></p><% } %>
   </section>
+
+  <details class="fold shr-leave">
+    <summary><%= tr('Dejar de seguir este caso', 'Stop following this case', 'Diesen Fall nicht mehr verfolgen') %></summary>
+    <p><%= tr('Dejará de verlo ahora mismo. El caso sigue igual, y los documentos que subió se quedan en él. Para volver a verlo, ' + ownerName + ' tendría que invitarle de nuevo.', 'You stop seeing it right away. The case goes on as before, and the documents you uploaded stay in it. To see it again, ' + ownerName + ' would have to invite you again.', 'Sie sehen ihn dann sofort nicht mehr. Der Fall läuft weiter, und die Dokumente, die Sie hochgeladen haben, bleiben darin. Um ihn wieder zu sehen, müsste ' + ownerName + ' Sie erneut einladen.') %></p>
+    <form method="post" action="/portal/compartidos/<%= c.id %>/salir" data-confirm="<%= tr('¿Dejar de seguir este caso?', 'Stop following this case?', 'Diesen Fall nicht mehr verfolgen?') %>"><%- csrfField %><button class="btn btn-ghost" type="submit"><%= tr('Dejar de seguirlo', 'Stop following it', 'Nicht mehr verfolgen') %></button></form>
+  </details>
 </section>
 <%- include('../partials/bottom') %>

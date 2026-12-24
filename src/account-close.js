@@ -28,8 +28,25 @@ function close(userId) {
     now(), `cerrada-${u.id}@cuenta-cerrada.invalid`, now(), u.id);
   run('DELETE FROM sessions WHERE user_id = ?', u.id);
   run('DELETE FROM login_codes WHERE user_id = ?', u.id);
+  for (const t of ['email_changes', 'password_resets']) run(`DELETE FROM ${t} WHERE user_id = ?`, u.id);
+  endAccess(u.id);
   try { run('DELETE FROM push_subs WHERE user_id = ?', u.id); } catch (e) { /* the push table may not exist yet */ }
   return true;
+}
+
+// Nobody keeps following a case through a closed account: the people the client had let into their cases, the cases
+// others shared with them, and their place on company teams end with it. A team that would be left without an
+// administrator gets its longest-standing member as one, so the others can go on managing it.
+function endAccess(userId) {
+  const shares = require('./case-shares'), co = require('./companies');
+  for (const s of all('SELECT id, case_id, name FROM case_shares WHERE (owner_id = ? OR user_id = ?) AND revoked_at IS NULL', userId, userId))
+    if (shares.revoke(s.case_id, s.id)) require('./cases').addEvent(s.case_id, 'share_removed', { body: s.name });
+  for (const x of co.forUser(userId)) {
+    if (co.remove(x.id, x.member_id) !== 'last-admin') continue;
+    const next = co.members(x.id).find((m) => m.accepted_at && m.id !== x.member_id);
+    if (next) co.setRole(x.id, next.id, 'admin');
+    co.remove(x.id, x.member_id);
+  }
 }
 
 module.exports = { request, cancel, open, close };

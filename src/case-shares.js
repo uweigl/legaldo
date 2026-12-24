@@ -42,6 +42,9 @@ const forCase = (caseId) => all('SELECT * FROM case_shares WHERE case_id = ? AND
 // The cases someone else shared with this person.
 const sharedWith = (userId) => all(`SELECT s.*, c.ref, c.service_id, c.status, u.name AS owner_name FROM case_shares s
   JOIN cases c ON c.id = s.case_id JOIN users u ON u.id = c.user_id WHERE s.user_id = ? AND s.revoked_at IS NULL ORDER BY s.id DESC`, userId);
+// Everyone who can open one of this person's cases, or was invited to (Mi cuenta → Quién ve mis casos).
+const givenBy = (userId) => all(`SELECT s.*, c.ref, c.service_id FROM case_shares s JOIN cases c ON c.id = s.case_id
+  WHERE ${require('./companies').seeSql(userId)} AND s.revoked_at IS NULL ORDER BY c.id DESC, s.id`);
 const revoke = (caseId, id) => run('UPDATE case_shares SET revoked_at = ? WHERE id = ? AND case_id = ? AND revoked_at IS NULL', now(), Number(id), caseId).changes > 0;
 
-module.exports = { MAX_PER_CASE, invite, byToken, accept, access, forCase, sharedWith, revoke };
+module.exports = { MAX_PER_CASE, invite, byToken, accept, access, forCase, sharedWith, givenBy, revoke };
