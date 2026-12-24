@@ -5,10 +5,10 @@ for a in (-1, 1):
     for b in (-1, 1): box((.06, .06, .74), (.05 + a * .72, .75 + b * .3, .36), tex('raw_plank_wall', 1, '1k', tint='#d8b888'))
 tabla(tex('raw_plank_wall', 1.2, '2k', tint='#e8cfa4'), 1.62, .76, .035, .75, .05, .76)
 E = words(700, 560, [('VENENO', .3, 'sans', .18), ('Registro', .56, 'sans', .1), ('Antídoto', .74, 'sans', .1)], '#f6eedb', '#c01818', '#c01818', 8)
-for i, (x, y, r, h, c) in enumerate(((-.42, .72, .085, .27, '#2f6a3a'), (-.2, .9, .085, .27, '#2f6a3a'), (-.6, .95, .085, .27, '#d9a23a'))):
+for i, (x, y, r, h, c) in enumerate(((-.4, .66, .07, .2, '#2f6a3a'), (-.17, .72, .07, .2, '#2f6a3a'), (-.6, .76, .07, .2, '#d9a23a'))):
     frasco((x, y, .764), r, h, '#c01818', c, .95, E, rot=(-8, 6, 10)[i])
-sign(['Nunca junto a la comida', 'Nunca suelto', 'Solo a mayores de edad'], .62, .36, (.02, 1.0, .98), -4, '#f6f1e2', '#8a1f1a', 'sans', '#2f6a3a', .4)
-leo((.42, .74, .764), .14, 24, (-.5, -.2))
+sign(['Nunca junto a la comida', 'Nunca suelto', 'Solo a mayores de edad'], .78, .46, (-.12, 1.22, 1.2), -2, '#f6f1e2', '#8a1f1a', 'sans', '#2f6a3a', .4)
+leo((.52, .74, .764), .14, 24, (-.5, -.2))
 saco((1.35, 1.15, 0), -14, texto=['ABONO'])
 plantas = random.Random(7)
 for f in range(4):

@@ -13,11 +13,11 @@ for i in range(9):
 s_ = plain('soga', '#e6d3a0', .9); P = [(-1.0, .3), (.42, .3), (.42, 1.35), (-1.0, 1.35)]
 for x, y in P: cyl(.012, .3, (x, y, .12), tex('weathered_planks', .8, '1k'))
 for (a, c), (d, e) in zip(P, P[1:] + P[:1]): tubo([(a, c, .2), (d, e, .2)], .003, s_)
-sign(['HALLAZGO', 'No excave: declárelo'], .62, .3, (.86, 1.5, .55), -10, '#f6f1e2', '#6a2f14', 'serifb', '#2f6f78', .5)
-for k in (-1, 1): box((.045, .045, .75), (.86 + k * .24, 1.54 - k * .045, .3), tex('weathered_planks', .8, '1k'))
-pon('wooden_crate_01', (.66, .78, 0), -12, .6); leo((.66, .76, .29), .13, 24, (-.5, -.4))
+sign(['HALLAZGO', 'No excave: declárelo'], .84, .4, (.22, 1.95, .62), -4, '#f6f1e2', '#6a2f14', 'serifb', '#2f6f78', .5)
+for k in (-1, 1): box((.045, .045, .75), (.22 + k * .32, 1.99 - k * .02, .3), tex('weathered_planks', .8, '1k'))
+pon('wooden_crate_01', (.66, .78, 0), -12, .6); leo((.72, .74, .29), .13, 12, (-.5, -.4))
 pon('measuring_tape_01', (.12, .42, 0), 30, 1.4)
 arcada(5, 2.0, 3.4, .72, 1.75, (-.6, 6.2, 0), tex('castle_wall_slates', 1.6, '2k', tint='#eadcc0'), .5)
 palma((-5.5, 10, 0), 7, 1, 4, -10); palma((5.6, 11, 0), 8, 1, 8, 10)
-fondo('kloofendal_48d_partly_cloudy_puresky', .5, .8); sun(36, -46, 4.4, .6, (1, .87, .68))
+fondo('kloofendal_48d_partly_cloudy_puresky', .5, .8); sun(36, -30, 4.4, .9, (1, .87, .68))
 camera((.05, -1.45, .85), (.05, .95, .32), 35, 4, (-.2, .7, .15)); EXP = .1
