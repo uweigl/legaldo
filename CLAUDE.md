@@ -136,6 +136,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 - **State fees** (`config/gov-fees/`): `until: 'YYYY-MM-DD'` is the last day a tax is charged; its row hides itself after. The notary's legal scale is in `_notary.js` (`row`, `NOTE`). An entry with only `dop: 0` shows "Sin costo": give the rows a `when` if another fee is not known.
 - **History windows** (`windows` in `config/law-eras.js`): short silent clips from the law videos behind wooden shutters; each rests on a `history` line of its law.
 - **Client dashboard**: it says "Usted está al día" only when no case, unpaid consultation or lawyer's message is waiting; an unpaid consultation is always the first task.
+- **One next step**: the case page's card and the dashboard must say the same thing. `nextStep` (src/routes/portal.js) decides signature, lawyer's request, balance and outside office, and the card shows it. A closed case never offers hiring or asks for a payment, except a percentage balance already recorded.
 
 ## Languages: Spanish, English, German
 
