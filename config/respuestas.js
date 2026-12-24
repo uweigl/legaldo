@@ -824,12 +824,6 @@ module.exports = {
   'se-puede-bajar-un-impuesto-recogiendo-firmas-en-republica-dominicana': { art: ['8'], svc: null, part: '¿De qué puede' },
   'me-piden-la-cedula-para-firmar-por-una-ley-en-la-calle-es-normal': { art: ['16'], svc: null, part: '¿Cómo se recogen' },
   'la-junta-central-electoral-no-termina-de-validar-nuestras-firmas-que-hacemos': { art: ['19'], svc: 'amparo', part: '¿Quién revisa' },
-  // ley-86-11-fondos-publicos
-  'se-puede-embargar-al-estado-dominicano': { art: ['1'], svc: 'cobro-sentencia-estado', part: '¿Por qué no' },
-  'como-cobro-una-sentencia-contra-un-ministerio-en-republica-dominicana': { art: ['3', '4'], svc: 'cobro-sentencia-estado', part: 'Gané el juicio' },
-  'un-ayuntamiento-perdio-el-juicio-y-no-me-paga-que-hago': { art: ['4'], svc: 'cobro-sentencia-estado', part: '¿Y si la' },
-  'trabajo-para-el-estado-me-pueden-dejar-sin-sueldo-por-una-deuda-de-mi': { art: ['3'], svc: 'servidor-publico', part: null },
-  'le-vendi-mercancia-a-una-institucion-publica-y-dice-que-no-hay-fondos-que-hago': { art: ['5'], svc: 'ejecucion-contrato-estado', part: 'Le vendí' },
   // ley-246-17-instituto-del-cafe
   'como-me-inscribo-como-productor-de-cafe-en-republica-dominicana': { art: ['22'], svc: 'agro', part: '¿Cómo me' },
   'donde-consigo-matas-de-cafe-resistentes-a-la-roya': { art: ['6', '22'], svc: null, part: '¿Qué ayuda' },
@@ -865,4 +859,10 @@ module.exports = {
   'cuantos-anos-de-carcel-dan-por-robar-cables-de-cobre': { art: ['16'], svc: 'defensa-penal', part: '¿Qué castigos' },
   'que-me-pasa-si-compre-metal-robado-sin-saberlo': { art: ['11', '17'], svc: 'defensa-penal', part: 'Compro metal' },
   'se-puede-exportar-chatarra-desde-republica-dominicana': { art: ['12'], svc: 'comercio-internacional', part: '¿Quién tiene' },
+  // ley-86-11-fondos-publicos
+  'se-puede-embargar-al-estado-dominicano': { art: ['1'], svc: 'cobro-sentencia-estado', part: '¿Por qué no' },
+  'como-cobro-una-sentencia-contra-un-ministerio-en-republica-dominicana': { art: ['3', '4'], svc: 'cobro-sentencia-estado', part: 'Gané el juicio' },
+  'un-ayuntamiento-perdio-el-juicio-y-no-me-paga-que-hago': { art: ['4'], svc: 'cobro-sentencia-estado', part: '¿Y si la' },
+  'trabajo-para-el-estado-me-pueden-dejar-sin-sueldo-por-una-deuda-de-mi': { art: ['3'], svc: 'servidor-publico', part: null },
+  'le-vendi-mercancia-a-una-institucion-publica-y-dice-que-no-hay-fondos-que-hago': { art: ['5'], svc: 'ejecucion-contrato-estado', part: 'Le vendí' },
 };
