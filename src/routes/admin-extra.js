@@ -1031,13 +1031,13 @@ r.get('/clientes/:id', (req, res, next) => {
 
 // "Cerrar mi cuenta": the lawyer closes the account after reviewing the request, or notes that it was withdrawn
 r.post('/clientes/:id/cierre', (req, res, next) => {
-  const u = get(`SELECT id, name, email, closed_at FROM users WHERE id = ? AND role = 'client'`, Number(req.params.id));
+  const u = get(`SELECT id, name, email, lang, closed_at FROM users WHERE id = ? AND role = 'client'`, Number(req.params.id));
   if (!u) return next();
   const ac = require('../account-close');
   if (req.body.do === 'cerrar' && !u.closed_at) {
     const email = u.email;
     ac.close(u.id);
-    require('../notify').notify(email, 'account_closed', {});
+    require('../notify').notify(email, 'account_closed', { lang: u.lang });
     res.flash('ok', 'Cuenta cerrada. Ya no puede entrar ni recibe avisos; sus casos y documentos siguen en el Despacho.', 'Account closed. They can no longer sign in or get notices; their cases and documents stay in the Despacho.');
   } else if (req.body.do === 'dejar') {
     ac.cancel(u.id);
