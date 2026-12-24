@@ -65,15 +65,16 @@ const NEWS = {
 
 function stepOf(c) {
   if (c.balance_status === 'reported') return 'pay';
-  if (require('../pay').owes(c)) return 'payment';
   if (c.payment_status === 'reported') return 'pay';
-  if (c.status === 'closed' || c.status === 'completed') return 'done';
+  // A question is answered even on a finished case, or one that only waits for its balance.
   if (c.waits_reply) return 'reply';
+  if (require('../pay').owes(c)) return 'payment';
+  if (c.status === 'closed' || c.status === 'completed') return 'done';
   if (!c.quote_amount) return 'price';
   if (!c.quote_accepted_at) return 'hire';
   if (c.payment_status === 'none' && !c.docs_missing) return 'payment';
   if (c.unsigned) return 'sign';
-  if (c.status === 'waiting_client') return 'answer';
+  if (c.status === 'waiting_client' && !c.answered) return 'answer';   // answered: the lawyer reviews it (client-request.js)
   if (c.docs_missing) return 'docs';
   if (c.outside_at) return 'outside';
   return 'work';
@@ -103,6 +104,10 @@ function loadCases() {
             (SELECT COUNT(DISTINCT d.label) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS req_done,
              (SELECT COUNT(*) FROM doc_requests q WHERE q.case_id = c.id AND q.cancelled_at IS NULL) AS extra_n,
+            -- "No tengo este documento": settled for the client, so the case does not wait on them for it
+            (SELECT GROUP_CONCAT(substr(f.key, 5)) FROM case_facts f WHERE f.case_id = c.id AND f.key LIKE 'doc:%'
+               AND NOT EXISTS (SELECT 1 FROM documents d JOIN users ud ON ud.id = d.uploader_id
+                 WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label = 'req:' || substr(f.key, 5))) AS skipped_slots,
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND COALESCE(d.label, '') NOT IN ('payment', 'voice')) AS last_client_doc,
             (SELECT e.kind FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event,
@@ -123,7 +128,17 @@ function loadCases() {
     const s = services.allById[c.service_id];
     c.service = s || null;
     c.area = s ? s.area : '';
-    c.docs_missing = Math.max(0, cases.docsFor(s, c.created_at).length + (c.extra_n || 0) - c.req_done);
+    const listed = cases.docsFor(s, c.created_at).length;
+    c.docs_missing = Math.max(0, listed + (c.extra_n || 0) - c.req_done);
+    // The few cases where the short count is not enough are read whole
+    const paid = c.payment_status === 'paid';
+    if (c.skipped_slots || c.status === 'waiting_client' || (paid && c.docs_missing && s && s.docs.some((label) => cases.onlyIf({ label })))) {
+      const full = cases.loadCase(c.id), list = cases.checklist(full), skipped = String(c.skipped_slots || '').split(',').filter(Boolean).map(Number);
+      // Once paid, a paper needed only in some cases ("…, si ya la tiene") does not hold the lawyer back (as cases.settleRequest)
+      c.docs_missing = list.filter((x) => !x.files.length && !skipped.includes(x.i) && !(paid && cases.onlyIf(x))).length;
+      const rq = require('../client-request'), ask = rq.open(full, list);
+      c.answered = Boolean(ask) && rq.answered(full, ask);
+    }
     // When the case became ready for the firm's work: paid, and the last listed document in.
     c.ready_at = [c.paid_at, c.last_req_at].filter(Boolean).sort().pop() || c.quote_accepted_at || c.created_at;
     // The last word is the client's and nobody marked it "No necesita respuesta": the same rule as Mensajes (src/inbox.js).

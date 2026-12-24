@@ -19,7 +19,7 @@ function open(c, checklist) {
   const flat = (s) => ' · ' + String(s || '').replace(/\s+/g, ' ').trim();
   const body = flat(ask.body) + ' · ';
   // A document asked for apart keeps the first 200 characters of the request as its label.
-  const slots = checklist.filter((x) => [x.label.es, x.label.en].some((l) => l && body.includes(flat(l) + (x.extra && l.length >= 200 ? '' : ' · '))));
+  const slots = checklist.filter((x) => [x.label.es, x.label.en, x.label.de].some((l) => l && body.includes(flat(l) + (x.extra && l.length >= 200 ? '' : ' · '))));
   return { id: ask.id, at: ask.created_at, body: ask.body, slots: slots.map((x) => x.i) };
 }
 

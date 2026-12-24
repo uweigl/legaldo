@@ -3624,6 +3624,9 @@ test('a paper needed only in some cases ("…, si ya la tiene") does not keep th
     await k.c.upload(`${k.url}/documentos`, `papel-${n}.pdf`, PDF('papel-' + n), { fields: { slot: String(x.i) } });
   }
   assert.equal(status(), 'in_progress');
+  const lawyer = get(`SELECT id FROM users WHERE email = 'lawyer@test.local'`).id;
+  assert.equal(require('../src/routes/admin-extra').leoInput(lawyer).cases.find((x) => x.id === k.id).step, 'work', 'the lawyer’s turn, in the list too');
+  assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /Trabaje el caso/);
 });
 
 test('migration, abroad and investment: every service says which papers to bring, in three languages, none twice', () => {
@@ -3748,6 +3751,73 @@ test('each lawyer’s badge is their own plan, the case card agrees with the lis
     run('UPDATE users SET lawyer_id = NULL WHERE lawyer_id = ?', two);
     run('DELETE FROM users WHERE id = ?', two);
   }
+});
+
+test('case page: an old tab cannot undo what happened since; the plan drives the next step; what is open shows before finishing', async () => {
+  const law = await lawyerIn(), row = (id) => get('SELECT * FROM cases WHERE id = ?', id);
+  const { outbox } = require('../src/notify');
+  // The lawyer's page showed "quoted"; the payment was confirmed meanwhile. A note goes out, the status stays.
+  const k = await caseUpTo('pestana@test.local', 'paid', law);
+  assert.equal(row(k.id).status, 'in_progress');
+  await law.post(`/admin/casos/${k.id}/estado`, { was: 'quoted', status: 'quoted', note: 'NOTA-DESDE-PESTANA-VIEJA' });
+  assert.equal(row(k.id).status, 'in_progress');
+  assert.ok(get('SELECT 1 AS x FROM case_events WHERE case_id = ? AND body = ?', k.id, 'NOTA-DESDE-PESTANA-VIEJA'));
+  const sent = outbox.length;
+  await law.post(`/admin/casos/${k.id}/estado`, { was: 'quoted', status: 'closed' });
+  assert.equal(row(k.id).status, 'in_progress');
+  assert.equal(outbox.length, sent, 'nothing goes to the client');
+
+  // The next step is the lawyer's own plan, ticked from the card.
+  for (const text of ['Redactar', 'Registrar']) await law.post(`/admin/casos/${k.id}/plan`, { action: 'add', text });
+  let html = await (await law.get(`/admin/casos/${k.id}`)).text();
+  assert.match(html, /c6-next[^]*<h2>Redactar<\/h2>[^]*Paso 1 de 2/);
+  const step = get('SELECT id FROM case_steps WHERE case_id = ? ORDER BY pos', k.id);
+  assert.equal((await law.post(`/admin/casos/${k.id}/plan`, { action: 'done', step: String(step.id), back: 'resumen' })).headers.get('location'), `/admin/casos/${k.id}#resumen`);
+  // Before finishing: the open step, and that closing gives up the second half.
+  html = await (await law.get(`/admin/casos/${k.id}`)).text();
+  assert.match(html, /<h2>Registrar<\/h2>/);
+  assert.match(html, /Todavía queda abierto[^]*data-only="closed"[^]*no se le pide la segunda mitad[^]*Queda 1 paso del plan sin marcar/);
+  await law.post(`/admin/casos/${k.id}/plan`, { action: 'done', step: String(step.id + 1) });
+  assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /Plan cumplido: ¿termina el caso\?/);
+
+  // A message on a finished case is still the lawyer's turn, on the card and in the list.
+  await law.post(`/admin/casos/${k.id}/estado`, { status: 'completed' });
+  await k.c.post(`${k.url}/mensajes`, { body: '¿Cuándo recojo el original?' });
+  assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /<h2>Responda al cliente<\/h2>/);
+  assert.match(await (await law.get('/admin/casos?ver=mio')).text(), new RegExp(`/admin/casos/${k.id}#mensajes|/admin/casos/${k.id}"`));
+
+  // The client hired while the fee form was open: the fee is not sent, their hiring stands.
+  const h = await caseUpTo('contrato-mientras@test.local', 'hired', law);
+  await law.post(`/admin/casos/${h.id}/cotizacion`, { hired: '0', amount: '90000', currency: 'DOP' });
+  assert.ok(row(h.id).quote_accepted_at);
+  assert.notEqual(row(h.id).quote_amount, 90000);
+  await law.post(`/admin/casos/${h.id}/cotizacion`, { hired: '1', amount: '90000', currency: 'DOP' });
+  assert.equal(row(h.id).quote_amount, 90000);
+});
+
+test('case page: a paper the client says they do not have, or an answered request, is the lawyer’s turn; a German client is asked in German', async () => {
+  const law = await lawyerIn(), office = require('../src/routes/admin-extra'), cases = require('../src/cases');
+  const step = (id) => { const l = get(`SELECT id FROM users WHERE email = 'lawyer@test.local'`).id; return office.leoInput(l).cases.find((c) => c.id === id).step; };
+  const k = await caseUpTo('no-tengo@test.local', 'hired', law);
+  await law.post(`/admin/casos/${k.id}/pago`);
+  assert.equal(step(k.id), 'docs');
+  for (const x of cases.checklist(cases.loadCase(k.id))) require('../src/leo-file').skipDocument(cases.loadCase(k.id), null, String(x.i), 'Se me perdió');
+  assert.equal(step(k.id), 'work');
+  assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /Trabaje el caso[^]*El cliente dice que no tiene/);
+
+  run(`UPDATE users SET lang = 'de' WHERE email = 'no-tengo@test.local'`);
+  const x = cases.checklist(cases.loadCase(k.id))[0];
+  await law.post(`/admin/casos/${k.id}/pedir`, { items: String(x.i) });
+  assert.equal(get('SELECT body FROM case_events WHERE case_id = ? ORDER BY id DESC LIMIT 1', k.id).body, x.label.de);
+  const c = cases.loadCase(k.id), rq = require('../src/client-request');
+  assert.deepEqual(rq.open(c, cases.checklist(c)).slots, [x.i]);
+  assert.equal(step(k.id), 'answer');
+  // Said again after the request: answered, so it comes back to the lawyer, who carries on in one tap.
+  run(`UPDATE case_events SET created_at = '2026-01-01T00:00:00.000Z' WHERE case_id = ? AND body = ?`, k.id, x.label.de);
+  assert.equal(step(k.id), 'work');
+  assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /Revise lo que envió el cliente[^]*Seguir con el caso/);
+  await law.post(`/admin/casos/${k.id}/estado`, { was: 'waiting_client', status: 'in_progress' });
+  assert.equal(get('SELECT status FROM cases WHERE id = ?', k.id).status, 'in_progress');
 });
 
 test('Despacho: the way back to the plan survives a form; clients come by pages but are searched whole; a receipt on a closed case is still verified', async () => {
