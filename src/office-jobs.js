@@ -159,9 +159,15 @@ function tick(at = new Date()) {
   return sent;
 }
 
+// Sessions, codes and links that no longer open anything: gone from the database within minutes, not kept until a restart.
+function sweepExpired(at = now()) {
+  for (const t of ['sessions', 'login_codes', 'password_resets', 'email_changes', 'invites']) run(`DELETE FROM ${t} WHERE expires_at < ?`, at);
+}
+
 function start() {
   const run1 = () => {
     try { tick(); } catch (e) { console.error('[leo office]', e.message); }
+    try { sweepExpired(); } catch (e) { console.error('[expired links]', e.message); }
     try { require('./site-stats').prune(); } catch (e) { console.error('[site stats]', e.message); }
     try { require('./visitor-profiles').prune(); } catch (e) { console.error('[visitor profiles]', e.message); }
     try { require('./replays').prune(); } catch (e) { console.error('[replays]', e.message); }
@@ -171,4 +177,4 @@ function start() {
   setInterval(run1, 5 * 60e3).unref();
 }
 
-module.exports = { tick, start };
+module.exports = { tick, start, sweepExpired };

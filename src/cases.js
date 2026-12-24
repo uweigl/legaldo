@@ -21,7 +21,7 @@ const upload = multer({
     destination: UPLOAD_DIR,
     filename: (req, file, cb) => cb(null, crypto.randomBytes(16).toString('hex')),
   }),
-  limits: { fileSize: MAX_FILE_MB * 1024 * 1024, files: 1 },
+  limits: { fileSize: MAX_FILE_MB * 1024 * 1024, files: 1, fields: 20, fieldSize: 100 * 1024 },
   fileFilter: (req, file, cb) => {
     // Some Android phones hand over a photo or a PDF with no ending in its name: the type gives it one
     if (!path.extname(file.originalname) && EXT_OF[file.mimetype]) file.originalname += EXT_OF[file.mimetype];

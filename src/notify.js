@@ -361,13 +361,14 @@ function notify(to, key, p = {}) {
   if (p.noEmail) return;   // the app notice only (e.g. Leo's chats after the first email of the hour: src/leo-chats.js)
   if (TEST) return void outbox.push({ to, key, subject, text, url });
   if (!transport) {
-    // Outside production, print the whole message so links (e.g. password reset) can be used.
-    console.log(PROD ? `[mail not configured] to=${to} :: ${subject}` : `[mail not configured]\nTo: ${to}\nSubject: ${subject}\n${text}\n`);
+    // Outside production, print the whole message so links (e.g. password reset) can be used. In production only which
+    // notice it was: the subject of a sign-in email carries the code, and the log is not the place for it or the address.
+    console.log(PROD ? `[mail not configured] ${key}` : `[mail not configured]\nTo: ${to}\nSubject: ${subject}\n${text}\n`);
     return;
   }
   transport.sendMail({ from: FROM, to, subject, text, headers: AUTOMATIC })
     .then(() => { mailState.lastOk = new Date().toISOString(); })
-    .catch((e) => { mailState.lastFail = { at: new Date().toISOString(), error: String(e.message || e).slice(0, 200) }; console.error(`[mail failed] to=${to} :: ${e.message}`); });
+    .catch((e) => { mailState.lastFail = { at: new Date().toISOString(), error: String(e.message || e).slice(0, 200) }; console.error(`[mail failed] ${key} :: ${e.message}`); });
 }
 
 // For the Despacho's notice: is email set up, and did the latest attempt fail? Kept in memory only (no address,

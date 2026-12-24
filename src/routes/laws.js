@@ -42,7 +42,7 @@ r.get('/leyes', (req, res) => {
   const t = tr(res);
   const raw = String(req.query.q || '').slice(0, 80);
   const q = raw.trim();
-  const tema = leyes.TOPICS[req.query.tema] ? String(req.query.tema) : '';
+  const tema = Object.hasOwn(leyes.TOPICS, String(req.query.tema)) ? String(req.query.tema) : '';
   // The search box asks for the results alone as the visitor types (public/js/law-search.js); the words as typed,
   // so the last one counts as a beginning while it is being written
   const found = q ? lawSearch.results(req.query.parcial ? raw : q + ' ', { lang: res.locals.lang, topic: tema, L: res.locals.L }) : null;

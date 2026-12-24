@@ -125,8 +125,7 @@ function goal(req, name) {
 
 // What page this was: public paths as they are; anything private (one person's pages) only as its area.
 function pageOf(p) {
-  if (/^\/restablecer(\/|$)/.test(p)) return '/restablecer';   // the rest is that person's one-time key
-  if (/^\/(portal|cuenta|documentos|sala|bienvenida|invitacion|empresa\/invitacion|ingresar\/enlace)(\/|$)/.test(p)) return '/portal';
+  if (require('./security').PRIVATE_PAGE.test(p)) return '/portal';
   if (p.length > 120 || !/^\/[\w\-./%~]*$/.test(p)) return '';
   return p.length > 1 ? p.replace(/\/+$/, '') : p;
 }

@@ -158,7 +158,7 @@ r.post('/casos/:id/retirar', ownCase, (req, res) => {
     res.flash('error', 'Este caso ya no se puede retirar desde aquí. Escríbale a su abogado en los mensajes del caso.', 'This case can no longer be withdrawn from here. Write to your lawyer in the case messages.', 'Dieser Fall kann hier nicht mehr zurückgezogen werden. Schreiben Sie Ihrer Anwältin oder Ihrem Anwalt in den Nachrichten des Falls.');
     return res.redirect(`/portal/casos/${c.id}`);
   }
-  const REASONS = { resuelto: 'Ya lo resolví', ahora_no: 'Por ahora no lo necesito', otro: 'Otro motivo' };
+  const REASONS = { __proto__: null, resuelto: 'Ya lo resolví', ahora_no: 'Por ahora no lo necesito', otro: 'Otro motivo' };
   const why = REASONS[req.body.why] || null;
   const note = String(req.body.note || '').trim().slice(0, 500);
   const body = ['Retirado por el cliente antes de contratar.', why, note].filter(Boolean).join(' · ');
@@ -877,12 +877,14 @@ function openable(req) {
 }
 
 // The picture of one page, for the previews and the full-screen viewer (src/previews.js). ?t=1: the small one.
+// The browser may keep it but asks every time (a 304 when nothing changed), so a picture is not shown to whoever uses
+// the device after signing out, nor to someone whose access to the case ended.
 r.get('/archivos/:id/vista', (req, res) => {
   const d = openable(req);
   if (!d) return res.status(404).end();
   require('../previews').page(d, Math.max(1, Number(req.query.p) || 1), req.query.t ? 'thumb' : 'page', (pic) => {
     if (!pic) return res.status(404).end();
-    res.set({ 'Content-Type': pic.type, 'Content-Disposition': 'inline', 'Content-Security-Policy': "default-src 'none'", 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
+    res.set({ 'Content-Type': pic.type, 'Content-Disposition': 'inline', 'Content-Security-Policy': "default-src 'none'", 'Cache-Control': 'private, no-cache', 'X-Content-Type-Options': 'nosniff' });
     res.sendFile(pic.file, { headers: { 'Content-Type': pic.type } });
   });
 });

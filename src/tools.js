@@ -73,7 +73,7 @@ const formation = {
 };
 
 // ---------- business names ----------
-const DESIGNATORS = { srl: 'S. R. L.', eirl: 'E. I. R. L.', sas: 'S. A. S.', sa: 'S. A.' };
+const DESIGNATORS = { __proto__: null, srl: 'S. R. L.', eirl: 'E. I. R. L.', sas: 'S. A. S.', sa: 'S. A.' };
 const RESTRICTED = [
   [/\b(banco|bank|financiera|financiero|ahorros|prestamos)\b/, b('Palabras como «banco» o «financiera» requieren autorización de la autoridad monetaria.', 'Words such as "bank" or "financial" require authorization from the monetary authority.', 'Wörter wie „Bank“ oder „Finanz“ brauchen eine Genehmigung der Währungsbehörde.')],
   [/\b(seguros?|aseguradora|reaseguros?)\b/, b('«Seguros» requiere autorización de la Superintendencia de Seguros.', '"Insurance" requires authorization from the insurance regulator.', '„Versicherung“ braucht eine Genehmigung der Versicherungsaufsicht.')],
@@ -230,7 +230,7 @@ const jobContractCheck = [
 // country. Nothing typed is stored; the letter is built from the query and shown once.
 // The date on the letter is today's in Santo Domingo, not in UTC (a letter written in the evening is not dated tomorrow).
 const hoy = () => require('./i18n').dateFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date());
-const LETTERS = {
+const LETTERS = { __proto__: null,
   renuncia: {
     name: b('Carta de renuncia', 'Resignation letter', 'Kündigungsschreiben'),
     fields: [['nombre', b('Su nombre completo', 'Your full name', 'Ihr vollständiger Name')], ['cedula', b('Su cédula', 'Your ID number', 'Ihre Cédula-Nummer')], ['empresa', b('Nombre de la empresa', 'Company name', 'Name des Unternehmens')], ['puesto', b('Su puesto', 'Your job', 'Ihre Stelle')], ['ultimo', b('Último día de trabajo', 'Last working day', 'Letzter Arbeitstag'), 'date'], ['ciudad', b('Ciudad', 'City', 'Ort')]],

@@ -39,7 +39,7 @@
   <%# asset() adds ?v=<content hash>, so these files can be cached for a year and still change with each deploy (src/perf.js). %>
   <% const A = locals.asset || ((p) => p); %><%# Public pages take public.css, style.css without the office-only rules (scripts/split-css.js); the Oficina Digital and the Despacho take style.css whole %><link rel="stylesheet" href="<%= A(locals.officeCss ? '/css/style.css' : '/css/public.css') %>">
   <script src="<%= A('/js/sound.js') %>" data-kit="<%= A('/js/sound-kit.js') %>" defer></script>
-  <%# replay.js before app.js: it notes which elements the server sent. %><% if (!locals.replayView && !(user && user.role === 'admin') && !/^\/(portal|cuenta|documentos|restablecer|sala|admin|bienvenida|invitacion|empresa\/invitacion|ingresar\/enlace)(\/|$)/.test(path)) { %><script src="<%= A('/js/replay.js') %>" defer></script><% } %>
+  <%# replay.js before app.js: it notes which elements the server sent. %><% if (!locals.replayView && !(user && user.role === 'admin') && !privatePage) { %><script src="<%= A('/js/replay.js') %>" defer></script><% } %>
   <script src="<%= A('/js/app.js') %>" defer></script>
   <% if (user) { %><script src="<%= A('/js/scan.js') %>" defer></script><% } %>
   <script src="<%= A('/js/polish.js') %>" defer></script>
