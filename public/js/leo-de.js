@@ -51,7 +51,7 @@
     ['^(?:mit|wegen) (mein|meinem|meiner|meinen|einem|einer|dem|der)', 'i have a problem with $1'], ['^(?:für|um|wegen) (ein|eine|einen|einem|eines|einer)', 'it is about $1'],
     ['^(ja|jawohl|genau|richtig|klar|doch)(?=$|[ ,.!])', 'yes'],
     ['(bekomme|bekomm|kriege|krieg) ich (auch |noch |trotzdem |dann )*(mein |das |ein |mein anteiliges )?(weihnachtsgeld|weihnachtsgehalt|dreizehntes gehalt|13\\. ?gehalt)', 'how much is my christmas salary'],
-    ['(bekomme|bekomm|kriege|krieg) ich (auch |noch |trotzdem |dann |denn |überhaupt )*(eine |meine |ne )?(abfindung|abfertigung|entschädigung)( von (der firma|meinem chef))?(?=[ ?!.]*$)', 'how much is my severance'],
+    ['(bekomme|bekomm|kriege|krieg) ich (auch |noch |trotzdem |dann |denn |überhaupt )*(eine |meine |ne )?(abfindung|abfertigung|entschädigung)( von (der firma|meinem chef))?(?=[ ?!.]*$)', 'how can i calculate my severance'],
     ['(mein|meine) (bruder|schwester|geschwister) (unterschreibt|unterschreiben)? ?nicht (unterschreibt|unterschreiben|mitmacht|mitmachen|zustimmt)?', 'my brother will not sign the inheritance'],
     ['es geht (mir )?(um|darum)|es handelt sich um', 'it is about'], ['es gibt', 'there is'],
     ['welche rechte (habe ich|hat man|haben wir)( als)?', 'what rights do i have as a'],
