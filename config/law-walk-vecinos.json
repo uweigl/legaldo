@@ -1,149 +1,186 @@
 {
 "abuela": {
+"de": "Ach, wie schön, dass Sie da sind!",
 "en": "Oh, how good that you came!",
 "es": "¡Ay, qué bueno que vino!"
 },
 "abuelo": {
+"de": "Setzen Sie sich, es weht ein Lüftchen.",
 "en": "Sit a while, there is a breeze.",
 "es": "Siéntese un rato, que hay brisa."
 },
 "baile": {
+"de": "Eine kleine Drehung!",
 "en": "One little spin!",
 "es": "¡Una vueltecita!"
 },
 "bandera": {
+"de": "Sehen Sie: Da steigt sie auf.",
 "en": "Look: up it goes.",
 "es": "Mire: ya va subiendo."
 },
 "barrer": {
+"de": "Nur herein, es ist frisch gefegt.",
 "en": "Come in, it is all swept.",
 "es": "Pase, pase, que está limpio."
 },
 "bote": {
+"de": "Stück für Stück entsteht ein Boot.",
 "en": "Bit by bit you build a boat.",
 "es": "Poco a poco se hace un bote."
 },
 "brinca": {
+"de": "Zählen Sie mit: eins, zwei, drei!",
 "en": "Count with me: one, two, three!",
 "es": "¡Cuente conmigo: uno, dos, tres!"
 },
 "buenas": {
+"de": "Guten Morgen! Gut geschlafen?",
 "en": "Good morning! How did you sleep?",
 "es": "¡Buenas! ¿Cómo amaneció?"
 },
 "buenosdias": {
+"de": "Guten Morgen!",
 "en": "Good morning!",
 "es": "¡Buenos días!"
 },
 "capicua": {
+"de": "Capicúa! Das Spiel ist aus!",
 "en": "Capicúa! That is the game!",
 "es": "¡Capicúa!"
 },
 "chichigua": {
+"de": "Schauen Sie, mein Drachen!",
 "en": "Look at my kite!",
 "es": "¡Mire mi chichigua!"
 },
 "colmado": {
+"de": "Ein Käffchen, bitte.",
 "en": "One little coffee, please.",
 "es": "Deme un cafecito, por favor."
 },
 "conuco": {
+"de": "Seien Sie gegrüßt! Heute wird gepflanzt.",
 "en": "Hello! Today we plant.",
 "es": "¡Saludos! Hoy se siembra."
 },
 "descanso": {
+"de": "Ich bin schon einmal ganz herum.",
 "en": "I have been all the way round.",
 "es": "Yo ya di la vuelta completa."
 },
 "escuela": {
+"de": "Schnell, es klingelt gleich!",
 "en": "Hurry, the bell is ringing!",
 "es": "¡Vamos, que suena el timbre!"
 },
 "gol": {
+"de": "Tooor!",
 "en": "Goooal!",
 "es": "¡Goool!"
 },
 "juega": {
+"de": "Spielen Sie mit mir?",
 "en": "Will you play with me?",
 "es": "¿Juega conmigo?"
 },
 "leer": {
+"de": "Ich lese gerade. Das ist so gut!",
 "en": "I am reading. It is so good!",
 "es": "Estoy leyendo. ¡Está buenísimo!"
 },
 "maestra": {
+"de": "Herzlich willkommen!",
 "en": "Welcome!",
 "es": "¡Bienvenido, bienvenida!"
 },
 "marchanta": {
+"de": "Mangos! Ananas!",
 "en": "Mangoes! Pineapples!",
 "es": "¡Llevo mango, llevo piña!"
 },
 "mezcla": {
+"de": "Der Mörtel wartet nicht.",
 "en": "The mortar will not wait.",
 "es": "La mezcla no espera."
 },
 "muelle": {
+"de": "Vorsicht, ich trage schwer!",
 "en": "Coming through, heavy load!",
 "es": "¡Permiso, que voy cargado!"
 },
 "museo": {
+"de": "Nur herein, fühlen Sie sich wie zu Hause.",
 "en": "Come on in, make yourself at home.",
 "es": "Pase adelante, está en su casa."
 },
 "noches": {
+"de": "Guten Abend, liebe Nachbarschaft.",
 "en": "Good evening, neighbour.",
 "es": "Buenas noches, vecino, vecina."
 },
 "pared": {
+"de": "Stein auf Stein, und schön gerade.",
 "en": "Block by block, nice and straight.",
 "es": "Bloque a bloque, y derechito."
 },
 "pesca": {
+"de": "Heute beißen sie an.",
 "en": "They are biting today.",
 "es": "Hoy están picando."
 },
 "plano": {
+"de": "Hier kommen die Fenster hin.",
 "en": "The windows go here.",
 "es": "Aquí van las ventanas."
 },
 "puertas": {
+"de": "Mit welcher Tür fangen wir an?",
 "en": "Which door shall we try first?",
 "es": "¿Por cuál puerta empezamos?"
 },
 "rampa": {
+"de": "Über die Rampe komme ich allein her.",
 "en": "With the ramp, I get here on my own.",
 "es": "Por la rampa llego yo solo."
 },
 "sereno": {
+"de": "Guten Abend! Alles ruhig.",
 "en": "Good evening! All is calm.",
 "es": "¡Buenas noches! Todo en calma."
 },
 "siembra": {
+"de": "Hier kommt Maniok hin, dort Kochbananen.",
 "en": "Cassava here, and plantains over there.",
 "es": "Aquí va la yuca, y allí el plátano."
 },
 "son": {
+"de": "Das Lied ist für Sie.",
 "en": "This one is for you.",
 "es": "Esta se la toco a usted."
 },
 "tinta": {
+"de": "Einen Moment, die Tinte ist noch feucht.",
 "en": "One moment, the ink is still wet.",
 "es": "Un momento, que la tinta está fresca."
 },
 "tribunal": {
+"de": "Treten Sie ein, dieses Haus gehört allen.",
 "en": "Come in, this house is everyone’s.",
 "es": "Pase, esta casa es de todos."
 },
 "trucano": {
+"de": "Nicht auf die Linie treten!",
 "en": "Don’t step on the line!",
 "es": "¡Sin pisar la raya!"
 },
 "velada": {
+"de": "Bitte leise sprechen.",
 "en": "Please keep your voice down.",
 "es": "Hablen bajito, por favor."
 },
 "vista": {
+"de": "Sehen Sie, wie schön die Stadt aussieht.",
 "en": "Look how pretty the city is.",
 "es": "Mire qué bonita se ve la ciudad."
 }
