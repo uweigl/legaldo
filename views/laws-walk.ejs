@@ -2,7 +2,7 @@
 <%
   const A = locals.asset || ((p) => p);
   const lineLang = (h) => (lang === 'de' && !h.de ? ' lang="en"' : '');
-  const files = { gl: A('/js/camino-gl.js'), eras: A('/js/camino-eras.js'), leo: A('/camino/leo.bin'), puerta: A('/camino/puerta.bin'), mats: {}, scenes: {} };
+  const files = { gl: A('/js/camino-gl.js'), eras: A('/js/camino-eras.js'), vida: A('/js/camino-vida.js'), cast: A('/camino/vida.bin'), leo: A('/camino/leo.bin'), puerta: A('/camino/puerta.bin'), mats: {}, scenes: {} };
   mats.forEach((n) => { files.mats[n] = [A('/camino/' + n + '.webp'), A('/camino/' + n + '-h.webp')]; });
   eras.forEach((e) => { files.scenes[e.id] = [A('/camino/' + e.id + '.bin'), A('/camino/' + e.id + '.webp')]; });
   const card = (m, inside) => { %>
@@ -45,6 +45,7 @@
       <div class="cm-era-h"><img src="<%= A('/img/camino/' + e.id + '.webp') %>" alt="" width="640" height="400" loading="lazy" decoding="async"><p class="cm-era-y"><%= e.from %></p><div><h3 id="t-<%= e.id %>"><%= L(e.name) %></h3><p><%= L(e.place) %></p></div><button type="button" class="btn btn-ghost" data-cm-from="<%= i %>" hidden><%= tr('Caminar aquí', 'Walk here', 'Hier gehen') %><span class="sr-only">: <%= e.from %></span></button></div>
       <details><summary><%= tr('Leer sus cinco paradas', 'Read its five stops', 'Die fünf Stationen lesen') %></summary><div class="cm-cards"><% e.stops.forEach((m) => card(m, false)); %></div></details>
     </section><% }) %>
+    <p class="cm-on-to"><%= tr('La gente del paseo no tiene rostro, como las muñecas de barro dominicanas: puede ser cualquiera de nosotros. Tóquela, y le saluda.', 'The people on the walk have no face, like Dominican clay dolls: they could be any of us. Touch them and they greet you.', 'Die Menschen im Spaziergang haben kein Gesicht, wie die dominikanischen Tonpuppen: Es könnte jeder von uns sein. Tippen Sie sie an, und sie grüßen Sie.') %></p>
     <p class="cm-on-to"><%= tr('Cada época, con todas sus leyes y fechas, está en', 'Each era, with all its laws and dates, is in', 'Jede Epoche mit all ihren Gesetzen und Daten steht in') %> <a href="/leyes/historia"><%= tr('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte') %></a>.</p>
   </div></section>
 
@@ -65,6 +66,7 @@
       <button type="button" class="btn cm-next" data-cm-next><span class="cm-n1"><%= tr('Siguiente parada', 'Next stop', 'Nächste Station') %></span><span class="cm-n3"><%= tr('Pasar la puerta', 'Go through the door', 'Durch die Tür gehen') %></span><span class="cm-n2"><%= tr('Volver a 1844', 'Back to 1844', 'Zurück nach 1844') %></span></button>
       <button type="button" class="btn cm-end" data-cm-mine><%= tr('Su año, sus derechos', 'Your year, your rights', 'Ihr Jahr, Ihre Rechte') %></button>
     </nav>
+    <p class="cm-hi" data-cm-hi data-words="<%= JSON.stringify(vida) %>" aria-hidden="true" hidden></p>
     <div class="cm-eras" id="cm-eras" data-cm-list hidden><p><strong><%= tr('¿A qué época vamos?', 'Which era shall we visit?', 'In welche Epoche gehen wir?') %></strong></p><ul><% eras.forEach((e, i) => { %><li><button type="button" data-cm-to="<%= i %>"><strong><%= e.from %></strong> <%= L(e.name) %></button></li><% }) %></ul></div>
     <div class="cm-veil" data-cm-veil aria-hidden="true"></div>
   </dialog>

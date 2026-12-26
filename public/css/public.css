@@ -324,6 +324,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .sig-line { border-top: 1px solid #111; margin-bottom: 0.4rem; }
 .sig-role { font-weight: 700; }
 .sig-id { font-size: 0.9em; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; line-height: 1.5; }
 @media (max-width: 960px) {
   .doc-layout { grid-template-columns: 1fr; }
 }
@@ -1918,6 +1919,7 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .ux7-live.is-bad { color: var(--coral-dark, #a50e1f); }
 .ux7-preview .ux7-sample { margin-top: 1rem; }
 @media (max-width: 700px) {
+  [data-ux7-editor] textarea.mono { font-size: 16px; }
   .ux7-editor-actions .btn { flex: 1 1 100%; }
 }
 /* --- UX layer 8 --- */
@@ -6858,6 +6860,8 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-say { position: absolute; top: max(0.9rem, env(safe-area-inset-top)); left: 0.9rem; right: 8.2rem; pointer-events: none; z-index: 1; }
 .cm-say p { width: fit-content; max-width: 25rem !important; margin: 0; padding: 0.65rem 0.95rem; border-radius: 4px 16px 16px 16px; background: rgba(255, 250, 238, 0.96); color: #22303f; font-size: 1.05rem; line-height: 1.4; animation: cm-in 0.35s ease both; }
 @keyframes cm-in { from { opacity: 0; transform: translateY(-6px); } }
+.cm-hi { position: absolute; left: 0; top: 0; width: max-content; max-width: min(15rem, calc(100% - 1rem)) !important; margin: 0; padding: 0.35rem 0.75rem; border-radius: 14px 14px 14px 4px; background: rgba(255, 250, 238, 0.96); color: #22303f; font: 600 1rem/1.35 var(--sans, inherit); box-shadow: 0 3px 14px rgba(0, 0, 0, 0.35); pointer-events: none; animation: cm-fade 0.25s ease both; }
+@keyframes cm-fade { from { opacity: 0; } }
 .cm-tip { position: absolute; left: 50%; bottom: calc(8.7rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(24rem, calc(100% - 2rem)) !important; margin: 0; text-align: center; font-weight: 600; line-height: 1.4; text-shadow: 0 1px 3px #000, 0 0 16px #000; pointer-events: none; transition: opacity 0.6s; }
 .is-used .cm-tip, .has-card .cm-tip { opacity: 0; }
 .cm-mouse { display: none; }

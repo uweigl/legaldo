@@ -95,6 +95,13 @@
     o.page = function (at, amp, p) { puff(at, 0.4, amp, p, 900, 6000, function (x) { return Math.pow(Math.sin(Math.PI * Math.pow(x, 0.6)), 1.4) * (0.45 + 0.55 * Math.pow(Math.abs(Math.sin(x * 23 + 4 * x * x)), 3)); }); puff(at + 0.38, 0.05, amp * 0.8, p, 300, 2000, function (x) { return Math.pow(1 - x, 2); }); };
     o.buzz = function (at, amp, p) { [0, 0.34].forEach(function (d) { tone(at + d, 0.22, amp, p, function () { return 172; }, function (x) { return ease(x, 0.08, 0.1); }, [1, 0.6, 0.7, 0.3, 0.3, 0.12]); }); };
     o.chime = function (at, amp, p) { mode(at, 1174.7, amp, 0.16, p); mode(at + 0.11, 1760, amp * 0.9, 0.24, p); };
+    // ---- Close by, for the 3D walk: animals, tools, a guitar ----
+    o.call = function (at, dur, amp, p, f, env, h) { tone(at, dur, amp, p, f, env, h); };
+    o.bark = function (at, amp) { tone(at, 0.17, amp, 0, function (x) { return 330 + 250 * Math.sin(Math.PI * Math.pow(x, 0.6)); }, function (x) { return ease(x, 0.08, 0.55) * (1 + 0.35 * Math.sin(x * 260)); }, [0.6, 1, 0.9, 0.55, 0.4, 0.25, 0.12]); puff(at, 0.12, amp * 1.6, 0, 500, 2600, function (x) { return Math.pow(1 - x, 1.6) * Math.min(1, x * 14); }); };
+    o.cluck = function (at, amp, up) { tone(at, up ? 0.26 : 0.075, amp, 0, function (x) { return up ? 540 + 420 * Math.sin(Math.PI * x * 0.8) : 620 - 170 * x; }, function (x) { return ease(x, 0.12, 0.5) * (1 + 0.3 * Math.sin(x * 190)); }, [0.7, 1, 0.6, 0.35, 0.2]); };
+    o.pluck = function (at, f, amp, p, tau) { [1, 0.62, 0.38, 0.27, 0.14, 0.1, 0.05].forEach(function (a, k) { mode(at, f * (k + 1) * (1 + 0.0004 * k * k), amp * a, (tau || 0.55) / (1 + k * 0.55), p); }); puff(at, 0.008, amp * 1.4, p, 1200, 6000, function (x) { return 1 - x; }); };
+    o.wood = function (at, amp) { mode(at, 410, amp, 0.035, 0); mode(at, 920, amp * 0.6, 0.02, 0); mode(at, 1730, amp * 0.3, 0.012, 0); puff(at, 0.014, amp * 1.6, 0, 600, 5000, function (x) { return 1 - x; }); };
+    o.flap = function (at, amp) { puff(at, 0.055, amp, pick(-0.4, 0.4), 250, 2600, function (x) { return Math.pow(Math.sin(Math.PI * Math.sqrt(x)), 2); }); };
     return o;
   }
 
@@ -102,8 +109,8 @@
 
   // name: [seconds, gain (set by measurement, see scripts/sound-demo.js), wet, size of the space, brightness of its echo, score]
   var SCENES = {
-    // The road at first light: palms, a far rooster, steps on earth
-    camino: [16, 0.923, 0.12, 1.8, 2500, function (r) { r.air(0.065, 500, 3400, slow(2, 0.75)); r.crickets(0.9, 4150, 0.02, -0.7); for (var i = 0; i < 9; i++) r.step(1 + i * 0.62, 0.42, i % 2 ? 0.14 : -0.14); r.rooster(9.2, 0.03, 0.75); r.bird(3.1, 0.07, -0.6); r.bird(7.4, 0.05, 0.5, 1); r.bird(12.3, 0.06, 0.8); r.bird(14.2, 0.05, -0.4, 1); }],
+    // The road at first light: palms, a far rooster (the steps are the visitor's own)
+    camino: [16, 0.923, 0.12, 1.8, 2500, function (r) { r.air(0.065, 500, 3400, slow(2, 0.75)); r.crickets(0.9, 4150, 0.02, -0.7); r.rooster(9.2, 0.03, 0.75); r.bird(3.1, 0.07, -0.6); r.bird(7.4, 0.05, 0.5, 1); r.bird(12.3, 0.06, 0.8); r.bird(14.2, 0.05, -0.4, 1); }],
     // 1844: night, a lantern, a quill, a bell far away
     republica: [16, 0.596, 0.34, 1.5, 2600, function (r) { r.air(0.2, 200, 1100, slow(2, 0.6)); r.crickets(0.62, 4420, 0.03, -0.75); r.crickets(1.07, 3950, 0.022, 0.8); [1.2, 4.9, 7.7, 11.6, 14.1].forEach(function (t, i) { r.frog(t, 0.05, i % 2 ? 0.7 : -0.55); }); r.crackle(64, 0.7, -0.35); r.pen(2.3, 7, 0.75, 0.2); r.pen(5.2, 9, 0.7, 0.24); r.pen(9.9, 6, 0.75, 0.2); r.bell(12, 392, 0.075, 0.5, 1.3); }],
     // 1884: the harbour
@@ -129,8 +136,27 @@
     'c-todos-cuentan': [1.6, 0.653, 0.18, 1.5, 3200, function (r) { r.schoolbell(0, 0.65, 0.05, 0.1); }],
     'c-la-persona-primero': [1.9, 0.394, 0.24, 1.3, 3000, function (r) { r.page(0, 0.7, 0); r.dove(0.5, 0.0, 0); r.bird(0.62, 0.08, 0.4); }],
     'c-hoy': [1.5, 0.537, 0.16, 1, 2800, function (r) { r.buzz(0, 0.12, 0.1); r.chime(0.62, 0.09, 0.1); }],
+    // Near ones for the 3D walk: v- a neighbour, an animal or a tool; p- the visitor's own steps on that ground
+    'v-perro': [0.9, 0.306, 0.16, 1.2, 3400, function (r) { r.bark(0.02, 0.3); r.bark(0.34, 0.24); }],
+    'v-gato': [1.1, 0.659, 0.14, 1.1, 3600, function (r) { r.call(0.02, 0.72, 0.2, 0, function (x) { return 520 + 330 * Math.sin(Math.PI * Math.pow(x, 0.7)) - 60 * x; }, function (x) { return Math.pow(Math.sin(Math.PI * Math.pow(x, 0.75)), 1.3); }, [0.8, 1, 0.7, 0.5, 0.22, 0.1]); }],
+    'v-gallina': [1.6, 0.459, 0.14, 1.3, 3200, function (r) { [0, 0.16, 0.31, 0.47].forEach(function (t) { r.cluck(t + 0.01, 0.2 * r.pick(0.7, 1)); }); r.cluck(0.66, 0.26, true); for (var i = 0; i < 7; i++) r.flap(0.05 + i * 0.085, 0.35); }],
+    'v-pollito': [0.8, 1.3, 0.1, 1, 4200, function (r) { [0, 0.17, 0.38].forEach(function (t) { r.call(t + 0.01, 0.08, 0.2, 0, function (x) { return 3300 + 900 * Math.sin(Math.PI * x); }, function (x) { return Math.sin(Math.PI * x); }); }); }],
+    'v-gallo': [2.2, 0.435, 0.2, 2, 2800, function (r) { r.rooster(0.02, 0.2, 0); }],
+    'v-burro': [3.2, 0.365, 0.2, 1.8, 2400, function (r) { for (var i = 0; i < 4; i++) { r.puff(0.02 + i * 0.68, 0.3, 0.5 - 0.06 * i, 0, 500, 2600, function (x) { return Math.sin(Math.PI * x); }); r.call(0.32 + i * 0.68, 0.36, 0.2 - 0.03 * i, 0, function (x) { return 390 - 150 * x; }, function (x) { return Math.min(1, x * 9) * Math.pow(1 - x, 0.6) * (1 + 0.55 * Math.sin(x * 150)); }, [0.6, 0.9, 1, 0.8, 0.6, 0.4, 0.25, 0.15]); } }],
+    'v-gaviota': [2, 0.819, 0.2, 2, 3000, function (r) { r.gull(0.02, 0.2, 0); }],
+    'v-alas': [1.3, 1.254, 0.14, 1.6, 3000, function (r) { for (var i = 0; i < 26; i++) r.flap(0.01 + i * 0.036 + r.pick(0, 0.015), 0.5 * Math.pow(1 - i / 27, 1.2)); }],
+    'v-martillo': [0.6, 0.413, 0.14, 1.3, 3000, function (r) { r.hammer(0.005, 0.3, 0); }], 'v-madera': [0.35, 0.489, 0.16, 1.1, 2800, function (r) { r.wood(0.005, 0.4); }],
+    'v-azada': [0.6, 0.622, 0.1, 1.4, 2600, function (r) { r.hoe(0.005, 0.4, 0); }], 'v-escoba': [0.7, 1.353, 0.08, 1, 4000, function (r) { r.puff(0.01, 0.55, 0.6, 0, 1800, 6500, function (x) { return Math.pow(Math.sin(Math.PI * Math.pow(x, 0.7)), 1.6) * (0.7 + 0.3 * Math.sin(x * 75)); }); }],
+    'v-paleta': [0.9, 1.244, 0.12, 1.2, 3400, function (r) { r.trowel(0.01, 0.6, 0); }], 'v-sello': [0.4, 0.486, 0.2, 0.9, 2600, function (r) { r.mode(0.005, 128, 0.5, 0.05, 0, 0.5); r.mode(0.005, 340, 0.3, 0.025, 0); r.puff(0.005, 0.03, 0.8, 0, 300, 2600, function (x) { return Math.pow(1 - x, 2); }); }],
+    'v-mecedora': [0.75, 0.805, 0.12, 0.9, 2800, function (r) { r.creak(0.02, 0.5, 0.3, 0); }], 'v-domino': [0.4, 0.347, 0.12, 1, 4200, function (r) { r.wood(0.004, 0.5); r.mode(0.004, 2650, 0.25, 0.02, 0); r.wood(0.055, 0.12); }],
+    'v-pelota': [0.4, 0.483, 0.1, 1.3, 2600, function (r) { r.mode(0.005, 118, 0.6, 0.05, 0, 0.9); r.mode(0.005, 390, 0.2, 0.022, 0); r.puff(0.005, 0.025, 0.5, 0, 400, 2500, function (x) { return 1 - x; }); }],
+    // Two chords and a walk down, strummed off the beat; a tune of our own
+    'v-guitarra': [8.6, 0.314, 0.2, 1.1, 3000, function (r) { var A = [110, 220, 261.6, 329.6, 440], D = [146.8, 220, 293.7, 349.2, 440], E7 = [82.4, 246.9, 293.7, 415.3, 493.9], b = 0.25; [A, A, D, D, E7, E7, A, A].forEach(function (c, k) { var t = 0.02 + k * 4 * b; r.pluck(t, c[0], 0.24, -0.2, 0.7); [1, 2, 3, 4, 3, 2].forEach(function (n, i) { r.pluck(t + b * (0.5 + i * 0.58) + r.pick(0, 0.008), c[n], 0.13 * r.pick(0.8, 1), 0.2, 0.42); }); }); [440, 415.3, 392, 349.2, 329.6].forEach(function (f, i) { r.pluck(7.1 + i * 0.125, f * 2, 0.12, 0.3, 0.3); }); }],
+    'p-piedra': [0.3, 0.623, 0.16, 1.3, 3200, function (r) { r.mode(0.005, 165, 0.25, 0.022, 0); r.mode(0.005, 720, 0.10, 0.01, 0); r.puff(0.005, 0.05, 0.6, 0, 500, 3800, function (x) { return Math.pow(1 - x, 2); }); r.puff(0.075, 0.06, 0.3, 0, 1400, 5200, function (x) { return Math.sin(Math.PI * x); }); }],
+    'p-tierra': [0.35, 1.331, 0.06, 1.3, 3200, function (r) { r.step(0.005, 0.6, 0); }],
+    'p-loza': [0.32, 0.493, 0.3, 1.1, 3400, function (r) { r.mode(0.005, 235, 0.3, 0.018, 0); r.mode(0.005, 1180, 0.14, 0.009, 0); r.puff(0.005, 0.02, 0.6, 0, 700, 5000, function (x) { return 1 - x; }); r.mode(0.08, 310, 0.12, 0.014, 0); r.puff(0.08, 0.02, 0.25, 0, 900, 5000, function (x) { return 1 - x; }); }],
   };
-  var api = { rate: SR, names: Object.keys(SCENES), render: function (name) { var s = SCENES[name], cue = /^c-/.test(name), r = Place(s[0], !cue, 18440227); s[5](r); return r.finish(s[1], s[2], s[3], s[4]); } };
+  var api = { rate: SR, names: Object.keys(SCENES), render: function (name) { var s = SCENES[name], cue = /^[cpv]-/.test(name), r = Place(s[0], !cue, 18440227); s[5](r); return r.finish(s[1], s[2], s[3], s[4]); } };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.onmessage = function (e) { if (!SCENES[e.data]) return; var x = api.render(e.data); root.postMessage({ name: e.data, rate: SR, ch: x }, [x[0].buffer, x[1].buffer]); };
 })(typeof self === 'undefined' ? this : self);

@@ -50,3 +50,23 @@ test('the walk: shapes and what reads them agree', async () => {
   }
   assert.ok(!/blob:|eval\(|WebAssembly/.test(gl));   // the site's content policy allows none of them
 });
+
+test('the walk: the neighbours agree with their shapes, their bones and their words', async () => {
+  const window = {}; require('node:vm').runInNewContext(fs.readFileSync(path.join(PUB, 'js/camino-vida.js'), 'utf8'), { window, Math, Float32Array, Set, Object, performance });
+  const ERAS = window.CaminoVida.ERAS, h = open('camino/vida.bin'), words = require('../config/law-walk-vida'), said = new Set(), worn = new Set(); assert.deepEqual(Object.keys(ERAS).sort(), [...IDS].sort());
+  for (const id of IDS) {
+    const cast = ERAS[id].cast(); assert.ok(cast.some((a) => /^(hombre|mujer|moderna|dama)$/.test(a.m)), id + ' has people');
+    for (const a of cast) {
+      const body = h.models[a.body || a.m]; assert.ok(body, id + ' ' + a.m); if (a.say) said.add(a.say);
+      for (const w of [...(a.wear || []), ...(a.hold || [])]) { worn.add(w); assert.ok(h.models[w], id + ' ' + w); for (const b of h.models[w].bones) assert.ok(body.bones.some((q) => q[0] === b[0]), w + ' hangs from ' + b[0] + ' of ' + a.m); }
+    }
+  }
+  assert.ok(ERAS['ciudad-trujillo'].quiet, 'those years stay sober: nobody chats'); assert.ok(worn.size > 10);
+  assert.deepEqual([...said].filter((k) => !words[k]), []); assert.deepEqual(Object.keys(words).filter((k) => !said.has(k)), []);
+  for (const k of Object.keys(words)) for (const l of ['es', 'en', 'de']) assert.ok(words[k][l] && words[k][l].length < 48, k + ' ' + l);
+  // every corner names a bone its shape has, and every face a corner that exists
+  const [vs, ts] = h.bufs, st = h.stride; for (const [n, m] of Object.entries(h.models)) for (let k = 0; k < m.n; k++) { const i = ts.readUInt16LE((m.i + k) * 2), o = (m.v + i) * st; assert.ok(o + st <= vs.length, n); if (vs[o + 6] >= m.bones.length || vs[o + 7] >= m.bones.length) assert.fail(n + ' bone'); }
+  const f = await files(); for (const k of ['vida', 'cast']) { const r = await get(f[k]); assert.equal(r.status, 200, k); }
+  assert.ok(zlib.gzipSync(fs.readFileSync(path.join(PUB, 'camino/vida.bin'))).length < 600e3);
+  for (const l of ['es', 'en', 'de']) assert.ok((await (await get('/leyes/historia/camino?hl=' + l)).text()).includes(words.abuela[l]), l);
+});

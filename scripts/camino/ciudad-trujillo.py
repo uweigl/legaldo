@@ -17,7 +17,7 @@ for s in (-1, 1): box((s * W - (0 if s < 0 else .05), -7, 1.05), (s * W + (.05 i
 # lamps and slow fans
 for i, y in enumerate((1.8, 9.0, 16.2, 23.4, 30.6, 37.8)):
     lathe((0, y, 3.02), [(.001, .16), (.05, .16), (.06, .10), (.25, .02), (.26, 0), (.24, .005), (.001, .06)], FLAT, '#2f4a3f', 120, 22); pipe([(0, y, 3.16), (0, y, H)], .012, FLAT, '#3a332a', 60, 5); lathe((0, y, 2.97), [(.001, 0), (.045, .02), (.05, .06), (.03, .10)], GLOW, '#ffd58a', 0, 10); glows.append([0, y, 3.0, .45, i]); lamps.append(((0, y, 2.86), 34, .10))
-for y in (5.4, 19.8, 34.2): prop('ceiling_fan', (0, y, 3.25), 20 + y * 7, scale=1.25, tris=900)
+# (the fans turn: vida.py 'ventilador', camino-vida.js)
 # ---------- 1: the typewriter in the middle of its page ----------
 def typewriter(o, rot):
     with at(o, rot):

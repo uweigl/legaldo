@@ -212,7 +212,7 @@ r.get('/leyes/historia', (req, res) => {
 });
 
 // The 3D walk through the eight eras (config/law-walk.js, views/laws-walk.ejs, public/js/camino.js). ?epoca=<id> starts there.
-const WALK = require('../../config/law-walk');
+const WALK = require('../../config/law-walk'), VIDA = require('../../config/law-walk-vida');
 const WALK_PICS = require('node:fs').readdirSync(require('node:path').join(__dirname, '../../public/camino')).filter((f) => /-h\.webp$/.test(f)).map((f) => f.slice(0, -7));
 r.get('/leyes/historia/camino', (req, res) => {
   const t = tr(res);
@@ -227,7 +227,7 @@ r.get('/leyes/historia/camino', (req, res) => {
       'Eight Dominican eras in 3D: walk with Leo from a street in 1844 to a rooftop today and touch the 40 laws and moments that changed people’s lives.',
       'Acht dominikanische Epochen in 3D: Gehen Sie mit Leo von einer Straße 1844 bis zu einer Dachterrasse heute und berühren Sie 40 Gesetze und Momente, die das Leben veränderten.'),
     ogImage: '/img/camino/compartir.jpg',   // no words on it: one for the three languages
-    eras, at: Math.max(0, at), mats: WALK_PICS,
+    eras, at: Math.max(0, at), mats: WALK_PICS, vida: Object.fromEntries(Object.entries(VIDA).map(([k, x]) => [k, x[res.locals.lang] || x.es])),
     birth: E.BIRTH.map((x) => ({ year: x.year, law: x.law, text: x[res.locals.lang] || x.es })),
   });
 });

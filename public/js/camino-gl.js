@@ -136,8 +136,12 @@ void main() {
   // The map holds three lights one above the other (open sky, moon, lamps); the hour decides how much of each there is.
   const STREET_V = HEAD + `
 layout(location=0) in vec3 p; layout(location=1) in float lay; layout(location=2) in vec3 n; layout(location=3) in vec2 uv; layout(location=4) in vec2 lm; layout(location=5) in vec4 c; layout(location=6) in vec4 vl;
-uniform mat4 uVP, uAt; uniform float uP, uUV; out vec3 vP, vN, vC, vL; out vec2 vUV, vLM; out float vG, vS; flat out int vLay;
-void main() { vP = (uAt * vec4(p / uP, 1)).xyz; vN = mat3(uAt) * n; vUV = uv / uUV; vLM = lm; vC = c.rgb; vG = c.a; vL = vl.rgb; vS = vl.a; vLay = int(lay + .5); gl_Position = uVP * vec4(vP, 1); }`;
+uniform mat4 uVP, uAt; uniform float uP, uUV, uTime, uWind; out vec3 vP, vN, vC, vL; out vec2 vUV, vLM; out float vG, vS; flat out int vLay;
+void main() { vP = (uAt * vec4(p / uP, 1)).xyz;
+  // leaves and grass (small green faces of the plain layer) move with the wind, more the higher they stand
+  float leaf = lay > 6.5 && lay < 7.5 && abs(c.a * 255. - 30.) < 11. && c.g > c.r * 1.12 && c.g > c.b * 1.25 && vl.a > .5 ? uWind : 0.;
+  if (leaf > 0.) { float gust = sin(uTime * .9 + vP.x * .35 + vP.z * .28) * .6 + .7, hi = clamp(vP.y * .9, 0., 2.2); vP += leaf * hi * gust * vec3(.022 * sin(uTime * 1.7 + vP.x + vP.z * 1.3) + .009 * sin(uTime * 5.1 + vP.x * 9. + vP.y * 7.), .006 * sin(uTime * 4.3 + vP.z * 8.), .014 * sin(uTime * 2.1 + vP.z * 1.7)); }
+  vN = mat3(uAt) * n; vUV = uv / uUV; vLM = lm; vC = c.rgb; vG = c.a; vL = vl.rgb; vS = vl.a; vLay = int(lay + .5); gl_Position = uVP * vec4(vP, 1); }`;
   const STREET_F = HEAD + 'precision mediump sampler2DArray;\n' + LIGHT + `
 in vec3 vP, vN, vC, vL; in vec2 vUV, vLM; in float vG, vS; flat in int vLay; out vec4 o;
 uniform sampler2DArray uPic, uHigh; uniform sampler2D uLM; uniform vec3 uWarm, uDawnC, uDawnD; uniform vec3 uOutAt, uSelf; uniform float uOut, uRel[7], uWet[7];
@@ -227,7 +231,7 @@ void main() {
   const TIN_F = HEAD + LIGHT + SHADE + 'in vec3 vC; out vec4 o; uniform float uAlpha; void main() { vec3 n = normalize(vN); if (vC.r > .9) { o = vec4(film(vec3(3.2, 1.7, .55) * uAlpha), 1); return; } o = vec4(film(fog(lit(vC, n, 1., .1, .7, .8), vP)), 1); }';
 
   function Engine(canvas) {
-    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false, stencil: true });
     if (!gl) return null;
     const prog = (v, f) => {
       const p = gl.createProgram();
@@ -241,7 +245,7 @@ void main() {
     const attr = (i, n, type, norm, stride, off, div) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, norm, stride, off); if (div) gl.vertexAttribDivisor(i, div); };
     // a file of ours: its length, a JSON header, then the buffers one after the other
     const open = (ab) => { const n = new DataView(ab).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 4, n))); let o = 4 + n; h.bufs = h.sizes.map((s) => { const b = new Uint8Array(ab, o, s); o += s + (-s & 3); return b; }); return h; };
-    const E = { gl, M, prog, buf, attr, open, HEAD, LIGHT };
+    const E = { gl, M, prog, buf, attr, open, HEAD, LIGHT, SHADE };
 
     E.leo = (ab) => {
       const h = open(ab), F = prog(FEATHER_V, FEATHER_F), D = prog(SOLID_V, SOLID_F), NU = 2, NV = 5, g = [], ix = [];

@@ -44,16 +44,19 @@ test('the player knows the same names, and the pages and the server ask only for
 
 test('the history page: one scene for every era and one sound for its cards, as quiet as the rest, looping without a seam', async () => {
   const amb = require('../public/js/historia-ambiente'), { ERAS } = require('../config/law-eras');
-  assert.deepEqual([...amb.names].sort(), ['camino', ...ERAS.flatMap((e) => [e.id, 'c-' + e.id])].sort());
+  assert.deepEqual(amb.names.filter((n) => !/^[pv]-/.test(n)).sort(), ['camino', ...ERAS.flatMap((e) => [e.id, 'c-' + e.id])].sort());
+  // the 3D walk's near sounds: every one a neighbour, an animal or a tool makes, and a step for every ground
+  global.window = {}; require('../public/js/camino-vida.js'); require('../public/js/camino-eras.js'); const vida = global.window.CaminoVida.ERAS, eras = global.window.CaminoEras; delete global.window;
+  const near = [...new Set([...Object.values(vida).flatMap((e) => e.cast().map((a) => a.snd).filter(Boolean)), 'v-pelota', ...Object.values(eras).map((e) => 'p-' + e.ground)])]; assert.deepEqual(amb.names.filter((n) => /^[pv]-/.test(n)).sort(), near.sort());
   for (const name of amb.names) {
-    const cue = name.startsWith('c-'), ch = amb.render(name);
+    const cue = /^[cpv]-/.test(name), ch = amb.render(name);
     for (const x of ch) {
       let peak = 0, all = 0, step = 0; for (let i = 0; i < x.length; i++) { assert.ok(Number.isFinite(x[i]), name); peak = Math.max(peak, Math.abs(x[i])); all += x[i] ** 2; if (i) step = Math.max(step, Math.abs(x[i] - x[i - 1])); }
       const rms = 10 * Math.log10(all / x.length);
       assert.ok(peak > 0.02 && peak < 0.35, `${name}: peak ${peak}`); assert.ok(rms > -48 && rms < -24, `${name}: ${rms} dB`);
       if (cue) assert.ok(Math.abs(x[0]) < 1e-4 && Math.abs(x.at(-1)) < 1e-4, `${name} would click`); else assert.ok(Math.abs(x[0] - x.at(-1)) <= step, `${name}: a seam`);
     }
-    assert.ok(ch[0].length / amb.rate <= (cue ? 3.5 : 18), name);
+    assert.ok(ch[0].length / amb.rate <= (name === 'v-guitarra' ? 9 : cue ? 3.5 : 18), name);
   }
   const html = await page('/leyes/historia');
   assert.match(html, /data-amb="\/js\/historia-ambiente\.js/); assert.doesNotMatch(html, /data-hx-snd/); assert.match(html, /data-sound-switch/);   // the site's switch, no second one
