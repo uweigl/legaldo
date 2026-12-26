@@ -113,6 +113,8 @@
     camino: [16, 0.923, 0.12, 1.8, 2500, function (r) { r.air(0.065, 500, 3400, slow(2, 0.75)); r.crickets(0.9, 4150, 0.02, -0.7); r.rooster(9.2, 0.03, 0.75); r.bird(3.1, 0.07, -0.6); r.bird(7.4, 0.05, 0.5, 1); r.bird(12.3, 0.06, 0.8); r.bird(14.2, 0.05, -0.4, 1); }],
     // The museum's hall: a big quiet room, a clock, somebody's steps far off, doves on the skylight
     vestibulo: [18, 0.6, 0.42, 2.1, 2800, function (r) { r.air(0.10, 140, 900, slow(2, 0.4)); r.clock(0.05, 0.6); r.dove(3.1, 0.05, -0.5); r.dove(12.4, 0.035, 0.6); [6.2, 6.8, 7.42, 8.0, 8.63].forEach(function (t, i) { r.mode(t, 240, 0.09, 0.03, -0.7 + i * 0.2); r.puff(t, 0.03, 0.14, -0.7 + i * 0.2, 700, 4000, function (x) { return 1 - x; }); }); r.page(15.2, 0.3, 0.4); }],
+    // 1822: a grey morning behind closed shutters, a bell, a hoe outside the walls, a quill
+    'ocupacion-haitiana': [18, 0.675, 0.26, 1.7, 2600, function (r) { r.air(0.2, 160, 1000, slow(2, 0.7)); r.air(0.05, 700, 3000, slow(3, 0.8, 0.3)); r.bell(0.8, 294, 0.05, 0.6, 1.6); r.bell(4.6, 294, 0.045, 0.6, 1.6); r.dove(2.9, 0.055, -0.55); r.dove(11.8, 0.04, 0.7); [7.1, 8.5, 9.95, 14.2, 15.6].forEach(function (t) { r.hoe(t, 0.3, -0.4); }); r.creak(6.1, 0.9, 0.12, 0.35); r.pen(10.6, 6, 0.55, 0.2); r.pen(12.9, 5, 0.5, 0.2); r.page(16.4, 0.4, 0.2); r.rooster(13.2, 0.016, 0.8); }],
     // 1844: night, a lantern, a quill, a bell far away
     republica: [16, 0.596, 0.34, 1.5, 2600, function (r) { r.air(0.2, 200, 1100, slow(2, 0.6)); r.crickets(0.62, 4420, 0.03, -0.75); r.crickets(1.07, 3950, 0.022, 0.8); [1.2, 4.9, 7.7, 11.6, 14.1].forEach(function (t, i) { r.frog(t, 0.05, i % 2 ? 0.7 : -0.55); }); r.crackle(64, 0.7, -0.35); r.pen(2.3, 7, 0.75, 0.2); r.pen(5.2, 9, 0.7, 0.24); r.pen(9.9, 6, 0.75, 0.2); r.bell(12, 392, 0.075, 0.5, 1.3); }],
     // 1884: the harbour
@@ -130,6 +132,7 @@
     // Today: a roof over the city at dusk, coffee on, a phone that wakes up
     hoy: [18, 0.556, 0.18, 1.8, 2800, function (r) { r.air(0.462, 75, 380, slow(2, 0.3)); r.crickets(0.8, 4380, 0.018, -0.8); r.frog(3.3, 0.03, 0.75); r.frog(9.6, 0.03, 0.75); r.pass(3.5, 5, 1.1, -1); r.pass(11.5, 4.5, 1, 1); for (var i = 0; i < 46; i++) r.bubble(5.2 + 4.2 * Math.sqrt(r.rnd()), 0.11 * r.pick(0.4, 1), -0.35); r.puff(6, 3.6, 0.35, -0.35, 1500, 6000, function (x) { return x * x * (1 - x) * 5; }); r.horn(1.7, 0.011, 0.7); r.buzz(13.1, 0.08, 0.3); r.chime(14, 0.05, 0.3); }],
     // One sound of each time, for the cards
+    'c-ocupacion-haitiana': [1.8, 0.547, 0.28, 1.4, 2800, function (r) { [2350, 3120, 1830].forEach(function (f, i) { r.mode(0.02 + i * 0.09, f, 0.12, 0.09, 0.1 * i); r.mode(0.03 + i * 0.09, f * 1.52, 0.05, 0.05, 0); }); r.page(0.5, 0.5, 0); }],
     'c-republica': [3.4, 0.457, 0.3, 1.6, 2600, function (r) { r.pen(0, 2, 0.5, 0.1); r.bell(0.3, 392, 0.12, 0, 0.9); }],
     'c-codigos': [1.9, 0.422, 0.16, 1.6, 3000, function (r) { r.bell(0, 1150, 0.12, -0.1, 0.32); r.bell(0.34, 1150, 0.12, -0.1, 0.32); r.lap(0.7, 0.5, 0.3); }],
     'c-ciudad-trujillo': [1.7, 0.543, 0.24, 0.8, 3200, function (r) { r.typing(0, 4, 0.3, -0.1); r.ding(0.62, 0.09, 0); r.carriage(0.74, 0.3, 0); }],

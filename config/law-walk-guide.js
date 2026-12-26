@@ -6,9 +6,9 @@
 const t = (es, en, de) => ({ es, en, de });
 module.exports = {
   hall: t(
-    'Bienvenido, bienvenida al museo de las leyes dominicanas. Son ocho salas, y cada una es un pedazo de nuestra historia. No hace falta saber de derecho: solo mirar y escuchar. Elija una puerta, o empiece por 1844. Leo va delante.',
-    'Welcome to the museum of Dominican laws. There are eight rooms, and each one is a piece of our history. You need not know anything about law: just look and listen. Choose a door, or start in 1844. Leo leads the way.',
-    'Willkommen im Museum der dominikanischen Gesetze. Es hat acht Säle, und jeder ist ein Stück unserer Geschichte. Sie müssen nichts von Recht verstehen: nur schauen und zuhören. Wählen Sie eine Tür, oder beginnen Sie im Jahr 1844. Leo geht voraus.'),
+    'Bienvenido, bienvenida al museo de las leyes dominicanas. Son ocho salas y una antesala, y cada una es un pedazo de nuestra historia. No hace falta saber de derecho: solo mirar y escuchar. Elija una puerta, o empiece por 1822. Leo va delante.',
+    'Welcome to the museum of Dominican laws. There are eight rooms and an anteroom, and each one is a piece of our history. You need not know anything about law: just look and listen. Choose a door, or start in 1822. Leo leads the way.',
+    'Willkommen im Museum der dominikanischen Gesetze. Es hat acht Säle und einen Vorraum, und jeder ist ein Stück unserer Geschichte. Sie müssen nichts von Recht verstehen: nur schauen und zuhören. Wählen Sie eine Tür, oder beginnen Sie im Jahr 1822. Leo geht voraus.'),
   end: t(
     'Aquí termina el recorrido, pero no la historia. De un papel clavado en una puerta a un teléfono en su mano: cada ley que vio la escribió gente como usted, y le toca a usted usarla. Gracias por caminar con nosotros.',
     'The tour ends here, but the history does not. From a paper nailed to a door to a phone in your hand: every law you saw was written by people like you, and it is yours to use. Thank you for walking with us.',
@@ -21,6 +21,34 @@ module.exports = {
     libertad: { ...t('Libertad y derechos', 'Freedom and rights', 'Freiheit und Rechte'), stops: [['republica', 2], ['republica', 5], ['tierra-y-palabra', 3], ['tierra-y-palabra', 4], ['la-persona-primero', 1], ['hoy', 3]] },
   },
   rooms: {
+    'ocupacion-haitiana': {
+      say: t(
+        'Antesala: la ocupación haitiana. Antes de la República hubo 22 años en que toda la isla tuvo un solo gobierno, el de Haití. Aquí no hay héroes ni villanos de cuento: hay leyes, y gente que las vivió. Unas la liberaron. Otras no las quiso.',
+        'Anteroom: the Haitian occupation. Before the Republic came 22 years in which the whole island had a single government, that of Haiti. There are no storybook heroes or villains here: there are laws, and people who lived under them. Some set people free. Others they did not want.',
+        'Vorraum: die haitianische Besatzung. Vor der Republik lagen 22 Jahre, in denen die ganze Insel eine einzige Regierung hatte, die von Haiti. Hier gibt es keine Helden und keine Schurken wie im Märchen, sondern Gesetze und Menschen, die mit ihnen lebten. Manche Gesetze machten frei. Andere wollte niemand.'),
+      stops: [
+        { piece: t('Llaves de la ciudad, sobre una bandeja', 'Keys of the city, on a tray', 'Schlüssel der Stadt, auf einem Tablett'), say: t(
+          'Mire las llaves de la ciudad. El 9 de febrero de 1822, el presidente de Haití, Jean-Pierre Boyer, entra en Santo Domingo con miles de soldados, y se las entregan. No hubo batalla. Desde ese día, y hasta 1844, aquí mandan las leyes de Haití.',
+          'Look at the keys of the city. On 9 February 1822 the president of Haiti, Jean-Pierre Boyer, enters Santo Domingo with thousands of soldiers, and they are handed to him. There was no battle. From that day until 1844, the laws of Haiti rule here.',
+          'Sehen Sie die Schlüssel der Stadt. Am 9. Februar 1822 zieht der Präsident Haitis, Jean-Pierre Boyer, mit Tausenden Soldaten in Santo Domingo ein. Man übergibt ihm die Schlüssel, ohne eine Schlacht. Von diesem Tag an bis 1844 gelten hier die Gesetze Haitis.') },
+        { piece: t('Sombrero y azada de una persona libre', 'Hat and hoe of a free person', 'Hut und Hacke eines freien Menschen'), say: t(
+          'Un sombrero y una azada, bajo una palma. Boyer declara abolida la esclavitud. Unas siete mil personas quedan libres, y pueden pedir un pedazo de tierra del Estado. Para ellas, 1822 no fue una derrota. La misma fecha puede doler y también liberar.',
+          'A hat and a hoe, under a palm. Boyer declares slavery abolished. About seven thousand people become free, and may ask for a piece of State land. For them, 1822 was no defeat. The same date can hurt and also set free.',
+          'Ein Hut und eine Hacke, unter einer Palme. Boyer erklärt die Sklaverei für abgeschafft. Etwa siebentausend Menschen werden frei und können ein Stück Staatsland beantragen. Für sie war 1822 keine Niederlage. Ein Datum kann schmerzen und zugleich befreien.') },
+        { piece: t('Estacas en un terreno comunero', 'Stakes on shared land', 'Pflöcke auf gemeinsamem Land'), say: t(
+          'Aquí la tierra tenía muchos dueños, y cada uno guardaba sus acciones. Eran los terrenos comuneros. La ley haitiana del 8 de julio de 1824 los prohíbe. Casi toda la población la rechaza: le estaban midiendo la vida.',
+          'Here the land had many owners, and each one kept their shares. It was called common land. The Haitian law of 8 July 1824 forbids it. Almost everyone rejects that law: their very lives were being measured out.',
+          'Hier hatte das Land viele Eigentümer, und jeder bewahrte seine Anteile auf. Das haitianische Gesetz vom 8. Juli 1824 verbietet dieses gemeinsame Land. Fast alle lehnen das Gesetz ab: Man vermaß ihnen das Leben.') },
+        { piece: t('Mesa de notario, con un acto en dos idiomas', 'Notary’s table, with a deed in two languages', 'Tisch eines Notars, mit einer Urkunde in zwei Sprachen'), say: t(
+          'En esta mesa escribe un notario. Desde el primero de enero de 1825, el gobierno manda redactar en francés los papeles de notarios, tribunales y oficinas. Aun así, la mayoría de los actos siguió en español. La gente firmaba en el idioma en que soñaba.',
+          'A notary writes at this table. From 1 January 1825 the government orders the papers of notaries, courts and offices to be written in French. Even so, most deeds stayed in Spanish. People signed in the language they dreamed in.',
+          'An diesem Tisch schreibt ein Notar. Ab dem 1. Januar 1825 müssen Notare, Gerichte und Ämter auf Französisch schreiben. So will es die Regierung. Trotzdem blieben die meisten Urkunden auf Spanisch. Die Leute unterschrieben in der Sprache, in der sie träumten.') },
+        { piece: t('Una vela y un papel, en la ventana', 'A candle and a paper, in the window', 'Eine Kerze und ein Blatt, im Fenster'), say: t(
+          'Anochece, y en esta ventana hay una vela. El 16 de julio de 1838, Juan Pablo Duarte funda en secreto La Trinitaria. La meta: un país independiente. Pasarán casi seis años hasta el 27 de febrero de 1844. Lo que vino después está detrás de la próxima puerta.',
+          'Night is falling, and a candle burns in this window. On 16 July 1838, Juan Pablo Duarte founds La Trinitaria in secret. The goal: an independent country. Almost six years will pass until 27 February 1844. What came next is behind the next door.',
+          'Es wird Abend, und in diesem Fenster brennt eine Kerze. Am 16. Juli 1838 gründet Juan Pablo Duarte im Geheimen La Trinitaria. Das Ziel: ein unabhängiges Land. Bis zum 27. Februar 1844 vergehen fast sechs Jahre. Was danach kam, liegt hinter der nächsten Tür.') },
+      ],
+    },
     republica: {
       say: t(
         'Primera sala: nace la República. Es de noche, y el país tiene ocho meses de vida. En esta calle verá cómo se escribe una patria, cómo se pierde, y cómo se vuelve a ganar.',

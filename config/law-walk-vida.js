@@ -2,6 +2,9 @@
 // Everyday greetings and small talk about what they are doing, never a fact or a piece of legal advice: facts stand on the cards.
 const t = (es, en, de) => ({ es, en, de });
 module.exports = {
+  tinta: t('Un momento, que la tinta está fresca.', 'One moment, the ink is still wet.', 'Einen Moment, die Tinte ist noch feucht.'),
+  velada: t('Hablen bajito, por favor.', 'Please keep your voice down.', 'Bitte leise sprechen.'),
+  siembra: t('Aquí va la yuca, y allí el plátano.', 'Cassava here, and plantains over there.', 'Hier kommt Maniok hin, dort Kochbananen.'),
   sereno: t('¡Buenas noches! Todo en calma.', 'Good evening! All is calm.', 'Guten Abend! Alles ruhig.'),
   noches: t('Buenas noches, vecino, vecina.', 'Good evening, neighbour.', 'Guten Abend, liebe Nachbarschaft.'),
   bandera: t('Mire: ya va subiendo.', 'Look: up it goes.', 'Sehen Sie: Da steigt sie auf.'),

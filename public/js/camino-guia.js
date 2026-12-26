@@ -27,7 +27,7 @@
     const had = (id) => (Array.isArray(pass[id]) ? pass[id].filter((n) => n > 0 && n < 6) : []), full = (id) => had(id).length === 5;
     function book() {
       let all = 0, rooms = 0; ids.forEach((id, i) => { if (i === hall) return; const n = had(id).length; all += n; rooms += n === 5; const b = $('[data-cm-to="' + i + '"]'); b.classList.toggle('is-done', n === 5); $$('i', b).forEach((q, k) => q.classList.toggle('is-seen', had(id).includes(k + 1))); $('[data-cm-n]', b).textContent = n ? cap.dataset.of.replace('{n}', n) : ''; });
-      const p = $('[data-cm-book]'); p.textContent = (rooms === 8 ? p.dataset.all : p.dataset.some).replace('{n}', all).replace('{r}', rooms); if (api.hall) api.hall(ids.map(full));
+      const p = $('[data-cm-book]'); p.textContent = (rooms === ids.length - 1 ? p.dataset.all : p.dataset.some).replace('{n}', all).replace('{r}', rooms); if (api.hall) api.hall(ids.map(full));
     }
     function visit(era, n) {
       const id = ids[era]; if (era === hall || had(id).includes(n)) return; pass[id] = had(id).concat(n); try { localStorage.setItem('juris-museo', JSON.stringify(pass)); } catch { /* it still counts for today */ } book();

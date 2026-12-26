@@ -15,14 +15,14 @@ const E = require('../config/law-eras'), leyes = require('../config/leyes'), W =
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&#34;');
 const files = async () => JSON.parse((await (await get('/leyes/historia/camino')).text()).match(/data-files="([^"]+)"/)[1].replace(/&#34;|&quot;/g, '"'));
 
-test('the walk: eight eras of five stops, each a sourced moment of the history, in three languages, before any script', async () => {
+test('the walk: nine eras of five stops, each a sourced moment of the history, in three languages, before any script', async () => {
   assert.deepEqual(Object.keys(W), IDS);
   for (const l of ['es', 'en', 'de']) {
     const html = await (await get('/leyes/historia/camino?hl=' + l)).text();
     for (const e of E.ERAS) { assert.ok(html.includes(esc(W[e.id].hello[l]))); for (const x of W[e.id].stops) {
       const m = e.moments.find((q) => q.law === x.law && q.year === x.year && (x.n === undefined || (q.n || 0) === x.n)); assert.ok(m, e.id + ' ' + x.law + ' ' + x.year); assert.ok(E.lineOf(leyes, m));
       assert.ok(html.includes(esc(m[l])), m[l]); assert.ok(html.includes(esc(x.say[l])), x.say[l]); } }
-    const n = (r) => (html.match(r) || []).length; assert.equal(n(/data-cm-spot/g), 48); assert.equal(n(/data-cm-say/g), 64); assert.equal(n(/data-cm-dot/g), 64); assert.equal(n(/data-cm-to=/g), 9); assert.equal(n(/data-cm-you/g), 1);
+    const n = (r) => (html.match(r) || []).length; assert.equal(n(/data-cm-spot/g), 54); assert.equal(n(/data-cm-say/g), 72); assert.equal(n(/data-cm-dot/g), 72); assert.equal(n(/data-cm-to=/g), 10); assert.equal(n(/data-cm-you/g), 1);
   }
 });
 

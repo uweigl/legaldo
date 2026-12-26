@@ -1,4 +1,4 @@
-// The journey of /leyes/historia: eight eras, in order, each with a scene, two or three sentences and the moments shown as
+// The journey of /leyes/historia: nine eras, in order, each with a scene, two or three sentences and the moments shown as
 // cards. Nothing here is a source: every sentence rests on the `history` lines of config/leyes/*.js (or, for the era of
 // "Ciudad Trujillo", on the closing dates of the laws' own texts in config/leyes/texto). A year or a fact that no law file
 // supports does not belong here. Every other line of an era stays reachable in its folded year-by-year list.
@@ -10,6 +10,26 @@
 //   windows    { clip, year, law, es, en, de }: a short moving scene of the law's own video, seen through wooden shutters:
 //              public/video/historia/<clip>.mp4 (540 × 960, silent, its end melts into its start) and .webp (first picture)
 const ERAS = [
+  {
+    id: 'ocupacion-haitiana', from: 1822, to: 1843, img: '1822', tone: 'dawn',
+    name: { es: 'La ocupación haitiana', en: 'The Haitian occupation', de: 'Die haitianische Besatzung' },
+    text: {
+      es: 'Santo Domingo, 9 de febrero de 1822. Apenas diez semanas después de separarse de España, la parte este pasa a manos de Haití, y por 22 años se gobierna con sus leyes. Una libera a unas 7,000 personas esclavizadas. Otras tocan la tierra, el idioma y el bolsillo, y la gente las resiste. En secreto, un grupo de jóvenes empieza a imaginar un país propio.',
+      en: 'Santo Domingo, 9 February 1822. Barely ten weeks after breaking with Spain, the east of the island passes into the hands of Haiti, and for 22 years it is governed by Haitian laws. One frees about 7,000 enslaved people. Others reach for the land, the language and the purse, and people resist them. In secret, a group of young people begins to imagine a country of its own.',
+      de: 'Santo Domingo, 9. Februar 1822. Kaum zehn Wochen nach der Trennung von Spanien fällt der Osten der Insel an Haiti, und 22 Jahre lang gelten dessen Gesetze. Eines befreit etwa 7,000 versklavte Menschen. Andere greifen nach Land, Sprache und Geldbeutel, und die Leute wehren sich. Im Geheimen beginnt eine Gruppe junger Leute, sich ein eigenes Land vorzustellen.',
+    },
+    windows: [],
+    moments: [
+      { law: 'constitucion-dominicana', year: 1822, n: 1, big: true, pic: 'ley-137-03-trata-de-personas', es: 'Unas 7,000 personas quedan libres', en: 'About 7,000 people become free', de: 'Etwa 7,000 Menschen werden frei' },
+      { law: 'constitucion-dominicana', year: 1822, n: 0, es: 'Las llaves cambian de mano', en: 'The keys change hands', de: 'Die Schlüssel wechseln die Hand' },
+      { law: 'ley-108-05-registro-inmobiliario', year: 1824, es: 'La tierra de muchos, prohibida', en: 'Shared land, forbidden', de: 'Gemeinsames Land, verboten' },
+      { law: 'ley-140-15-notariado', year: 1825, es: 'Escriba en francés', en: 'Write in French', de: 'Schreiben Sie Französisch' },
+      { law: 'ley-16-92-codigo-de-trabajo', year: 1826, es: 'Atados a la plantación', en: 'Tied to the plantation', de: 'An die Plantage gebunden' },
+      { law: 'ley-11-92-codigo-tributario', year: 1826, es: 'Una deuda ajena', en: 'Somebody else’s debt', de: 'Fremde Schulden' },
+      { law: 'constitucion-dominicana', year: 1838, pic: 'biblioteca', es: 'La Trinitaria, en secreto', en: 'La Trinitaria, in secret', de: 'La Trinitaria, im Geheimen' },
+      { law: 'constitucion-dominicana', year: 1843, pic: 'historia', es: 'Cae Boyer, y nada se calma', en: 'Boyer falls, and nothing settles', de: 'Boyer stürzt, und nichts beruhigt sich' },
+    ],
+  },
   {
     id: 'republica', from: 1844, to: 1883, img: '1844', tone: 'night',
     name: { es: 'Nace la República', en: 'A Republic is born', de: 'Eine Republik entsteht' },
@@ -23,8 +43,9 @@ const ERAS = [
       { clip: '1844-carta', year: 1844, law: 'constitucion-dominicana', es: 'Y la pluma lo deja escrito: nadie va preso sin la orden de un juez, salvo que lo agarren en el acto.', en: 'And the quill puts it in writing: nobody is jailed without a judge’s order, unless caught in the act.', de: 'Und die Feder hält es fest: Niemand kommt ohne richterlichen Befehl in Haft, außer er wird auf frischer Tat ertappt.' },
     ],
     moments: [
-      { law: 'constitucion-dominicana', year: 1844, n: 1, big: true, es: 'Nadie vuelve a ser esclavo', en: 'No one is a slave again', de: 'Niemand ist mehr Sklave' },
-      { law: 'constitucion-dominicana', year: 1844, n: 0, es: 'La primera Constitución', en: 'The first Constitution', de: 'Die erste Verfassung' },
+      { law: 'constitucion-dominicana', year: 1844, n: 2, big: true, es: 'Nadie vuelve a ser esclavo', en: 'No one is a slave again', de: 'Niemand ist mehr Sklave' },
+      { law: 'constitucion-dominicana', year: 1844, n: 1, es: 'La primera Constitución', en: 'The first Constitution', de: 'Die erste Verfassung' },
+      { law: 'constitucion-dominicana', year: 1844, n: 0, pic: 'biblioteca', es: 'Por qué nos separamos', en: 'Why we separate', de: 'Warum wir uns trennen' },
       { law: 'ley-544-14-derecho-internacional-privado', year: 1845, es: 'Un código que habla francés', en: 'A code that speaks French', de: 'Ein Gesetzbuch auf Französisch' },
       { law: 'constitucion-dominicana', year: 1861, pic: 'historia', es: 'La República se apaga', en: 'The Republic goes dark', de: 'Die Republik erlischt' },
       { law: 'constitucion-dominicana', year: 1865, pic: 'ley-139-13-fuerzas-armadas', es: 'La patria, de vuelta', en: 'The homeland, won back', de: 'Die Heimat, zurückgewonnen' },

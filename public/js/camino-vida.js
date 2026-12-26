@@ -24,6 +24,19 @@
   const gulls = (x, s, y, n, r, o) => Array.from({ length: n }, (_, i) => N({ m: 'vuela', act: 'glide', x, s, y: y + rnd(i) * 1.6, rad: r * (0.7 + 0.6 * rnd(i + 5)), i, k: 2.1, top: '#f4f1ea', low: '#cfd3d6', x2: '#f7f5ef', hair: '#53585e', ...o }));
   const flies = (x, s, y, n, cols, o) => Array.from({ length: n }, (_, i) => N({ m: 'mariposa', act: 'flutter', x, s, y, i, k: 1.35, top: cols[i % cols.length], ...o }));
   const ERAS = {
+    'ocupacion-haitiana': {
+      cast: () => [
+        N({ ...woman(2.1, 10, 0, 'walk', { way: [[2.1, 12], [2.0, 2.4]], v: 0.55, top: '#e6dcc6', low: '#5f6f7c', skin: 0, wear: ['panuelo', 'canasta'], x2: '#efe6d0', carry: 1, say: 'buenas' }), m: 'dama' }),
+        N({ m: 'gato', act: 'cat', x: -3.42, s: 2.6, y: 0.155, yaw: 0.9, top: '#6d6259', low: '#efe6d6', r: 0.35, say: 'gato', snd: 'v-gato' }),
+        man(-6.1, 27.6, O0 - 0.6, 'hoe', { hold: ['azada'], ...HAT, top: '#efe6d2', low: '#6a5844', skin: 3, say: 'siembra', snd: 'v-azada' }), woman(-7.6, 28.6, 0.5, 'talk', { top: '#c98a4a', low: '#7a4a34', skin: 1, wear: ['panuelo'], x2: '#efe6d0' }), kid(man(-6.9, 29.2, 0.3, 'talk', { t: 1, top: '#e6dcc4', low: '#6d5a44', skin: 3 })),
+        N({ m: 'burro', act: 'donkey', x: 3.1, s: 24.2, yaw: -0.7, top: '#857468', low: '#e8dfce', wear: ['arganas'], x2: '#8a5a34', r: 0.9, snd: 'v-burro' }),
+        man(4.12, 30.9, O0, 'sit', { y: 0.22, seat: 0.47, top: '#4a5058', low: '#33302c', skin: 0, hair: '#8d8780', in: 1, say: 'tinta' }), N({ ...woman(4.2, 28.6, 0.35, 'talk', { y: 0.22, top: '#efe4cc', low: '#8a4a3a', skin: 4, wear: ['panuelo'], x2: '#d9b45c', in: 1 }), m: 'dama' }),
+        hen(2.6, 34.2), hen(3.1, 34.9, { top: '#efe6d4', low: '#cfc4ae', x2: '#f4eee0' }),
+        man(-5.44, 37.6, E0 + 0.25, 'sit', { y: 0.2, seat: 0.48, top: '#e9e2d2', low: '#3a3430', skin: 0, in: 1, say: 'velada' }), man(-5.44, 38.55, E0, 'sit', { y: 0.2, seat: 0.48, t: 1.4, top: '#8a5a44', low: '#33302c', skin: 1, in: 1 }), man(-5.44, 39.5, E0 - 0.25, 'sit', { y: 0.2, seat: 0.48, t: 2.6, top: '#5f6b74', low: '#3a3430', skin: 4, in: 1 }),
+        ...flock(0.2, 15.2, 5),
+      ],
+      air: [[1, 40, [-9, 0.3, -34], [9, 2.4, -20], [1, 0.95, 0.75], 0.5], [2, 22, [-9, 0.3, -52], [9, 2.2, -36], [0.9, 1, 0.35], 1]],
+    },
     republica: {
       cast: () => [
         man(1.7, 25, 0, 'walk', { way: [[1.75, 30.5], [1.55, 17]], v: 0.62, hold: ['farol'], arm: 1, ...HAT, top: '#d9d2c0', low: '#3f352c', skin: 1, say: 'sereno', glow: HAND(-0.175) }),

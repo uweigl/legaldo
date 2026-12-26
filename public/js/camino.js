@@ -1,4 +1,4 @@
-// /leyes/historia/camino: the 3D walk through eight eras. The page reads whole without this file: every stop is a card in a
+// /leyes/historia/camino: the 3D walk through nine eras. The page reads whole without this file: every stop is a card in a
 // list. With it, "Caminar" opens the street of an era: hold a finger (or the mouse, or ↑) to walk, let go to stop, drag to
 // look round. Leo flies ahead from stop to stop and says one sentence; what can be looked at glows, and opens its card. A
 // door stands at the end of each era, and the next one is behind it. One era is loaded at a time, never before a tap.

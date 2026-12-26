@@ -4,12 +4,23 @@
 // scripts/camino/<id>.py: change both. `place` names the scene for whoever reads instead of walking.
 const t = (es, en, de) => ({ es, en, de });
 module.exports = {
+  'ocupacion-haitiana': {
+    place: t('Una calle colonial, la puerta de la ciudad y el campo', 'A colonial street, the city gate and the fields', 'Eine Kolonialstraße, das Stadttor und die Felder'),
+    hello: t('Febrero de 1822. La ciudad amanece callada. Venga, le muestro.', 'February 1822. The city wakes up quiet. Come, let me show you.', 'Februar 1822. Die Stadt erwacht still. Kommen Sie, ich zeige es Ihnen.'),
+    stops: [
+      { law: 'constitucion-dominicana', year: 1822, n: 0, say: t('Las llaves de la ciudad, en una bandeja. Hoy cambian de dueño.', 'The keys of the city, on a tray. Today they change hands.', 'Die Schlüssel der Stadt, auf einem Tablett. Heute wechseln sie die Hand.') },
+      { law: 'constitucion-dominicana', year: 1822, n: 1, say: t('Un sombrero y una azada. Desde hoy, el trabajo es de quien los usa.', 'A hat and a hoe. From today, the work belongs to whoever uses them.', 'Ein Hut und eine Hacke. Ab heute gehört die Arbeit denen, die sie tun.') },
+      { law: 'ley-108-05-registro-inmobiliario', year: 1824, say: t('Esta tierra era de muchos. La ley quiere ponerle estacas.', 'This land belonged to many. The law wants to stake it out.', 'Dieses Land gehörte vielen. Das Gesetz will es abstecken.') },
+      { law: 'ley-140-15-notariado', year: 1825, say: t('Dos papeles, dos idiomas. La orden dice: en francés.', 'Two papers, two languages. The order says French.', 'Zwei Blätter, zwei Sprachen. Die Vorschrift sagt: Französisch.') },
+      { law: 'constitucion-dominicana', year: 1838, say: t('Baje la voz: aquí dentro están soñando un país.', 'Lower your voice: in here they are dreaming up a country.', 'Leise bitte: Da drinnen erträumt man sich ein Land.') },
+    ],
+  },
   republica: {
     place: t('Una calle colonial de noche, con un farol', 'A colonial street at night, lit by a lantern', 'Eine Kolonialstraße bei Nacht, mit einer Laterne'),
     hello: t('Buenas noches. Es 1844 y yo llevo la luz: venga conmigo.', 'Good evening. It is 1844 and I carry the light: come with me.', 'Guten Abend. Es ist 1844, und ich trage das Licht: Kommen Sie mit.'),
     stops: [
-      { law: 'constitucion-dominicana', year: 1844, n: 0, say: t('Ese papel en la puerta es la primera Constitución.', 'That paper on the door is the first Constitution.', 'Das Blatt an der Tür ist die erste Verfassung.') },
-      { law: 'constitucion-dominicana', year: 1844, n: 1, say: t('Estos grilletes ya no le cierran a nadie.', 'These shackles no longer close on anyone.', 'Diese Fesseln schließen sich um niemanden mehr.') },
+      { law: 'constitucion-dominicana', year: 1844, n: 1, say: t('Ese papel en la puerta es la primera Constitución.', 'That paper on the door is the first Constitution.', 'Das Blatt an der Tür ist die erste Verfassung.') },
+      { law: 'constitucion-dominicana', year: 1844, n: 2, say: t('Estos grilletes ya no le cierran a nadie.', 'These shackles no longer close on anyone.', 'Diese Fesseln schließen sich um niemanden mehr.') },
       { law: 'ley-544-14-derecho-internacional-privado', year: 1845, say: t('El libro de la ventana habla francés. Y mandaba aquí.', 'The book in the window speaks French. And it ruled here.', 'Das Buch im Fenster spricht Französisch. Und es galt hier.') },
       { law: 'constitucion-dominicana', year: 1861, say: t('1861. Mire el farol: se queda sin luz, y el país sin República.', '1861. Look at the lantern: it loses its light, and the country its Republic.', '1861. Sehen Sie die Laterne: Sie erlischt, und mit ihr die Republik.') },
       { law: 'constitucion-dominicana', year: 1865, say: t('1865. Amanece, y la bandera vuelve a subir.', '1865. Day breaks, and the flag goes up again.', '1865. Es wird Tag, und die Flagge steigt wieder.') },

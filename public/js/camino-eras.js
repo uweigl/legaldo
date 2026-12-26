@@ -1,4 +1,4 @@
-// The eight eras of the 3D walk: the hours of each (light along the street, in metres walked) and the papers one can read
+// The nine eras of the 3D walk: the hours of each (light along the street, in metres walked) and the papers one can read
 // in it, written with the page's own type (flat = signs, screens and covers, which do not curl; lit = shines by itself). Where things stand comes with each era's shapes (scripts/camino/<id>.py).
 (function () {
   'use strict';
@@ -7,6 +7,7 @@
   const NIGHT = { sky: [0.060, 0.092, 0.175], ground: [0.026, 0.030, 0.045], sun: [0.27, 0.36, 0.56], lamp: 1, warm: 1, lampC: [1.9, 0.92, 0.33], fogC: [0.012, 0.018, 0.036], fog: 0.00022, dawn: 0, zenith: [0.004, 0.008, 0.024], horizon: [0.020, 0.034, 0.070], night: 1, cloud: 0, cloudC: [0, 0, 0], disc: 0, hillH: 1, hillK: 0, hillC: [0, 0, 0], deep: [0.01, 0.04, 0.05], self: 1, glow: 0, leo: [0.30, 0.25, 0.22], leoK: 0.22 };
   const DAWN = { ...NIGHT, sky: [0.50, 0.44, 0.52], ground: [0.22, 0.17, 0.16], sun: [0.10, 0.10, 0.14], lamp: 0.15, warm: 0.25, fogC: [0.42, 0.27, 0.24], fog: 0.00030, dawn: 1, zenith: [0.075, 0.125, 0.29], horizon: [0.52, 0.36, 0.36], night: 0, leoK: 0 };
   const DAY = { ...NIGHT, sky: [0.62, 0.78, 1.0], ground: [0.30, 0.26, 0.20], sun: [2.0, 1.75, 1.4], lamp: 0, warm: 0.35, fogC: [0.52, 0.66, 0.80], fog: 0.00004, dawn: 0, zenith: [0.10, 0.27, 0.62], horizon: [0.52, 0.68, 0.82], night: 0, cloud: 0.55, cloudC: [0.55, 0.42, 0.34], disc: 0.8, hillK: 1, hillC: [0.05, 0.12, 0.13], deep: [0.012, 0.13, 0.16], leoK: 0 };
+  const GREY = { ...DAY, sky: [0.60, 0.68, 0.80], ground: [0.26, 0.24, 0.22], sun: [0.95, 0.90, 0.85], fogC: [0.52, 0.56, 0.60], fog: 0.00016, zenith: [0.24, 0.31, 0.42], horizon: [0.56, 0.60, 0.65], cloud: 0.9, cloudC: [0.34, 0.33, 0.34], disc: 0 };
   const MORNING = { ...DAY, sky: [0.52, 0.58, 0.74], ground: [0.27, 0.21, 0.16], sun: [2.15, 1.45, 0.85], fogC: [0.66, 0.56, 0.48], fog: 0.00010, dawn: 0.30, zenith: [0.13, 0.27, 0.52], horizon: [0.74, 0.62, 0.52], cloudC: [0.55, 0.36, 0.24], disc: 1 };
   const DUSK = { ...NIGHT, sky: [0.24, 0.23, 0.40], ground: [0.10, 0.075, 0.08], sun: [0.05, 0.05, 0.08], lamp: 0.7, warm: 0.9, fogC: [0.20, 0.13, 0.17], fog: 0.00012, dawn: 0.62, zenith: [0.030, 0.055, 0.17], horizon: [0.26, 0.17, 0.25], night: 0.25, leoK: 0.1 };
   const INSIDE = { ...DAY, lampC: [1.75, 1.2, 0.66], sky: [1.25, 1.2, 1.08], ground: [0.16, 0.13, 0.10], sun: [3.0, 2.5, 1.8], warm: 1.0, fogC: [0.16, 0.13, 0.10], fog: 0.00006, leo: [0.30, 0.27, 0.23], leoK: 0.65 };
@@ -34,6 +35,12 @@
       museo: () => page(1500, 137, '#efe4cb', 5, 0).text('MUSEO DE LAS LEYES DOMINICANAS', 96, 78, B, '#6d2a20').c,
       libro: () => { const o = page(780, 540, '#f4ecd6', 91, 12); o.text('LIBRO', 84, 44, B, null, 200).text('de visitas', 134, 38, I, null, 200); o.lines(50, 350, 190, 500, 44); o.lines(430, 730, 80, 400, 44); o.x.strokeStyle = 'rgba(80,55,25,.45)'; o.x.lineWidth = 6; o.x.beginPath(); o.x.moveTo(390, 0); o.x.lineTo(390, 540); o.x.stroke(); return o.c; },
       plano: () => { const o = page(450, 600, '#f7f0dc', 92, 6).text('PLANO', 74, 50, B), x = o.x; x.strokeStyle = '#5f7f6e'; x.lineWidth = 7; x.strokeRect(190, 110, 70, 440); for (let i = 0; i < 4; i++) for (const s of [60, 260]) { x.fillStyle = ['#e2c48c', '#b9b49a', '#a9b98c', '#d8b98a'][i]; x.fillRect(s, 118 + i * 108, 130, 98); x.strokeRect(s, 118 + i * 108, 130, 98); } return o.c; },
+    } },
+    'ocupacion-haitiana': { ground: 'piedra', light: [[0, GREY], [18, GREY], [23.5, DAY], [30, { ...DAY, sun: [2.05, 1.6, 1.1] }], [36.2, { ...DUSK, lamp: 1, warm: 1 }]], sound: [['ocupacion-haitiana', 0]], papers: {
+      acciones: () => { const o = page(620, 480, '#ead9b0', 81, 16).text('TERRENO', 96, 60, B).text('COMUNERO', 160, 60, B).rule(184, 70).text('1824', 236, 40, I).lines(70, 550, 290, 440, 34); return o.c; },
+      acte: () => page(520, 700, '#efe2c2', 82, 16).text('ACTE', 100, 62, B).text('de vente', 156, 40, I).rule(182, 50).lines(50, 470, 240, 600, 34).c,
+      acta: () => page(520, 700, '#ecdcb6', 83, 22).text('ACTO', 100, 62, B).text('de venta', 156, 40, I).rule(182, 50).lines(50, 470, 240, 640, 34).c,
+      juramento: () => page(480, 610, '#efe0ba', 84, 14).text('LA TRINITARIA', 110, 52, B).text('16 de julio de 1838', 172, 36, I).rule(200, 60).lines(60, 420, 270, 540, 36).c,
     } },
     republica: { ground: 'piedra',
       light: [[28.6, NIGHT], [36.6, DAWN]], out: [26.6, 28.6, 4], sound: [['republica', 0], ['camino', 34]],

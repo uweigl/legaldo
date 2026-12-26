@@ -89,7 +89,7 @@ r.get('/llms.txt', (req, res) => {
     ...guides.map((g) => `- [${g.title.en}](${BASE_URL}/guias/${g.id}?hl=en) ([md](${BASE_URL}/guias/${g.id}.md?hl=en)): ${g.summary.en}`),
     '',
     '## Juris Library: Dominican laws explained in plain words',
-    `By subject: ${BASE_URL}/leyes?hl=en. Laws in Dominican history, 1844 to today: ${BASE_URL}/leyes/historia?hl=en.`,
+    `By subject: ${BASE_URL}/leyes?hl=en. Laws in Dominican history, 1822 to today: ${BASE_URL}/leyes/historia?hl=en.`,
     ...leyes().map((l) => `- [${lawLabel(l, true)}: ${l.short.en}](${BASE_URL}/leyes/${l.id}?hl=en) ([es](${BASE_URL}/leyes/${l.id}), [md](${BASE_URL}/leyes/${l.id}.md?hl=en))${l.status.code === 'derogada' ? ' (repealed)' : ''}: ${l.summary.en}`),
     '',
     '## Questions answered, and official figures',

@@ -61,7 +61,7 @@ function check(file) {
     }
     // The law's history (oldest first, each line from a source) and a three-question true-or-false game
     {
-      if (!Array.isArray(l.history) || l.history.length < 1 || l.history.length > (l.kind === 'constitucion' ? 18 : 6)) err('history: 1–6 lines (the Constitution up to 18)');
+      if (!Array.isArray(l.history) || l.history.length < 1 || l.history.length > (l.kind === 'constitucion' ? 24 : 7)) err('history: 1–7 lines (the Constitution up to 24)');
       else l.history.forEach((h, i) => { if (!/^\d{4}$/.test(String(h.year)) || Number(h.year) < 1492 || Number(h.year) > 2100) err(`history[${i}].year: a year like 1992`); if (i && Number(h.year) < Number(l.history[i - 1].year)) err(`history[${i}]: oldest first`); pair(h, `history[${i}]`, 260); });
     }
     {

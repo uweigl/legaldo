@@ -191,7 +191,7 @@ r.get('/leyes/:id/video.vtt', (req, res) => {
   res.type('text/vtt').set('Cache-Control', 'public, max-age=3600').send(LV().vtt(law, v));
 });
 
-// The country's history told through its laws: eight eras with their scenes and moments (config/law-eras.js), and every
+// The country's history told through its laws: nine eras with their scenes and moments (config/law-eras.js), and every
 // history line of every law, year by year, in the page itself (folded under its era)
 const E = require('../../config/law-eras');
 const GUIDE = require('../../config/law-walk-guide'), VOICE = require('../../config/law-walk-voice.json');
@@ -209,16 +209,16 @@ r.get('/leyes/historia', (req, res) => {
   const eras = E.ERAS.map((e) => ({ ...e, voice: spoken(e.id + '-0', GUIDE.rooms[e.id].say, lang, asset), end: e.to || now, moments: e.moments.map(moment), windows: (e.windows || []).map((w) => ({ ...w, l: leyes.byId[w.law], t: E.threadOf(leyes.byId[w.law].topic), film: Boolean(LV().video(w.law, res.locals.lang)) })), rows: rows.filter((x) => E.eraOf(x.year) === e) }));
   res.render('laws-history', {
     title: t('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte'),
-    description: t('Un viaje visual de 1844 a hoy: la historia de la República Dominicana contada por sus leyes, época por época, en palabras sencillas.',
-      'A visual journey from 1844 to today: the history of the Dominican Republic told through its laws, era by era, in plain words.',
-      'Eine Bilderreise von 1844 bis heute: die Geschichte der Dominikanischen Republik, erzählt durch ihre Gesetze, Epoche für Epoche.'),
+    description: t('Un viaje visual de 1822 a hoy: la historia de la República Dominicana contada por sus leyes, época por época, en palabras sencillas.',
+      'A visual journey from 1822 to today: the history of the Dominican Republic told through its laws, era by era, in plain words.',
+      'Eine Bilderreise von 1822 bis heute: die Geschichte der Dominikanischen Republik, erzählt durch ihre Gesetze, Epoche für Epoche.'),
     ogImage: `/img/historia/compartir-${['en', 'de'].includes(res.locals.lang) ? res.locals.lang : 'es'}.jpg`,   // scripts/historia-card.js
     eras, threads: E.THREADS, birth: E.BIRTH.map(moment), duels: E.DUELS.map((d) => d.map(moment)), ask: E.ASK.map((x) => ({ ...x, a: x.a.map((y) => ({ ...y, l: leyes.byId[y.law] })) })), now, label, total: rows.length, laws: leyes.laws.length,
     lawYears: leyes.laws.map((l) => Number(String(l.date || leyes.year(l) || (l.history && l.history[0] && l.history[0].year) || now).slice(0, 4))).sort((a, b) => a - b),
   });
 });
 
-// The 3D walk through the eight eras (config/law-walk.js, views/laws-walk.ejs, public/js/camino.js). ?epoca=<id> starts there.
+// The 3D walk through the nine eras (config/law-walk.js, views/laws-walk.ejs, public/js/camino.js). ?epoca=<id> starts there.
 const WALK = require('../../config/law-walk'), VIDA = require('../../config/law-walk-vida');
 const WALK_PICS = require('node:fs').readdirSync(require('node:path').join(__dirname, '../../public/camino')).filter((f) => /-h\.webp$/.test(f)).map((f) => f.slice(0, -7));
 r.get('/leyes/historia/camino', (req, res) => {
@@ -232,10 +232,10 @@ r.get('/leyes/historia/camino', (req, res) => {
   for (const e of eras) { const g = GUIDE.rooms[e.id]; e.guide = g; voice[e.id + '-0'] = spoken(e.id + '-0', g.say, lang, asset); g.stops.forEach((q, i) => { voice[`${e.id}-${i + 1}`] = spoken(`${e.id}-${i + 1}`, q.say, lang, asset); }); }
   const tours = Object.entries(GUIDE.tours).map(([id, x]) => ({ id, name: x, stops: x.stops.map(([e, n]) => [eras.findIndex((q) => q.id === e), n]) }));
   res.render('laws-walk', {
-    title: t('Museo en 3D de las leyes dominicanas, de 1844 a hoy', '3D museum of Dominican laws, from 1844 to today', '3D-Museum der dominikanischen Gesetze, von 1844 bis heute'),
-    description: t('Un museo gratis en 3D: ocho salas, 40 piezas y una guía que habla. Camine con Leo de una calle de 1844 a una azotea de hoy y vea las leyes que cambiaron la vida de la gente.',
-      'A free museum in 3D: eight rooms, 40 pieces and a guide who talks. Walk with Leo from a street in 1844 to a rooftop today and see the laws that changed people’s lives.',
-      'Ein kostenloses Museum in 3D: acht Säle, 40 Stücke und eine Führung, die spricht. Gehen Sie mit Leo von einer Straße 1844 bis zu einer Dachterrasse heute und sehen Sie die Gesetze, die das Leben veränderten.'),
+    title: t('Museo en 3D de las leyes dominicanas, de 1822 a hoy', '3D museum of Dominican laws, from 1822 to today', '3D-Museum der dominikanischen Gesetze, von 1822 bis heute'),
+    description: t('Un museo gratis en 3D: ocho salas y una antesala, 45 piezas y una guía que habla. Camine con Leo de una calle de 1822 a una azotea de hoy y vea las leyes que cambiaron la vida de la gente.',
+      'A free museum in 3D: eight rooms and an anteroom, 45 pieces and a guide who talks. Walk with Leo from a street in 1822 to a rooftop today and see the laws that changed people’s lives.',
+      'Ein kostenloses Museum in 3D: acht Säle und ein Vorraum, 45 Stücke und eine Führung, die spricht. Gehen Sie mit Leo von einer Straße 1822 bis zu einer Dachterrasse heute und sehen Sie die Gesetze, die das Leben veränderten.'),
     voice, guide: GUIDE, tours, minutes: Math.round((Object.entries(voice).reduce((a, [k, v]) => a + (k === 'hall' ? 0 : v.sec), 0) + 50 * 7) / 60),
     ogImage: '/img/camino/compartir.jpg',   // no words on it: one for the three languages
     eras, at, mats: WALK_PICS, vida: Object.fromEntries(Object.entries(VIDA).map(([k, x]) => [k, x[res.locals.lang] || x.es])),
