@@ -30,7 +30,7 @@ module.exports = {
         { piece: t('Hoja de la Constitución clavada en una puerta', 'Sheet of the Constitution nailed to a door', 'Blatt der Verfassung an einer Tür'), say: t(
           'Acérquese a la puerta. Este papel es la primera Constitución dominicana, proclamada en San Cristóbal el 6 de noviembre de 1844. Sus autores miraron las de Estados Unidos, Francia y Cádiz. Desde esa noche, el que manda también tiene reglas.',
           'Come up to the door. This paper is the first Dominican Constitution, proclaimed in San Cristóbal on 6 November 1844. Its authors looked to those of the United States, France and Cádiz. From that night on, those who rule have rules too.',
-          'Treten Sie an die Tür. Dieses Blatt ist die erste dominikanische Verfassung, verkündet in San Cristóbal am 6. November 1844. Ihre Verfasser blickten auf die der Vereinigten Staaten, Frankreichs und von Cádiz. Seit dieser Nacht gelten auch für die Mächtigen Regeln.') },
+          'Treten Sie an die Tür. Dieses Blatt ist die erste dominikanische Verfassung. Verkündet wurde sie am 6. November 1844 in San Cristóbal. Vorbilder waren die Verfassungen der Vereinigten Staaten, Frankreichs und die von Cádiz. Seit dieser Nacht gelten auch für die Mächtigen Regeln.') },
         { piece: t('Grilletes abiertos, de hierro', 'Open iron shackles', 'Offene eiserne Fesseln'), say: t(
           'Unos grilletes, abiertos. Aquel primer texto abolió la esclavitud para siempre. Y dijo algo más: nadie va preso sin la orden de un juez, salvo que lo agarren en el acto. Ciento ochenta años después, esa frase lo sigue cuidando a usted.',
           'A pair of shackles, open. That first text abolished slavery for ever. And it said something more: nobody goes to jail without a judge’s order, unless caught in the act. A hundred and eighty years later, that sentence still protects you.',
@@ -42,7 +42,7 @@ module.exports = {
         { piece: t('Farol de calle que se apaga', 'Street lantern going out', 'Straßenlaterne, die erlischt'), say: t(
           'Mire el farol. El 18 de marzo de 1861, Pedro Santana entrega el país a España. La República deja de existir, y su Constitución se apaga con ella. Diecisiete años había durado la luz.',
           'Look at the lantern. On 18 March 1861, Pedro Santana hands the country over to Spain. The Republic ceases to exist, and its Constitution goes out with it. The light had lasted seventeen years.',
-          'Sehen Sie auf die Laterne. Am 18. März 1861 übergibt Pedro Santana das Land an Spanien. Die Republik hört auf zu bestehen, und mit ihr erlischt ihre Verfassung. Siebzehn Jahre hatte das Licht gebrannt.') },
+          'Sehen Sie auf die Laterne. Am 18. März 1861 übergibt Pedro Santana das Land an Spanien. Die Republik hört auf zu bestehen, und mit ihr erlischt ihre Verfassung. So lange, ganze siebzehn Jahre, hatte das Licht gebrannt.') },
         { piece: t('Bandera dominicana, izada al amanecer', 'Dominican flag, raised at dawn', 'Dominikanische Flagge, gehisst im Morgengrauen'), say: t(
           'Amanece. Hizo falta una guerra, la de la Restauración, para que España se fuera, en julio de 1865. En noviembre, el país vuelve a tener su propia Constitución. Quédese un momento: la bandera está subiendo.',
           'Day breaks. It took a war, the War of Restoration, for Spain to leave, in July 1865. In November the country has a Constitution of its own again. Stay a moment: the flag is going up.',
@@ -66,11 +66,11 @@ module.exports = {
         { piece: t('Mesa de agrimensor, con plano y brújula', 'Surveyor’s table, with map and compass', 'Tisch eines Landvermessers, mit Karte und Kompass'), say: t(
           'Un plano, una brújula, unas estacas. En julio de 1920, con militares de Estados Unidos en el poder, nace el registro de tierras. La idea es sencilla y enorme: el dueño es el que dice el título, y el Estado lo garantiza.',
           'A map, a compass, a few stakes. In July 1920, with the United States military in power, land registration is born. The idea is simple and enormous: the owner is whoever the title says, and the State guarantees it.',
-          'Eine Karte, ein Kompass, ein paar Pflöcke. Im Juli 1920, unter der Militärregierung der Vereinigten Staaten, entsteht das Landregister. Die Idee ist einfach und gewaltig: Eigentümer ist, wer im Titel steht, und der Staat garantiert es.') },
+          'Eine Karte, ein Kompass, einige Holzpfähle. Im Juli 1920, unter der Militärregierung der Vereinigten Staaten, entsteht das Landregister. Die Idee ist einfach und gewaltig: Eigentümer ist, wer im Titel steht, und der Staat garantiert es.') },
         { piece: t('Urna de madera para votar', 'Wooden ballot box', 'Wahlurne aus Holz'), say: t(
           'Una urna de madera. Ocho años mandaron aquí militares de Estados Unidos. Para que se fueran, se acordó votar y escribir una Constitución nueva. Es del 13 de junio de 1924. El país vuelve a decidir por sí mismo.',
           'A wooden ballot box. For eight years the United States military ruled here. For them to leave, it was agreed to vote and to write a new Constitution. It dates from 13 June 1924. The country decides for itself again.',
-          'Eine Wahlurne aus Holz. Acht Jahre lang herrschte hier das Militär der Vereinigten Staaten. Damit es abzog, einigte man sich auf Wahlen und eine neue Verfassung. Sie ist vom 13. Juni 1924. Das Land entscheidet wieder selbst.') },
+          'Eine Wahlurne aus Holz. Acht Jahre lang herrschte hier das Militär der Vereinigten Staaten. Damit es abzog, wurden Wahlen vereinbart, und dazu eine neue Verfassung. Sie ist vom 13. Juni 1924. Das Land entscheidet wieder selbst.') },
         { piece: t('Candado en la puerta de una casa', 'Padlock on the door of a house', 'Vorhängeschloss an einer Haustür'), say: t(
           'Este candado es una promesa. Desde 1928, una casa puede inscribirse como bien de familia, para que la familia no pierda su techo. Con los años, a muchos dueños también les cerró la puerta del préstamo. La ley de 2025 ya permite quitarlo.',
           'This padlock is a promise. Since 1928, a home can be registered as family property, so the family does not lose its roof. Over the years it also locked many owners out of a loan. The law of 2025 now lets it be removed.',
@@ -81,7 +81,7 @@ module.exports = {
       say: t(
         'Tercera sala. La capital lleva el nombre de un hombre: Trujillo. Es una dictadura, y aquí se habla bajito. No verá retratos. Verá papeles y muebles de oficina, porque también en ellos se lee cómo se vivía.',
         'Third room. The capital bears the name of one man: Trujillo. It is a dictatorship, and people speak softly here. You will see no portraits. You will see papers and office furniture, because they too tell how people lived.',
-        'Dritter Saal. Die Hauptstadt trägt den Namen eines Mannes: Trujillo. Es ist eine Diktatur, und hier spricht man leise. Sie werden keine Porträts sehen. Sie sehen Papiere und Büromöbel, denn auch in ihnen liest man, wie die Menschen lebten.'),
+        'Dritter Saal. Die Hauptstadt trägt den Namen eines Mannes: Trujillo. Es ist eine Diktatur, und die Leute sprechen leise. Sie werden keine Porträts sehen. Sie sehen Papiere und Büromöbel, denn auch in ihnen liest man, wie die Menschen lebten.'),
       stops: [
         { piece: t('Máquina de escribir con una hoja a medias', 'Typewriter with a half-typed page', 'Schreibmaschine mit halb beschriebenem Blatt'), say: t(
           'Lea la hoja que quedó en la máquina. Es de 1932. Una mujer desconocida que quisiera empeñar algo tenía que llegar con un hombre que respondiera por ella. Ese párrafo tardó veintisiete años en borrarse.',
@@ -102,7 +102,7 @@ module.exports = {
         { piece: t('Reloj de control del trabajo y Código de 1951', 'Work time clock and the Code of 1951', 'Stechuhr und Arbeitsgesetzbuch von 1951'), say: t(
           'El reloj marcaba la entrada y la salida. El primer Código de Trabajo del país llega en 1951. Durante cuarenta años le fueron colgando leyes sueltas, una detrás de otra. En la sala cinco verá en qué terminó.',
           'The clock marked when you came and when you left. In 1951 the country’s first Labour Code arrives. For forty years, separate laws were hung on it, one after another. In room five you will see how that ended.',
-          'Die Uhr hielt fest, wann man kam und ging. 1951 kommt das erste Arbeitsgesetzbuch des Landes. Vierzig Jahre lang hängte man ein Gesetz nach dem anderen daran. In Saal fünf sehen Sie, wie das ausging.') },
+          'Die Uhr hielt fest, wann man kam und ging. 1951 kommt das erste Arbeitsgesetzbuch des Landes. Vierzig Jahre lang hängte man ein Gesetz nach dem anderen daran. Wie das ausging, sehen Sie im fünften Saal.') },
       ],
     },
     'tierra-y-palabra': {

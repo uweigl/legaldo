@@ -6848,7 +6848,7 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-bar i { display: block; height: 100%; background: var(--cm-gold); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.3s ease; }
 .cm-stage.is-in .cm-load, .cm-stage.is-bad .cm-load { display: none; }
 .cm-stage.is-bad .cm-bad { display: grid; }
-.cm-stage:not(.is-in) :is(.cm-nav, .cm-say, .cm-tip, .cm-snd, .cm-play, .cm-dots, .cm-now, .cm-spot, .cm-cap) { display: none; }
+.cm-stage:not(.is-in) :is(.cm-nav, .cm-say, .cm-tip, .cm-snd, .cm-photo, .cm-play, .cm-dots, .cm-now, .cm-spot, .cm-cap) { display: none; }
 .cm-top { position: absolute; top: max(0.8rem, env(safe-area-inset-top)); right: max(0.8rem, env(safe-area-inset-right)); display: flex; gap: 0.6rem; z-index: 3; }
 .cm-ic, .cm-x { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: rgba(10, 13, 26, 0.62); color: #fff6e2; font-size: 1.15rem; line-height: 1; cursor: pointer; }
 .cm-ic:hover { background: rgba(10, 13, 26, 0.9); }
@@ -6953,6 +6953,24 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-rest a { display: block; font-weight: 600; }
 .cm-list .cm-rest span { color: #e9e2d3; }
 .cm-era .cm-also { margin: 1.8rem 0 0; color: #fffaf0; }
+/* a postcard of the view; a piece seen from the side */
+.cm-post { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 0.9rem; background: rgba(8, 11, 22, 0.86); outline: 0; }
+.cm-post[hidden] { display: none; }
+.cm-post-c { flex: 0 1 auto; min-height: 0; display: flex; justify-content: center; }
+.cm-post canvas { position: static; display: block; width: auto; height: auto; min-width: 0; max-width: 100%; max-height: min(70vh, 46rem); border-radius: 4px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6); animation: cm-post 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+@keyframes cm-post { from { opacity: 0; transform: translateY(30px) rotate(-3deg); } }
+.cm-post p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0; max-width: none; }
+.cm-post .btn { margin: 0; }
+.cm-post-x { background: transparent; border-color: rgba(255, 243, 214, 0.7); color: #fff6e2; }
+.cm-turn { position: absolute; z-index: 2; left: 50%; top: calc(max(0.8rem, env(safe-area-inset-top)) + 3.6rem); transform: translateX(-50%); display: none; width: max-content; max-width: calc(100% - 1.6rem) !important; margin: 0; padding: 0.3rem 0.8rem; border-radius: 1rem; background: rgba(8, 11, 22, 0.66); color: #fff6e2; font-size: 0.95rem; pointer-events: none; }
+.has-card:not(.has-turned) .cm-turn { display: block; animation: cm-hint 5s ease both; }
+@keyframes cm-hint { 0%, 12% { opacity: 0; } 22%, 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .cm-post canvas, .has-card:not(.has-turned) .cm-turn { animation: none; }
+}
+@media (max-width: 350px) {
+  .cm-top { gap: 0.35rem; }
+}
 /* the page: the second way in, and the short tours */
 .cm-go .cm-ghost { background: rgba(10, 13, 26, 0.45); border-color: #ffe3a1; color: #fff6e2; }
 .cm-go .cm-ghost:hover { background: rgba(10, 13, 26, 0.75); }
