@@ -20,6 +20,7 @@
 "es": "Poco a poco se hace un bote."
 },
 "brinca": {
+"en": "Count with me: one, two, three!",
 "es": "¡Cuente conmigo: uno, dos, tres!"
 },
 "buenas": {
@@ -33,6 +34,7 @@
 "es": "¡Capicúa!"
 },
 "chichigua": {
+"en": "Look at my kite!",
 "es": "¡Mire mi chichigua!"
 },
 "colmado": {
@@ -46,15 +48,19 @@
 "es": "Yo ya di la vuelta completa."
 },
 "escuela": {
+"en": "Hurry, the bell is ringing!",
 "es": "¡Vamos, que suena el timbre!"
 },
 "gol": {
+"en": "Goooal!",
 "es": "¡Goool!"
 },
 "juega": {
+"en": "Will you play with me?",
 "es": "¿Juega conmigo?"
 },
 "leer": {
+"en": "I am reading. It is so good!",
 "es": "Estoy leyendo. ¡Está buenísimo!"
 },
 "maestra": {
@@ -111,6 +117,7 @@
 "es": "Pase, esta casa es de todos."
 },
 "trucano": {
+"en": "Don’t step on the line!",
 "es": "¡Sin pisar la raya!"
 },
 "velada": {

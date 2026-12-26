@@ -10,8 +10,8 @@ W = json.loads(subprocess.check_output(['node', '-p', "JSON.stringify(require('.
 WHO = dict(noches='w', marchanta='w2', barrer='w', maestra='w2', colmado='w', abuela='ow', puertas='w2', museo='w', buenosdias='w2', brinca='c', chichigua='c2', trucano='c', escuela='c2', gol='c2', juega='c', leer='c2', abuelo='om', descanso='om', tinta='om', velada='m2', siembra='m', sereno='m2', bandera='m', muelle='m2', bote='m', pesca='m2', buenas='w', conuco='m', son='m2', pared='m', mezcla='m2', plano='m', capicua='m2', rampa='m', tribunal='m2', vista='m', baile='m2')
 # voice, tempo of the reading, then how much higher and quicker it is played (a child, an old person)
 V = dict(es=dict(w=('ef_dora', .95, 1), w2=('ef_dora', 1, 1.07), ow=('ef_dora', .92, .93), c=('ef_dora', .82, 1.26), c2=('ef_dora', .84, 1.19), m=('em_alex', .95, 1), m2=('em_santa', 1, 1.05), om=('em_santa', .92, .93)),
-         en=dict(w=('af_heart', .95, 1), w2=('af_bella', .95, 1.02), ow=('af_heart', .9, .93), c=('af_heart', .84, 1.22), c2=('af_bella', .84, 1.18), m=('am_fenrir', .95, 1), m2=('am_puck', .95, 1), om=('bm_george', .9, .95)))
-V['de'] = dict(w=('ef_dora', 1, 1), w2=('af_heart', 1, 1.03), ow=('ef_dora', 1, .94), c=('af_heart', 1, 1.22), c2=('ef_dora', 1, 1.18), m=('em_alex', 1, 1), m2=('am_fenrir', 1, 1.02), om=('em_alex', 1, .93))
+         en=dict(w=('af_heart', .95, 1), w2=('af_bella', .95, 1.02), ow=('af_heart', .9, .93), c=('af_heart', .84, 1.22), c2=('af_bella', .84, 1.18), m=('am_michael', 1, 1.07), m2=('am_michael', .92, .97), om=('am_michael', .84, .89)))
+V['de'] = dict(w=('ef_dora', 1, 1), w2=('af_heart', 1, 1.03), ow=('ef_dora', 1, .94), c=('af_heart', 1, 1.22), c2=('ef_dora', 1, 1.18), m=('em_alex', 1, 1), m2=('em_santa', 1, 1.03), om=('em_alex', 1, .93))
 READ = 'The morning was calm and bright, and the whole street smelled of fresh coffee. We walked slowly down to the harbour and looked at the boats.'
 LEE = 'La mañana estaba tranquila y clara, y toda la calle olía a café recién colado. Bajamos despacio al muelle a mirar los botes.'
 K = {}
