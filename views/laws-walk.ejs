@@ -1,0 +1,61 @@
+<%- include('partials/top') %>
+<%
+  const A = locals.asset || ((p) => p);
+  const lineLang = (h) => (lang === 'de' && !h.de ? ' lang="en"' : '');
+  const N = ['cob', 'stone', 'plas', 'wood', 'tile', 'earth', 'bark'];
+  const files = { gl: A('/js/camino-gl.js'), calle: A('/camino/calle.bin'), leo: A('/camino/leo.bin'), luz: A('/camino/luz.webp'), pics: N.map((n) => A('/camino/' + n + '.webp')), highs: N.map((n) => A('/camino/' + n + '-h.webp')) };
+  // What Leo says at each stop, the first one at the start of the street
+  const says = [
+    tr('Buenas noches. Es 1844 y yo llevo la luz: venga conmigo.', 'Good evening. It is 1844 and I carry the light: come with me.', 'Guten Abend. Es ist 1844, und ich trage das Licht: Kommen Sie mit.'),
+    tr('Ese papel en la puerta es la primera Constitución.', 'That paper on the door is the first Constitution.', 'Das Blatt an der Tür ist die erste Verfassung.'),
+    tr('Estos grilletes ya no le cierran a nadie.', 'These shackles no longer close on anyone.', 'Diese Fesseln schließen sich um niemanden mehr.'),
+    tr('El libro de la ventana habla francés. Y mandaba aquí.', 'The book in the window speaks French. And it ruled here.', 'Das Buch im Fenster spricht Französisch. Und es galt hier.'),
+    tr('1861. Mire el farol: se queda sin luz, y el país sin República.', '1861. Look at the lantern: it loses its light, and the country its Republic.', '1861. Sehen Sie die Laterne: Sie erlischt, und mit ihr die Republik.'),
+    tr('1865. Amanece, y la bandera vuelve a subir.', '1865. Day breaks, and the flag goes up again.', '1865. Es wird Tag, und die Flagge steigt wieder.'),
+  ];
+  const card = (m, i, inside) => { %>
+    <article class="cm-card"<% if (inside) { %> data-cm-card hidden<% } %>>
+      <% if (inside) { %><button type="button" class="cm-x" data-cm-shut aria-label="<%= tr('Cerrar', 'Close', 'Schließen') %>">✕</button><% } %>
+      <p class="cm-year"><%= m.year %></p>
+      <h3<% if (inside) { %> tabindex="-1"<% } %>><%= L(m) %></h3>
+      <p<%- lineLang(m.h) %>><%= L(m.h) %></p>
+      <p class="cm-more"><a href="/leyes/<%= m.law %>#historia"><%= tr('Ver la ley y su fuente', 'See the law and its source', 'Gesetz und Quelle ansehen') %></a></p>
+    </article><% };
+%>
+<div class="cm" data-cm data-files="<%= JSON.stringify(files) %>" data-amb="<%= A('/js/historia-ambiente.js') %>">
+  <section class="cm-hero" aria-labelledby="cm-h1">
+    <picture class="cm-pic"><source media="(max-width: 700px)" srcset="<%= A('/img/camino/calle-m.webp') %>" width="900" height="1200"><img src="<%= A('/img/camino/calle.webp') %>" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
+    <div class="cm-hero-in">
+      <p class="cm-crumb"><a href="/leyes/historia">← <%= tr('Las leyes en la historia', 'Laws in history', 'Gesetze in der Geschichte') %></a></p>
+      <h1 id="cm-h1"><%= tr('Camine por la noche de 1844', 'Walk through the night of 1844', 'Gehen Sie durch die Nacht von 1844') %></h1>
+      <p class="cm-lead"><%= tr('Una calle colonial, un farol y Leo, que vuela delante. Al final amanece, y son cinco momentos que cambiaron la ley dominicana.', 'A colonial street, a lantern, and Leo flying ahead. Day breaks at the end, five moments later that changed Dominican law.', 'Eine Kolonialstraße, eine Laterne und Leo, der vorausfliegt. Am Ende wird es Tag, fünf Momente später, die das dominikanische Recht verändert haben.') %></p>
+      <p class="cm-go"><button type="button" class="btn btn-large" data-cm-go hidden><%= tr('Caminar', 'Walk', 'Losgehen') %></button> <a class="cm-alt" href="#paradas"><%= tr('Leer las cinco paradas', 'Read the five stops', 'Die fünf Stationen lesen') %></a></p>
+      <p class="cm-old" data-cm-old hidden><%= tr('Este teléfono o navegador no puede mostrar la calle en 3D. Las cinco paradas están aquí abajo.', 'This phone or browser cannot show the street in 3D. The five stops are below.', 'Dieses Telefon oder dieser Browser kann die Straße nicht in 3D zeigen. Die fünf Stationen stehen hier unten.') %></p>
+      <noscript><p class="cm-old"><%= tr('Sin JavaScript no hay paseo en 3D. Las cinco paradas están aquí abajo.', 'Without JavaScript there is no 3D walk. The five stops are below.', 'Ohne JavaScript gibt es keinen 3D-Spaziergang. Die fünf Stationen stehen hier unten.') %></p></noscript>
+    </div>
+  </section>
+
+  <section class="cm-list" id="paradas" aria-labelledby="cm-l"><div class="wrap">
+    <h2 id="cm-l"><%= tr('Las cinco paradas de esta calle', 'The five stops on this street', 'Die fünf Stationen dieser Straße') %></h2>
+    <div class="cm-cards"><% stops.forEach((m, i) => card(m, i, false)); %></div>
+    <p class="cm-on-to"><%= tr('Es la primera calle de este paseo. El viaje completo, de 1844 a hoy, está en', 'This is the first street of the walk. The whole journey, from 1844 to today, is in', 'Dies ist die erste Straße des Spaziergangs. Die ganze Reise, von 1844 bis heute, steht in') %> <a href="/leyes/historia"><%= tr('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte') %></a>.</p>
+  </div></section>
+
+  <dialog class="cm-stage" data-cm-stage aria-label="<%= tr('Paseo por 1844', 'Walk through 1844', 'Spaziergang durch 1844') %>">
+    <canvas tabindex="0" role="img" aria-label="<%= tr('La calle en 3D. Flecha arriba para caminar, flechas a los lados para mirar.', 'The street in 3D. Up arrow to walk, side arrows to look.', 'Die Straße in 3D. Pfeil nach oben zum Gehen, Pfeile zur Seite zum Umsehen.') %>"></canvas>
+    <div class="cm-load" role="status"><p><%= tr('Encendiendo los faroles…', 'Lighting the lanterns…', 'Die Laternen werden angezündet…') %> <span data-cm-pct>0 %</span></p><span class="cm-bar"><i data-cm-bar></i></span></div>
+    <div class="cm-bad" tabindex="-1" data-cm-bad><p><%= tr('La calle no se pudo abrir. Revise su conexión y pruebe otra vez.', 'The street could not be opened. Check your connection and try again.', 'Die Straße ließ sich nicht öffnen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.') %></p><p><button type="button" class="btn" data-cm-again><%= tr('Probar otra vez', 'Try again', 'Erneut versuchen') %></button> <button type="button" class="btn btn-ghost" data-cm-close><%= tr('Volver a la página', 'Back to the page', 'Zurück zur Seite') %></button></p></div>
+    <div class="cm-top"><button type="button" class="cm-ic cm-snd" role="switch" aria-checked="true" data-sound-switch aria-label="<%= tr('Sonidos', 'Sounds', 'Töne') %>">🔊</button><button type="button" class="cm-ic" data-cm-close aria-label="<%= tr('Salir del paseo', 'Leave the walk', 'Spaziergang beenden') %>">✕</button></div>
+    <% stops.forEach((m, i) => { %><button type="button" class="cm-spot" data-cm-spot hidden><i aria-hidden="true"></i><span><%= m.year %><span class="sr-only">: <%= L(m) %></span></span></button><% }) %>
+    <div class="cm-say" aria-live="polite"><% says.forEach((x) => { %><p data-cm-say hidden><%= x %></p><% }) %></div>
+    <p class="cm-tip"><span class="cm-touch"><%= tr('Mantenga el dedo en la calle para caminar. Deslice para mirar.', 'Hold your finger on the street to walk. Swipe to look around.', 'Halten Sie den Finger auf die Straße, um zu gehen. Wischen Sie, um sich umzusehen.') %></span><span class="cm-mouse"><%= tr('Mantenga el clic o la flecha ↑ para caminar. Arrastre para mirar.', 'Hold the mouse button or the ↑ key to walk. Drag to look around.', 'Halten Sie die Maustaste oder die Taste ↑, um zu gehen. Ziehen Sie, um sich umzusehen.') %></span></p>
+    <% stops.forEach((m, i) => card(m, i, true)); %>
+    <nav class="cm-nav" aria-label="<%= tr('Paradas', 'Stops', 'Stationen') %>">
+      <ol><li><button type="button" data-cm-dot aria-label="<%= tr('Inicio', 'Start', 'Anfang') %>"><i></i></button></li><% stops.forEach((m) => { %><li><button type="button" data-cm-dot aria-label="<%= m.year %>: <%= L(m) %>"><i></i></button></li><% }) %></ol>
+      <button type="button" class="btn cm-next" data-cm-next><span class="cm-n1"><%= tr('Siguiente parada', 'Next stop', 'Nächste Station') %></span><span class="cm-n2"><%= tr('Volver al inicio', 'Back to the start', 'Zum Anfang') %></span></button>
+      <a class="btn cm-end" href="/leyes/historia#codigos"><%= tr('Seguir hasta hoy', 'On to today', 'Weiter bis heute') %></a>
+    </nav>
+  </dialog>
+</div>
+<script src="<%= A('/js/camino.js') %>" defer></script>
+<%- include('partials/bottom') %>

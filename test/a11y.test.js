@@ -25,7 +25,7 @@ const PAGES = [
   '/herramientas', '/herramientas/tipo-de-empresa', '/herramientas/prestaciones-laborales',
   '/herramientas/prestaciones-laborales?salario=30000&inicio=2020-01-01&fin=2024-06-30&causa=desahucio',
   '/contacto', '/nosotros', '/seguridad', '/empezar', '/ingresar', '/glosario',
-  '/registro', '/recuperar', '/leyes', '/leyes/historia', '/leyes/videos', '/respuestas', '/cifras', '/plantillas', '/abogados', '/verificar',
+  '/registro', '/recuperar', '/leyes', '/leyes/historia', '/leyes/historia/camino', '/leyes/videos', '/respuestas', '/cifras', '/plantillas', '/abogados', '/verificar',
   '/privacidad', '/empezar?servicio=srl', '/empezar/varios', '/herramientas/salario-de-navidad', '/herramientas/quien-hereda',
 ];
 

@@ -66,6 +66,7 @@ const STATIC_TEXT = {
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.bin': 'application/octet-stream',   // the shapes of the 3D walk (public/camino)
 };
 // Types of route responses worth compressing. Fonts (woff2), photos, PDFs and Word files are already compressed or are downloads.
 const DYNAMIC_TEXT = /^(text\/(html|plain|markdown|css|javascript|xml|csv|calendar)|application\/(json|ld\+json|manifest\+json|javascript|xml|rss\+xml|atom\+xml|xhtml\+xml)|image\/svg\+xml)\b/i;

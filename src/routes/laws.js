@@ -211,6 +211,20 @@ r.get('/leyes/historia', (req, res) => {
   });
 });
 
+// The 3D walk (trial: the street of 1844). The five stops are the moments of the first era; views/laws-walk.ejs, public/js/camino.js
+r.get('/leyes/historia/camino', (req, res) => {
+  const t = tr(res);
+  const m = E.ERAS[0].moments.map((x) => ({ ...x, h: E.lineOf(leyes, x) }));
+  res.render('laws-walk', {
+    title: t('Camine por la noche de 1844 en 3D', 'Walk through the night of 1844 in 3D', 'Durch die Nacht von 1844 gehen, in 3D'),
+    description: t('Una calle colonial dominicana en 3D: camine con Leo por cinco momentos que cambiaron la ley, de la primera Constitución a la Restauración.',
+      'A Dominican colonial street in 3D: walk with Leo through five moments that changed the law, from the first Constitution to the Restoration.',
+      'Eine dominikanische Kolonialstraße in 3D: Gehen Sie mit Leo durch fünf Momente, die das Recht veränderten, von der ersten Verfassung bis zur Restauration.'),
+    ogImage: '/img/camino/compartir.jpg',   // no words on it: one for the three languages
+    stops: [m[1], m[0], ...m.slice(2)],
+  });
+});
+
 r.get('/leyes/:id/texto', (req, res) => {
   const law = leyes.byId[req.params.id];
   const text = fullText(law);
@@ -303,7 +317,7 @@ r.get('/leyes/:id', (req, res) => {
 // A law page's lastmod is the day it was last checked against its sources (`checked`)
 const paths = () => {
   const vids = LV().published();
-  return ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => ({ path: `/leyes/${l.id}`, lastmod: l.checked })), ...leyes.laws.filter((l) => fullText(l)).map((l) => ({ path: `/leyes/${l.id}/texto`, lastmod: l.fulltext.fetched, langs: ['es'] })),
+  return ['/leyes', '/leyes/historia', '/leyes/historia/camino', ...leyes.laws.map((l) => ({ path: `/leyes/${l.id}`, lastmod: l.checked })), ...leyes.laws.filter((l) => fullText(l)).map((l) => ({ path: `/leyes/${l.id}/texto`, lastmod: l.fulltext.fetched, langs: ['es'] })),
     ...(vids.length ? ['/leyes/videos'] : []), ...vids.map((l) => ({ path: `/leyes/${l.id}/video`, lastmod: LV().video(l.id).uploaded }))];
 };
 const forget = (id) => { textCache.delete(id); lawSearch.reset(); };
