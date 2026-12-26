@@ -21,7 +21,7 @@
   const veil = $('[data-cm-veil]', box), inn = $('[data-cm-in]', box);
 
   let E = null, M = null, leo = null, world = null, street = null, gate = null, flat = null, art = {}, hour = null, running = false, raf = 0, last = 0, T = 0, W = 0, H = 0, res = 1, slow = 0;
-  let s = 0, v = 0, want = 0, auto = null, yaw = 0, pitch = 0, dy = 0, dp = 0, focus = 0, stop = 0, seen = new Set(), card = -1, guia = null, near2 = 0, up2 = 0, free = [0, 0, 1, 1], orb = 0, orbUp = 0, orbE = 0, orbEU = 0;
+  let s = 0, v = 0, want = 0, auto = null, yaw = 0, pitch = 0, dy = 0, dp = 0, focus = 0, stop = 0, seen = new Set(), card = -1, guia = null, near2 = 0, up2 = 0, back2 = 0, free = [0, 0, 1, 1], orb = 0, orbUp = 0, orbE = 0, orbEU = 0;
   const bird = { at: 0, from: null, to: null, t: 1, p: [0, 0, 0], turn: 0, open: 0, flap: 0, bank: 0, lid: 0, blink: 2, yaw: 0, pitch: 0, roll: 0, look: 0, puff: 0 };
 
   // ---------- loading ----------
@@ -259,7 +259,7 @@
       if (best) { const z = ease(near2); eye = mix3(eye, best.e, z); ty = mix(ty * w, best.y, z); tp = mix(tp * w, best.p, z); fov1 = mix(fov1, clamp(best.f, led ? 0.78 : 0.6, 1.6), z); w = Math.max(w, 0.001); ty /= w; tp /= w; shift = M.move(z * (fx0 + fx1 - 1), z * (1 - fy0 - fy1), 0); }
     }
     if (Math.abs(v) > 0.3 && !(hold && hold.far > 14)) { dy *= Math.exp(-dt * 0.9); dp *= Math.exp(-dt * 0.9); }
-    const q = Math.min(1, dt * 2.4); yaw = mix(yaw, ty * w, q); fovE = fovE ? mix(fovE, fov1, q) : fov1; const fov = fovE; pitch = mix(pitch, mix(tall ? -0.03 : 0, tp, w), q); const Y = yaw - dy, P = clamp(pitch + dp, -1.2, 1.35) - (H < 460 ? 0.15 * w * (1 - near2) : 0);
+    const q = Math.min(1, dt * 2.4); yaw = mix(yaw, ty * w, q); fovE = fovE ? mix(fovE, fov1, q) : fov1; const fov = Math.min(1.7, fovE * (1 + back2)); pitch = mix(pitch, mix(tall ? -0.03 : 0, tp, w), q); const Y = yaw - dy, P = clamp(pitch + dp, -1.2, 1.35) - (H < 460 ? 0.15 * w * (1 - near2) : 0);
     heading = Y; const tread = Math.floor(s * 2.3 / Math.PI); if (tread !== foot) { foot = tread; if (Math.abs(v) > 0.35) heard('p-' + C.ground, eye[0] + (tread % 2 ? 0.12 : -0.12), eye[2], 0.5, 0.92 + 0.16 * Math.abs(Math.sin(tread * 12.9))); }
     fly(dt);
 
@@ -298,7 +298,9 @@
     spots.forEach((b, i) => { const q = STOPS[i + 1]; put(b, q.thing, card < 0 && !going && !q.year && s > q.s - Math.min(6.5, (q.s - STOPS[i].s) * 0.62) && s < q.s + 2.4); });
     const c = M.at(VP, [bird.p[0], bird.p[1] + 0.26, bird.p[2]]); bird.sx = c[3] > 0 ? (c[0] / c[3] * 0.5 + 0.5) * W : -9999; bird.sy = (0.5 - c[1] / c[3] * 0.5) * H; bird.sr = 0.28 / Math.max(0.3, c[3]) * H / Math.tan(fov / 2) / 2 * 1.2;
     // the guide's words never lie over Leo: the whole picture moves up a little while she speaks
-    { const f2 = fiesta && !when.hidden && !going && when.getBoundingClientRect(), top = card < 0 && (guia.top || (f2 && f2.height && f2.top)), low = bird.sy + bird.sr * 1.05 + up2 * H, th = STOPS[stop].thing && page(STOPS[stop].thing), thy = th ? th[1] + up2 * H : 0, room2 = th ? thy - (H < 460 ? 40 : 74) : H * 0.2, to = top && bird.t === 1 && bird.sx > 0 && bird.sx < W && low < H * 1.3 ? clamp(Math.max(low, Math.min(thy + 16, H)) + 10 - top, 0, Math.max(0, room2)) / H : 0; up2 = calm.matches ? to : mix(up2, to, Math.min(1, dt * 3)); }
+    { const f2 = fiesta && !when.hidden && !going && when.getBoundingClientRect(), top = card < 0 && (guia.top || (f2 && f2.height && f2.top)), low = bird.sy + bird.sr * 1.05 + up2 * H, th = STOPS[stop].thing && page(STOPS[stop].thing), thy = th ? th[1] + up2 * H : 0, room2 = th ? thy - (H < 460 ? 40 : 74) : H * 0.2, to = top && bird.t === 1 && bird.sx > 0 && bird.sx < W && low < H * 1.3 ? clamp(Math.max(low, Math.min(thy + 16, H)) + 10 - top, 0, Math.max(0, room2)) / H : 0; up2 = calm.matches ? to : mix(up2, to, Math.min(1, dt * 3));
+      // a piece that hangs high over a long sentence: the camera opens a little until Leo stands clear of the words too
+      const lack = top && to > 0 && th ? Math.max(low, Math.min(thy + 16, H)) + 10 - top - Math.max(0, room2) : -99; back2 = clamp(back2 + (lack > 0 ? lack / H * 2.5 : lack < -40 ? -0.25 : 0) * dt, 0, 0.35); }
     // what a neighbour says stands over their head, and never over Leo
     const hi = life && card < 0 && !going && life.talk, hp = hi ? (side = (hi.a.at && hi.a.d > 1.2 && over(hi.a)) || (side && [side[0] < W / 2 ? 0 : W, side[1]])) : (side = null), off = !hp || !room(hp); if (hiBox.hidden !== off) hiBox.hidden = off;
     if (!off) { if (hiBox.dataset.at !== hi.key) { hiBox.dataset.at = hi.key; hiBox.textContent = WORDS[hi.key]; } const hw = hiBox.offsetWidth / 2 + 8; hiBox.style.transform = 'translate(' + clamp(hp[0], hw, W - hw).toFixed(1) + 'px,' + hp[1].toFixed(1) + 'px) translate(-50%, -100%)'; } else hiBox.dataset.at = '';
