@@ -146,7 +146,7 @@
     if (st.thing) { const a = st.thing, b = st.perch, q = mix3(a, [b[0], b[1] + 0.28, b[2]], stop === 5 ? 0.52 : stop === 4 ? 0.45 : 0.42); ty = Math.atan2(q[0] - eye[0], -(q[2] - eye[2])); tp = Math.atan2(q[1] - eye[1], Math.hypot(q[0] - eye[0], q[2] - eye[2])); w = f * (Math.abs(v) > 1 && auto === null ? 0.55 : 1); }
     else { const b = STOPS[0].perch; ty = Math.atan2(b[0] - eye[0], -(b[2] - eye[2])) * 0.62; tp = -0.05; w = 1 - step(0.5, 4, s); }
     if (Math.abs(v) > 0.3 && !(hold && hold.far > 14)) { dy *= Math.exp(-dt * 0.9); dp *= Math.exp(-dt * 0.9); }
-    const q = Math.min(1, dt * 2.4); yaw = mix(yaw, ty * w, q); pitch = mix(pitch, mix(tall ? -0.03 : 0, tp, w), q); const Y = yaw - dy, P = clamp(pitch + dp, -1.2, 1.35) - (tall && card >= 0 ? 0.20 : 0);
+    const q = Math.min(1, dt * 2.4); yaw = mix(yaw, ty * w, q); pitch = mix(pitch, mix(tall ? -0.03 : 0, tp, w), q); const Y = yaw - dy, P = clamp(pitch + dp, -1.2, 1.35) - (tall && card >= 0 ? 0.20 : 0) - (H < 460 ? 0.15 * w : 0);
     fly(dt);
 
     // the hour: night until the last lantern, then day breaks
