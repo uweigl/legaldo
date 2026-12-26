@@ -168,6 +168,7 @@ app.use((req, res, next) => {
     hasTemplates: anyPublished(),
     pending: pendingFor(req.user),
     inboxCount: inboxFor(req.user),
+    officeTabs: req.user && req.user.role !== 'admin' ? require('./src/office-tabs')(helpers(lang).tr, { pending: pendingFor(req.user), unread: require('./src/client-inbox').unreadFor(req.user) }) : null,
   });
   // Pages with personal data must never be cached by shared caches.
   res.set('Cache-Control', 'no-store');

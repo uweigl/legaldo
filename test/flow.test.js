@@ -1766,7 +1766,8 @@ test('the dashboard shows the lawyer\'s latest message with a reply box, and the
   html = await (await c.get('/portal')).text();
   const m = html.match(/class="drop pd-quick-drop"[\s\S]*?name="slot" value="(\d+)"/);
   assert.ok(m, 'quick upload box on the dashboard');
-  assert.match(html, /class="pd-prog"[\s\S]*?Paso 3 de 4/); // where the case stands, in words
+  assert.doesNotMatch(html.match(/<ol class="[^"]*pd-todo-list[\s\S]*?<\/ol>/)[0], /Paso \d de \d/); // the task names what to do; the step stands on the case
+  assert.match(await (await c.get(caseUrl)).text(), /class="case-where"[\s\S]*?Paso 3 de 4/);
   assert.match(html, /drop-photo-tip/);
   // The documents list always offers the next missing document (the upload comes back to it)
   assert.match(await (await c.get(caseUrl)).text(), /id="doc-next"[\s\S]*?\/documentos"/);

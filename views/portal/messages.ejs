@@ -1,0 +1,35 @@
+<%- include('../partials/top') %>
+<%# Mensajes (src/client-inbox.js, GET /portal/mensajes): who to write to is never a question. The open conversation is
+    ready to write in; the others are one tap away. %>
+<% const nameOf = (x) => { const s = services.allById[x.service_id]; return s ? L(s.name) : x.ref; };
+   const say = (x) => !x.last_at ? tr('Todavía sin mensajes', 'No messages yet', 'Noch keine Nachrichten') : (x.last_role === 'admin' ? firm.name : tr('Usted', 'You', 'Sie')) + ': ' + (x.last_voice ? tr('Nota de voz', 'Voice note', 'Sprachnachricht') : x.last_body.length > 70 ? x.last_body.slice(0, 68).replace(/\s+\S*$/, '') + '…' : x.last_body); %>
+<section class="wrap section pd ofm">
+  <h1><%= tr('Mis mensajes', 'My messages', 'Meine Nachrichten') %></h1>
+  <% if (!c) { %>
+  <section class="panel ofm-none">
+    <h2><%= tr('Aquí escribe con Juris', 'This is where you write with Juris', 'Hier schreiben Sie mit Juris') %></h2>
+    <p><%= tr('Cada conversación va dentro de un caso. Cuéntenos el suyo y podrá escribirnos aquí. Enviarlo es gratis y sin compromiso.', 'Every conversation belongs to a case. Tell us about yours and you can write to us here. Sending it is free, with no obligation.', 'Jedes Gespräch gehört zu einem Fall. Erzählen Sie uns Ihren, dann können Sie uns hier schreiben. Das Senden ist kostenlos und unverbindlich.') %></p>
+    <p class="actions"><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a></p>
+  </section>
+  <% } else { const here = list.find((x) => x.id === c.id), rest = list.filter((x) => x !== here); %>
+  <div class="ofm-grid<%= rest.length ? '' : ' ofm-one' %>">
+    <div class="ofm-talk">
+      <p class="ofm-case"><span><small><%= tr('Caso', 'Case', 'Fall') %> <%= c.ref %></small><strong><%= nameOf(c) %></strong></span> <a href="/portal/casos/<%= c.id %>"><%= tr('Ver el caso', 'See the case', 'Fall ansehen') %> →</a></p>
+      <%- include('../partials/thread', { base: '/portal/casos/' + c.id, backTo: 'mensajes' }) %>
+    </div>
+    <% if (rest.length) { %>
+    <nav class="ofm-list" aria-label="<%= tr('Conversaciones', 'Conversations', 'Gespräche') %>">
+      <h2><%= tr('Sus conversaciones', 'Your conversations', 'Ihre Gespräche') %></h2>
+      <ul>
+        <% const item = (x) => { %><li><a class="ofm-item<%= x === here ? ' is-on' : '' %><%= x.unread ? ' is-new' : '' %>" href="/portal/mensajes?c=<%= x.id %>"<%- x === here ? ' aria-current="true"' : '' %>>
+          <strong><%= nameOf(x) %></strong><% if (x.unread) { %> <span class="badge badge-new"><%= x.unread %> <%= x.unread === 1 ? tr('nuevo', 'new', 'neu') : tr('nuevos', 'new', 'neu') %></span><% } %>
+          <small><%= say(x) %></small><small class="ofm-ref"><%= x.ref %><%= x.over ? ' · ' + tr('Terminado', 'Finished', 'Abgeschlossen') : '' %></small></a></li><% };
+           list.slice(0, 4).forEach(item); %>
+      </ul>
+      <% if (list.length > 4) { %><details<%= list.indexOf(here) > 3 ? ' open' : '' %>><summary><%= tr('Ver los otros ' + (list.length - 4), 'See the other ' + (list.length - 4), 'Die anderen ' + (list.length - 4) + ' ansehen') %></summary><ul><% list.slice(4).forEach(item); %></ul></details><% } %>
+    </nav>
+    <% } %>
+  </div>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

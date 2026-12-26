@@ -35,8 +35,9 @@
   <p class="case-lawyer"><span aria-hidden="true">⚖️</span> <%= L(firm.lawyer.trust) %></p>
   <% } %>
 
-  <% if (c.status !== 'closed') { %>
-  <p class="case-where"><strong tabindex="0" class="tip-txt" data-tip="<%= tr('Su caso pasa por estos pasos, uno detrás de otro. Leo marca dónde está ahora.', 'Your case goes through these steps, one after another. Leo marks where it is now.', 'Ihr Fall durchläuft diese Schritte nacheinander. Leo zeigt, wo er gerade steht.') %>"><%= tr('Paso ' + (Math.min(step, STEPS.length - 1) + 1) + ' de ' + STEPS.length, 'Step ' + (Math.min(step, STEPS.length - 1) + 1) + ' of ' + STEPS.length, 'Schritt ' + (Math.min(step, STEPS.length - 1) + 1) + ' von ' + STEPS.length) %></strong> <%= tr('del proceso', 'of the process', 'des Verfahrens') %>
+  <%# A finished case has no steps left to count: the page says it is finished %>
+  <% if (!['completed', 'closed'].includes(c.status)) { %>
+  <p class="case-where"><strong tabindex="0" class="tip-txt" data-tip="<%= tr('Su caso pasa por estos pasos, uno detrás de otro. Leo marca dónde está ahora.', 'Your case goes through these steps, one after another. Leo marks where it is now.', 'Ihr Fall durchläuft diese Schritte nacheinander. Leo zeigt, wo er gerade steht.') %>"><%= tr('Paso ' + (Math.min(step, STEPS.length - 1) + 1) + ' de ' + STEPS.length, 'Step ' + (Math.min(step, STEPS.length - 1) + 1) + ' of ' + STEPS.length, 'Schritt ' + (Math.min(step, STEPS.length - 1) + 1) + ' von ' + STEPS.length) %></strong> <% if (STEPS[step + 1]) { %><%= tr('Después', 'Next', 'Danach') %>: <%= L(STATUSES[STEPS[step + 1]]) %><% } %>
     <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= step || c.status === 'completed' ? 'on' : '' %>"></i><% }) %></span></p>
   <ol class="stepper" aria-label="<%= tr('Progreso del caso', 'Case progress', 'Fortschritt des Falls') %>">
     <% STEPS.forEach((s, i) => { %>
@@ -144,7 +145,7 @@
   </section>
   <% } %>
   <% const myRenewals = (c.renewals || []).filter((x) => !x.started_case_id); if (myRenewals.length) { %><%- include('../partials/renewals-client', { list: myRenewals, svcs }) %><% } %>
-  <% if (c.steps && c.steps.length) { const nDone = c.steps.filter((x) => x.done_at).length, nowStep = c.steps.find((x) => !x.done_at); %>
+  <% if (c.steps && c.steps.length && !(['completed', 'closed'].includes(c.status) && c.steps.some((x) => !x.done_at))) { const nDone = c.steps.filter((x) => x.done_at).length, nowStep = c.steps.find((x) => !x.done_at); %>
   <section class="panel cplan-client" id="plan" aria-labelledby="plan-h">
     <h2 id="plan-h"><%= tr('El plan de su caso', 'Your case plan', 'Der Plan Ihres Falls') %></h2>
     <p class="cplan-prog"><strong><%= nDone === c.steps.length ? tr('Todos los pasos cumplidos', 'All steps done', 'Alle Schritte erledigt') : tr('Paso ' + (nDone + 1) + ' de ' + c.steps.length, 'Step ' + (nDone + 1) + ' of ' + c.steps.length, 'Schritt ' + (nDone + 1) + ' von ' + c.steps.length) %></strong>
