@@ -333,7 +333,7 @@ void main() {
             if (h.palms.length && !at) { PP.use(Object.assign({}, view, { uP: h.CP })); gl.bindVertexArray(pv); gl.drawElementsInstanced(gl.TRIANGLES, h.cidx, gl.UNSIGNED_SHORT, 0, h.palms.length); }
           },
           // the same light, finer, when it has come
-          light(pic) { const t = texture(gl.TEXTURE_2D, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, pic), gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.deleteTexture(LT); LT = t; },
+          light(pic) { if (Math.max(pic.width, pic.height) > gl.getParameter(gl.MAX_TEXTURE_SIZE)) return; const t = texture(gl.TEXTURE_2D, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, pic), gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.deleteTexture(LT); LT = t; },
           drop() { own.forEach((b) => gl.deleteBuffer(b)); gl.deleteVertexArray(va); gl.deleteVertexArray(pv); [A, B, LT].forEach((t) => t && gl.deleteTexture(t)); },
         };
       };

@@ -30,8 +30,11 @@ def quad(ps, lay, col='#ffffff', gloss=0, turn=False, uv=None, ns=None):
 def box(lo, hi, lay, col='#ffffff', gloss=0, turn=False, skip=''):
     (x0, y0, z0), (x1, y1, z1) = lo, hi
     f = dict(b=[(x0,y0,z0),(x0,y1,z0),(x1,y1,z0),(x1,y0,z0)], t=[(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)], s=[(x0,y0,z0),(x1,y0,z0),(x1,y0,z1),(x0,y0,z1)], n=[(x1,y1,z0),(x0,y1,z0),(x0,y1,z1),(x1,y1,z1)], w=[(x0,y1,z0),(x0,y0,z0),(x0,y0,z1),(x0,y1,z1)], e=[(x1,y0,z0),(x1,y1,z0),(x1,y1,z1),(x1,y0,z1)])
+    BOX.append((len(F), min(x1 - x0, y1 - y0, z1 - z0)))
     for k, q in f.items():
         if k not in skip: quad(q, lay, col, gloss, turn)
+    BOX[-1] += (len(F),)
+BOX, PROP = [], []   # every box and every scanned thing as it was made: those a visitor comes close to are made finer at the end
 def pipe(path, r, lay, col, gloss=0, k=8, caps=False):
     path = [np.asarray(p, float) for p in path]; rings = []; n = len(path); ln = 0
     for i, p in enumerate(path):
@@ -332,7 +335,7 @@ def bake(out, size, samples):
         if kind == 'sky':                                                             # rooms: daylight comes straight from the windows, without grain
             for p, a, b, d in ST.get('area', []): l = D.lights.new('w', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = a, b; l.energy = a * b * math.pi * ST.get('areaI', 1); q = D.objects.new('w', l); sc.collection.objects.link(q); from mathutils import Vector; q.location = p; q.rotation_euler = Vector(d).to_track_quat('-Z', 'Y').to_euler()
     def go(img, size, kind, sm):
-        lights(kind); sc.cycles.samples = sm; bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, use_clear=True, margin=2, margin_type='EXTEND'); a = np.empty(size * size * img.channels, np.float32); img.pixels.foreach_get(a); return a.reshape(size, size, -1)[:, :, 0].copy()
+        lights(kind); sc.cycles.samples = sm; bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, use_clear=True, margin=2 if size == Z else 4, margin_type='EXTEND'); a = np.empty(size * size * img.channels, np.float32); img.pixels.foreach_get(a); return a.reshape(size, size, -1)[:, :, 0].copy()
     # round 1: small pieces, one value per corner; corners that share a place and a direction share their light
     Z = 1024 if len(few) < 26000 else 2048; img = target(Z); put(few, Z, True); VL = np.zeros((len(P), 3)); keys = {}
     for i in few:
@@ -344,17 +347,17 @@ def bake(out, size, samples):
     for c, kind in enumerate(('sky', 'moon', 'lamp')):
         a = go(img, Z, kind, samples); val = np.minimum(a[px[:, 1], px[:, 0]] + (ST.get('fill', 0) if kind == 'sky' else 0), 9)
         for ks in keys.values(): VL[ks, c] = val[ks].mean()
-    img = target(size); lm = put(big, size, False)
+    lm = put(big, size, False); size *= 2; img = target(size)                        # packed for the small picture, baked twice as fine
     for kind in ('sky', 'moon', 'lamp'):
-        a = go(img, size, kind, samples * (1 if kind == 'moon' else 2)); a = a if kind == 'moon' else soften(a, lm, big, size); a = a + (ST.get('fill', 0) if kind == 'sky' else 0); np.save(f'{out}/lm-{kind}.npy', a[::-1]); print(kind, a.max(), np.percentile(a, [50, 90, 99]), flush=True)
+        a = go(img, size, kind, max(4, round(samples * (.6 if kind == 'moon' else 1.2)))); a = a if kind == 'moon' else soften(a, lm, big, size); a = a + (ST.get('fill', 0) if kind == 'sky' else 0); np.save(f'{out}/lm-{kind}.npy', a[::-1]); print(kind, a.max(), np.percentile(a, [50, 90, 99]), flush=True)
     return lm, VL
 def soften(a, lm, big, size):
     """each larger wall smoothed inside its own rectangle: indirect light has no fine detail, only grain"""
-    k = np.exp(-np.arange(-3, 4) ** 2 / (2 * ST.get('blur', .8) ** 2)); k /= k.sum()
+    k = np.exp(-np.arange(-3, 4) ** 2 / (2 * ST.get('blur', .8) * 1.5 ** 2)); k /= k.sum()
     for i in big:
         if len(F[i]) != 4: continue
         u = lm[F[i]] * size; x0, y0 = np.floor(u.min(0) + .5).astype(int); x1, y1 = np.floor(u.max(0) + .5).astype(int)
-        if x1 - x0 < 5 or y1 - y0 < 5: continue
+        if x1 - x0 < 8 or y1 - y0 < 8: continue
         b = np.pad(a[y0:y1, x0:x1], 3, mode='edge'); b = np.apply_along_axis(np.convolve, 0, b, k, 'valid'); a[y0:y1, x0:x1] = np.apply_along_axis(np.convolve, 1, b, k, 'valid')
     return a
 _sm = {}
@@ -430,15 +433,74 @@ def prop(i, at, rot=0, h=None, scale=1, tris=1600, tilt=(0, 0), tint=None, gloss
     if tilt != (0, 0): v[:, 2] -= v[:, 2].min()
     v += np.array(at) - [0, 0, sink]; n = q['n'] @ R.T; c = np.clip(q['c'] * light, 0, 1)
     if tint: c = np.clip(c.mean(1, keepdims=True) * 1.6 * np.array(hx(tint)) / 255, 0, 1)
-    b = len(P); P.extend(v); N.extend(n); U.extend([(0., 0.)] * len(v)); C.extend([[*(x * 255).astype(int), gloss] for x in c]); L.extend([FLAT] * len(v)); F.extend([[b + j, b + j + 1, b + j + 2] for j in range(0, len(v), 3)]); return v.min(0), v.max(0)
+    b = len(P); PROP.append((i, tris, b, len(v), len(F), v.copy(), k, R, (lo + hi) / 2 * [1, 1, 0] + lo * [0, 0, 1], light, tint, gloss)); P.extend(v); N.extend(n); U.extend([(0., 0.)] * len(v)); C.extend([[*(x * 255).astype(int), gloss] for x in c]); L.extend([FLAT] * len(v)); F.extend([[b + j, b + j + 1, b + j + 2] for j in range(0, len(v), 3)]); return v.min(0), v.max(0)
 
+# ---------- close to where one stops: worn edges instead of razor-sharp ones, rounder curves, finer scans ----------
+def near(ps, far=.62):
+    c = np.mean(ps, 0); return any(q['thing'] is not None and np.linalg.norm(c - q['thing']) < far for q in STOPS)
+def worn(ids, c, seams):
+    """the faces of one box, its shared edges rounded off by c: where hands and years have passed the colour is lighter"""
+    at = lambda i: [tuple(np.round(P[k], 4)) for k in F[i]]; own = {i: at(i) for i in ids}; edge = {}
+    for i, q in own.items():
+        for j in range(4): edge.setdefault(frozenset((q[j], q[(j + 1) % 4])), []).append(i)
+    inner = {}; col = {}
+    for i, q in own.items():
+        p = [np.array(P[k], float) for k in F[i]]; u = [np.array(U[k], float) for k in F[i]]; a, b = np.linalg.norm(p[1] - p[0]), np.linalg.norm(p[3] - p[0]); sh = [len(edge[frozenset((q[j], q[(j + 1) % 4]))]) == 2 and frozenset((q[j], q[(j + 1) % 4])) not in seams for j in range(4)]       # sides: 0-1, 1-2, 2-3, 3-0
+        x0, x1, y0, y1 = c / a * sh[3], 1 - c / a * sh[1], c / b * sh[0], 1 - c / b * sh[2]; f = lambda t, x, y: t[0] * (1 - x) * (1 - y) + t[1] * x * (1 - y) + t[2] * x * y + t[3] * (1 - x) * y
+        for j, (x, y) in enumerate(((x0, y0), (x1, y0), (x1, y1), (x0, y1))): k = F[i][j]; inner[i, q[j]] = (f(p, x, y), N[k], f(u, x, y)); col[q[j]] = (C[k], L[k])
+        for j in range(4): k = F[i][j]; P[k], _, U[k] = inner[i, q[j]]
+    def add(v, cr, lay):
+        g = cr[3]; k = 1.16 if lay == WOOD else 1.08; quad([x[0] for x in v], lay, [min(255, int(t * k + 6)) for t in cr[:3]], g, uv=[x[2] for x in v], ns=[x[1] for x in v]); q = F[-1]; m = np.cross(np.subtract(P[q[1]], P[q[0]]), np.subtract(P[q[2]], P[q[0]]))
+        if m @ np.sum([np.array(x[1], float) for x in v], 0) < 0: F[-1] = q[::-1]
+    for e, fs in edge.items():
+        if len(fs) == 2 and e not in seams: a, b = tuple(e); i, j = fs; add([inner[i, a], inner[i, b], inner[j, b], inner[j, a]], *col[a])
+    for v in {v for q in own.values() for v in q}:
+        fs = [i for i in own if v in own[i]]
+        if len(fs) == 3 and not any(v in e for e in seams if e in edge): add([inner[i, v] for i in fs], *col[v])
+def rounder(i):
+    """a piece of a round body in two: the new corners lie on the curve its own light describes"""
+    q = F[i]; n = [unit(N[k]) for k in q]; bend = [float(n[j] @ n[(j + 1) % 4]) for j in range(4)]; j = 0 if min(bend[0], bend[2]) < min(bend[1], bend[3]) else 1
+    if min(bend) > .985 or min(bend) < .2: return
+    q = q[j:] + q[:j]; n = n[j:] + n[:j]
+    def mid(a, b, na, nb): d = np.subtract(P[b], P[a]); return ((np.array(P[a], float) + P[b]) / 2 - ((d @ na) * na - (d @ nb) * nb) / 8, unit(na + nb), (np.array(U[a], float) + U[b]) / 2)
+    ks = []
+    for a, b in ((0, 1), (3, 2)): p, m, u = mid(q[a], q[b], n[a], n[b]); ks.append(len(P)); P.append(p); N.append(m); U.append(u); C.append(list(C[q[a]])); L.append(L[q[a]])
+    F[i] = [q[0], ks[0], ks[1], q[3]]; twin = [len(P) + t for t in range(2)]
+    for k in ks: P.append(P[k]); N.append(N[k]); U.append(U[k]); C.append(list(C[k])); L.append(L[k])
+    F.append([twin[0], q[1], q[2], twin[1]])
+def finer(tris=3600):
+    _sm.clear()
+    n0 = len(F); gone = set(); k0 = 0
+    for i, t, b, n, f, v0, k, R, mid, light, tint, gloss in PROP:
+        now = np.array(P[b:b + n], float)
+        if t >= tris or not near(now, .55): continue
+        q = scan(i, tris); A = np.linalg.lstsq(np.c_[v0, np.ones(n)], now, rcond=None)[0]; old = scan(i, t); w = (q['v'].astype(float) - (old['v'].astype(float).min(0) + old['v'].astype(float).max(0)) / 2 * [1, 1, 0] - old['v'].astype(float).min(0) * [0, 0, 1]) * k @ R.T
+        o = (old['v'][0].astype(float) - (old['v'].astype(float).min(0) + old['v'].astype(float).max(0)) / 2 * [1, 1, 0] - old['v'].astype(float).min(0) * [0, 0, 1]) * k @ R.T; w = np.c_[w + (v0[0] - o), np.ones(len(w))] @ A                                # the same place, turn and size as the lighter one
+        T = np.linalg.inv(A[:3]).T; m = q['n'] @ R.T @ T; m /= np.maximum(1e-9, np.linalg.norm(m, axis=1, keepdims=True)); c = np.clip(q['c'] * light, 0, 1); c = np.clip(c.mean(1, keepdims=True) * 1.6 * np.array(hx(tint)) / 255, 0, 1) if tint else c
+        gone.update(range(f, f + n // 3)); h = len(P); P.extend(w); N.extend(m); U.extend([(0., 0.)] * len(w)); C.extend([[*(x * 255).astype(int), gloss] for x in c]); L.extend([FLAT] * len(w)); F.extend([[h + j, h + j + 1, h + j + 2] for j in range(0, len(w), 3)]); k0 += 1
+    k1 = k2 = 0; todo = [(f, t, e) for f, t, e in BOX if t >= .026 and e - f >= 4 and near([np.mean([P[k] for k in F[i]], 0) for i in range(f, e)], .8)]; seen, seams = {}, set()
+    for f, _, e in todo:                                                             # one board built in several lengths stays one board: no groove where they meet
+        for i in range(f, e):
+            q = [tuple(np.round(P[k], 4)) for k in F[i]]
+            for j in range(4):
+                g = frozenset((q[j], q[(j + 1) % 4]))
+                if seen.setdefault(g, f) != f: seams.add(g)
+    for f, thin, e in todo: worn(list(range(f, e)), min(.013, max(.007, thin * .1)), seams); k1 += 1
+    boxed = {i for f, _, e in BOX for i in range(f, e)}
+    for i in range(n0):
+        if i not in gone and i not in boxed and len(F[i]) == 4 and L[F[i][0]] != GLOW and near([P[k] for k in F[i]], .7): a = len(F); rounder(i); k2 += len(F) > a
+    if gone: F[:] = [q for i, q in enumerate(F) if i not in gone]; use = sorted({k for q in F for k in q}); to = {k: j for j, k in enumerate(use)}; [t.__setitem__(slice(None), [t[k] for k in use]) for t in (P, N, U, C, L)]; F[:] = [[to[k] for k in q] for q in F]
+    print('finer:', k0, 'scans', k1, 'boxes', k2, 'curves;', n0, '->', len(F), 'faces', flush=True)
 def light_map(d, out):
     from PIL import Image; r = []
     for k, s in (('sky', 1.0), ('moon', 1.1), ('lamp', 9.0)):
         a = np.load(f'{d}/lm-{k}.npy')
         # a stray bright grain takes the value of its neighbours
         st = np.stack([np.roll(a, (i, j), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)]); so = np.sort(st, 0); a = np.where(a > so[6] * 1.06 + .004, so[5], a); a = np.where(a < so[2] * .9, so[3], a); r.append(np.sqrt(np.clip(a / s, 0, 1)))
-    im = Image.fromarray((np.concatenate(r) * 255).astype('uint8')); im.save(out, quality=72, method=6); print(im.size, os.path.getsize(out) // 1024, 'KB')
+    big = np.concatenate(r)                                                          # -xl for devices with room to spare; every picture point of the small one is four of it
+    for a, f in ((big, out.replace('.webp', '-xl.webp')), (big.reshape(big.shape[0] // 2, 2, big.shape[1] // 2, 2).mean((1, 3)), out)): im = Image.fromarray((a * 255 + .5).astype('uint8')); im.save(f, quality=72, method=6); print(im.size, os.path.getsize(f) // 1024, 'KB', flush=True)
 def run(name):
     """python <scene>.py <folder> <size of the light picture> <samples>: writes <name>.bin and <name>.webp"""
-    out = sys.argv[1]; size = int(sys.argv[2]); d = f'{out}/{name}'; os.makedirs(d, exist_ok=True); lm, VL = bake(d, size, int(sys.argv[3])); lm[:, 1] = 1 - lm[:, 1]; save(lm, VL, f'{out}/{name}.bin'); light_map(d, f'{out}/{name}.webp'); print('done', name)
+    out = sys.argv[1]; size = int(sys.argv[2]); d = f'{out}/{name}'; os.makedirs(d, exist_ok=True); finer()
+    if sys.argv[3] == '0': return save(np.zeros((len(P), 2)), np.zeros((len(P), 3)), f'{out}/{name}.bin')                                   # only the shapes, to weigh them
+    lm, VL = bake(d, size, int(sys.argv[3])); lm[:, 1] = 1 - lm[:, 1]; save(lm, VL, f'{out}/{name}.bin'); light_map(d, f'{out}/{name}.webp'); print('done', name)

@@ -2,7 +2,7 @@
 <%
   const A = locals.asset || ((p) => p);
   const lineLang = (h) => (lang === 'de' && !h.de ? ' lang="en"' : '');
-  const files = { gl: A('/js/camino-gl.js'), eras: A('/js/camino-eras.js'), guia: A('/js/camino-guia.js'), postal: A('/js/camino-postal.js'), vida: A('/js/camino-vida.js'), oido: A('/js/camino-oido.js'), vivo: A('/js/camino-vivo.js'), luz: A('/js/camino-luz.js'), fino: {}, doors: eras.map((e) => A('/img/camino/d-' + e.id + '.webp')), cast: A('/camino/vida.bin'), leo: A('/camino/leo.bin'), puerta: A('/camino/puerta.bin'), mats: {}, scenes: {} };
+  const files = { gl: A('/js/camino-gl.js'), eras: A('/js/camino-eras.js'), guia: A('/js/camino-guia.js'), postal: A('/js/camino-postal.js'), vida: A('/js/camino-vida.js'), oido: A('/js/camino-oido.js'), vivo: A('/js/camino-vivo.js'), luz: A('/js/camino-luz.js'), fino: Object.fromEntries(eras.map((e) => e.id).concat('vestibulo').map((id) => [id, A('/camino/' + id + '-xl.webp')])), doors: eras.map((e) => A('/img/camino/d-' + e.id + '.webp')), cast: A('/camino/vida.bin'), leo: A('/camino/leo.bin'), puerta: A('/camino/puerta.bin'), mats: {}, scenes: {} };
   mats.forEach((n) => { files.mats[n] = [A('/camino/' + n + '.webp'), A('/camino/' + n + '-h.webp')]; });
   eras.forEach((e) => { files.scenes[e.id] = [A('/camino/' + e.id + '.bin'), A('/camino/' + e.id + '.webp')]; });
   files.scenes.vestibulo = [A('/camino/vestibulo.bin'), A('/camino/vestibulo.webp')];
