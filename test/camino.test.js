@@ -22,7 +22,7 @@ test('the walk: nine eras of five stops, each a sourced moment of the history, i
     for (const e of E.ERAS) { assert.ok(html.includes(esc(W[e.id].hello[l]))); for (const x of W[e.id].stops) {
       const m = e.moments.find((q) => q.law === x.law && q.year === x.year && (x.n === undefined || (q.n || 0) === x.n)); assert.ok(m, e.id + ' ' + x.law + ' ' + x.year); assert.ok(E.lineOf(leyes, m));
       assert.ok(html.includes(esc(m[l])), m[l]); assert.ok(html.includes(esc(x.say[l])), x.say[l]); } }
-    const n = (r) => (html.match(r) || []).length; assert.equal(n(/data-cm-spot/g), 54); assert.equal(n(/data-cm-say/g), 72); assert.equal(n(/data-cm-dot/g), 72); assert.equal(n(/data-cm-to=/g), 10); assert.equal(n(/data-cm-you/g), 1);
+    const n = (r) => (html.match(r) || []).length; assert.equal(n(/data-cm-spot/g), 54); assert.equal(n(/data-cm-say/g), 72); assert.equal(n(/data-cm-dot/g), 72); assert.equal(n(/data-cm-to=/g), 10); assert.equal(n(/data-cm-you/g), 1); assert.equal(n(/data-cm-when/g), 1); assert.equal(n(/data-cm-try=/g), 5); assert.equal(n(/data-cm-slide/g), 5);
   }
 });
 
@@ -34,7 +34,7 @@ test('the walk starts in the era one asks for, and the history leads to each', a
 
 test('the walk: every file exists and every era opens with less than 3 MB', async () => {
   const f = await files(), size = (u) => { const b = fs.readFileSync(path.join(PUB, u.split('?')[0])); return /\.(js|bin)/.test(u) ? zlib.gzipSync(b).length : b.length; }, sum = (l) => l.reduce((a, u) => a + size(u), 0);
-  const base0 = sum([f.gl, f.eras, f.guia, f.leo, f.puerta]), door = open('camino/puerta.bin').mats; assert.deepEqual(Object.keys(f.scenes), ALL);
+  const base0 = sum([f.gl, f.eras, f.guia, f.oido, f.vivo, f.leo, f.puerta]), door = open('camino/puerta.bin').mats; assert.deepEqual(Object.keys(f.scenes), ALL);
   for (const id of ALL) { const h = open(`camino/${id}.bin`), t = base0 + sum(f.scenes[id]) + (id === 'vestibulo' ? sum(f.doors) : 0) + sum([...new Set([...h.mats, ...door])].flatMap((m) => f.mats[m])); assert.ok(t < 3e6, id + ' ' + t + ' bytes'); }
   assert.equal((await get(f.scenes.hoy[0].split('?')[0])).status, 200);
 });
@@ -88,4 +88,26 @@ test('the guide: a text for every room and piece in three languages, on the page
 
 test('the guided tours lead through pieces that exist, in the order of the years', () => {
   for (const [id, x] of Object.entries(G.tours)) { assert.equal(x.stops.length, 6, id); const y = x.stops.map(([e, n]) => { assert.ok(W[e] && W[e].stops[n - 1], id + ' ' + e + n); return W[e].stops[n - 1].year; }); assert.deepEqual(y, [...y].sort((a, b) => a - b), id); }
+});
+
+const X = require('../config/law-walk-extra'), VECINOS = require('../config/law-walk-vecinos.json'), VIDA = require('../config/law-walk-vida');
+test('then and now, and what one does oneself: at pieces that exist, from the laws’ own history, in three languages', async () => {
+  const at = (k) => { const [, id, n] = k.match(/^(.+)-(\d)$/); return W[id].stops[n - 1]; }, window = {}; require('node:vm').runInNewContext(fs.readFileSync(path.join(PUB, 'js/camino-vivo.js'), 'utf8'), { window, Math, Float32Array, Set, Object });
+  const kept = new Set(), page = {}; for (const l of ['es', 'en', 'de']) page[l] = await (await get('/leyes/historia/camino?hl=' + l)).text();
+  for (const [k, p] of Object.entries(X.pairs)) {
+    assert.ok(at(k), k); const h = E.lineOf(leyes, { law: p.now[0], year: p.now[1], n: p.now[2] }); assert.ok(h, k); assert.ok(Number(p.then) < p.now[1], k); assert.equal(Number(p.then), at(k).year, k);
+    for (const n of [1, 2]) { const b = fs.readFileSync(path.join(PUB, `img/camino/ahora/${p.pic}-${n}.webp`)); assert.ok(b.length > 8e3 && b.length < 160e3, p.pic + n); kept.add(`${p.pic}-${n}.webp`); }
+    for (const l of ['es', 'en', 'de']) { assert.ok(p.a[l] && p.b[l], k + l); assert.ok(page[l].includes(esc(h[l] || h.en)), k + ' ' + l); }
+  }
+  assert.deepEqual(fs.readdirSync(path.join(PUB, 'img/camino/ahora')).filter((f) => !kept.has(f)), []);
+  for (const [k, q] of Object.entries(X.tries)) { assert.ok(at(k), k); for (const l of ['es', 'en', 'de']) { assert.ok(page[l].includes(esc(q.go[l])) && page[l].includes(esc(q.did[l])), k + l); assert.ok(q.go[l].length < 36, k); } }
+  assert.ok(window.CaminoVivo);
+});
+
+test('the neighbours’ voices: a recording of exactly the words shown, small, and the page says they are a computer’s', async () => {
+  for (const [k, w] of Object.entries(VIDA)) for (const l of ['es', 'en', 'de']) {
+    if (['gato', 'perro', 'gallo'].includes(k)) { assert.ok(!VECINOS[k], k); continue; }
+    assert.equal(VECINOS[k] && VECINOS[k][l], w[l], `${l} ${k}: changed since it was recorded: scripts/camino/vecinos.py`); const n = fs.statSync(path.join(PUB, `audio/camino/v/${l}-${k}.mp3`)).size; assert.ok(n > 2e3 && n < 60e3, l + k + n);
+  }
+  const html = await (await get('/leyes/historia/camino')).text(); assert.match(html, /las de los vecinos son de computadora/); assert.match(html, /data-said="[^"]*audio\/camino\/v\/es-abuela\.mp3/);
 });

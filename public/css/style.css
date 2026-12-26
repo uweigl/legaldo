@@ -8003,6 +8003,30 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-listen .btn { margin: 0.1rem 0 0.2rem; }
 .cm-listen .btn::before { content: ""; display: inline-block; margin-right: 0.6rem; border-left: 11px solid currentColor; border-block: 7px solid transparent; }
 .cm-listen .is-on::before { width: 11px; height: 13px; border: 0; border-inline: 4px solid currentColor; }
+/* what one does at a piece, then and now, and the finale in the hall */
+.cm-try { margin: 0.2rem 0 0.4rem; }
+.cm-try .btn { margin: 0; }
+.cm-stage .cm-card .cm-did { margin: 0 0 0.7rem; padding: 0.55rem 0.8rem; border-left: 4px solid #0b6a3b; background: #eef5ec; color: #14284b; font-weight: 600; animation: cm-fade 0.3s ease both; }
+.cm-stage .cm-card .cm-did:empty { display: none; }
+.cm-pair { margin: 0.4rem 0 0.9rem; --cut: 50%; }
+.cm-pair-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.cm-pair .cm-pair-in p { position: relative; margin: 0; }
+.cm-pair img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.cm-pair b { position: absolute; left: 0.5rem; bottom: 0.5rem; padding: 0.05rem 0.55rem; border-radius: 1rem; background: rgba(8, 11, 22, 0.78); color: #ffe9c4; font: 700 1rem/1.5 var(--serif); }
+.cm-pair figcaption { margin-top: 0.45rem; font-size: 1rem; line-height: 1.45; color: inherit; }
+.cm-list .cm-pair figcaption { color: #e9e2d3; }
+.cm-pair[data-cm-pair] .cm-pair-in { display: block; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cm-pair[data-cm-pair] .cm-pair-b { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--cut)); }
+.cm-pair[data-cm-pair] .cm-pair-b b { left: auto; right: 0.5rem; }
+.cm-pair[data-cm-pair] .cm-pair-in::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: #fffaf0; box-shadow: 0 0 6px rgba(0, 0, 0, 0.6); }
+.cm-pair-l { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0; font-weight: 600; }
+.cm-pair-l input { width: 100%; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; accent-color: #14284b; cursor: ew-resize; touch-action: pan-y; }
+.cm-when { position: absolute; z-index: 3; left: 50%; bottom: calc(8.4rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(23rem, calc(100% - 1.6rem)); padding: 0.8rem 1rem; border-radius: 16px; background: #fffaf0; color: #26313d; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); }
+.cm-when[hidden], .has-list .cm-when, .is-fiesta .cm-tip { display: none; }
+.cm-when label { display: block; margin: 0 0 0.5rem; font-weight: 600; line-height: 1.35; }
+.cm-when p { margin: 0; }
+.cm-lit { position: absolute; z-index: 2; left: 50%; bottom: calc(8.6rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 1.6rem) !important; margin: 0; padding: 0.5rem 1rem; border-radius: 12px; background: rgba(8, 11, 22, 0.78); color: #ffe9c4; font: 700 1.15rem/1.35 var(--serif); text-align: center; pointer-events: none; }
+.cm-lit:empty, .has-list .cm-lit { display: none; }
 .cm-h2, .cm-listen .is-on .cm-h1 { display: none; }
 .cm-listen .is-on .cm-h2 { display: inline; }
 .cm .cm-text { margin: 0 0 0.6rem; padding: 0; border: 0; background: none; }
@@ -8066,11 +8090,12 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-stage .cm-card a { color: #0b4f8f; font-weight: 600; }
 .cm-x { position: absolute; top: 0.6rem; right: 0.6rem; background: #efe6d3; color: #26313d; }
 @keyframes cm-up { from { opacity: 0; transform: translate(-50%, 18px); } }
-.has-card :is(.cm-nav, .cm-dots, .cm-now), .has-list :is(.cm-say, .cm-tip) { visibility: hidden; }
+.has-card :is(.cm-nav, .cm-dots, .cm-now, .cm-say), .has-list :is(.cm-say, .cm-tip) { visibility: hidden; }
 @media (max-width: 359px) { :is(.is-end, .is-portal) .cm-nav { gap: 0.4rem; padding: 0 0.5rem; } :is(.is-end, .is-portal) .cm-nav .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.4rem; font-size: 0.95rem; line-height: 1.2; } .cm-end { min-height: 48px; } }
 @media (max-width: 400px) and (min-height: 461px) { :is(.is-end, .is-portal) .cm-now { bottom: calc(4.7rem + env(safe-area-inset-bottom)); } :is(.is-end, .is-portal) .cm-dots { bottom: calc(6.6rem + env(safe-area-inset-bottom)); } :is(.is-end, .is-portal) :is(.cm-cap, .cm-more-b) { bottom: calc(9rem + env(safe-area-inset-bottom)); } }
 @media (min-width: 900px) { .cm-stage .cm-card { left: auto; right: max(2rem, 5vw); bottom: auto; top: 50%; transform: translateY(-50%); width: 24rem; animation-name: cm-side; } }
 @keyframes cm-side { from { opacity: 0; transform: translate(18px, -50%); } }
+@media (max-height: 460px) { .cm-when { left: 0.6rem; bottom: 4.6rem; transform: none; } .cm-lit { left: 0.6rem; bottom: 4.6rem; transform: none; } }
 @media (max-height: 460px) { .cm-nav { justify-content: flex-end; bottom: 0.6rem; } .cm-dots { left: 0.4rem; bottom: 2.2rem; transform: none; } .cm-now { left: 0.4rem; bottom: 0.3rem; transform: none; } .cm-stage::after { height: 6rem; } .cm-tip { bottom: 5rem; } .cm-eras { bottom: 0.6rem; max-height: calc(100% - 1.2rem); } .cm-stage .cm-card { max-height: calc(100% - 1.6rem); } .cm-more-b { left: 0.6rem; bottom: 4.6rem; transform: none; } .cm-cap { bottom: 3.9rem; left: 0.6rem; transform: none; max-width: min(34rem, calc(100% - 1.2rem)) !important; font-size: 1rem; } }
 @media (max-width: 350px) { .is-hall .cm-dots button { width: 29px; } }
 @media (max-width: 340px) { .cm-cap { font-size: 1rem; line-height: 1.35; } }

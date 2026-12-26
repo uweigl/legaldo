@@ -6,7 +6,7 @@
   'use strict';
   window.CaminoGuia = function (o) {
     const { root, box, ids, hall, api } = o, $ = (s, el) => (el || box).querySelector(s), $$ = (s, el) => Array.from((el || box).querySelectorAll(s));
-    const V = JSON.parse(root.dataset.voice), cap = $('[data-cm-cap]'), stamp = $('[data-cm-stamp]'), bufs = new Map(), told = new Set(); let turns = 0, cur = null, still = 0, owed = '', top = 0, tour = null, timer = 0;
+    const V = JSON.parse(root.dataset.voice), cap = $('[data-cm-cap]'), stamp = $('[data-cm-stamp]'), bufs = new Map(), told = new Set(); let turns = 0, cur = null, still = 0, owed = '', top = 0, tour = null, timer = 0, led = false;
     const on = () => Boolean(window.LegalSound && window.LegalSound.on() && api.ctx()), key = (era, n) => (era === hall ? 'hall' : ids[era] + '-' + n);
 
     // ---------- the voice ----------
@@ -44,7 +44,7 @@
     const skip = () => { if (tour) { stop(); tour.i++; tour.asked = tour.said = false; } };
     const hold = () => { if (tour && !tour.held) { tour.held = true; tag(); } }, resume = () => { if (!tour) return; tour.held = false; tour.asked = false; tour.rest = 0; tag(); };
     function lead(dt, q) {
-      const t = tour, next = t.list[t.i]; if (!next) { const done = t.name; tour = null; tag(); if (done !== 'todo') api.pass(hall); return; }
+      const t = tour, next = t.list[t.i]; if (!next) { const done = t.name; tour = null; tag(); if (done !== 'todo') api.pass(hall); else led = true; return; }
       const [era, n] = next; if (era !== q.era) { if (cur) return; if (t.name === 'todo' && era === q.era + 1 && q.door) { if (!t.asked) { t.asked = true; api.walk(q.stops - 1); } else if (q.still && q.stop === q.stops - 1) { t.asked = false; api.pass(era); } } else api.pass(era); return; }
       if (n === 0) { if (!t.asked) { t.asked = true; tell(key(era, 0), 0); } else if (!cur) { t.asked = false; t.i++; } return; }
       if (!t.asked) { if (cur && cur.n !== n) return; t.asked = true; t.rest = 0; api.walk(n); return; }
@@ -54,7 +54,7 @@
 
     // ---------- with every picture ----------
     function step(dt, q) {
-      if (cur) { advance(cur, dt); words(cur); if (cur.t > V[cur.k].sec + 0.2) { const k = cur.k; stop(); if (k === ids[hall - 1] + '-5' && !q.card) still = -1.2; } }
+      if (cur) { advance(cur, dt); words(cur); if (cur.t > V[cur.k].sec + 0.2) { const k = cur.k; stop(); if (k === ids[hall - 1] + '-5' && !q.card) still = -1.2; if (k === 'end' && led && !q.card && q.era === hall - 1) { led = false; api.pass(hall); return; } } }
       if (owed && !cur && !q.card && still > 0.7) press();
       if (q.going) { if (cur) stop(); still = 0; return; }
       const here = q.piece && Math.abs(q.off) < 0.9 && Math.abs(q.v) < 0.15; still = here ? still + dt : Math.min(0, still); if (here) visit(q.era, q.stop);

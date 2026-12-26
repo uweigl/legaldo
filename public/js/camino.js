@@ -53,26 +53,26 @@
     door = i < LAST ? h.door : null; if (door) art.next = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[i + 1] + '"]').dataset.year)); art.here = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + id + '"]').dataset.year));
     STOPS = h.stops.map((q) => ({ ...q })); if (door) { const [x, y, z] = door.at, t = door.turn; STOPS.push({ s: -z - 3.1 * Math.cos(t), x: x + 3.1 * Math.sin(t), thing: null, door: true, perch: [x + 1.54 * Math.cos(t), y + 1.0, z - 1.54 * Math.sin(t)], look: 0.5 }); END = -z + 0.3; } else END = STOPS[STOPS.length - 1].s + 0.6;
     const part = $('[data-cm-era="' + id + '"]', box); $$('[data-cm-era]', box).forEach((e) => { e.hidden = e !== part; }); spots = $$('[data-cm-spot]', part); cards = $$('[data-cm-card]', part); says = $$('[data-cm-say]', part); dots = $$('[data-cm-dot]', part);
-    vivo.stand(id, STOPS, h, art); s = 0; v = 0; auto = null; yaw = pitch = dy = dp = 0; stop = 0; said = -1; card = -1; seen = new Set(); going = 0; bird.lp = null; land(0, true); if (life) life.stand(id); foot = 0; near2 = 0; box.classList.remove('has-card', 'is-portal', 'is-door', 'is-end'); box.classList.toggle('is-hall', i === HALL); $$('[data-cm-to]', box).forEach((b) => { if (Number(b.dataset.cmTo) === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    vivo.stand(id, STOPS, h, art); festa(id); s = 0; v = 0; auto = null; yaw = pitch = dy = dp = 0; stop = 0; said = -1; card = -1; seen = new Set(); going = 0; bird.lp = null; land(0, true); if (life) life.stand(id, fiesta); foot = 0; near2 = 0; box.classList.remove('has-card', 'is-portal', 'is-door', 'is-end'); box.classList.toggle('is-hall', i === HALL); $$('[data-cm-to]', box).forEach((b) => { if (Number(b.dataset.cmTo) === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
   // the neighbours, the animals and the air come once the street stands: nobody waits for them, and without them it still works
-  async function wake() { if (life || !street) return; try { const [ab] = await Promise.all([once(FILES.cast, file), window.CaminoVida ? null : script(FILES.vida)]); if (life || !street) return; const l = window.CaminoVida(E, ab, E.SHADE); l.stand(IDS[era]); life = l; } catch (e) { if (window.console) console.warn(e); } }
+  async function wake() { if (life || !street) return; try { const [ab] = await Promise.all([once(FILES.cast, file), window.CaminoVida ? null : script(FILES.vida)]); if (life || !street) return; const l = window.CaminoVida(E, ab, E.SHADE); l.stand(IDS[era], fiesta); life = l; } catch (e) { if (window.console) console.warn(e); } }
   const glowSheet = () => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#fff6dd'); g.addColorStop(0.7, '#ffe2a0'); g.addColorStop(1, '#f6bf62'); x.fillStyle = g; x.fillRect(0, 0, 64, 128); return c; };
   const yearSheet = (t) => { const c = document.createElement('canvas'); c.width = 640; c.height = 160; const x = c.getContext('2d'); x.fillStyle = '#b3a17c'; x.fillRect(0, 0, 640, 160); x.fillStyle = '#1f1406'; x.textAlign = 'center'; x.font = '700 104px "Libre Caslon Text", Georgia, serif'; x.fillText(t, 320, 116, 600); return c; };
   // ---------- opening and leaving ----------
   let ready = null, back = null;
   async function enter(at) {
     unlock(); back = document.activeElement; box.showModal(); document.documentElement.classList.add('cm-lock'); box.classList.remove('is-bad'); size();
-    try { if (!ready) { got = 0; all = 0; ready = first(); } await ready; if (!street || at !== era) { box.classList.remove('is-in'); await stand(at); } } catch (e) { if (window.console) console.warn(e); fail(); return; }
+    try { if (!ready) { got = 0; all = 0; ready = first(); } await ready; if (!street || at !== era) { box.classList.remove('is-in'); fiesta = false; await stand(at); } } catch (e) { if (window.console) console.warn(e); fail(); return; }
     if (box.open) start();
   }
   function fail() { ready = null; street = null; life = null; got = 0; all = 0; kept.clear(); running = false; box.classList.remove('is-in'); box.classList.add('is-bad'); $('[data-cm-bad]', box).focus(); }
-  function start() { box.classList.add('is-in'); hear(); running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); speak(stop); canvas.focus({ preventScroll: true }); wake(); if (tourTo) { guia.guide(tourTo, era); tourTo = ''; } else guia.room(era); }
+  function start() { box.classList.add('is-in'); hear(); running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); speak(stop); canvas.focus({ preventScroll: true }); wake(); if (tourTo) { guia.guide(tourTo, era); tourTo = ''; } else if (!fiesta) guia.room(era); }
   // through the door (or to an era chosen from the list): light, then the other time
   async function pass(i) {
     if (going) return; going = 1; auto = null; guia.stop(); hold = null; keys.clear(); shut(true); veil.dataset.to = $$('[data-cm-era]', box)[i].dataset.year; veil.classList.add('is-on'); sound('arrive'); const wait = new Promise((ok) => setTimeout(ok, calm.matches ? 50 : 700));
-    try { got = 0; all = 0; parts(IDS[i]); await wait; running = false; await stand(i); } catch (e) { if (window.console) console.warn(e); veil.classList.remove('is-on'); fail(); return; }
-    running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); hear(); speak(0); guia.room(i); setTimeout(() => veil.classList.remove('is-on'), 60); canvas.focus({ preventScroll: true });
+    try { got = 0; all = 0; parts(IDS[i]); await wait; running = false; fiesta = i === HALL && era === LAST; await stand(i); } catch (e) { if (window.console) console.warn(e); veil.classList.remove('is-on'); fail(); return; }
+    running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); hear(); speak(0); if (!fiesta) guia.room(i); setTimeout(() => veil.classList.remove('is-on'), 60); canvas.focus({ preventScroll: true });
   }
   function leave() { running = false; if (!post.hidden) postal(false); if (guia) guia.end(); cancelAnimationFrame(raf); want = 0; auto = null; quiet(); document.documentElement.classList.remove('cm-lock'); shut(true); if (back && back.focus) back.focus(); }
   let tourTo = ''; const from = IDS.indexOf(D.start) < 0 ? HALL : IDS.indexOf(D.start); go.addEventListener('click', () => enter(street ? era : from)); $('[data-cm-again]', box).addEventListener('click', () => { box.close(); enter(street ? era : from); });
@@ -112,17 +112,17 @@
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   box.addEventListener('wheel', (e) => { if (e.target.closest('[data-cm-card], [data-cm-case], [data-cm-list], [data-cm-post]') || !running) return; e.preventDefault(); auto = null; guia.hold(); if (card >= 0) shut(); v = clamp(v + e.deltaY * (e.deltaMode ? 0.09 : 0.0032), -3.2, 3.2); used(); }, { passive: false });
   const KEY = { ArrowUp: 1, w: 1, W: 1, ArrowDown: -1, s: -1, S: -1 };
-  box.addEventListener('keydown', (e) => { if (e.target.closest('[data-cm-card], [data-cm-case], [data-cm-list], [data-cm-post]') && e.key !== 'Escape') return; if (e.key === ' ' && e.target === canvas && life) { e.preventDefault(); const a = life.near(); if (a) life.hello(a, now, true); } else if (KEY[e.key]) { keys.add(KEY[e.key]); auto = null; guia.hold(); shut(); used(); e.preventDefault(); } else if (e.key === 'ArrowLeft') { if (card >= 0) around(-0.14, 0); else dy += 0.16; e.preventDefault(); } else if (e.key === 'ArrowRight') { if (card >= 0) around(0.14, 0); else dy -= 0.16; e.preventDefault(); } });
+  box.addEventListener('keydown', (e) => { if (e.target.closest('[data-cm-card], [data-cm-case], [data-cm-list], [data-cm-post], [data-cm-when]') && e.key !== 'Escape') return; if (e.key === ' ' && e.target === canvas && life) { e.preventDefault(); const a = life.near(); if (a) life.hello(a, now, true); } else if (KEY[e.key]) { keys.add(KEY[e.key]); auto = null; guia.hold(); shut(); used(); e.preventDefault(); } else if (e.key === 'ArrowLeft') { if (card >= 0) around(-0.14, 0); else dy += 0.16; e.preventDefault(); } else if (e.key === 'ArrowRight') { if (card >= 0) around(0.14, 0); else dy -= 0.16; e.preventDefault(); } });
   box.addEventListener('keyup', (e) => { if (KEY[e.key]) keys.delete(KEY[e.key]); }); window.addEventListener('blur', () => keys.clear());
   const walk = (i, led) => { if (!led && guia) guia.hold(); shut(); auto = clamp(i, 0, STOPS.length - 1); dy *= 0.3; dp = 0; used(); if (calm.matches) { s = STOPS[auto].s; auto = null; } };
   box.addEventListener('click', (e) => {
     const q = (sel) => e.target.closest(sel), at = (sel, list2) => { const b = q(sel); return b ? list2.indexOf(b) : -1; }; let i;
-    if ((i = at('[data-cm-dot]', dots)) >= 0) walk(i); else if ((i = at('[data-cm-spot]', spots)) >= 0) open(i); else if (q('[data-cm-more]')) { guia.hold(); guia.stop(); auto = null; showcase(true); } else if (q('[data-cm-shut]')) shut(); else if (q('[data-cm-mine]')) { open(cards.length - 1); you.scrollIntoView({ block: 'start' }); you.born.focus({ preventScroll: true }); }
+    if (q('[data-cm-try]')) attempt(q('[data-cm-try]')); else if ((i = at('[data-cm-dot]', dots)) >= 0) walk(i); else if ((i = at('[data-cm-spot]', spots)) >= 0) open(i); else if (q('[data-cm-more]')) { guia.hold(); guia.stop(); auto = null; showcase(true); } else if (q('[data-cm-shut]')) shut(); else if (q('[data-cm-mine]')) { open(cards.length - 1); you.scrollIntoView({ block: 'start' }); you.born.focus({ preventScroll: true }); }
     else if (q('[data-cm-in]')) pass(stop - 1);
     else if (q('[data-cm-next]')) { if (guia.touring) { guia.skip(); return; } if (stop === STOPS.length - 1 && s > STOPS[stop].s - 0.5) { if (era < LAST) pass(era + 1); else if (era === LAST) pass(HALL); else walk(1); return; } walk(s < STOPS[stop].s - 0.5 ? stop : stop + 1); }
   });
   const used = () => { box.classList.add('is-used'); };
-  function tap(x, y) { if (Math.hypot(x - bird.sx, y - bird.sy) < bird.sr * 1.1) { sound('hoot'); bird.look = 2.4; bird.puff = 1; bird.blink = 0.4; speak(bird.at); return; } const a = life && card < 0 && life.touch(x, y, page); if (a) { life.hello(a, now, true); used(); } else if (card >= 0 || kase) shut(); }
+  function tap(x, y) { if (card >= 0) { const b = $('[data-cm-try]', cards[card]), q = b && page(STOPS[card + 1].thing); if (q && Math.hypot(x - q[0], y - q[1]) < Math.max(44, 0.34 * q[3])) { attempt(b); return; } } if (Math.hypot(x - bird.sx, y - bird.sy) < bird.sr * 1.1) { sound('hoot'); bird.look = 2.4; bird.puff = 1; bird.blink = 0.4; speak(bird.at); return; } const a = life && card < 0 && life.touch(x, y, page); if (a) { life.hello(a, now, true); used(); } else if (card >= 0 || kase) shut(); }
   // where a place of the street is in the picture: across, down, how far, and how many pixels a metre takes there
   const page = (p) => { if (!last4) return null; const c = M.at(last4, p); return c[3] > 0.2 ? [(c[0] / c[3] * 0.5 + 0.5) * W, (0.5 - c[1] / c[3] * 0.5) * H, c[3], H / 2 / Math.tan(fovE / 2) / c[3]] : null; };
 
@@ -133,13 +133,34 @@
   function shut(silent) { if (kase) showcase(false); if (card < 0) return; const i = card; cards[i].hidden = true; card = -1; box.classList.remove('has-card'); if (!silent) { sound('page'); spots[i].focus({ preventScroll: true }); if (document.activeElement !== spots[i]) canvas.focus({ preventScroll: true }); } }
   // the display case at the end of a room: what else happened in those years
   let kase = null; const showcase = (on) => { if (on) kase = $('[data-cm-era="' + IDS[era] + '"] [data-cm-case]', box); if (!kase) return; kase.hidden = !on; box.classList.toggle('has-case', on); sound('page'); if (on) $('h3', kase).focus({ preventScroll: true }); else { const b = $('[data-cm-more]', kase.parentNode); kase = null; b.focus({ preventScroll: true }); } };
+  // the visitor's own hand: a tap on the button or on the piece itself, and what the law did then
+  const buzz = (q) => { try { if (navigator.vibrate) navigator.vibrate(q); } catch { /* not every phone */ } };
+  function attempt(b) { const n = Number(b.dataset.cmTry), out = $('[data-cm-did]', b.closest('[data-cm-card]')); if (!vivo.has(n)) return; guia.stop(); out.textContent = ''; buzz(25); vivo.go(n, () => { buzz([30, 60, 45]); out.textContent = out.dataset.say; if (!cards[n - 1].hidden) out.scrollIntoView({ block: 'nearest' }); }); }
+  // then and now: two pictures of one corner, the second uncovered by the slider
+  $$('[data-cm-slide]', box).forEach((r) => { const f = r.closest('[data-cm-pair]'), at = () => { f.style.setProperty('--cut', r.value + '%'); }; r.addEventListener('input', at); at();
+    // or with the finger on the picture itself
+    const pics = f.querySelector('.cm-pair-in'); let on = false; const to = (e) => { const q = pics.getBoundingClientRect(); r.value = Math.round((e.clientX - q.left) / q.width * 100); at(); };
+    pics.addEventListener('pointerdown', (e) => { if (e.button) return; on = true; pics.setPointerCapture(e.pointerId); to(e); }); pics.addEventListener('pointermove', (e) => { if (on) to(e); }); for (const n of ['pointerup', 'pointercancel']) pics.addEventListener(n, () => { on = false; }); pics.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+
+  // ---------- the finale: every door open, people of every era in the hall, and the visitor's year alight on the floor ----------
+  let fiesta = false, born = 0; const when = $('[data-cm-when]', box), litBox = $('[data-cm-lit]', box), FROM = $$('[data-cm-era]', box).map((e) => Number(e.dataset.year));
+  function festa(id) { if (ear) ear.party = fiesta; box.classList.toggle('is-fiesta', fiesta); lit2 = 0; litBox.textContent = ''; when.hidden = !fiesta || Boolean(born); if (id !== IDS[HALL]) return; const p = says[0]; if (!p.dataset.day) p.dataset.day = p.textContent; p.textContent = fiesta ? p.dataset.fiesta : p.dataset.day; if (fiesta) { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.fillStyle = '#eda91f'; x.fillRect(0, 0, 4, 4); art.gold = flat.picture(c); } if (fiesta && born) shine(); }
+  const placeOf = (y) => { let k = LAST; while (k > 0 && FROM[k] > y) k--; const a = STOPS[k + 1].s, b = k < LAST ? STOPS[k + 2].s : a + 3, to = k < LAST ? FROM[k + 1] : new Date().getFullYear() + 1; return [k, mix(a, b, clamp((y - FROM[k]) / (to - FROM[k]), 0, 1)) + 1.6]; };
+  const plate = (t) => { const c = document.createElement('canvas'); c.width = 768; c.height = 288; const x = c.getContext('2d'), g = x.createRadialGradient(384, 144, 20, 384, 144, 400); g.addColorStop(0, '#fff3c4'); g.addColorStop(0.7, '#f5c657'); g.addColorStop(1, '#c98d24'); x.fillStyle = g; x.fillRect(0, 0, 768, 288); x.strokeStyle = '#7a4d10'; x.lineWidth = 8; x.strokeRect(16, 16, 736, 256); x.fillStyle = '#4a2c06'; x.textAlign = 'center'; x.font = '700 200px "Libre Caslon Text", Georgia, serif'; x.fillText(t, 384, 214, 690); return c; };
+  let litAt = 0, litT = 0, lit2 = 0; function shine() { const [k, z] = placeOf(born); if (art.born) E.gl.deleteTexture(art.born); art.born = flat.picture(plate(String(born))); litAt = z; litT = T; when.hidden = true; litBox.textContent = litBox.dataset.say.replace('{y}', born); sound('arrive'); if (lit2 && street.h.stops[lit2]) STOPS[lit2] = { ...street.h.stops[lit2] }; lit2 = k + 1; STOPS[lit2] = { s: z - 3.3, x: 0, thing: [0, 0.05, -z], perch: [0.98, floor(z) + 0.01, -z + 0.15], look: 0.35, year: true }; if (bird.at === lit2) land(lit2); walk(lit2); }
+  // Leo lands on the floor beside it; the door behind is the era one was born in
+  // the line of the years along the floor, lit up to where one stands, and the visitor's own year on it
+  function line(view, fl) { const out = [], up = (z, w, h, y) => M.all(M.move(0, floor(z) + y, -z), M.rx(-Math.PI / 2), scale3(w, h)), a = 2, b = STOPS[LAST + 1].s + 3.4, k = clamp(s + 5, a, b); flat.sheet(view, up((a + k) / 2, 0.05, k - a, 0.008), art.gold, 0.55, [1, 0.86, 0.5], 0); if (auto === null && litBox.textContent && Math.abs(s - STOPS[lit2].s) > 3) litBox.textContent = ''; if (art.born) { const g = calm.matches ? 1 : step(0, 1.6, T - litT) * (0.92 + 0.08 * Math.sin(T * 2.2)); flat.sheet(view, up(litAt, 1.5, 0.56, 0.014), art.born, 0.35 + 0.75 * g, [1, 0.95, 0.82], 0); out.push({ p: [0, 0.25, -litAt], s: 2.4, c: [1, 0.68, 0.25], a: 0.55 * g * fl }); } return out; }
+  when.addEventListener('submit', (e) => { e.preventDefault(); const y = Number(when.born.value), ok = y >= 1900 && y <= new Date().getFullYear(); $('.cm-you-bad', when).hidden = ok; if (!ok) { when.born.focus(); return; } born = y; canvas.focus({ preventScroll: true }); shine(); });
+
   let said = -1; function speak(i) { if (said === i) return; says.forEach((p, k) => { p.hidden = k !== i; }); said = i; }
 
   // ---------- the visitor's own year: what was already law, what came later; nothing leaves the page ----------
   const you = $('[data-cm-you]', box); if (you) {
-    const out = $('[data-cm-out]', you), bad = $('.cm-you-bad', you), rights = JSON.parse(you.dataset.rights), say = out.dataset, put = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k]); let born = 0;
+    const out = $('[data-cm-out]', you), bad = $('.cm-you-bad', you), rights = JSON.parse(you.dataset.rights), say = out.dataset, put = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k]); 
     you.addEventListener('submit', (e) => {
-      e.preventDefault(); born = Number(you.born.value); const ok = born >= 1900 && born <= new Date().getFullYear(); bad.hidden = ok; out.hidden = !ok; if (!ok) { you.born.focus(); return; }
+      e.preventDefault(); born = Number(you.born.value); const ok = born >= 1900 && born <= new Date().getFullYear(); if (!ok) born = 0; bad.hidden = ok; out.hidden = !ok; if (!ok) { you.born.focus(); return; }
       $('[data-cm-sum]', out).textContent = put(say.sum, { y: born, t: rights.length, n: rights.filter((q) => q.year < born).length }); const ul = $('ul', out); ul.textContent = '';
       rights.forEach((q) => { const li = document.createElement('li'), b = document.createElement('b'), sm = document.createElement('small'), n = q.year - born; b.textContent = q.year; sm.textContent = n < 0 ? say.had : n === 0 ? say.came0 : n === 1 ? say.came1 : put(say.came, { n }); if (n >= 0) li.className = 'is-later'; li.append(b, q.text, sm); ul.append(li); });
       sound('step'); out.focus({ preventScroll: true }); out.scrollIntoView({ block: 'nearest' });
@@ -255,7 +276,7 @@
     const gl = E.gl; gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.DEPTH_TEST); gl.clearColor(0.01, 0.015, 0.03, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); last4 = VP;
     street.draw(view); let warm = [];
     for (const q of street.h.sheets) { const z = -q.at[2]; const y = vivo.sheet(q); if (art[q.n] && s > z - 24 && s < z + 5) flat.sheet(view, y ? y.m : M.all(M.move(...q.at), ...LIE(q), scale3(q.w, q.h)), art[q.n], q.own * fl, (C.lit || []).includes(q.n) ? [1, 1, 1] : [1.0 * g.warm, 0.64 * g.warm, 0.34 * g.warm], (C.flat || []).includes(q.n) ? 0 : 1, y && y.ink, y && y.paper); }
-    const lights = vivo.draw(view, s);
+    const lights = vivo.draw(view, s); if (fiesta) lights.push(...line(view, fl));
     if (C.more) C.more({ s, T, view, flat, M, scale: scale3, step, mix, E, glow: art.glow });
     if (life) {   // everybody else: they move, look up, wave, and never stand between the visitor and what they came to see
       const st2 = STOPS[stop], here = st2.thing && Math.abs(s - st2.s) < 2.6 ? [st2.thing, st2.perch] : s < 3 ? [STOPS[0].perch] : bird.t === 1 && Math.abs(-bird.p[2] - s) < 6 ? [bird.p] : [];
@@ -263,7 +284,7 @@
       life.step(now); warm = life.draw(now);
     }
     if (door) gateway(view, door.at, door.turn, art.next, step(4.6, 1.7, Math.abs(-door.at[2] - s)), fl);
-    if (era === HALL) street.h.portals.forEach((g, i) => { const z = -g.at[2]; if (z > s - 2.5 && z < s + 30) gateway(view, g.at, g.turn, art['y' + i], going ? 1 : step(2.5, 0.9, Math.abs(STOPS[i + 1].s - s)), fl, art['v' + i]); });
+    if (era === HALL) street.h.portals.forEach((g, i) => { const z = -g.at[2]; if (z > s - 2.5 && z < s + 30) gateway(view, g.at, g.turn, art['y' + i], going || fiesta ? 1 : step(2.5, 0.9, Math.abs(STOPS[i + 1].s - s)), fl, art['v' + i]); });
     else if (era && s < 9) gateway(view, [STOPS[0].x, floor(0), 1.7], 0, art.here, 0, fl);
     const pose = { root: root4, yaw: bird.yaw, pitch: bird.pitch, roll: bird.roll, open: bird.open, flap: bird.flap, bend: bird.bend || 0, feet: bird.feet || 0, lid: bird.lid, puff: bird.puff * 0.22 + 0.01 * Math.sin(T * 1.7), pupil: g.lamp > 0.5 ? 0.33 : 0.27, wind: flying ? 2.2 : 0.8, gaze: [clamp(-bird.roll, -0.2, 0.2), 0.04] };
     const face = { uLamp: [bird.p[0] + (eye[0] - bird.p[0]) * 0.36 + 0.12, bird.p[1] + 0.62, bird.p[2] + (eye[2] - bird.p[2]) * 0.36], uLampC: view.uLampC.map((c) => c * 1.7), uSky: mix3(view.uSky, g.leo, g.leoK), uSun: view.uSun.map((c) => c * 1.2 + 0.02) };
@@ -274,10 +295,10 @@
 
     // what can be touched: the browser's own buttons, laid over the picture
     const put = (el, p, show) => { const c = M.at(VP, p), on = show && c[3] > 0.2, px = (c[0] / c[3] * 0.5 + 0.5) * W, high = (0.5 - c[1] / c[3] * 0.5) * H, py = high < 84 && high > -H * 0.3 ? 84 : high, ok = on && px > 6 && px < W - 6 && py > 40 && py < H - 60; if (el.hidden !== !ok) el.hidden = !ok; if (ok) el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)'; return c; };
-    spots.forEach((b, i) => { const q = STOPS[i + 1]; put(b, q.thing, card < 0 && !going && s > q.s - Math.min(6.5, (q.s - STOPS[i].s) * 0.62) && s < q.s + 2.4); });
+    spots.forEach((b, i) => { const q = STOPS[i + 1]; put(b, q.thing, card < 0 && !going && !q.year && s > q.s - Math.min(6.5, (q.s - STOPS[i].s) * 0.62) && s < q.s + 2.4); });
     const c = M.at(VP, [bird.p[0], bird.p[1] + 0.26, bird.p[2]]); bird.sx = c[3] > 0 ? (c[0] / c[3] * 0.5 + 0.5) * W : -9999; bird.sy = (0.5 - c[1] / c[3] * 0.5) * H; bird.sr = 0.28 / Math.max(0.3, c[3]) * H / Math.tan(fov / 2) / 2 * 1.2;
     // the guide's words never lie over Leo: the whole picture moves up a little while she speaks
-    { const top = card < 0 && guia.top, low = bird.sy + bird.sr * 1.05 + up2 * H, th = STOPS[stop].thing && page(STOPS[stop].thing), thy = th ? th[1] + up2 * H : 0, room2 = th ? thy - (H < 460 ? 40 : 74) : H * 0.2, to = top && bird.t === 1 && bird.sx > 0 && bird.sx < W && low < H * 1.3 ? clamp(Math.max(low, Math.min(thy + 16, H)) + 10 - top, 0, Math.max(0, room2)) / H : 0; up2 = calm.matches ? to : mix(up2, to, Math.min(1, dt * 3)); }
+    { const f2 = fiesta && !when.hidden && !going && when.getBoundingClientRect(), top = card < 0 && (guia.top || (f2 && f2.height && f2.top)), low = bird.sy + bird.sr * 1.05 + up2 * H, th = STOPS[stop].thing && page(STOPS[stop].thing), thy = th ? th[1] + up2 * H : 0, room2 = th ? thy - (H < 460 ? 40 : 74) : H * 0.2, to = top && bird.t === 1 && bird.sx > 0 && bird.sx < W && low < H * 1.3 ? clamp(Math.max(low, Math.min(thy + 16, H)) + 10 - top, 0, Math.max(0, room2)) / H : 0; up2 = calm.matches ? to : mix(up2, to, Math.min(1, dt * 3)); }
     // what a neighbour says stands over their head, and never over Leo
     const hi = life && card < 0 && !going && life.talk, hp = hi ? (side = (hi.a.at && hi.a.d > 1.2 && over(hi.a)) || (side && [side[0] < W / 2 ? 0 : W, side[1]])) : (side = null), off = !hp || !room(hp); if (hiBox.hidden !== off) hiBox.hidden = off;
     if (!off) { if (hiBox.dataset.at !== hi.key) { hiBox.dataset.at = hi.key; hiBox.textContent = WORDS[hi.key]; } const hw = hiBox.offsetWidth / 2 + 8; hiBox.style.transform = 'translate(' + clamp(hp[0], hw, W - hw).toFixed(1) + 'px,' + hp[1].toFixed(1) + 'px) translate(-50%, -100%)'; } else hiBox.dataset.at = '';
