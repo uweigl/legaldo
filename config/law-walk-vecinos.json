@@ -4,12 +4,15 @@
 "es": "¡Ay, qué bueno que vino!"
 },
 "abuelo": {
+"en": "Sit a while, there is a breeze.",
 "es": "Siéntese un rato, que hay brisa."
 },
 "baile": {
+"en": "One little spin!",
 "es": "¡Una vueltecita!"
 },
 "bandera": {
+"en": "Look: up it goes.",
 "es": "Mire: ya va subiendo."
 },
 "barrer": {
@@ -17,6 +20,7 @@
 "es": "Pase, pase, que está limpio."
 },
 "bote": {
+"en": "Bit by bit you build a boat.",
 "es": "Poco a poco se hace un bote."
 },
 "brinca": {
@@ -24,6 +28,7 @@
 "es": "¡Cuente conmigo: uno, dos, tres!"
 },
 "buenas": {
+"en": "Good morning! How did you sleep?",
 "es": "¡Buenas! ¿Cómo amaneció?"
 },
 "buenosdias": {
@@ -31,6 +36,7 @@
 "es": "¡Buenos días!"
 },
 "capicua": {
+"en": "Capicúa! That is the game!",
 "es": "¡Capicúa!"
 },
 "chichigua": {
@@ -42,9 +48,11 @@
 "es": "Deme un cafecito, por favor."
 },
 "conuco": {
+"en": "Hello! Today we plant.",
 "es": "¡Saludos! Hoy se siembra."
 },
 "descanso": {
+"en": "I have been all the way round.",
 "es": "Yo ya di la vuelta completa."
 },
 "escuela": {
@@ -72,9 +80,11 @@
 "es": "¡Llevo mango, llevo piña!"
 },
 "mezcla": {
+"en": "The mortar will not wait.",
 "es": "La mezcla no espera."
 },
 "muelle": {
+"en": "Coming through, heavy load!",
 "es": "¡Permiso, que voy cargado!"
 },
 "museo": {
@@ -86,12 +96,15 @@
 "es": "Buenas noches, vecino, vecina."
 },
 "pared": {
+"en": "Block by block, nice and straight.",
 "es": "Bloque a bloque, y derechito."
 },
 "pesca": {
+"en": "They are biting today.",
 "es": "Hoy están picando."
 },
 "plano": {
+"en": "The windows go here.",
 "es": "Aquí van las ventanas."
 },
 "puertas": {
@@ -99,21 +112,27 @@
 "es": "¿Por cuál puerta empezamos?"
 },
 "rampa": {
+"en": "With the ramp, I get here on my own.",
 "es": "Por la rampa llego yo solo."
 },
 "sereno": {
+"en": "Good evening! All is calm.",
 "es": "¡Buenas noches! Todo en calma."
 },
 "siembra": {
+"en": "Cassava here, and plantains over there.",
 "es": "Aquí va la yuca, y allí el plátano."
 },
 "son": {
+"en": "This one is for you.",
 "es": "Esta se la toco a usted."
 },
 "tinta": {
+"en": "One moment, the ink is still wet.",
 "es": "Un momento, que la tinta está fresca."
 },
 "tribunal": {
+"en": "Come in, this house is everyone’s.",
 "es": "Pase, esta casa es de todos."
 },
 "trucano": {
@@ -121,9 +140,11 @@
 "es": "¡Sin pisar la raya!"
 },
 "velada": {
+"en": "Please keep your voice down.",
 "es": "Hablen bajito, por favor."
 },
 "vista": {
+"en": "Look how pretty the city is.",
 "es": "Mire qué bonita se ve la ciudad."
 }
 }
