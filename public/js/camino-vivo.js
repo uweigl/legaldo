@@ -140,7 +140,7 @@ void main() { float i = float(gl_InstanceID); vec2 g = vec2(gl_VertexID & 1, gl_
         n.sky = grey(by(g.sky, dim * (1 - 0.30 * r) + f), 0.6 * r); n.ground = by(g.ground, dim * (1 - 0.35 * r) + f * 0.4); n.sun = by(g.sun, dim * cloud * (1 - 0.86 * r)); n.warm = g.warm * mix(1, 0.72, heat); n.fogC = grey(by(g.fogC, mix(1, 0.8, heat) * (1 - 0.35 * r) + f * 0.3), 0.8 * r); n.fog = g.fog + 0.0004 * r; n.zenith = grey(by(g.zenith, mix(1, 0.62, heat) * (1 - 0.35 * r) + f * 0.5), 0.8 * r); n.horizon = grey(by(g.horizon, mix(1, 0.62, heat) * (1 - 0.35 * r) + f * 0.5), 0.8 * r); n.cloud = mix(g.cloud, 0.9, r); n.cloudC = by(g.cloudC, mix(1, 0.62, heat) * (1 - 0.45 * r)); n.disc = g.disc * (1 - r); n.dawn = g.dawn * mix(1, 0.6, heat) * (1 - 0.6 * r); n.hillC = by(g.hillC, mix(1, 0.62, heat));
         const th = cur > 0 && stops[cur] && stops[cur].thing; n.spot = th || [0, -99, 0]; n.spotC = by([1.55, 1.12, 0.66], heat * (g.night > 0.5 ? 0.8 : 1.25)); return n;
       },
-      get rain() { return wx.rain; }, get heat() { return heat; },
+      get rain() { return wx.rain; }, get halos() { return halos; }, get heat() { return heat; },
       // how a paper of the street lies and what stands on it right now
       sheet(q) {
         let r = null; for (const a of list) if (a && a.sheet && a.sheet[q.n]) { r = a.sheet[q.n](a.u); break; } if (!r) return null; const me = sheets[q.n]; if (!me) return null; let m = me.at, w = q.w;

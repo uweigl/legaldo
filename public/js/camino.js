@@ -32,13 +32,24 @@
   const file = (src) => fetch(src).then((q) => { if (!q.ok) throw new Error(src); return q.arrayBuffer(); });
   const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => { (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), () => ok(i)); }; i.onerror = () => no(new Error(src)); i.src = src; });
   const count = (list) => { all += list.length; return Promise.all(list.map((p) => p.then((v) => { tick(); return v; }))); };
+  // how fine a picture this device can carry: 0 the light drawing, 1 glow and film tones, 2 shadows, reflections and focus, 3 mirrors and deep stones too.
+  // A guess from what the browser tells; while walking it is lowered as soon as the picture stutters, and kept for the next visit.
+  let level = 0, luz = null; const KEPT = 'juris-museo-luz';
+  const guess = () => {
+    const ask = new URLSearchParams(location.search).get('luz'); if (ask && /^[0-3]$/.test(ask)) return Number(ask);
+    const c = document.createElement('canvas').getContext('webgl2'); if (!c) return 0; const x = c.getExtension('WEBGL_debug_renderer_info'), who = String(c.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : c.RENDERER)); const loss = c.getExtension('WEBGL_lose_context'); if (loss) loss.loseContext();
+    if (/swiftshader|llvmpipe|software|basic render/i.test(who) || (navigator.connection && navigator.connection.saveData) || small() < 1024) return 0;
+    const touch = matchMedia('(pointer: coarse)').matches, mem = navigator.deviceMemory || (touch ? 6 : 8), cores = navigator.hardwareConcurrency || 4; let n = touch ? (mem >= 6 && cores >= 6 ? 2 : mem >= 4 ? 1 : 0) : mem >= 8 && cores >= 8 ? 3 : mem >= 4 ? 2 : 1;
+    if (/intel.*(hd|uhd) graphics|mali-(t|g[357]1)|adreno \(tm\) [345]/i.test(who)) n = Math.min(n, 1); try { const k = localStorage.getItem(KEPT); if (k !== null) n = Math.min(n, Number(k)); } catch { /* private window */ } return n;
+  };
   const small = () => (Math.min(screen.width, screen.height) * (devicePixelRatio || 1) < 700 ? 512 : 1024);
   const stuff = async (h) => { const n = h.mats, q = await count(n.flatMap((m) => FILES.mats[m]).map((u) => once(u, pic))); return [q.filter((x, i) => i % 2 === 0), q.filter((x, i) => i % 2)]; };
   const parts = (id) => [once(FILES.scenes[id][0], file), once(FILES.scenes[id][1], pic), ...(id === IDS[HALL] ? FILES.doors.map((u) => once(u, pic)) : [])];
   async function first() {
-    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia), window.CaminoOido ? Promise.resolve() : script(FILES.oido), window.CaminoVivo ? Promise.resolve() : script(FILES.vivo)]);
+    level = guess(); if (!level) window.CaminoLuz = window.CaminoLuz || null;
+    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), level && !window.CaminoLuz ? script(FILES.luz) : Promise.resolve(), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia), window.CaminoOido ? Promise.resolve() : script(FILES.oido), window.CaminoVivo ? Promise.resolve() : script(FILES.vivo)]);
     const [lb, gb] = await count([once(FILES.leo, file), once(FILES.puerta, file)]);
-    E = window.CaminoGL(canvas); if (!E) throw new Error('webgl'); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world();
+    E = window.CaminoGL(canvas, level > 0); if (!E) throw new Error('webgl'); luz = level ? window.CaminoLuz(E) : null; if (luz) size(); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world();
     const h = world.head(gb); gate = world.scene(h, ...(await stuff(h)), null, 512);
     try { await Promise.all([document.fonts.load('700 60px "Libre Caslon Text"'), document.fonts.load('italic 40px "Libre Caslon Text"')]); } catch { /* the page's other serif will do */ }
     art.glow = flat.picture(glowSheet()); vivo = window.CaminoVivo({ E, flat, get calm() { return calm.matches; }, blank: (n) => blanks[n] || [0.8, 0.74, 0.56] });
@@ -48,13 +59,15 @@
   // one era: its shapes and pictures in, those of the last one out
   async function stand(i) {
     const id = IDS[i], [ab, light, ...views] = await count(parts(id)), h = world.head(ab), [a, b] = await stuff(h); if (street) street.drop(); Object.keys(art).forEach((k) => { if (k !== 'glow') { E.gl.deleteTexture(art[k]); delete art[k]; } });
-    street = world.scene(h, a, b, light, small()); era = i; C = window.CaminoEras[id]; [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
+    street = world.scene(h, a, b, light, small()); era = i; C = window.CaminoEras[id]; if (luz) luz.fresh(); fineLight(id); [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
     blanks = {}; Object.keys(C.papers).forEach((n) => { const c = C.papers[n](), q = c.getContext('2d').getImageData(c.width * 0.94, c.height * 0.5, 4, 4).data; art[n] = flat.picture(c); blanks[n] = [0, 1, 2].map((i) => Math.pow(q[i] / 255, 2.2)); });
     door = i < LAST ? h.door : null; if (door) art.next = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[i + 1] + '"]').dataset.year)); art.here = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + id + '"]').dataset.year));
     STOPS = h.stops.map((q) => ({ ...q })); if (door) { const [x, y, z] = door.at, t = door.turn; STOPS.push({ s: -z - 3.1 * Math.cos(t), x: x + 3.1 * Math.sin(t), thing: null, door: true, perch: [x + 1.54 * Math.cos(t), y + 1.0, z - 1.54 * Math.sin(t)], look: 0.5 }); END = -z + 0.3; } else END = STOPS[STOPS.length - 1].s + 0.6;
     const part = $('[data-cm-era="' + id + '"]', box); $$('[data-cm-era]', box).forEach((e) => { e.hidden = e !== part; }); spots = $$('[data-cm-spot]', part); cards = $$('[data-cm-card]', part); says = $$('[data-cm-say]', part); dots = $$('[data-cm-dot]', part);
     vivo.stand(id, STOPS, h, art); festa(id); s = 0; v = 0; auto = null; yaw = pitch = dy = dp = 0; stop = 0; said = -1; card = -1; seen = new Set(); going = 0; bird.lp = null; land(0, true); if (life) life.stand(id, fiesta); foot = 0; near2 = 0; box.classList.remove('has-card', 'is-portal', 'is-door', 'is-end'); box.classList.toggle('is-hall', i === HALL); $$('[data-cm-to]', box).forEach((b) => { if (Number(b.dataset.cmTo) === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
+  // the room's own light once more, twice as fine, fetched when the room already stands
+  function fineLight(id) { const u = FILES.fino && FILES.fino[id]; if (!u || level < 2) return; const mine = street; setTimeout(() => pic(u).then((im) => { if (street === mine && level > 1) street.light(im); }, () => {}), root.caminoTest.quick ? 0 : 900); }
   // the neighbours, the animals and the air come once the street stands: nobody waits for them, and without them it still works
   async function wake() { if (life || !street) return; try { const [ab] = await Promise.all([once(FILES.cast, file), window.CaminoVida ? null : script(FILES.vida)]); if (life || !street) return; const l = window.CaminoVida(E, ab, E.SHADE); l.stand(IDS[era], fiesta); life = l; } catch (e) { if (window.console) console.warn(e); } }
   const glowSheet = () => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#fff6dd'); g.addColorStop(0.7, '#ffe2a0'); g.addColorStop(1, '#f6bf62'); x.fillStyle = g; x.fillRect(0, 0, 64, 128); return c; };
@@ -206,16 +219,16 @@
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-sound-switch]') && box.open) setTimeout(() => { hear(); guia.sound(); }, 0); });
 
   // ---------- one picture ----------
-  let side = null, eye = [0, 1.62, 0], fovE = 0, heading = 0, last4 = null, life = null, now = null, foot = 0, vivo = null, ear = null, blanks = {}; const hiBox = $('[data-cm-hi]', box), WORDS = JSON.parse(hiBox.dataset.words), SAID = JSON.parse(hiBox.dataset.said || '{}');
+  let side = null, eye = [0, 1.62, 0], fovE = 0, heading = 0, last4 = null, dry = false, shot = 0, life = null, now = null, foot = 0, vivo = null, ear = null, blanks = {}; const hiBox = $('[data-cm-hi]', box), WORDS = JSON.parse(hiBox.dataset.words), SAID = JSON.parse(hiBox.dataset.said || '{}');
   // the ground one walks on, when it is not flat: [metres, height]
   const floor = (q) => { const f = street ? street.h.floor : []; if (!f.length) return 0; let i = 0; while (i < f.length - 1 && q > f[i + 1][0]) i++; const a = f[i], b = f[i + 1]; return !b || q <= a[0] ? a[1] : mix(a[1], b[1], (q - a[0]) / (b[0] - a[0])); };
   const pathX = (q) => { const z = STOPS[STOPS.length - 1]; if (door && q > z.s) return mix(z.x, door.at[0], step(z.s, z.s + 1.9, q)); let i = 0; while (i < STOPS.length - 2 && q > STOPS[i + 1].s) i++; const a = STOPS[i], b = STOPS[i + 1]; return mix(a.x, b.x, step(a.s, b.s, q)); };
-  function size() { const r = box.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); const d = Math.min(devicePixelRatio || 1, 2) * res; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); }
+  function size() { const r = box.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); let d = Math.min(devicePixelRatio || 1, 2) * res; if (level) d = Math.min(d, Math.sqrt((level > 1 ? 3.4e6 : 2.6e6) / (W * H))); canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); if (luz) luz.size(canvas.width, canvas.height, level); }
   window.addEventListener('resize', () => { if (box.open) { size(); if (card >= 0) clear2(); } });
   function frame(now) {
     if (!running) return; raf = requestAnimationFrame(frame); const real = last ? (now - last) / 1000 : 0.016, dt = Math.min(0.05, real); last = now; draw(dt);
     // a phone that cannot keep up gets fewer pixels, never a stutter
-    if (real > 0.027 && real < 0.5) { if (++slow > 24 && res > 0.5) { res = Math.max(0.5, res - 0.15); slow = 0; size(); } } else slow = Math.max(0, slow - 0.5);
+    if (real > 0.027 && real < 0.5) { if (++slow > 24) { slow = 0; if (level > 1) { level--; try { localStorage.setItem(KEPT, level); } catch { /* private window */ } size(); } else if (res > 0.5) { res = Math.max(0.5, res - 0.15); size(); } } } else slow = Math.max(0, slow - 0.5);
   }
   // where the words of a neighbour stand in the page, and whether they stand free there: in the picture, off Leo
   const over = (a) => page([a.at[0], a.at[1] + (a.live ? (a.seat ? 1.42 : 1.86) * a.k : a.m === 'burro' ? 1.8 : 0.75), a.at[2]]);
@@ -272,26 +285,46 @@
     if (bird.lp) { const k = Math.min(1, dt * (flying ? 9 : 6)); bird.lp = mix3(bird.lp, lp, k); } else bird.lp = lp; const lamp = [bird.lp[0], bird.lp[1] + 0.11, bird.lp[2]];
     const V = M.look(eye, Y, P), VP0 = M.mul(M.lens(fov, ratio, 0.08, 220), V), VP = shift || up2 > 0.001 ? M.mul(M.move(shift ? shift[12] : 0, (shift ? shift[13] : 0) + up2 * 2, 0), VP0) : VP0, right = [Math.cos(Y), 0, Math.sin(Y)], upv = [V[1], V[5], V[9]];
     const outAt = C.out ? (street.glows.find((q) => q[4] === C.out[2]) || [0, 0, 0]).slice(0, 3) : [0, 0, 0], wm = g.warm * fl;
-    const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: g.sky, uGround: g.ground, uSunDir: street.h.sun, uSun: g.sun, uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: g.lampC.map((q) => q * wm), uOut: out, uOutAt: outAt, uFogC: g.fogC, uFog: g.fog, uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([Math.sin(g.glow), 0.28, -Math.cos(g.glow)]), uZenith: g.zenith, uHorizon: g.horizon, uNight: g.night, uCloud: g.cloud, uCloudC: g.cloudC, uDisc: g.disc, uGlowAz: g.glow, uHillH: g.hillH, uHillK: g.hillK, uHillC: g.hillC, uDeep: g.deep, uWind: calm.matches ? 0 : 1, uSelf: [g.self, g.self, g.self], uRight: right, uUp: upv, uSpot: g.spot, uSpotC: g.spotC, uRain: vivo.rain };
-    const gl = E.gl; gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.DEPTH_TEST); gl.clearColor(0.01, 0.015, 0.03, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); last4 = VP;
-    street.draw(view); let warm = [];
-    for (const q of street.h.sheets) { const z = -q.at[2]; const y = vivo.sheet(q); if (art[q.n] && s > z - 24 && s < z + 5) flat.sheet(view, y ? y.m : M.all(M.move(...q.at), ...LIE(q), scale3(q.w, q.h)), art[q.n], q.own * fl, (C.lit || []).includes(q.n) ? [1, 1, 1] : [1.0 * g.warm, 0.64 * g.warm, 0.34 * g.warm], (C.flat || []).includes(q.n) ? 0 : 1, y && y.ink, y && y.paper); }
-    const lights = vivo.draw(view, s); if (fiesta) lights.push(...line(view, fl));
-    if (C.more) C.more({ s, T, view, flat, M, scale: scale3, step, mix, E, glow: art.glow });
+    const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: g.sky, uGround: g.ground, uSunDir: street.h.sun, uSun: g.sun, uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: g.lampC.map((q) => q * wm), uOut: out, uOutAt: outAt, uFogC: g.fogC, uFog: g.fog, uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([Math.sin(g.glow), 0.28, -Math.cos(g.glow)]), uZenith: g.zenith, uHorizon: g.horizon, uNight: g.night, uCloud: g.cloud, uCloudC: g.cloudC, uDisc: g.disc, uGlowAz: g.glow, uHillH: g.hillH, uHillK: g.hillK, uHillC: g.hillC, uDeep: g.deep, uWind: calm.matches ? 0 : 1, uSelf: [g.self, g.self, g.self], uRight: right, uUp: upv, uSpot: g.spot, uSpotC: g.spotC, uRain: vivo.rain, uHaze: luz ? (C.haze === undefined ? 0.13 : C.haze) : 0 };
+    const gl = E.gl; last4 = VP; let warm = [], lights = [];
     if (life) {   // everybody else: they move, look up, wave, and never stand between the visitor and what they came to see
       const st2 = STOPS[stop], here = st2.thing && Math.abs(s - st2.s) < 2.6 ? [st2.thing, st2.perch] : s < 3 ? [STOPS[0].perch] : bird.t === 1 && Math.abs(-bird.p[2] - s) < 6 ? [bird.p] : [];
       now = { s, v, x, dt: calm.matches ? 0 : dt, still: calm.matches, eye, end: END, view, floor, leo: STOPS[bird.at].perch, focus: here, glows: street.glows, lamp: lo * fl + 0.001, busy: card >= 0 || Boolean(kase) || !!going || guia.telling, sees: (a) => { const q = a.at && a.shown && last4 && over(a); return !!q && clear(q, 16); }, stencil: true, scale: scale3, flat, sound: (n, a, loud) => { const q = a.at || [a.x, 0, -a.s]; heard(n, q[0], q[2], loud); }, line: (a) => { if (ear && a.at) ear.line(SAID[a.say], a.at, a.k < 0.9 ? 1.1 : 1); } };
-      life.step(now); warm = life.draw(now);
+      life.step(now);
     }
-    if (door) gateway(view, door.at, door.turn, art.next, step(4.6, 1.7, Math.abs(-door.at[2] - s)), fl);
-    if (era === HALL) street.h.portals.forEach((g, i) => { const z = -g.at[2]; if (z > s - 2.5 && z < s + 30) gateway(view, g.at, g.turn, art['y' + i], going || fiesta ? 1 : step(2.5, 0.9, Math.abs(STOPS[i + 1].s - s)), fl, art['v' + i]); });
-    else if (era && s < 9) gateway(view, [STOPS[0].x, floor(0), 1.7], 0, art.here, 0, fl);
     const pose = { root: root4, yaw: bird.yaw, pitch: bird.pitch, roll: bird.roll, open: bird.open, flap: bird.flap, bend: bird.bend || 0, feet: bird.feet || 0, lid: bird.lid, puff: bird.puff * 0.22 + 0.01 * Math.sin(T * 1.7), pupil: g.lamp > 0.5 ? 0.33 : 0.27, wind: flying ? 2.2 : 0.8, gaze: [clamp(-bird.roll, -0.2, 0.2), 0.04] };
     const face = { uLamp: [bird.p[0] + (eye[0] - bird.p[0]) * 0.36 + 0.12, bird.p[1] + 0.62, bird.p[2] + (eye[2] - bird.p[2]) * 0.36], uLampC: view.uLampC.map((c) => c * 1.7), uSky: mix3(view.uSky, g.leo, g.leoK), uSun: view.uSun.map((c) => c * 1.2 + 0.02) };
-    if (!root.caminoTest.bare) flat.shadow(view, M.all(M.move(bird.p[0], (flying ? 0.09 : bird.p[1]) + 0.006, bird.p[2]), M.rx(-Math.PI / 2), scale3(flying ? 0.7 : 0.42, flying ? 0.7 : 0.42)), flying ? 0.30 : 0.62);
-    if (!root.caminoTest.bare) leo.draw(Object.assign({}, view, face), pose); if (lo > 0.02) flat.lantern(Object.assign({}, view), M.all(M.move(...bird.lp), M.ry(bird.turn)), lo * fl);
-    if (street.h.water) world.sea(view, street.h.water); world.sky(view); if (life && !calm.matches) warm = warm.concat(life.air(now)); vivo.wet(view, eye); warm = warm.concat(lights);
+    const papers = () => { for (const q of street.h.sheets) { const z = -q.at[2]; const y = vivo.sheet(q); if (art[q.n] && s > z - 24 && s < z + 5) flat.sheet(view, y ? y.m : M.all(M.move(...q.at), ...LIE(q), scale3(q.w, q.h)), art[q.n], q.own * fl, (C.lit || []).includes(q.n) ? [1, 1, 1] : [1.0 * g.warm, 0.64 * g.warm, 0.34 * g.warm], (C.flat || []).includes(q.n) ? 0 : 1, y && y.ink, y && y.paper); } };
+    const extra = () => { if (C.more) C.more({ s, T, view, flat, M, scale: scale3, step, mix, E, glow: art.glow }); };
+    const doors = () => {
+      if (door) gateway(view, door.at, door.turn, art.next, step(4.6, 1.7, Math.abs(-door.at[2] - s)), fl);
+      if (era === HALL) street.h.portals.forEach((g, i) => { const z = -g.at[2]; if (z > s - 2.5 && z < s + 30) gateway(view, g.at, g.turn, art['y' + i], going || fiesta ? 1 : step(2.5, 0.9, Math.abs(STOPS[i + 1].s - s)), fl, art['v' + i]); });
+      else if (era && s < 9) gateway(view, [STOPS[0].x, floor(0), 1.7], 0, art.here, 0, fl);
+    };
+    const owl = () => { if (!root.caminoTest.bare) leo.draw(Object.assign({}, view, face), pose); }, tell = () => { const n = vivo.halos.length; vivo.draw(view, s); vivo.halos.length = n; };
+    let sunny = false; if (luz && !dry) {
+      // first what the light sees of all that moves, then the room as the shining things see it, then the floor's mirror
+      const sd = street.h.sun, k = step(0.12, 0.6, g.sun[0]) * (era === HALL ? 0.8 : 1); sunny = luz.shadows(sd, eye, Y, k, () => { if (life) { now.cast = true; life.draw(now); now.cast = false; } tell(); extra(); doors(); owl(); });
+      const spare = () => { if (level < 2) return; const st3 = STOPS[stop], at = near2 > 0.5 && st3.thing ? [st3.thing[0] * 0.75, st3.thing[1] + 0.35, st3.thing[2] + 0.3] : [eye[0], eye[1], eye[2] - 1.2]; luz.look(view, at, () => { street.draw(view); papers(); doors(); if (street.h.water) world.sea(view, street.h.water); world.sky(view); }); };
+      if (!luz.full) for (let i = 0; i < 6; i++) spare(); else if (++shot % 3 === 0) spare();
+      const w = street.h.water, pool = w && Math.min(Math.abs(eye[0] - w[0]), Math.abs(eye[0] - w[2])) < 14 ? w[4] : null, shine = pool !== null ? 0.8 : Math.max(C.mirror || 0, vivo.rain * 0.7);
+      luz.mirror(view, pool !== null ? pool : floor(s), shine, () => { street.draw(view); papers(); tell(); extra(); doors(); if (life) { now.cast = true; life.draw(now); now.cast = false; } owl(); world.sky(view); });
+    }
+    if (luz) luz.begin(); else gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.enable(gl.DEPTH_TEST); gl.clearColor(0.01, 0.015, 0.03, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    street.draw(view); papers(); lights = vivo.draw(view, s); if (fiesta) lights.push(...line(view, fl)); extra();
+    if (life) { now.sunny = sunny; warm = life.draw(now); }
+    doors();
+    if (!root.caminoTest.bare) flat.shadow(view, M.all(M.move(bird.p[0], (flying ? 0.09 : bird.p[1]) + 0.006, bird.p[2]), M.rx(-Math.PI / 2), scale3(flying ? 0.7 : 0.42, flying ? 0.7 : 0.42)), (flying ? 0.30 : 0.62) * (sunny ? 0.7 : 1));
+    owl(); if (lo > 0.02) flat.lantern(Object.assign({}, view), M.all(M.move(...bird.lp), M.ry(bird.turn)), lo * fl);
+    if (street.h.water) world.sea(view, street.h.water); world.sky(view);
+    if (luz && C.beams && level > 0) { const k = clamp(g.sun[0] * 0.5, 0, 1) * (1 - vivo.rain) * (C.beamK || 1); if (k > 0.03) flat.beams(view, C.beams, C.beamDir || street.h.sun, g.sun.map((q) => q * 0.055 * k)); }
+    if (life && !calm.matches) warm = warm.concat(life.air(now)); vivo.wet(view, eye); warm = warm.concat(lights);
     const hal = street.glows.map((g) => ({ p: [g[0], g[1], g[2]], s: g[3] * 1.7, c: [1.0, 0.50, 0.17], a: (C.out && g[4] === C.out[2] ? 1 - out : 1) * wm * 0.85 })).concat({ p: [lamp[0], lamp[1] - 0.04, lamp[2]], s: 0.62, c: [1, 0.5, 0.17], a: 0.75 * lo * fl }).concat(warm).filter((g) => g.a > 0.02 && g.p[2] < eye[2] + 1); flat.halos(view, hal);
+    if (luz && !dry) {
+      const sd = street.h.sun, c = M.at(VP, [eye[0] + sd[0] * 100, eye[1] + sd[1] * 100, eye[2] + sd[2] * 100]), sx = c[0] / c[3] * 0.5 + 0.5, sy = c[1] / c[3] * 0.5 + 0.5, seen = c[3] > 0 ? step(1.6, 1.0, Math.max(Math.abs(sx - 0.5), Math.abs(sy - 0.5)) * 2) : 0, th = STOPS[stop].thing;
+      luz.end({ glow: 0.030 + 0.045 * g.night + 0.012 * dawn, knee: g.night > 0.5 ? 0.7 : 1.7, rays: level > 1 ? seen * g.disc * (1 - vivo.rain) * 0.5 : 0, sun: [sx, sy], focus: th ? Math.hypot(th[0] - eye[0], th[1] - eye[1], th[2] - eye[2]) + 0.35 : 1, open: level > 1 && th ? near2 * near2 * 0.85 : 0, near: 0.08, far: 220, still: calm.matches });
+    }
 
     // what can be touched: the browser's own buttons, laid over the picture
     const put = (el, p, show) => { const c = M.at(VP, p), on = show && c[3] > 0.2, px = (c[0] / c[3] * 0.5 + 0.5) * W, high = (0.5 - c[1] / c[3] * 0.5) * H, py = high < 84 && high > -H * 0.3 ? 84 : high, ok = on && px > 6 && px < W - 6 && py > 40 && py < H - 60; if (el.hidden !== !ok) el.hidden = !ok; if (ok) el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)'; return c; };
@@ -320,6 +353,6 @@
   const norm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
   const scale3 = (x, y, z) => { const m = M.id(); m[0] = x; m[5] = y; m[10] = z || 1; return m; };
   // for our own checks: stand somewhere and draw one picture
-  root.caminoTest = { frames(n) { running = false; cancelAnimationFrame(raf); for (let i = 0; i < n; i++) sim(1 / 20); }, get life() { return life; }, get now() { return now; }, get guia() { return guia; }, get vivo() { return vivo; }, get ear() { return ear; }, get near() { return near2; }, orbit(a, b) { orb = a; orbUp = b; }, open, shut, wake, leo: () => ({ x0: Math.round(bird.sx - bird.sr * 0.78), x1: Math.round(bird.sx + bird.sr * 0.78), y0: Math.round(bird.sy - bird.sr * 1.05), y1: Math.round(bird.sy + bird.sr * 1.05), W, H, spot: spots.map((b) => (b.hidden ? 0 : 1)).join('') }), ends: (q) => page(q), go: (i) => stand(i).then(() => { running = false; }), get stops() { return STOPS; }, at(q, frames, turn, tilt) { running = false; dy = turn || 0; dp = tilt || 0; cancelAnimationFrame(raf); auto = null; hold = null; v = 0; s = q; const k = frames || 90; for (let i = 0; i < k; i++) { if (i < k - 1) sim(1 / 20); else draw(1 / 20); } E.gl.finish(); return E.gl.getError(); } };
-  function sim(dt) { const ld = life && life.draw, la = life && life.air; if (life) { life.draw = () => []; life.air = () => []; } const n = { street: street.draw, sky: world.sky, sea: world.sea, gate: gate.draw, leo: leo.draw, f: { ...flat } }; street.draw = world.sky = world.sea = gate.draw = leo.draw = () => {}; ['sheet', 'flag', 'lantern', 'halos', 'shadow'].forEach((k) => { flat[k] = () => {}; }); draw(dt); street.draw = n.street; world.sky = n.sky; world.sea = n.sea; gate.draw = n.gate; leo.draw = n.leo; Object.assign(flat, n.f); if (life) { life.draw = ld; life.air = la; } }
+  root.caminoTest = { get level() { return level; }, set level(n) { level = Math.min(n, luz ? 3 : 0); size(); }, frames(n) { running = false; cancelAnimationFrame(raf); for (let i = 0; i < n; i++) sim(1 / 20); }, get life() { return life; }, get now() { return now; }, get guia() { return guia; }, get vivo() { return vivo; }, get ear() { return ear; }, get near() { return near2; }, orbit(a, b) { orb = a; orbUp = b; }, open, shut, wake, leo: () => ({ x0: Math.round(bird.sx - bird.sr * 0.78), x1: Math.round(bird.sx + bird.sr * 0.78), y0: Math.round(bird.sy - bird.sr * 1.05), y1: Math.round(bird.sy + bird.sr * 1.05), W, H, spot: spots.map((b) => (b.hidden ? 0 : 1)).join('') }), ends: (q) => page(q), go: (i) => stand(i).then(() => { running = false; }), get stops() { return STOPS; }, at(q, frames, turn, tilt) { running = false; dy = turn || 0; dp = tilt || 0; cancelAnimationFrame(raf); auto = null; hold = null; v = 0; s = q; const k = frames || 90; for (let i = 0; i < k; i++) { if (i < k - 1) sim(1 / 20); else draw(1 / 20); } E.gl.finish(); return E.gl.getError(); } };
+  function sim(dt) { dry = true; const ld = life && life.draw, la = life && life.air; if (life) { life.draw = () => []; life.air = () => []; } const n = { street: street.draw, sky: world.sky, sea: world.sea, gate: gate.draw, leo: leo.draw, f: { ...flat } }; street.draw = world.sky = world.sea = gate.draw = leo.draw = () => {}; ['sheet', 'flag', 'lantern', 'halos', 'shadow'].forEach((k) => { flat[k] = () => {}; }); draw(dt); street.draw = n.street; world.sky = n.sky; world.sea = n.sea; gate.draw = n.gate; leo.draw = n.leo; Object.assign(flat, n.f); if (life) { life.draw = ld; life.air = la; } dry = false; }
 })();

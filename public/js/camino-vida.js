@@ -195,6 +195,10 @@ void main() {
   int m = int(vS.y); vec3 n = normalize(vN), c = lin(vC) * uPal[int(vS.x)], v = normalize(uEye - vP); float near = 1. - smoothstep(4., 9., distance(uEye, vP));
   if (vS.x == 3u && uDots.r > 0.) { vec3 g = vR * 15.; vec2 a = vec2(atan(vR.x, vR.z) * 5., vR.y * 15.); vec2 i = floor(a), f = fract(a) - .5 - (vec2(h3(vec3(i, 1)), h3(vec3(i, 2))) - .5) * .5; c = mix(c, uDots, smoothstep(.24, .18, length(f)) * .9); }
   float t = m == 1 ? n3(vR * vec3(260, 90, 260)) : m == 3 ? n3(vR * vec3(190, 60, 190)) : m == 2 ? n3(vR * vec3(120, 160, 60)) : m == 4 ? .5 + .5 * sin(vR.y * 620.) * sin(atan(vR.x, vR.z) * 46.) : n3(vR * 38.); c *= mix(1., .80 + .40 * t, m == 0 ? .45 : .35 + .65 * near);
+  if (uFine > .5 && (m == 1 || m == 3)) {      // cloth: soft folds that fall down the body, and the weave up close
+    float a = atan(vR.x, vR.z), f = n3(vec3(a * 3.2, vR.y * 1.6, 1.7)) + .45 * n3(vec3(a * 7.5 + vR.y * 2., vR.y * 3.4, 5.1)), w = sin(vR.y * 900.) * sin((a * .16 + vR.x) * 900.) * (1. - clamp(fwidth(vR.y) * 420., 0., 1.));
+    n = bump(n, vP, f * .013 + w * .00022, 1.); c *= (.90 + .16 * smoothstep(.25, 1.05, f)) * (1. + .10 * w);
+  }
   vec3 r = lit(c, n, vA, uSoft[m], uRough[m], uShine[m]), l = uNearP - vP; float d = dot(l, l); l *= inversesqrt(max(d, 1e-4)); r += c * uNearC / (.35 + d) * max(0., (dot(n, l) + .35) / 1.35) * vA;
   r += c * uDawnC * max(0., dot(n, uDawnD) * .55 + .45) * vA * .8; r += (c + .03) * uSky * pow(1. - max(0., dot(n, v)), 3.) * (m == 1 || m == 2 || m == 3 ? .55 : .2) * vA;
   o = vec4(film(fog(r, vP)), 1);
@@ -339,9 +343,9 @@ void main() { float r = length(vG); if (uKind == 0) { if (r * (1. + .5 * vG.y) >
     const draw = (c) => {
       const v = c.view, halos = [], seen = [], sunUp = v.uSunDir[1], cast3 = sunUp > 0.2 ? v.uSunDir : null, dark = clamp((v.uSun[0] - 0.05) * 0.35, 0, 0.42);
       for (const a of cast) { if (a.gone) continue; const root = rootOf(a, c), m = h.models[a.body || a.m]; a.at = [root[12], root[13], root[14]]; const q = M.at(v.uVP, [a.at[0], a.at[1] + 0.7, a.at[2]]), far = q[3]; if (far < -1.2 || Math.abs(q[0]) > q[3] + 2.6 * 2 || far > 75 || (far > 34 && (a.r < 0.36 && a.act !== 'glide'))) { a.shown = false; continue; } a.shown = true; bend(m, a.P || {}, root, a.B, a.headK); seen.push(a); }
-      // shadows first: soft under the feet, and long ones away from the sun
-      for (const a of seen) if (!a.off && !a.on && !a.wall && a.m !== 'ventilador' && a.m !== 'chichigua' && a.m !== 'yola' && a.act !== 'ball') { const w = a.m === 'burro' ? [1.0, 1.7] : a.m === 'perro' ? [0.42, 0.85] : a.m === 'domino' ? [1.3, 1.3] : a.live ? [0.75 * a.k, a.seat ? 1.0 : 0.6 * a.k] : [0.34 * a.k, 0.4 * a.k], y = a.at[1] - a.dy; c.flat.shadow(v, M.all(M.move(a.at[0], y + 0.008, a.at[2]), M.ry(a.yaw), M.rx(-PI / 2), c.scale(w[0], w[1])), 0.42); }
-      if (cast3 && dark > 0.02 && c.stencil) {
+      // shadows first: soft under the feet, and long ones away from the sun (the finer picture has those from its own map)
+      if (!c.cast) for (const a of seen) if (!a.off && !a.on && !a.wall && a.m !== 'ventilador' && a.m !== 'chichigua' && a.m !== 'yola' && a.act !== 'ball') { const w = a.m === 'burro' ? [1.0, 1.7] : a.m === 'perro' ? [0.42, 0.85] : a.m === 'domino' ? [1.3, 1.3] : a.live ? [0.75 * a.k, a.seat ? 1.0 : 0.6 * a.k] : [0.34 * a.k, 0.4 * a.k], y = a.at[1] - a.dy; c.flat.shadow(v, M.all(M.move(a.at[0], y + 0.008, a.at[2]), M.ry(a.yaw), M.rx(-PI / 2), c.scale(w[0], w[1])), c.sunny ? 0.30 : 0.42); }
+      if (cast3 && dark > 0.02 && c.stencil && !c.cast && !c.sunny) {
         gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); Q.use(Object.assign({}, v, tables, { uCast: cast3, uAlpha: dark }));
         for (const a of seen) if (!a.in && !a.on && !a.wall && a.m !== 'yola' && a.m !== 'chichigua' && a.act !== 'glide' && a.act !== 'flutter' && !(a.fly > 1.2)) { Q.set('uFlatY', (a.off ? 0 : a.at[1] - a.dy - (a.act === 'ball' ? a.y : 0)) + 0.012); whole(a, true); } gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST);
       }
