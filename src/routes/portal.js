@@ -123,6 +123,16 @@ r.get('/casos/:id', ownCase, (req, res) => {
   res.render('portal/case', { caseLaws: require('../../config/leyes').lawsFor(c.service_id, 2), creditSoon: require('../consult-credit').preview(c, req.user.id), company, openedBy, title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next, leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
+// Mensajes: every conversation with the firm in one place, one of them open (?c=<case>), ready to write in.
+r.get('/mensajes', (req, res) => {
+  const inbox = require('../client-inbox'), list = inbox.conversations(req.user);
+  const row = list.find((x) => x.id === Number(req.query.c)) || list[0];
+  const c = row ? cases.loadCase(row.id) : null;
+  if (row) { inbox.opened(c, req.user, row.unread); row.unread = 0; }
+  if (res.locals.officeTabs) res.locals.officeTabs = require('../office-tabs')(res.locals.tr, { pending: res.locals.pending, unread: inbox.unreadFor(req.user) });
+  res.render('portal/messages', { title: res.locals.tr('Mis mensajes', 'My messages', 'Meine Nachrichten'), list, c, services });
+});
+
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
 r.post('/casos/:id/datos', ownCase, (req, res) => {
   const key = String(req.body.key || '');
@@ -180,7 +190,7 @@ r.post('/casos/:id/telefono', ownCase, (req, res) => {
 r.get('/casos/:id/mensajes.json', ownCase, cases.threadJson);
 
 r.post('/casos/:id/mensajes', ownCase, (req, res) => {
-  if (cases.sentBefore(req.case, req.user, req.body.key)) return res.redirect(req.body.back === 'portal' ? '/portal' : `/portal/casos/${req.case.id}#mensajes`);
+  if (cases.sentBefore(req.case, req.user, req.body.key)) return res.redirect(req.body.back === 'portal' ? '/portal' : req.body.back === 'mensajes' ? `/portal/mensajes?c=${req.case.id}#mensajes` : `/portal/casos/${req.case.id}#mensajes`);
   const id = cases.addMessage(req.case, req.user, req.body.body, req.body.key);
   if (id) requestAnswered(req.case, true);
   if (!id) res.flash('error', 'Escriba un mensaje.', 'Write a message.', 'Schreiben Sie eine Nachricht.');
@@ -199,6 +209,7 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
     if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
   }
   if (req.body.back === 'portal') { if (id) { res.flash('ok', 'Mensaje enviado. Queda guardado en su caso, junto con toda la conversación.', 'Message sent. It is saved in your case, with the whole conversation.', 'Nachricht gesendet. Sie ist in Ihrem Fall gespeichert, mit dem ganzen Gespräch.'); res.moment('sent'); res.flashNow(nowLine(req.case.id)); } return res.redirect('/portal'); }
+  if (req.body.back === 'mensajes') return res.redirect(`/portal/mensajes?c=${req.case.id}#mensajes`);
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
 });
 

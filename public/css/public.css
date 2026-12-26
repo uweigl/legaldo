@@ -7084,3 +7084,39 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .hx-new a { display: inline-block; padding: 0.5rem 0; color: #fff3d6; font-size: 1.08rem; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75); }
 .hx-new strong { color: var(--hx-gold); }
 .hx-new a:hover { color: var(--hx-gold); }
+/* The places of the Oficina Digital, one name each (src/office-tabs.js): a row under the header; phones have the same in .tabbar */
+.of-nav { background: var(--paper); border-bottom: 1px solid var(--line); }
+.of-nav .wrap { display: flex; gap: 0.2rem; align-items: stretch; }
+.of-nav a { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 48px; padding: 0 0.9rem; color: var(--ink); font-weight: 600; font-size: 0.98rem; text-decoration: none; white-space: nowrap; }
+.of-nav a:first-child { margin-left: -0.9rem; }
+.of-nav a:hover { color: var(--coral-dark); }
+.of-nav a[aria-current] { color: var(--teal); }
+.of-nav a[aria-current]::after { content: ''; position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--coral); }
+.of-nav a:focus-visible { outline-offset: -3px; }
+.of-nav .of-new { margin-left: auto; color: var(--teal); }
+@media (max-width: 640px) {
+  .of-nav { display: none; }
+}
+@media (max-width: 800px) {
+  .of-nav a { padding: 0 0.6rem; font-size: 0.92rem; }
+  .of-nav a:first-child { margin-left: -0.6rem; }
+  .of-nav a[aria-current]::after { left: 0.6rem; right: 0.6rem; }
+}
+@media (forced-colors: active) {
+  .of-nav a[aria-current]::after { background: Highlight; }
+}
+/* Mensajes: the cases on one side, the open conversation on the other */
+.ofm-item.is-on { border-color: var(--teal); box-shadow: inset 4px 0 0 var(--teal); }
+.ofm-talk > .panel { margin-top: 0; }
+@media (forced-colors: active) {
+  .ofm-item.is-on { outline: 2px solid Highlight; }
+}
+.pd .pd-todo .pd-task { display: block; }
+/* The greeting stays short, so what the client has to do is on the first screen */
+@media (min-width: 900px) {
+  main.h-scene .pd .pd-head { min-height: 11.5rem; padding-top: 1.4rem; }
+  .pd .pd-scene { width: 246px; }
+}
+@media (max-width: 340px) {
+  .tabbar a { font-size: 0.6rem; letter-spacing: -0.01em; }
+}

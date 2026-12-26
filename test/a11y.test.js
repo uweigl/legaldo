@@ -125,7 +125,7 @@ test('the Oficina Digital and the Despacho pass the accessibility basics', async
   const sent = await c.post('/empezar', { name: 'Ana Cliente', email: 'ana@test.local', password: 'una-clave-larga-1', phone: '8095550100', country: 'RD', consent: 'on', service: 'srl', description: 'Quiero constituir una SRL con dos socios en Santo Domingo.' });
   const home = sent.headers.get('location').split('?')[0];
   assert.match(home, /^\/portal\/casos\/\d+$/);
-  await check(c, ['/portal', home, '/portal/pagos', '/portal/documentos', '/portal/mi-abogado', '/portal/consulta', '/portal/app', '/cuenta']);
+  await check(c, ['/portal', home, '/portal/pagos', '/portal/mensajes', '/portal/documentos', '/portal/mi-abogado', '/portal/consulta', '/portal/app', '/cuenta']);
   const l = await session();
   await l.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
   await check(l, ['/admin', '/admin/casos', home.replace('portal', 'admin'), '/admin/mensajes', '/admin/agenda', '/admin/clientes', '/admin/cobros', '/admin/consultas', '/admin/respuestas']);

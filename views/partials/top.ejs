@@ -163,6 +163,8 @@
         <p class="dd-who"><span class="me-seal" aria-hidden="true"><%= meIni %></span><span><strong><%= user.name %></strong><small><%= user.email %></small></span></p>
         <% if (!isLawyer) { %>
         <a class="dd-item" href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">🏠</span><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= (pending === 1 ? tr('pendiente', 'pending', 'offen') : tr('pendientes', 'pending', 'offen')) %></span></span><% } %></a>
+        <a class="dd-item" href="/portal/mensajes" <%- path === '/portal/mensajes' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">💬</span><%= tr('Mis mensajes', 'My messages', 'Meine Nachrichten') %></a>
+        <a class="dd-item" href="/portal/documentos" <%- path === '/portal/documentos' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">📁</span><%= tr('Mis documentos', 'My documents', 'Meine Dokumente') %></a>
         <a class="dd-item" href="/portal/pagos" <%- path === '/portal/pagos' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">💳</span><%= tr('Mis pagos', 'My payments', 'Meine Zahlungen') %></a>
         <% } %>
         <a class="dd-item" href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">👤</span><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
@@ -175,6 +177,11 @@
     </div>
   </div>
 </header>
+<%# The places of the office on screens without the phone's tab bar: the same names, always in the same order (src/office-tabs.js) %>
+<% if (locals.officeTabs && /^\/(portal|cuenta)(\/|$)/.test(path)) { %><nav class="of-nav no-print" aria-label="<%= tr('Su Oficina Digital', 'Your Digital Office', 'Ihr Digitales Büro') %>"><div class="wrap">
+  <% officeTabs.forEach((o) => { %><a href="<%= o.href %>" data-tip="<%= o.tip %>"<%- o.on.test(path) ? ' aria-current="page"' : '' %>><span aria-hidden="true"><%= o.icon %></span> <%= o.name %><% if (o.n) { %> <span class="dot-count dot-inline"><%= o.n %><span class="sr-only"> <%= o.of %></span></span><% } %></a>
+  <% }) %><a class="of-new" href="/empezar"><span aria-hidden="true">➕</span> <%= tr('Nuevo caso', 'New case', 'Neuer Fall') %></a>
+</div></nav><% } %>
 <% if (locals.liveCall && !path.startsWith('/sala/')) { %><aside class="call-banner no-print" role="status"><div class="wrap"><p>📹 <%= tr('Juris le invita a una videollamada ahora.', 'Juris invites you to a video call now.', 'Juris lädt Sie jetzt zu einem Videoanruf ein.') %><% if (liveCall.ref) { %> · <%= liveCall.ref %><% } %></p><a class="btn btn-small" href="/sala/<%= liveCall.token %>"><%= tr('Entrar', 'Join', 'Beitreten') %> →</a></div></aside><% } %>
 <% if (locals.user && user.role === 'client' && !path.startsWith('/sala/')) { %><dialog class="ring no-print" data-ring="/sala/activa.json" aria-labelledby="ring-title" data-t-title="<%= tr('📹 Juris le llama', '📹 Juris is calling', '📹 Juris ruft an') %>">
   <img src="/img/mascota-espera.svg" alt="" width="72" height="72">
