@@ -20,7 +20,7 @@
   let era = 0, STOPS = [{ s: 0, x: 0, thing: null, perch: [0, 0, -4], look: 0.4 }], END = 1, C = null, door = null, spots = [], cards = [], says = [], dots = [], going = 0;
   const veil = $('[data-cm-veil]', box), inn = $('[data-cm-in]', box);
 
-  let E = null, M = null, leo = null, world = null, street = null, gate = null, flat = null, art = {}, hour = null, running = false, raf = 0, last = 0, T = 0, W = 0, H = 0, res = 1, slow = 0;
+  let E = null, M = null, leo = null, world = null, street = null, gate = null, flat = null, art = {}, hour = null, running = false, raf = 0, last = 0, T = 0, W = 0, H = 0, res = 1, slow = 0, opened = 4;
   let s = 0, v = 0, want = 0, auto = null, yaw = 0, pitch = 0, dy = 0, dp = 0, focus = 0, stop = 0, seen = new Set(), card = -1, guia = null, near2 = 0, up2 = 0, back2 = 0, free = [0, 0, 1, 1], orb = 0, orbUp = 0, orbE = 0, orbEU = 0;
   const bird = { at: 0, from: null, to: null, t: 1, p: [0, 0, 0], turn: 0, open: 0, flap: 0, bank: 0, lid: 0, blink: 2, yaw: 0, pitch: 0, roll: 0, look: 0, puff: 0 };
 
@@ -40,13 +40,13 @@
     const c = document.createElement('canvas').getContext('webgl2'); if (!c) return 0; const x = c.getExtension('WEBGL_debug_renderer_info'), who = String(c.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : c.RENDERER)); const loss = c.getExtension('WEBGL_lose_context'); if (loss) loss.loseContext();
     if (/swiftshader|llvmpipe|software|basic render/i.test(who) || (navigator.connection && navigator.connection.saveData) || small() < 1024) return 0;
     const touch = matchMedia('(pointer: coarse)').matches, mem = navigator.deviceMemory || (touch ? 6 : 8), cores = navigator.hardwareConcurrency || 4; let n = touch ? (mem >= 6 && cores >= 6 ? 2 : mem >= 4 ? 1 : 0) : mem >= 8 && cores >= 8 ? 3 : mem >= 4 ? 2 : 1;
-    if (/intel.*(hd|uhd) graphics|mali-(t|g[357]1)|adreno \(tm\) [345]/i.test(who)) n = Math.min(n, 1); try { const k = localStorage.getItem(KEPT); if (k !== null) n = Math.min(n, Number(k)); } catch { /* private window */ } return n;
+    if (/intel.*(hd|uhd) graphics|mali-(t|g[357]1)|adreno \(tm\) [345]/i.test(who)) n = Math.min(n, 1); try { const k = (localStorage.getItem(KEPT) || '').split(' '); if (k[1] && Date.now() - k[1] < 14 * 864e5) n = Math.min(n, Number(k[0])); } catch { /* private window */ } return n;
   };
   const small = () => (Math.min(screen.width, screen.height) * (devicePixelRatio || 1) < 700 ? 512 : 1024);
   const stuff = async (h) => { const n = h.mats, q = await count(n.flatMap((m) => FILES.mats[m]).map((u) => once(u, pic))); return [q.filter((x, i) => i % 2 === 0), q.filter((x, i) => i % 2)]; };
   const parts = (id) => [once(FILES.scenes[id][0], file), once(FILES.scenes[id][1], pic), ...(id === IDS[HALL] ? FILES.doors.map((u) => once(u, pic)) : [])];
   async function first() {
-    level = guess(); if (!level) window.CaminoLuz = window.CaminoLuz || null;
+    level = guess();
     await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), level && !window.CaminoLuz ? script(FILES.luz) : Promise.resolve(), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia), window.CaminoOido ? Promise.resolve() : script(FILES.oido), window.CaminoVivo ? Promise.resolve() : script(FILES.vivo)]);
     const [lb, gb] = await count([once(FILES.leo, file), once(FILES.puerta, file)]);
     E = window.CaminoGL(canvas, level > 0); if (!E) throw new Error('webgl'); luz = level ? window.CaminoLuz(E) : null; if (luz) size(); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world();
@@ -59,7 +59,7 @@
   // one era: its shapes and pictures in, those of the last one out
   async function stand(i) {
     const id = IDS[i], [ab, light, ...views] = await count(parts(id)), h = world.head(ab), [a, b] = await stuff(h); if (street) street.drop(); Object.keys(art).forEach((k) => { if (k !== 'glow') { E.gl.deleteTexture(art[k]); delete art[k]; } });
-    street = world.scene(h, a, b, light, small()); era = i; C = window.CaminoEras[id]; if (luz) luz.fresh(); fineLight(id); [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
+    street = world.scene(h, a, b, light, small()); era = i; C = window.CaminoEras[id]; opened = 4; if (luz) luz.fresh(); fineLight(id); [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
     blanks = {}; Object.keys(C.papers).forEach((n) => { const c = C.papers[n](), q = c.getContext('2d').getImageData(c.width * 0.94, c.height * 0.5, 4, 4).data; art[n] = flat.picture(c); blanks[n] = [0, 1, 2].map((i) => Math.pow(q[i] / 255, 2.2)); });
     door = i < LAST ? h.door : null; if (door) art.next = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[i + 1] + '"]').dataset.year)); art.here = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + id + '"]').dataset.year));
     STOPS = h.stops.map((q) => ({ ...q })); if (door) { const [x, y, z] = door.at, t = door.turn; STOPS.push({ s: -z - 3.1 * Math.cos(t), x: x + 3.1 * Math.sin(t), thing: null, door: true, perch: [x + 1.54 * Math.cos(t), y + 1.0, z - 1.54 * Math.sin(t)], look: 0.5 }); END = -z + 0.3; } else END = STOPS[STOPS.length - 1].s + 0.6;
@@ -228,7 +228,7 @@
   function frame(now) {
     if (!running) return; raf = requestAnimationFrame(frame); const real = last ? (now - last) / 1000 : 0.016, dt = Math.min(0.05, real); last = now; draw(dt);
     // a phone that cannot keep up gets fewer pixels, never a stutter
-    if (real > 0.027 && real < 0.5) { if (++slow > 24) { slow = 0; if (level > 1) { level--; try { localStorage.setItem(KEPT, level); } catch { /* private window */ } size(); } else if (res > 0.5) { res = Math.max(0.5, res - 0.15); size(); } } } else slow = Math.max(0, slow - 0.5);
+    if (opened > 0) opened -= real; else if (real > 0.027 && real < 0.5) { if (++slow > 24) { slow = 0; if (level > 1) { level--; opened = 2; try { localStorage.setItem(KEPT, level + ' ' + Date.now()); } catch { /* private window */ } size(); } else if (res > 0.5) { res = Math.max(0.5, res - 0.15); size(); } } } else slow = Math.max(0, slow - 0.5);
   }
   // where the words of a neighbour stand in the page, and whether they stand free there: in the picture, off Leo
   const over = (a) => page([a.at[0], a.at[1] + (a.live ? (a.seat ? 1.42 : 1.86) * a.k : a.m === 'burro' ? 1.8 : 0.75), a.at[2]]);

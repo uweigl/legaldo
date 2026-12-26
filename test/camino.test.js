@@ -39,6 +39,14 @@ test('the walk: every file exists and every era opens with less than 3 MB', asyn
   assert.equal((await get(f.scenes.hoy[0].split('?')[0])).status, 200);
 });
 
+test('the walk: the finer light exists for every room, comes after entering, and the older drawing needs none of it', async () => {
+  const f = await files(), cam = fs.readFileSync(path.join(PUB, 'js/camino.js'), 'utf8'), luz = fs.readFileSync(path.join(PUB, 'js/camino-luz.js'), 'utf8'), size = (u) => { const b = fs.readFileSync(path.join(PUB, u.split('?')[0])); let i = 12; while (b.toString('latin1', i, i + 4) !== 'VP8 ') { const n = b.readUInt32LE(i + 4); i += 8 + n + (n & 1); } return [b.readUInt16LE(i + 14) & 0x3fff, b.readUInt16LE(i + 16) & 0x3fff]; };
+  assert.deepEqual(Object.keys(f.fino).sort(), [...ALL].sort());
+  for (const id of ALL) assert.deepEqual(size(f.fino[id]), size(f.scenes[id][1]).map((n) => n * 2), id);   // four points for each one, so both fit the same shapes
+  assert.match(cam, /swiftshader/); assert.match(cam, /level && !window\.CaminoLuz \? script\(FILES\.luz\)/); assert.match(cam, /if \(!u \|\| level < 2\) return/);
+  assert.ok(!/blob:|eval\(|WebAssembly|https?:/.test(luz));
+});
+
 test('the walk: shapes and what reads them agree', async () => {
   const vivo = fs.readFileSync(path.join(PUB, 'js/camino-vivo.js'), 'utf8'), leo = open('camino/leo.bin'), gl = fs.readFileSync(path.join(PUB, 'js/camino-gl.js'), 'utf8'), f = await files(); global.window = {}; require('../public/js/camino-eras.js'); const C = global.window.CaminoEras; delete global.window;
   assert.equal(leo.bufs[0].length, leo.feathers * leo.stride); assert.equal(leo.bufs[1].length, leo.verts * leo.vstride); assert.equal(leo.stride, 48); assert.equal(leo.vstride, 16);
