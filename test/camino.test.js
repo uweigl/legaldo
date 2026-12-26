@@ -40,13 +40,13 @@ test('the walk: every file exists and every era opens with less than 3 MB', asyn
 });
 
 test('the walk: shapes and what reads them agree', async () => {
-  const leo = open('camino/leo.bin'), gl = fs.readFileSync(path.join(PUB, 'js/camino-gl.js'), 'utf8'), f = await files(); global.window = {}; require('../public/js/camino-eras.js'); const C = global.window.CaminoEras; delete global.window;
+  const vivo = fs.readFileSync(path.join(PUB, 'js/camino-vivo.js'), 'utf8'), leo = open('camino/leo.bin'), gl = fs.readFileSync(path.join(PUB, 'js/camino-gl.js'), 'utf8'), f = await files(); global.window = {}; require('../public/js/camino-eras.js'); const C = global.window.CaminoEras; delete global.window;
   assert.equal(leo.bufs[0].length, leo.feathers * leo.stride); assert.equal(leo.bufs[1].length, leo.verts * leo.vstride); assert.equal(leo.stride, 48); assert.equal(leo.vstride, 16);
   const top = (b, w) => { let m = 0; for (let i = 0; i < b.length; i += w) m = Math.max(m, w === 2 ? b.readUInt16LE(i) : b.readUInt32LE(i)); return m; };
   assert.ok(top(leo.bufs[2], 2) < leo.verts); assert.equal(open('camino/puerta.bin').parts.length, 3); assert.deepEqual(Object.keys(C).sort(), [...ALL].sort());
   for (const id of ALL) {
     const h = open(`camino/${id}.bin`); assert.equal(h.stride, 28); assert.ok(top(h.bufs[1], h.wide ? 4 : 2) < h.bufs[0].length / h.stride); assert.equal(h.stops.length, 1 + (W[id] ? W[id].stops : IDS).length, id); assert.ok(h.stops.every((q, i) => q.perch && (i === 0 || (q.thing && q.s > h.stops[i - 1].s))), id); assert.equal(!!h.door, !['hoy', 'vestibulo'].includes(id)); if (id === 'vestibulo') assert.equal(h.portals.length, IDS.length);
-    for (const m of h.mats) assert.ok(f.mats[m], m); for (const q of h.sheets) assert.ok(C[id].papers[q.n], id + ': paper ' + q.n); for (const q of Object.keys(C[id].papers)) assert.ok(h.sheets.some((x) => x.n === q), id + ': paper not in the place: ' + q);
+    for (const m of h.mats) assert.ok(f.mats[m], m); for (const q of h.sheets) assert.ok(C[id].papers[q.n], id + ': paper ' + q.n); for (const q of Object.keys(C[id].papers)) assert.ok(h.sheets.some((x) => x.n === q) || vivo.includes(`'${q}'`), id + ': paper not in the place: ' + q);
   }
   assert.ok(!/blob:|eval\(|WebAssembly/.test(gl));   // the site's content policy allows none of them
 });

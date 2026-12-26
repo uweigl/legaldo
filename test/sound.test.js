@@ -42,21 +42,28 @@ test('the player knows the same names, and the pages and the server ask only for
   assert.match(player, /ALIAS = \{ pop: 'arrive', good: 'arrive' \}/);   // public/js/leo-talk.js
 });
 
+test('the museum: a quiet piece of music of our own for every room and one for the finale, looping without a seam', () => {
+  const mus = require('../public/js/camino-musica'), { ERAS } = require('../config/law-eras'); assert.deepEqual([...mus.names].sort(), ['fiesta', 'vestibulo', ...ERAS.map((e) => e.id)].sort());
+  for (const n of ['fiesta', 'ciudad-trujillo']) for (const x of mus.render(n)) { let peak = 0, all = 0, step = 0; for (let i = 0; i < x.length; i++) { assert.ok(Number.isFinite(x[i]), n); peak = Math.max(peak, Math.abs(x[i])); all += x[i] ** 2; if (i) step = Math.max(step, Math.abs(x[i] - x[i - 1])); } const rms = 10 * Math.log10(all / x.length); assert.ok(peak < 0.5 && rms > -50 && rms < -22, `${n}: ${peak} ${rms}`); assert.ok(Math.abs(x[0] - x.at(-1)) <= step, n + ': a seam'); }
+});
+
 test('the history page: one scene for every era and one sound for its cards, as quiet as the rest, looping without a seam', async () => {
   const amb = require('../public/js/historia-ambiente'), { ERAS } = require('../config/law-eras');
-  assert.deepEqual(amb.names.filter((n) => !/^[pv]-/.test(n)).sort(), ['camino', 'vestibulo', ...ERAS.flatMap((e) => [e.id, 'c-' + e.id])].sort());
+  assert.deepEqual(amb.names.filter((n) => !/^[ptv]-/.test(n)).sort(), ['camino', 'lluvia', 'vestibulo', ...ERAS.flatMap((e) => [e.id, 'c-' + e.id])].sort());
   // the 3D walk's near sounds: every one a neighbour, an animal or a tool makes, and a step for every ground
   global.window = {}; require('../public/js/camino-vida.js'); require('../public/js/camino-eras.js'); const vida = global.window.CaminoVida.ERAS, eras = global.window.CaminoEras; delete global.window;
   const near = [...new Set([...Object.values(vida).flatMap((e) => e.cast().map((a) => a.snd).filter(Boolean)), 'v-pelota', ...Object.values(eras).map((e) => 'p-' + e.ground)])]; assert.deepEqual(amb.names.filter((n) => /^[pv]-/.test(n)).sort(), near.sort());
+  // the sounds of the pieces that move, and of the weather: all of them in use, none missing
+  const vivo = require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/js/camino-vivo.js'), 'utf8'); assert.deepEqual(amb.names.filter((n) => /^t-/.test(n)).sort(), [...new Set(vivo.match(/'t-[a-z]+'/g).map((q) => q.slice(1, -1)))].sort());
   for (const name of amb.names) {
-    const cue = /^[cpv]-/.test(name), ch = amb.render(name);
+    const cue = /^[cptv]-/.test(name), ch = amb.render(name);
     for (const x of ch) {
       let peak = 0, all = 0, step = 0; for (let i = 0; i < x.length; i++) { assert.ok(Number.isFinite(x[i]), name); peak = Math.max(peak, Math.abs(x[i])); all += x[i] ** 2; if (i) step = Math.max(step, Math.abs(x[i] - x[i - 1])); }
       const rms = 10 * Math.log10(all / x.length);
       assert.ok(peak > 0.02 && peak < 0.35, `${name}: peak ${peak}`); assert.ok(rms > -48 && rms < -24, `${name}: ${rms} dB`);
       if (cue) assert.ok(Math.abs(x[0]) < 1e-4 && Math.abs(x.at(-1)) < 1e-4, `${name} would click`); else assert.ok(Math.abs(x[0] - x.at(-1)) <= step, `${name}: a seam`);
     }
-    assert.ok(ch[0].length / amb.rate <= (name === 'v-guitarra' ? 9 : cue ? 3.5 : 18), name);
+    assert.ok(ch[0].length / amb.rate <= (name === 'v-guitarra' ? 9 : /^t-(agua|trueno|radio)$/.test(name) ? 7 : cue ? 3.5 : 18), name);
   }
   const html = await page('/leyes/historia');
   assert.match(html, /data-amb="\/js\/historia-ambiente\.js/); assert.doesNotMatch(html, /data-hx-snd/); assert.match(html, /data-sound-switch/);   // the site's switch, no second one
