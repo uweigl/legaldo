@@ -54,6 +54,7 @@ def kokoro(q):   # English: the same tone straight from its own computer voice (
     return torch.cat([torch.as_tensor(y[2]) for y in K(q, voice='am_michael', speed=.93)])[None]
 K = None
 def breath(say, l, k):   # a long sentence that came out wrong is said in two breaths, at the comma nearest its middle
+    if l == 'de': say = re.sub(r'(hundert|tausend)(?=\w)', r'\1 ', say)   # a year written as one long word comes out garbled
     at = [i.end() for i in re.finditer(r'[,:;.] ', say) if 25 < i.end() < len(say) - 25] if k and len(say) > 90 else []; one = lambda q: kokoro(q) if l == 'en' else capped(q)(q, language_id=l, exaggeration=.5, cfg_weight=.4 if l != 'de' else .25)
     if not at: return one(say)
     c = min(at, key=lambda i: abs(i - len(say) / 2)); ps = []

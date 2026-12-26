@@ -1,33 +1,332 @@
 {
 "hall": {
 "es": {
-"sec": 16.9,
+"sec": 19.0,
 "at": [
 0.12,
 4.41,
-7.72,
-11.37
+10.14,
+13.79
 ],
 "text": [
 "Bienvenido, bienvenida al museo de las leyes dominicanas.",
-"Son ocho salas, y cada una es un pedazo de nuestra historia.",
+"Son ocho salas y una antesala, y cada una es un pedazo de nuestra historia.",
 "No hace falta saber de derecho: solo mirar y escuchar.",
-"Elija una puerta, o empiece por 1844. Leo va delante."
+"Elija una puerta, o empiece por 1822. Leo va delante."
 ]
 },
 "en": {
-"sec": 16.2,
+"sec": 17.0,
 "at": [
 0.12,
 3.42,
-7.47,
-11.38
+8.43,
+12.35
 ],
 "text": [
 "Welcome to the museum of Dominican laws.",
-"There are eight rooms, and each one is a piece of our history.",
+"There are eight rooms and an anteroom, and each one is a piece of our history.",
 "You need not know anything about law: just look and listen.",
-"Choose a door, or start in 1844. Leo leads the way."
+"Choose a door, or start in 1822. Leo leads the way."
+]
+},
+"de": {
+"sec": 17.8,
+"at": [
+0.12,
+3.04,
+7.79,
+11.65
+],
+"text": [
+"Willkommen im Museum der dominikanischen Gesetze.",
+"Es hat acht Säle und einen Vorraum, und jeder ist ein Stück unserer Geschichte.",
+"Sie müssen nichts von Recht verstehen: nur schauen und zuhören.",
+"Wählen Sie eine Tür, oder beginnen Sie im Jahr 1822. Leo geht voraus."
+]
+}
+},
+"ocupacion-haitiana-0": {
+"es": {
+"sec": 16.9,
+"at": [
+0.12,
+2.64,
+8.99,
+14.12
+],
+"text": [
+"Antesala: la ocupación haitiana.",
+"Antes de la República hubo 22 años en que toda la isla tuvo un solo gobierno, el de Haití.",
+"Aquí no hay héroes ni villanos de cuento: hay leyes, y gente que las vivió.",
+"Unas la liberaron. Otras no las quiso."
+]
+},
+"en": {
+"sec": 19.1,
+"at": [
+0.12,
+2.8,
+9.54,
+15.72
+],
+"text": [
+"Anteroom: the Haitian occupation.",
+"Before the Republic came 22 years in which the whole island had a single government, that of Haiti.",
+"There are no storybook heroes or villains here: there are laws, and people who lived under them.",
+"Some set people free. Others they did not want."
+]
+},
+"de": {
+"sec": 20.4,
+"at": [
+0.12,
+2.59,
+9.87,
+15.77,
+17.95
+],
+"text": [
+"Vorraum: die haitianische Besatzung.",
+"Vor der Republik lagen 22 Jahre, in denen die ganze Insel eine einzige Regierung hatte, die von Haiti.",
+"Hier gibt es keine Helden und keine Schurken wie im Märchen, sondern Gesetze und Menschen, die mit ihnen lebten.",
+"Manche Gesetze machten frei.",
+"Andere wollte niemand."
+]
+}
+},
+"ocupacion-haitiana-1": {
+"es": {
+"sec": 19.8,
+"at": [
+0.12,
+1.86,
+12.51
+],
+"text": [
+"Mire las llaves de la ciudad.",
+"El 9 de febrero de 1822, el presidente de Haití, Jean-Pierre Boyer, entra en Santo Domingo con miles de soldados, y se las entregan.",
+"No hubo batalla. Desde ese día, y hasta 1844, aquí mandan las leyes de Haití."
+]
+},
+"en": {
+"sec": 19.9,
+"at": [
+0.12,
+2.16,
+13.69
+],
+"text": [
+"Look at the keys of the city.",
+"On 9 February 1822 the president of Haiti, Jean-Pierre Boyer, enters Santo Domingo with thousands of soldiers, and they are handed to him.",
+"There was no battle. From that day until 1844, the laws of Haiti rule here."
+]
+},
+"de": {
+"sec": 18.8,
+"at": [
+0.12,
+2.52,
+11.14,
+13.84
+],
+"text": [
+"Sehen Sie die Schlüssel der Stadt.",
+"Am 9. Februar 1822 zieht der Präsident Haitis, Jean-Pierre Boyer, mit Tausenden Soldaten in Santo Domingo ein.",
+"Man übergibt ihm die Schlüssel, ohne eine Schlacht.",
+"Von diesem Tag an bis 1844 gelten hier die Gesetze Haitis."
+]
+}
+},
+"ocupacion-haitiana-2": {
+"es": {
+"sec": 18.1,
+"at": [
+0.12,
+3.52,
+6.27,
+11.33,
+15.19
+],
+"text": [
+"Un sombrero y una azada, bajo una palma.",
+"Boyer declara abolida la esclavitud.",
+"Unas siete mil personas quedan libres, y pueden pedir un pedazo de tierra del Estado.",
+"Para ellas, 1822 no fue una derrota.",
+"La misma fecha puede doler y también liberar."
+]
+},
+"en": {
+"sec": 16.6,
+"at": [
+0.12,
+2.43,
+5.04,
+10.48,
+13.55
+],
+"text": [
+"A hat and a hoe, under a palm.",
+"Boyer declares slavery abolished.",
+"About seven thousand people become free, and may ask for a piece of State land.",
+"For them, 1822 was no defeat.",
+"The same date can hurt and also set free."
+]
+},
+"de": {
+"sec": 17.3,
+"at": [
+0.12,
+2.88,
+6.54,
+11.23,
+14.53
+],
+"text": [
+"Ein Hut und eine Hacke, unter einer Palme.",
+"Boyer erklärt die Sklaverei für abgeschafft.",
+"Etwa siebentausend Menschen werden frei und können ein Stück Staatsland beantragen.",
+"Für sie war 1822 keine Niederlage.",
+"Ein Datum kann schmerzen und zugleich befreien."
+]
+}
+},
+"ocupacion-haitiana-3": {
+"es": {
+"sec": 15.4,
+"at": [
+0.12,
+4.65,
+6.87,
+11.27
+],
+"text": [
+"Aquí la tierra tenía muchos dueños, y cada uno guardaba sus acciones.",
+"Eran los terrenos comuneros.",
+"La ley haitiana del 8 de julio de 1824 los prohíbe.",
+"Casi toda la población la rechaza: le estaban midiendo la vida."
+]
+},
+"en": {
+"sec": 16.4,
+"at": [
+0.12,
+4.57,
+11.26
+],
+"text": [
+"Here the land had many owners, and each one kept their shares.",
+"It was called common land. The Haitian law of 8 July 1824 forbids it.",
+"Almost everyone rejects that law: their very lives were being measured out."
+]
+},
+"de": {
+"sec": 15.6,
+"at": [
+0.12,
+5.25,
+11.69
+],
+"text": [
+"Hier hatte das Land viele Eigentümer, und jeder bewahrte seine Anteile auf.",
+"Das haitianische Gesetz vom 8. Juli 1824 verbietet dieses gemeinsame Land.",
+"Fast alle lehnen das Gesetz ab: Man vermaß ihnen das Leben."
+]
+}
+},
+"ocupacion-haitiana-4": {
+"es": {
+"sec": 20.0,
+"at": [
+0.12,
+2.33,
+12.37,
+16.92
+],
+"text": [
+"En esta mesa escribe un notario.",
+"Desde el primero de enero de 1825, el gobierno manda redactar en francés los papeles de notarios, tribunales y oficinas.",
+"Aun así, la mayoría de los actos siguió en español.",
+"La gente firmaba en el idioma en que soñaba."
+]
+},
+"en": {
+"sec": 18.0,
+"at": [
+0.12,
+2.4,
+12.15,
+15.24
+],
+"text": [
+"A notary writes at this table.",
+"From 1 January 1825 the government orders the papers of notaries, courts and offices to be written in French.",
+"Even so, most deeds stayed in Spanish.",
+"People signed in the language they dreamed in."
+]
+},
+"de": {
+"sec": 18.6,
+"at": [
+0.12,
+2.25,
+9.98,
+14.53
+],
+"text": [
+"An diesem Tisch schreibt ein Notar.",
+"Ab dem 1. Januar 1825 müssen Notare, Gerichte und Ämter auf Französisch schreiben.",
+"So will es die Regierung. Trotzdem blieben die meisten Urkunden auf Spanisch.",
+"Die Leute unterschrieben in der Sprache, in der sie träumten."
+]
+}
+},
+"ocupacion-haitiana-5": {
+"es": {
+"sec": 20.7,
+"at": [
+0.12,
+3.15,
+9.33,
+11.59
+],
+"text": [
+"Anochece, y en esta ventana hay una vela.",
+"El 16 de julio de 1838, Juan Pablo Duarte funda en secreto La Trinitaria.",
+"La meta: un país independiente.",
+"Pasarán casi seis años hasta el 27 de febrero de 1844. Lo que vino después está detrás de la próxima puerta."
+]
+},
+"en": {
+"sec": 22.2,
+"at": [
+0.12,
+3.91,
+10.71,
+13.15
+],
+"text": [
+"Night is falling, and a candle burns in this window.",
+"On 16 July 1838, Juan Pablo Duarte founds La Trinitaria in secret.",
+"The goal: an independent country.",
+"Almost six years will pass until 27 February 1844. What came next is behind the next door."
+]
+},
+"de": {
+"sec": 22.7,
+"at": [
+0.12,
+3.5,
+10.27,
+13.37,
+19.16
+],
+"text": [
+"Es wird Abend, und in diesem Fenster brennt eine Kerze.",
+"Am 16. Juli 1838 gründet Juan Pablo Duarte im Geheimen La Trinitaria.",
+"Das Ziel: ein unabhängiges Land.",
+"Bis zum 27. Februar 1844 vergehen fast sechs Jahre.",
+"Was danach kam, liegt hinter der nächsten Tür."
 ]
 }
 },
@@ -57,6 +356,19 @@
 "It is night, and the country is eight months old.",
 "On this street you will see how a homeland is written, how it is lost, and how it is won back."
 ]
+},
+"de": {
+"sec": 11.6,
+"at": [
+0.12,
+2.51,
+5.55
+],
+"text": [
+"Erster Saal: Eine Republik entsteht.",
+"Es ist Nacht, und das Land ist acht Monate alt.",
+"In dieser Straße sehen Sie, wie eine Heimat geschrieben wird, wie sie verloren geht und wie sie zurückgewonnen wird."
+]
 }
 },
 "republica-1": {
@@ -80,6 +392,21 @@
 "text": [
 "Come up to the door. This paper is the first Dominican Constitution, proclaimed in San Cristóbal on 6 November 1844. Its authors looked to those of the United States, France and Cádiz.",
 "From that night on, those who rule have rules too."
+]
+},
+"de": {
+"sec": 18.3,
+"at": [
+0.12,
+4.91,
+10.07,
+15.18
+],
+"text": [
+"Treten Sie an die Tür. Dieses Blatt ist die erste dominikanische Verfassung.",
+"Verkündet wurde sie am 6. November 1844 in San Cristóbal.",
+"Vorbilder waren die Verfassungen der Vereinigten Staaten, Frankreichs und die von Cádiz.",
+"Seit dieser Nacht gelten auch für die Mächtigen Regeln."
 ]
 }
 },
@@ -109,6 +436,19 @@
 "And it said something more: nobody goes to jail without a judge’s order, unless caught in the act.",
 "A hundred and eighty years later, that sentence still protects you."
 ]
+},
+"de": {
+"sec": 15.3,
+"at": [
+0.12,
+5.57,
+11.44
+],
+"text": [
+"Fesseln, geöffnet. Jener erste Text schaffte die Sklaverei für immer ab.",
+"Und er sagte noch etwas: Niemand kommt ohne die Anordnung eines Richters in Haft, außer auf frischer Tat.",
+"Hundertachtzig Jahre später schützt dieser Satz Sie noch immer."
+]
 }
 },
 "republica-3": {
@@ -136,6 +476,19 @@
 "On the window ledge lies a book in French.",
 "From 1845 the Civil Code of France is in force here, in its own language.",
 "Picture the lawsuit: the law that decided your case was written in the language of another country."
+]
+},
+"de": {
+"sec": 16.4,
+"at": [
+0.12,
+3.86,
+9.84
+],
+"text": [
+"Auf dem Fensterbrett liegt ein Buch auf Französisch.",
+"Ab 1845 gilt hier das Zivilgesetzbuch Frankreichs, in seiner eigenen Sprache.",
+"Stellen Sie sich den Prozess vor: Das Gesetz, das Ihren Fall entschied, stand in der Sprache eines anderen Landes."
 ]
 }
 },
@@ -165,6 +518,19 @@
 "The Republic ceases to exist, and its Constitution goes out with it.",
 "The light had lasted seventeen years."
 ]
+},
+"de": {
+"sec": 15.5,
+"at": [
+0.12,
+7.43,
+11.98
+],
+"text": [
+"Sehen Sie auf die Laterne. Am 18. März 1861 übergibt Pedro Santana das Land an Spanien.",
+"Die Republik hört auf zu bestehen, und mit ihr erlischt ihre Verfassung.",
+"So lange, ganze siebzehn Jahre, hatte das Licht gebrannt."
+]
 }
 },
 "republica-5": {
@@ -188,6 +554,19 @@
 "text": [
 "Day breaks. It took a war, the War of Restoration, for Spain to leave, in July 1865. In November the country has a Constitution of its own again.",
 "Stay a moment: the flag is going up."
+]
+},
+"de": {
+"sec": 15.1,
+"at": [
+0.12,
+7.3,
+12.1
+],
+"text": [
+"Es wird Tag. Es brauchte einen Krieg, den der Restauration, bis Spanien im Juli 1865 abzog.",
+"Im November hat das Land wieder seine eigene Verfassung.",
+"Bleiben Sie einen Moment: Die Flagge steigt."
 ]
 }
 },
@@ -217,6 +596,19 @@
 "We are at the harbour. Ships unload goods, and ideas too.",
 "Here rules are born for work, land and the home, and some of them are still alive."
 ]
+},
+"de": {
+"sec": 12.7,
+"at": [
+0.12,
+2.67,
+6.68
+],
+"text": [
+"Zweiter Saal: die großen Gesetzbücher.",
+"Wir sind am Hafen. Von den Schiffen kommen Waren, und auch Ideen.",
+"Hier entstehen Regeln für die Arbeit, das Land und das Zuhause, und einige leben bis heute."
+]
 }
 },
 "codigos-1": {
@@ -240,6 +632,17 @@
 "text": [
 "Look into this crate. On 17 April 1884 the country makes the Civil Code its own: the same French text, but translated and adapted.",
 "If you bought a house, married or inherited, all of that still goes through this book."
+]
+},
+"de": {
+"sec": 19.3,
+"at": [
+0.12,
+14.11
+],
+"text": [
+"Schauen Sie in diese Kiste. Am 17. April 1884 macht sich das Land das Zivilgesetzbuch zu eigen: derselbe französische Text, aber übersetzt und angepasst.",
+"Ein Haus kaufen, heiraten, erben: All das geht noch heute durch dieses Buch."
 ]
 }
 },
@@ -269,6 +672,17 @@
 "Since 1919, taking money for a job and not doing it is punished.",
 "In 1951 the rule is completed from the other side: a contractor who is paid and does not pay the workers is punished too."
 ]
+},
+"de": {
+"sec": 18.4,
+"at": [
+0.12,
+3.45
+],
+"text": [
+"Dieses Boot wurde ganz bezahlt und ist halb fertig.",
+"Seit 1919 wird bestraft, wer Geld für eine Arbeit nimmt und sie nicht macht. 1951 kommt die andere Seite dazu: Bestraft wird auch der Bauunternehmer, der kassiert und seine Leute nicht bezahlt."
+]
 }
 },
 "codigos-3": {
@@ -297,6 +711,19 @@
 "In July 1920, with the United States military in power, land registration is born.",
 "The idea is simple and enormous: the owner is whoever the title says, and the State guarantees it."
 ]
+},
+"de": {
+"sec": 18.3,
+"at": [
+0.12,
+3.7,
+11.54
+],
+"text": [
+"Eine Karte, ein Kompass, einige Holzpfähle.",
+"Im Juli 1920, unter der Militärregierung der Vereinigten Staaten, entsteht das Landregister.",
+"Die Idee ist einfach und gewaltig: Eigentümer ist, wer im Titel steht, und der Staat garantiert es."
+]
 }
 },
 "codigos-4": {
@@ -324,6 +751,19 @@
 "A wooden ballot box. For eight years the United States military ruled here.",
 "For them to leave, it was agreed to vote and to write a new Constitution.",
 "It dates from 13 June 1924. The country decides for itself again."
+]
+},
+"de": {
+"sec": 16.2,
+"at": [
+0.12,
+5.89,
+10.63
+],
+"text": [
+"Eine Wahlurne aus Holz. Acht Jahre lang herrschte hier das Militär der Vereinigten Staaten.",
+"Damit es abzog, wurden Wahlen vereinbart, und dazu eine neue Verfassung.",
+"Sie ist vom 13. Juni 1924. Das Land entscheidet wieder selbst."
 ]
 }
 },
@@ -355,6 +795,21 @@
 "Over the years it also locked many owners out of a loan.",
 "The law of 2025 now lets it be removed."
 ]
+},
+"de": {
+"sec": 18.2,
+"at": [
+0.12,
+2.27,
+10.17,
+14.15
+],
+"text": [
+"Dieses Schloss ist ein Versprechen.",
+"Seit 1928 kann ein Haus als Familiengut eingetragen werden, damit die Familie ihr Dach nicht verliert.",
+"Mit den Jahren versperrte es vielen Eigentümern auch den Kredit.",
+"Das Gesetz von 2025 erlaubt nun, es zu entfernen."
+]
 }
 },
 "ciudad-trujillo-0": {
@@ -382,6 +837,21 @@
 "Third room. The capital bears the name of one man: Trujillo.",
 "It is a dictatorship, and people speak softly here.",
 "You will see no portraits. You will see papers and office furniture, because they too tell how people lived."
+]
+},
+"de": {
+"sec": 15.8,
+"at": [
+0.12,
+5.01,
+8.91,
+10.97
+],
+"text": [
+"Dritter Saal. Die Hauptstadt trägt den Namen eines Mannes: Trujillo.",
+"Es ist eine Diktatur, und die Leute sprechen leise.",
+"Sie werden keine Porträts sehen.",
+"Sie sehen Papiere und Büromöbel, denn auch in ihnen liest man, wie die Menschen lebten."
 ]
 }
 },
@@ -411,6 +881,19 @@
 "It is from 1932. A woman nobody knew, if she wanted to pawn something, had to come with a man who would answer for her.",
 "It took twenty-seven years to strike that paragraph out."
 ]
+},
+"de": {
+"sec": 16.2,
+"at": [
+0.12,
+2.64,
+11.43
+],
+"text": [
+"Lesen Sie das Blatt in der Schreibmaschine.",
+"Es ist von 1932. Eine unbekannte Frau, die etwas verpfänden wollte, musste mit einem Mann kommen, der für sie bürgte.",
+"Es dauerte siebenundzwanzig Jahre, bis dieser Absatz gestrichen wurde."
+]
 }
 },
 "ciudad-trujillo-2": {
@@ -438,6 +921,19 @@
 "Behind this curtain, on 16 May 1942, Dominican women vote for the first time.",
 "Eight years earlier, more than ninety-six thousand had voted in a trial that did not count.",
 "Now it counts, but inside a dictatorship."
+]
+},
+"de": {
+"sec": 18.4,
+"at": [
+0.12,
+8.0,
+14.96
+],
+"text": [
+"Hinter diesem Vorhang wählen am 16. Mai 1942 die Dominikanerinnen zum ersten Mal.",
+"Acht Jahre zuvor hatten mehr als sechsundneunzigtausend an einer Probewahl teilgenommen, die nicht zählte.",
+"Jetzt zählt es, aber in einer Diktatur."
 ]
 }
 },
@@ -467,6 +963,19 @@
 "These civil registry books followed the same law from 1944 for almost eighty years.",
 "Your grandparents may well be in a book like this."
 ]
+},
+"de": {
+"sec": 15.4,
+"at": [
+0.12,
+4.98,
+11.89
+],
+"text": [
+"Geboren werden, heiraten, sich trennen, sterben: ein ganzes Leben in Zeilen.",
+"Diese Bücher des Standesamts folgten seit 1944 fast achtzig Jahre lang demselben Gesetz.",
+"In einem solchen Buch stehen vielleicht Ihre Großeltern."
+]
 }
 },
 "ciudad-trujillo-4": {
@@ -495,21 +1004,30 @@
 "In 1945, a child born outside the marriage got half the inheritance of each brother or sister born inside it.",
 "The chairs were not made equal until 2003."
 ]
+},
+"de": {
+"sec": 13.5,
+"at": [
+0.12,
+10.29
+],
+"text": [
+"Zwei Stühle für zwei Kinder desselben Vaters. 1945 bekam das außerhalb der Ehe geborene Kind die Hälfte dessen, was jedes Kind aus der Ehe erbte.",
+"Erst 2003 wurden die Stühle gleich groß."
+]
 }
 },
 "ciudad-trujillo-5": {
 "es": {
-"sec": 15.3,
+"sec": 15.0,
 "at": [
 0.12,
 2.4,
-8.27,
-12.69
+12.35
 ],
 "text": [
 "El reloj marcaba la entrada y la salida.",
-"En 1951 llega el primer Código de Trabajo del país.",
-"Durante cuarenta años le fueron colgando leyes sueltas, una detrás de otra.",
+"El primer Código de Trabajo del país llega en 1951. Durante cuarenta años le fueron colgando leyes sueltas, una detrás de otra.",
 "En la sala cinco verá en qué terminó."
 ]
 },
@@ -526,6 +1044,19 @@
 "In 1951 the country’s first Labour Code arrives.",
 "For forty years, separate laws were hung on it, one after another.",
 "In room five you will see how that ended."
+]
+},
+"de": {
+"sec": 14.5,
+"at": [
+0.12,
+7.72,
+11.26
+],
+"text": [
+"Die Uhr hielt fest, wann man kam und ging. 1951 kommt das erste Arbeitsgesetzbuch des Landes.",
+"Vierzig Jahre lang hängte man ein Gesetz nach dem anderen daran.",
+"Wie das ausging, sehen Sie im fünften Saal."
 ]
 }
 },
@@ -557,6 +1088,21 @@
 "In a single year, 1962, the law speaks of water, of land and of free speech.",
 "Breathe in: it smells of wet earth."
 ]
+},
+"de": {
+"sec": 17.9,
+"at": [
+0.12,
+2.63,
+7.38,
+14.71
+],
+"text": [
+"Vierter Saal: Land und Wort.",
+"Die Diktatur ist vorbei, und auf dem Land wird es Tag.",
+"In einem einzigen Jahr, 1962, spricht das Gesetz vom Wasser, vom Boden und vom freien Wort.",
+"Atmen Sie ein: Es riecht nach nasser Erde."
+]
 }
 },
 "tierra-y-palabra-1": {
@@ -584,6 +1130,19 @@
 "This gate opens and closes the water.",
 "The law of March 1962 decides how it is shared, from river, canal and well.",
 "And the remarkable thing is that, while Congress finishes a new one, that law of 1962 still rules."
+]
+},
+"de": {
+"sec": 17.3,
+"at": [
+0.12,
+2.41,
+9.59
+],
+"text": [
+"Dieses Tor öffnet und schließt das Wasser.",
+"Das Gesetz vom März 1962 bestimmt, wie es verteilt wird: aus Fluss, Kanal und Brunnen.",
+"Und das Erstaunliche: Während der Kongress an einem neuen arbeitet, gilt dieses Gesetz von 1962 noch immer."
 ]
 }
 },
@@ -613,6 +1172,19 @@
 "On 27 April 1962 the State starts handing out its land to farming families.",
 "It took another thirty-five years before a woman of the fields could receive a plot just as a man could."
 ]
+},
+"de": {
+"sec": 15.9,
+"at": [
+0.12,
+2.53,
+9.97
+],
+"text": [
+"Ein Hut und ein Papier auf dem Tisch.",
+"Am 27. April 1962 beginnt der Staat, sein Land an Bauernfamilien zu verteilen.",
+"Weitere fünfunddreißig Jahre dauerte es, bis eine Frau vom Land eine Parzelle bekommen konnte wie ein Mann."
+]
 }
 },
 "tierra-y-palabra-3": {
@@ -636,6 +1208,15 @@
 "text": [
 "A newspaper and a radio. In December 1962 a law bans the government from checking beforehand what will be published.",
 "In 2016 the Constitutional Court also struck down the special penalties for criticising officials."
+]
+},
+"de": {
+"sec": 13.8,
+"at": [
+0.12
+],
+"text": [
+"Eine Zeitung und ein Radio. Im Dezember 1962 verbietet ein Gesetz der Regierung, vorher zu prüfen, was erscheint. 2016 strich das Verfassungsgericht auch die besonderen Strafen für Kritik an Amtsträgern."
 ]
 }
 },
@@ -667,6 +1248,21 @@
 "That is how long the Constitution of 1963 lasted, with Juan Bosch as president.",
 "A coup brought it down. In April 1965, civilians and soldiers rose up to bring it back."
 ]
+},
+"de": {
+"sec": 22.0,
+"at": [
+0.12,
+6.36,
+13.38,
+15.58
+],
+"text": [
+"Zählen Sie die Blätter: von April bis September.",
+"So lange hielt die Verfassung von 1963, mit Juan Bosch als Präsident.",
+"Ein Staatsstreich stürzte sie.",
+"Im April 1965 erhoben sich Zivilisten und Militärs, um sie zurückzuholen."
+]
 }
 },
 "tierra-y-palabra-5": {
@@ -692,6 +1288,19 @@
 "The power is out. Sound familiar?",
 "In the nineteen seventies a long crisis begins: oil prices rise, plants are lacking and energy leaks away in the wires.",
 "The law that organises the whole sector took until 2001. The lamp, meanwhile, stayed."
+]
+},
+"de": {
+"sec": 17.6,
+"at": [
+0.12,
+2.89,
+11.9
+],
+"text": [
+"Der Strom ist weg. Kommt Ihnen das bekannt vor?",
+"In den siebziger Jahren beginnt eine lange Krise: Das Öl wird teurer, Kraftwerke fehlen, und Energie geht in den Leitungen verloren.",
+"Das Gesetz für den ganzen Bereich kam erst 2001. Die Lampe blieb so lange stehen."
 ]
 }
 },
@@ -721,6 +1330,19 @@
 "The city grows upwards, and everything is under construction.",
 "The laws too: among cement and blocks, they are building the trade, the wage and the lesson of every morning."
 ]
+},
+"de": {
+"sec": 12.9,
+"at": [
+0.12,
+2.52,
+6.42
+],
+"text": [
+"Fünfter Saal: Arbeit und Schule.",
+"Die Stadt wächst in die Höhe, und alles ist im Bau.",
+"Auch die Gesetze: Zwischen Zement und Steinen entstehen der Beruf, der Lohn und der Unterricht jedes Morgens."
+]
 }
 },
 "trabajo-y-escuela-1": {
@@ -749,6 +1371,21 @@
 "In January 1980 Congress passes the law that creates Infotep, funded largely by companies with one per cent of wages.",
 "Behind every course there is a law."
 ]
+},
+"de": {
+"sec": 18.2,
+"at": [
+0.12,
+3.84,
+10.54,
+15.58
+],
+"text": [
+"Mit solchem Werkzeug lernt man einen Beruf.",
+"Im Januar 1980 verabschiedet der Kongress das Gesetz, das das Infotep schafft.",
+"Bezahlt wird es zum großen Teil von den Firmen, mit einem Prozent der Löhne.",
+"Hinter jedem Kurs steht ein Gesetz."
+]
 }
 },
 "trabajo-y-escuela-2": {
@@ -774,6 +1411,17 @@
 "The hard hat protects the head.",
 "But who looks after the builders themselves?",
 "Since 4 March 1986, one per cent of the value of building works goes into a fund for construction workers."
+]
+},
+"de": {
+"sec": 13.2,
+"at": [
+0.12,
+4.98
+],
+"text": [
+"Der Helm schützt den Kopf. Und wer kümmert sich um die Menschen, die bauen?",
+"Seit dem 4. März 1986 geht ein Prozent vom Wert der Bauarbeiten in einen Fonds für die Bauarbeiter."
 ]
 }
 },
@@ -805,6 +1453,23 @@
 "On 29 May 1992, a single book replaces the code of 1951 and dozens of separate laws.",
 "It is today’s Labour Code. Its fourteen days of holiday were written in 1997."
 ]
+},
+"de": {
+"sec": 22.4,
+"at": [
+0.12,
+3.4,
+9.31,
+15.21,
+17.71
+],
+"text": [
+"Hier ist die Antwort aus Saal drei.",
+"Ab dem 29. Mai 1992 gilt ein einziges Buch.",
+"Es ersetzt das Gesetzbuch von 1951 und Dutzende einzelner Gesetze.",
+"Es ist das heutige Arbeitsgesetzbuch.",
+"Die vierzehn Urlaubstage stehen seit 1997 darin."
+]
 }
 },
 "trabajo-y-escuela-4": {
@@ -832,6 +1497,21 @@
 "Two old papers and a new one.",
 "Until 1992 Dominicans carried an ID card and, separately, a card to vote.",
 "One law joined them. And the story goes on in your pocket: in April 2026 the ID card with a chip began to arrive."
+]
+},
+"de": {
+"sec": 19.7,
+"at": [
+0.12,
+2.61,
+10.12,
+12.38
+],
+"text": [
+"Zwei alte Papiere und ein neues.",
+"Bis 1992 trugen die Dominikaner den Personalausweis und dazu einen Wählerausweis bei sich.",
+"Ein Gesetz machte daraus einen.",
+"Und die Geschichte geht in Ihrer Tasche weiter: Seit April 2026 gibt es den Ausweis mit Chip."
 ]
 }
 },
@@ -861,6 +1541,19 @@
 "The Education Law of 1997 wrote it, as the least that must be invested in schools.",
 "And it put something else in writing: school is for everyone who lives here, and public school is free."
 ]
+},
+"de": {
+"sec": 16.5,
+"at": [
+0.12,
+2.45,
+10.29
+],
+"text": [
+"Eine Zahl an der Tafel: vier Prozent.",
+"Das Bildungsgesetz von 1997 schrieb sie fest, als das Mindeste, was in die Schule fließen muss.",
+"Und es hielt noch etwas fest: Die Schule ist für alle da, die hier leben, und die öffentliche ist kostenlos."
+]
 }
 },
 "todos-cuentan-0": {
@@ -887,20 +1580,31 @@
 "The century turns, and the law looks at those it had not looked at before: the child, the sick, the shopper, even the tree in the yard.",
 "Listen to the school: there is room for all."
 ]
+},
+"de": {
+"sec": 14.3,
+"at": [
+0.12,
+8.97
+],
+"text": [
+"Sechster Saal: Alle zählen. Das Jahrhundert wechselt, und das Gesetz sieht, wen es vorher nicht sah: das Kind, die Kranken, die Kunden, sogar den Baum im Hof.",
+"Hören Sie die Schule: Hier ist Platz für alle."
+]
 }
 },
 "todos-cuentan-1": {
 "es": {
-"sec": 14.4,
+"sec": 16.1,
 "at": [
 0.12,
 3.41,
-9.56
+8.68
 ],
 "text": [
 "Un arbolito, su estaca y un poco de agua.",
-"Desde el 18 de agosto de 2000 hay una ley para él, y para el río, el suelo y el aire.",
-"De esa ley nació el ministerio que hoy conocemos como Medio Ambiente."
+"Una ley lo cuida, a él y al río, al suelo y al aire.",
+"Es del 18 de agosto de 2000. De esa ley nació el ministerio que hoy conocemos como Medio Ambiente."
 ]
 },
 "en": {
@@ -914,6 +1618,19 @@
 "A sapling, its stake and a little water.",
 "Since 18 August 2000 there is a law for it, and for the river, the soil and the air.",
 "From that law came the ministry we know today as the Environment Ministry."
+]
+},
+"de": {
+"sec": 16.2,
+"at": [
+0.12,
+3.58,
+10.05
+],
+"text": [
+"Ein Bäumchen, sein Pfahl und etwas Wasser.",
+"Seit dem 18. August 2000 gibt es ein Gesetz für es, und für den Fluss, den Boden und die Luft.",
+"Aus diesem Gesetz entstand das heutige Umweltministerium."
 ]
 }
 },
@@ -939,6 +1656,17 @@
 "The first-aid box is enough for a scratch.",
 "For the big things, social security is born on 9 May 2001: a pension for old age, health insurance for the family and cover for anyone injured at work."
 ]
+},
+"de": {
+"sec": 15.7,
+"at": [
+0.12,
+2.92
+],
+"text": [
+"Der Verbandskasten reicht für einen Kratzer.",
+"Für das Große entsteht am 9. Mai 2001 die Sozialversicherung: eine Rente fürs Alter, eine Krankenversicherung für die Familie und ein Schutz für alle, die bei der Arbeit verunglücken."
+]
 }
 },
 "todos-cuentan-3": {
@@ -962,6 +1690,19 @@
 "text": [
 "Three backpacks, all alike. Remember the two chairs in room three?",
 "Here it is put right. The Code of 2003 says that all children are equal, also when they inherit, and it protects everyone under eighteen."
+]
+},
+"de": {
+"sec": 14.2,
+"at": [
+0.12,
+4.68,
+6.44
+],
+"text": [
+"Drei gleiche Rucksäcke. Erinnern Sie sich an die zwei Stühle in Saal drei?",
+"Hier wird es in Ordnung gebracht.",
+"Das Gesetzbuch von 2003 sagt, dass alle Kinder gleich sind, auch beim Erben, und es schützt alle unter achtzehn Jahren."
 ]
 }
 },
@@ -988,6 +1729,19 @@
 "The scale of the corner shop.",
 "Whoever buys a pound has a right to a pound.",
 "Since 9 September 2005, shoppers have their own law and an office that hears their complaints: Pro Consumidor."
+]
+},
+"de": {
+"sec": 15.3,
+"at": [
+0.12,
+3.57,
+6.59
+],
+"text": [
+"Die Waage im Colmado, dem Laden an der Ecke.",
+"Wer ein Pfund kauft, hat Anspruch auf ein Pfund.",
+"Seit dem 9. September 2005 haben Käufer ihr eigenes Gesetz und eine Stelle, die ihre Beschwerden anhört: Pro Consumidor."
 ]
 }
 },
@@ -1021,6 +1775,19 @@
 "In 2007 a law opened an easy, free path for three years.",
 "Today, every birth in the country is registered at no cost."
 ]
+},
+"de": {
+"sec": 14.6,
+"at": [
+0.12,
+2.33,
+11.22
+],
+"text": [
+"Ein Name auf einer Geburtsurkunde.",
+"Viele Kinder hatten keine, und sie spät anzumelden war ein Papierkrieg. 2007 öffnete ein Gesetz für drei Jahre einen einfachen, kostenlosen Weg.",
+"Heute wird jede Geburt im Land kostenlos eingetragen."
+]
 }
 },
 "la-persona-primero-0": {
@@ -1046,6 +1813,19 @@
 "text": [
 "Seventh room: people first. The arches are open and there is no doorman.",
 "In these years the law changes sides: it no longer speaks only of what you owe, but of what is owed to you."
+]
+},
+"de": {
+"sec": 15.9,
+"at": [
+0.12,
+3.8,
+6.98
+],
+"text": [
+"Siebter Saal: der Mensch zuerst.",
+"Die Bögen stehen offen, und es gibt keinen Pförtner.",
+"In diesen Jahren wechselt das Gesetz die Seite: Es spricht nicht mehr nur von dem, was Sie schulden, sondern von dem, was man Ihnen schuldet."
 ]
 }
 },
@@ -1075,6 +1855,19 @@
 "It was proclaimed on 26 January 2010, and it defines the country as a social and democratic State under the rule of law.",
 "In plain words: the State is there to serve you."
 ]
+},
+"de": {
+"sec": 17.3,
+"at": [
+0.12,
+4.45,
+13.47
+],
+"text": [
+"Diese Verfassung liegt offen, auf der Höhe Ihrer Augen.",
+"Sie wurde am 26. Januar 2010 verkündet und bezeichnet das Land als sozialen und demokratischen Rechtsstaat.",
+"In einfachen Worten: Der Staat ist dazu da, Ihnen zu dienen."
+]
 }
 },
 "la-persona-primero-2": {
@@ -1102,6 +1895,17 @@
 "An empty chair, with your name on it.",
 "Since 13 June 2011 a law organises the Constitutional Court and the ways to defend your rights.",
 "One of them is called amparo, and asking for it costs nothing."
+]
+},
+"de": {
+"sec": 14.5,
+"at": [
+0.12,
+9.93
+],
+"text": [
+"Ein leerer Stuhl, für Sie. Seit dem 13. Juni 2011 regelt ein Gesetz das Verfassungsgericht und die Wege, Ihre Rechte zu verteidigen.",
+"Einer davon heißt Amparo, und ihn zu beantragen kostet nichts."
 ]
 }
 },
@@ -1135,6 +1939,21 @@
 "The one of 9 August 2012 replaces it.",
 "The dog beside you agrees."
 ]
+},
+"de": {
+"sec": 18.4,
+"at": [
+0.12,
+2.77,
+9.9,
+14.11
+],
+"text": [
+"Ein Wassernapf am Eingang eines Gerichts.",
+"Seit 1946 gab es eine Strafe für Tierquälerei, doch jenes Gesetz war alt geworden.",
+"Das neue Gesetz vom 9. August 2012 ersetzt es.",
+"Der Hund neben Ihnen ist einverstanden."
+]
 }
 },
 "la-persona-primero-4": {
@@ -1162,6 +1981,19 @@
 "A ramp seems a small thing. Ask someone who arrives in a wheelchair.",
 "The law of 15 January 2013 recognises equality for people with disabilities, with quotas for jobs and housing.",
 "Getting in is the first right."
+]
+},
+"de": {
+"sec": 15.7,
+"at": [
+0.12,
+4.21,
+12.71
+],
+"text": [
+"Eine Rampe scheint wenig. Fragen Sie jemanden, der im Rollstuhl kommt.",
+"Das Gesetz vom 15. Januar 2013 erkennt die Gleichheit von Menschen mit Behinderung an, mit Quoten für Arbeit und Wohnen.",
+"Das erste Recht ist, hineinzukommen."
 ]
 }
 },
@@ -1191,6 +2023,19 @@
 "In December 2013 a law protects every person’s data.",
 "Look at the key of the cabinet: it is in your hands."
 ]
+},
+"de": {
+"sec": 13.0,
+"at": [
+0.12,
+4.92,
+9.56
+],
+"text": [
+"Ihr Name, Ihre Telefonnummer, Ihre Adresse: All das stand zum Verkauf.",
+"Im Dezember 2013 schützt ein Gesetz die Daten jeder Person.",
+"Sehen Sie den Schlüssel am Schrank: Er gehört Ihnen."
+]
 }
 },
 "hoy-0": {
@@ -1219,6 +2064,19 @@
 "A guitar plays, neighbours dance, and below, the city is lit.",
 "What you are about to see happened very recently, and some of it is happening now."
 ]
+},
+"de": {
+"sec": 14.6,
+"at": [
+0.12,
+4.85,
+9.48
+],
+"text": [
+"Letzter Saal: heute. Diese Dachterrasse steht noch in keinem Geschichtsbuch.",
+"Eine Gitarre spielt, die Nachbarn tanzen, und unten leuchtet die Stadt.",
+"Was Sie gleich sehen, ist erst vor Kurzem geschehen, und manches geschieht gerade jetzt."
+]
 }
 },
 "hoy-1": {
@@ -1243,6 +2101,17 @@
 "Three bins. Until 2020 rubbish had no law of its own, and there were open-air dumps everywhere.",
 "That year’s law set out to put it in order, and it has been corrected since: in 2025 and again in 2026."
 ]
+},
+"de": {
+"sec": 17.0,
+"at": [
+0.12,
+6.83
+],
+"text": [
+"Drei Tonnen. Bis 2020 hatte der Müll kein eigenes Gesetz, und überall gab es offene Müllkippen.",
+"Das Gesetz jenes Jahres sollte Ordnung schaffen, und es wurde seither nachgebessert: 2025 und noch einmal 2026."
+]
 }
 },
 "hoy-2": {
@@ -1266,6 +2135,17 @@
 "text": [
 "A swing and a ball. In 2014 a survey found that more than one in three young women had married or moved in with a partner before eighteen.",
 "Since 6 January 2021, no one under eighteen can marry. No exceptions."
+]
+},
+"de": {
+"sec": 18.3,
+"at": [
+0.12,
+11.19
+],
+"text": [
+"Eine Schaukel und ein Ball. 2014 ergab eine Umfrage, dass mehr als jede dritte junge Frau vor achtzehn geheiratet hatte oder mit einem Partner zusammengezogen war.",
+"Seit dem 6. Januar 2021 darf niemand unter achtzehn heiraten. Ohne Ausnahme."
 ]
 }
 },
@@ -1295,6 +2175,19 @@
 "This Constitution was proclaimed on 27 October 2024, and it is the one in force today.",
 "It forbids any amendment from changing the rules for electing the president."
 ]
+},
+"de": {
+"sec": 17.3,
+"at": [
+0.12,
+3.85,
+13.05
+],
+"text": [
+"Das Blatt von der ersten Tür, hundertachtzig Jahre später.",
+"Diese Verfassung wurde am 27. Oktober 2024 verkündet und gilt heute.",
+"Sie verbietet, dass eine Reform die Regeln für die Wahl des Präsidenten ändert."
+]
 }
 },
 "hoy-4": {
@@ -1318,6 +2211,21 @@
 "text": [
 "A key and a contract. Until recently, renting was governed by rules from 1955 and 1959. On 14 August 2025 comes a single law for the deposit, the increases and eviction.",
 "And nobody is put out without a judge."
+]
+},
+"de": {
+"sec": 22.1,
+"at": [
+0.12,
+3.59,
+11.28,
+18.63
+],
+"text": [
+"Ein Schlüssel und ein Vertrag.",
+"Regeln von 1955 und 1959 galten bis vor Kurzem für die Miete.",
+"Am 14. August 2025 kommt ein einziges Gesetz für Kaution, Erhöhungen und Räumung.",
+"Und niemand wird ohne Richter vor die Tür gesetzt."
 ]
 }
 },
@@ -1347,6 +2255,19 @@
 "A law of November 2026 makes digital filing the rule in the courts, and keeps your right to go in person.",
 "Touch the phone and tell it the year you were born: it will show you your own history."
 ]
+},
+"de": {
+"sec": 18.3,
+"at": [
+0.12,
+2.67,
+12.63
+],
+"text": [
+"Das letzte Stück passt in Ihre Tasche.",
+"Ein Gesetz vom November 2026 macht den digitalen Weg in der Justiz zur Regel und lässt Ihnen das Recht, persönlich hinzugehen.",
+"Tippen Sie auf das Telefon und sagen Sie ihm Ihr Geburtsjahr: Es zeigt Ihnen Ihre eigene Geschichte."
+]
 }
 },
 "end": {
@@ -1374,6 +2295,19 @@
 "The tour ends here, but the history does not.",
 "From a paper nailed to a door to a phone in your hand: every law you saw was written by people like you, and it is yours to use.",
 "Thank you for walking with us."
+]
+},
+"de": {
+"sec": 14.7,
+"at": [
+0.12,
+2.63,
+11.89
+],
+"text": [
+"Hier endet der Rundgang, aber nicht die Geschichte.",
+"Von einem Blatt an einer Tür bis zu einem Telefon in Ihrer Hand: Jedes Gesetz, das Sie gesehen haben, haben Menschen wie Sie geschrieben, und Sie dürfen es nutzen.",
+"Danke, dass Sie mit uns gegangen sind."
 ]
 }
 }

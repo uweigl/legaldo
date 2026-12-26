@@ -178,7 +178,7 @@ module.exports = {
         { piece: t('Planos de obra y Código de Trabajo', 'Building plans and the Labour Code', 'Baupläne und Arbeitsgesetzbuch'), say: t(
           'Aquí está la respuesta de la sala tres. El 29 de mayo de 1992, un solo libro reemplaza el código de 1951 y decenas de leyes sueltas. Es el Código de Trabajo de hoy. Sus catorce días de vacaciones se escribieron en 1997.',
           'Here is the answer from room three. On 29 May 1992, a single book replaces the code of 1951 and dozens of separate laws. It is today’s Labour Code. Its fourteen days of holiday were written in 1997.',
-          'Hier ist die Antwort aus Saal drei. Am 29. Mai 1992 ersetzt ein einziges Buch das Gesetzbuch von 1951 und Dutzende einzelner Gesetze. Es ist das heutige Arbeitsgesetzbuch. Seine vierzehn Urlaubstage kamen 1997 hinein.') },
+          'Hier ist die Antwort aus Saal drei. Ab dem 29. Mai 1992 gilt ein einziges Buch. Es ersetzt das Gesetzbuch von 1951 und Dutzende einzelner Gesetze. Es ist das heutige Arbeitsgesetzbuch. Die vierzehn Urlaubstage stehen seit 1997 darin.') },
         { piece: t('Cédula vieja, carné electoral y cédula única', 'Old ID, voter card and the single ID card', 'Alter Ausweis, Wählerausweis und der gemeinsame Ausweis'), say: t(
           'Dos papeles viejos y uno nuevo. Hasta 1992 el dominicano cargaba la cédula y, aparte, el carné para votar. Una ley los juntó. Y la historia sigue en su bolsillo: en abril de 2026 empezó a entregarse la cédula con chip.',
           'Two old papers and a new one. Until 1992 Dominicans carried an ID card and, separately, a card to vote. One law joined them. And the story goes on in your pocket: in April 2026 the ID card with a chip began to arrive.',
@@ -234,11 +234,11 @@ module.exports = {
         { piece: t('Plato de agua para los animales', 'Water bowl for animals', 'Wassernapf für Tiere'), say: t(
           'Un plato de agua en la entrada de un tribunal. Desde 1946 había castigo para quien maltrataba a un animal, pero aquella ley se quedó vieja. La del 9 de agosto de 2012 la reemplaza. El perro que lo acompaña está de acuerdo.',
           'A bowl of water at the entrance of a court. Since 1946 there had been a penalty for mistreating an animal, but that law had grown old. The one of 9 August 2012 replaces it. The dog beside you agrees.',
-          'Ein Wassernapf am Eingang eines Gerichts. Seit 1946 gab es eine Strafe für Tierquälerei, doch jenes Gesetz war alt geworden. Das vom 9. August 2012 ersetzt es. Der Hund neben Ihnen ist einverstanden.') },
+          'Ein Wassernapf am Eingang eines Gerichts. Seit 1946 gab es eine Strafe für Tierquälerei, doch jenes Gesetz war alt geworden. Das neue Gesetz vom 9. August 2012 ersetzt es. Der Hund neben Ihnen ist einverstanden.') },
         { piece: t('Rampa con pasamanos', 'Ramp with handrails', 'Rampe mit Handlauf'), say: t(
           'Una rampa parece poca cosa. Pregúntele a quien llega en silla de ruedas. La ley del 15 de enero de 2013 reconoce la igualdad de las personas con discapacidad, con cuotas de empleo y de vivienda. Entrar es el primer derecho.',
           'A ramp seems a small thing. Ask someone who arrives in a wheelchair. The law of 15 January 2013 recognises equality for people with disabilities, with quotas for jobs and housing. Getting in is the first right.',
-          'Eine Rampe scheint wenig. Fragen Sie jemanden, der im Rollstuhl kommt. Das Gesetz vom 15. Januar 2013 erkennt die Gleichheit von Menschen mit Behinderung an, mit Quoten für Arbeit und Wohnen. Hineinkommen ist das erste Recht.') },
+          'Eine Rampe scheint wenig. Fragen Sie jemanden, der im Rollstuhl kommt. Das Gesetz vom 15. Januar 2013 erkennt die Gleichheit von Menschen mit Behinderung an, mit Quoten für Arbeit und Wohnen. Das erste Recht ist, hineinzukommen.') },
         { piece: t('Archivador con su llave', 'Filing cabinet with its key', 'Aktenschrank mit Schlüssel'), say: t(
           'Su nombre, su teléfono, su dirección: todo eso estaba en venta. En diciembre de 2013 una ley protege los datos de cada persona. Mire la llave del archivador: la tiene usted.',
           'Your name, your phone number, your address: all of it was for sale. In December 2013 a law protects every person’s data. Look at the key of the cabinet: it is in your hands.',
@@ -266,7 +266,7 @@ module.exports = {
         { piece: t('Llave sobre un contrato de alquiler', 'Key on a rental contract', 'Schlüssel auf einem Mietvertrag'), say: t(
           'Una llave y un contrato. Hasta hace poco, el alquiler se regía por normas de 1955 y de 1959. El 14 de agosto de 2025 llega una sola ley para el depósito, los aumentos y el desalojo. Y a nadie lo sacan sin un juez.',
           'A key and a contract. Until recently, renting was governed by rules from 1955 and 1959. On 14 August 2025 comes a single law for the deposit, the increases and eviction. And nobody is put out without a judge.',
-          'Ein Schlüssel und ein Vertrag. Bis vor Kurzem galten für die Miete Regeln von 1955 und 1959. Am 14. August 2025 kommt ein einziges Gesetz für Kaution, Erhöhungen und Räumung. Und niemand wird ohne Richter vor die Tür gesetzt.') },
+          'Ein Schlüssel und ein Vertrag. Regeln von 1955 und 1959 galten bis vor Kurzem für die Miete. Am 14. August 2025 kommt ein einziges Gesetz für Kaution, Erhöhungen und Räumung. Und niemand wird ohne Richter vor die Tür gesetzt.') },
         { piece: t('Teléfono encendido', 'Lit phone', 'Leuchtendes Telefon'), say: t(
           'La última pieza cabe en su bolsillo. Una ley de noviembre de 2026 hace que el trámite digital sea la regla en la justicia, y le guarda el derecho a ir en persona. Toque el teléfono y dígale en qué año nació: le mostrará su propia historia.',
           'The last piece fits in your pocket. A law of November 2026 makes digital filing the rule in the courts, and keeps your right to go in person. Touch the phone and tell it the year you were born: it will show you your own history.',
