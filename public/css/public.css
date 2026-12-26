@@ -6993,6 +6993,10 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-post-x { background: transparent; border-color: rgba(255, 243, 214, 0.7); color: #fff6e2; }
 .cm-turn { position: absolute; z-index: 2; left: 50%; top: calc(max(0.8rem, env(safe-area-inset-top)) + 3.6rem); transform: translateX(-50%); display: none; width: max-content; max-width: calc(100% - 1.6rem) !important; margin: 0; padding: 0.3rem 0.8rem; border-radius: 1rem; background: rgba(8, 11, 22, 0.66); color: #fff6e2; font-size: 0.95rem; pointer-events: none; }
 .has-card:not(.has-turned) .cm-turn { display: block; animation: cm-hint 5s ease both; }
+@media (max-width: 359px) {
+  .has-card:not(.has-turned) .cm-turn { display: none; }
+}
+/* no room for it beside Leo */
 @keyframes cm-hint { 0%, 12% { opacity: 0; } 22%, 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   .cm-post canvas, .has-card:not(.has-turned) .cm-turn { animation: none; }
