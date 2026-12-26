@@ -6906,10 +6906,13 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-room { display: flex; flex-direction: column; gap: 0.15rem; line-height: 1.2; font-size: 0.95rem !important; }
 .cm-room:nth-child(even) { grid-column: 1; }
 .cm-room:nth-child(odd) { grid-column: 3; }
+/* the ninth room closes the hall at its end */
+.cm-room:nth-child(even):last-child { grid-column: 1 / -1; min-height: 0; }
 .cm-room strong { font: 700 1.2rem/1 var(--serif); color: #8a5a10; }
 .cm-five { display: flex; gap: 4px; margin-top: auto; }
 .cm-five i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #8a5a10; }
 .cm-five .is-seen { background: #8a5a10; }
+.cm-room.is-done .cm-five { padding-right: 2.2rem; flex-wrap: wrap; }
 .cm-room.is-done::after { content: "✓"; position: absolute; right: 0.35rem; bottom: 0.35rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 2px solid #96321f; border-radius: 50%; color: #96321f; font-weight: 700; transform: rotate(-14deg); }
 .cm-eras .cm-book { margin: 0.7rem 0 0 0.2rem; line-height: 1.4; }
 .cm-tours { display: flex; flex-wrap: wrap; gap: 0.45rem; }
