@@ -29,6 +29,12 @@
   const print = (seed, bg) => page(420, 600, bg || '#efe2c2', seed).lines(40, 380, 70, 560, 24, true).c;
 
   window.CaminoEras = {
+    // the entrance hall: the doors and what is seen through them come from camino.js
+    vestibulo: { ground: 'loza', flat: ['museo'], door: 0.8, light: [[0, { ...DAY, sky: [1.14, 1.10, 1.02], ground: [0.42, 0.36, 0.28], sun: [2.5, 2.1, 1.55], warm: 0.9, lampC: [1.5, 0.95, 0.45], fogC: [0.80, 0.74, 0.62], fog: 0.00002, leo: [0.30, 0.27, 0.23], leoK: 0.6 }]], sound: [['vestibulo', 0]], papers: {
+      museo: () => page(1500, 137, '#efe4cb', 5, 0).text('MUSEO DE LAS LEYES DOMINICANAS', 96, 78, B, '#6d2a20').c,
+      libro: () => { const o = page(780, 540, '#f4ecd6', 91, 12); o.text('LIBRO', 84, 44, B, null, 200).text('de visitas', 134, 38, I, null, 200); o.lines(50, 350, 190, 500, 44); o.lines(430, 730, 80, 400, 44); o.x.strokeStyle = 'rgba(80,55,25,.45)'; o.x.lineWidth = 6; o.x.beginPath(); o.x.moveTo(390, 0); o.x.lineTo(390, 540); o.x.stroke(); return o.c; },
+      plano: () => { const o = page(450, 600, '#f7f0dc', 92, 6).text('PLANO', 74, 50, B), x = o.x; x.strokeStyle = '#5f7f6e'; x.lineWidth = 7; x.strokeRect(190, 110, 70, 440); for (let i = 0; i < 4; i++) for (const s of [60, 260]) { x.fillStyle = ['#e2c48c', '#b9b49a', '#a9b98c', '#d8b98a'][i]; x.fillRect(s, 118 + i * 108, 130, 98); x.strokeRect(s, 118 + i * 108, 130, 98); } return o.c; },
+    } },
     republica: { ground: 'piedra',
       light: [[28.6, NIGHT], [36.6, DAWN]], out: [26.6, 28.6, 4], sound: [['republica', 0], ['camino', 34]],
       papers: {

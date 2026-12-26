@@ -14,7 +14,7 @@
       <h1 id="hx-h1"><%= tr('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte') %></h1>
       <p class="hx-lead"><%= tr('Este camino empieza en 1844 y llega hasta su puerta. Cada parada es una ley que cambió cómo vive la gente.', 'This road starts in 1844 and leads to your door. Every stop is a law that changed how people live.', 'Dieser Weg beginnt 1844 und führt bis vor Ihre Tür. Jeder Halt ist ein Gesetz, das das Leben der Menschen verändert hat.') %></p>
       <p class="hx-go"><a class="btn btn-large" href="#<%= eras[0].id %>"><%= tr('Empezar en 1844', 'Start in 1844', 'Im Jahr 1844 beginnen') %> ↓</a> <a class="hx-alt" href="#su-ano"><%= tr('O empezar por el año en que usted nació', 'Or start with the year you were born', 'Oder mit Ihrem Geburtsjahr beginnen') %></a></p>
-      <p class="hx-new"><a href="/leyes/historia/camino"><strong><%= tr('Nuevo:', 'New:', 'Neu:') %></strong> <%= tr('camine la historia en 3D, con Leo', 'walk through history in 3D, with Leo', 'in 3D durch die Geschichte gehen, mit Leo') %> →</a></p>
+      <p class="hx-new"><a href="/leyes/historia/camino"><strong><%= tr('Nuevo:', 'New:', 'Neu:') %></strong> <%= tr('visite el museo en 3D, con una guía que le habla', 'visit the museum in 3D, with a guide who talks to you', 'das Museum in 3D besuchen, mit einer Führung, die zu Ihnen spricht') %> →</a></p>
     </div>
   </section>
 
@@ -63,6 +63,8 @@
           <p><%= L(e.text) %></p>
           <% if (e.stamp) { %><p class="hx-stamp"><q lang="es"><%= e.stamp.text %></q><a href="/leyes/<%= e.stamp.law %>/texto"><%= tr('Así se fechó una ley de ' + e.stamp.year + '. Vea el texto', 'How a law of ' + e.stamp.year + ' was dated. See the text', 'So wurde ein Gesetz von ' + e.stamp.year + ' datiert. Zum Text') %></a></p><% } %>
           <p class="hx-walk"><a href="/leyes/historia/camino?epoca=<%= e.id %>"><%= tr('Camine por esta época en 3D', 'Walk through this era in 3D', 'Durch diese Epoche in 3D gehen') %> →</a></p>
+          <p class="hx-hear"><button type="button" class="btn btn-ghost" data-hx-hear="<%= e.voice.src || '' %>" aria-expanded="false" aria-controls="told-<%= e.id %>" hidden><span><%= tr('Escuchar a la guía del museo', 'Listen to the museum guide', 'Der Museumsführung zuhören') %></span><span><%= tr('Parar', 'Stop', 'Anhalten') %></span></button></p>
+          <p class="hx-told" id="told-<%= e.id %>" hidden><%= e.voice.text.join(' ') %></p>
         </div>
       </div>
     </div>

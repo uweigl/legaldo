@@ -111,6 +111,8 @@
   var SCENES = {
     // The road at first light: palms, a far rooster (the steps are the visitor's own)
     camino: [16, 0.923, 0.12, 1.8, 2500, function (r) { r.air(0.065, 500, 3400, slow(2, 0.75)); r.crickets(0.9, 4150, 0.02, -0.7); r.rooster(9.2, 0.03, 0.75); r.bird(3.1, 0.07, -0.6); r.bird(7.4, 0.05, 0.5, 1); r.bird(12.3, 0.06, 0.8); r.bird(14.2, 0.05, -0.4, 1); }],
+    // The museum's hall: a big quiet room, a clock, somebody's steps far off, doves on the skylight
+    vestibulo: [18, 0.6, 0.42, 2.1, 2800, function (r) { r.air(0.10, 140, 900, slow(2, 0.4)); r.clock(0.05, 0.6); r.dove(3.1, 0.05, -0.5); r.dove(12.4, 0.035, 0.6); [6.2, 6.8, 7.42, 8.0, 8.63].forEach(function (t, i) { r.mode(t, 240, 0.09, 0.03, -0.7 + i * 0.2); r.puff(t, 0.03, 0.14, -0.7 + i * 0.2, 700, 4000, function (x) { return 1 - x; }); }); r.page(15.2, 0.3, 0.4); }],
     // 1844: night, a lantern, a quill, a bell far away
     republica: [16, 0.596, 0.34, 1.5, 2600, function (r) { r.air(0.2, 200, 1100, slow(2, 0.6)); r.crickets(0.62, 4420, 0.03, -0.75); r.crickets(1.07, 3950, 0.022, 0.8); [1.2, 4.9, 7.7, 11.6, 14.1].forEach(function (t, i) { r.frog(t, 0.05, i % 2 ? 0.7 : -0.55); }); r.crackle(64, 0.7, -0.35); r.pen(2.3, 7, 0.75, 0.2); r.pen(5.2, 9, 0.7, 0.24); r.pen(9.9, 6, 0.75, 0.2); r.bell(12, 392, 0.075, 0.5, 1.3); }],
     // 1884: the harbour

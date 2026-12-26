@@ -128,6 +128,17 @@
       ],
       air: [[0, 34, [-12, 0, -40], [-5, 5, -4], [0.8, 0.25, 0.42], 1], [1, 60, [-4, 0.6, -42], [4, 3.6, -7], [1, 0.95, 0.75], 0.5]],
     },
+    // the museum's hall: who keeps it, and other visitors
+    vestibulo: {
+      cast: () => [
+        woman(2.1, 3.62, 0.36, 'talk', { top: '#2f5f52', low: '#2f5f52', skin: 1, hair: '#2a1c14', wear: ['mono'], in: 1, say: 'museo' }),
+        man(-3.32, 3.1, E0, 'sit', { seat: 0.44, top: '#efe8d6', low: '#6a5a44', skin: 2, hair: '#d8d4cc', wear: ['pelo'], in: 1, say: 'descanso' }),
+        modern(2.3, 11.2, -0.75, 'talk', { top: '#e6b84a', low: '#31425c', skin: 3, wear: ['afro'], in: 1, say: 'puertas' }), kid(man(2.75, 10.75, -0.75, 'cheer', { top: '#2a7fc0', low: '#c8602c', skin: 1, wear: ['pelo'], in: 1 })),
+        man(-0.35, 33, 0, 'walk', { way: [[-0.3, 33], [0.35, 27]], v: 0.5, top: '#c9bfa8', low: '#3a4650', skin: 0, wear: ['pelo'], in: 1, say: 'buenosdias' }),
+        N({ m: 'gato', act: 'cat', x: -2.95, s: 6.2 + 9.2, yaw: E0 - 0.4, top: '#d08a44', low: '#f7efe0', in: 1, r: 0.35, say: 'gato', snd: 'v-gato' }),
+      ],
+      air: [[1, 90, [-1.6, 0.3, -33], [1.6, 4.4, 1], [1, 0.95, 0.75], 0.9]],
+    },
     hoy: {
       cast: () => [
         kid(man(1.35, 17.2, -0.5, 'greet', { top: '#e2527a', low: '#2b3a4c', skin: 1, wear: ['pelo', 'gorra'], x2: '#2a7fc0', say: 'juega' })),

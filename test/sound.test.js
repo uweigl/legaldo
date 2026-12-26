@@ -44,7 +44,7 @@ test('the player knows the same names, and the pages and the server ask only for
 
 test('the history page: one scene for every era and one sound for its cards, as quiet as the rest, looping without a seam', async () => {
   const amb = require('../public/js/historia-ambiente'), { ERAS } = require('../config/law-eras');
-  assert.deepEqual(amb.names.filter((n) => !/^[pv]-/.test(n)).sort(), ['camino', ...ERAS.flatMap((e) => [e.id, 'c-' + e.id])].sort());
+  assert.deepEqual(amb.names.filter((n) => !/^[pv]-/.test(n)).sort(), ['camino', 'vestibulo', ...ERAS.flatMap((e) => [e.id, 'c-' + e.id])].sort());
   // the 3D walk's near sounds: every one a neighbour, an animal or a tool makes, and a step for every ground
   global.window = {}; require('../public/js/camino-vida.js'); require('../public/js/camino-eras.js'); const vida = global.window.CaminoVida.ERAS, eras = global.window.CaminoEras; delete global.window;
   const near = [...new Set([...Object.values(vida).flatMap((e) => e.cast().map((a) => a.snd).filter(Boolean)), 'v-pelota', ...Object.values(eras).map((e) => 'p-' + e.ground)])]; assert.deepEqual(amb.names.filter((n) => /^[pv]-/.test(n)).sort(), near.sort());

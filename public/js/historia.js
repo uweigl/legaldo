@@ -327,4 +327,15 @@
     });
     show(0);
   }
+
+  // ---------- the museum guide's words on an era: one voice at a time, its text beside it, only when asked ----------
+  var voice = null, telling = null, still = function () { if (!telling) return; voice.pause(); telling.setAttribute('aria-expanded', 'false'); telling = null; };
+  document.querySelectorAll('[data-hx-hear]').forEach(function (b) {
+    if (!b.dataset.hxHear) return; b.hidden = false; var told = document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', function () {
+      if (telling === b) { still(); return; } still(); if (!voice) { voice = new Audio(); voice.addEventListener('ended', still); voice.addEventListener('error', still); }
+      telling = b; b.setAttribute('aria-expanded', 'true'); told.hidden = false; voice.src = b.dataset.hxHear; voice.play().catch(still);
+    });
+  });
+  addEventListener('pagehide', still);
 })();

@@ -7133,6 +7133,13 @@ html:not(.js) .hx-odo, html:not(.js) .hx-fill, html:not(.js) .hx-thumb { display
 .hx-stamp q { display: block; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.5; margin-bottom: 0.4rem; }
 .hx-stamp a { font-weight: 600; }
 .hx-walk { margin: 1rem 0 0 !important; }
+.hx-hear { margin: 0.5rem 0 0 !important; }
+.hx-hear .btn { margin: 0; color: #fff3d6; border-color: rgba(255, 243, 214, 0.7); background: rgba(10, 13, 26, 0.4); }
+.hx-hear .btn::before { content: ""; display: inline-block; vertical-align: -1px; margin-right: 0.6rem; border-left: 11px solid currentColor; border-block: 7px solid transparent; }
+.hx-hear [aria-expanded=true]::before { box-sizing: content-box; flex: none; width: 4px; height: 13px; border: 0; border-inline: 4px solid currentColor; }
+.hx-hear span + span, .hx-hear [aria-expanded=true] span:first-child { display: none; }
+.hx-hear [aria-expanded=true] span + span { display: inline; }
+.hx-told { font: 400 1.1rem/1.5 var(--serif); margin: 0.8rem 0 0 !important; }
 .hx-walk a { display: inline-block; padding: 0.4rem 0; font-weight: 700; color: #ffe3a1; text-shadow: 0 1px 3px #000; }
 
 /* the light changes with the years: night, dawn, day, and dusk again */
@@ -7912,7 +7919,7 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-bar i { display: block; height: 100%; background: var(--cm-gold); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.3s ease; }
 .cm-stage.is-in .cm-load, .cm-stage.is-bad .cm-load { display: none; }
 .cm-stage.is-bad .cm-bad { display: grid; }
-.cm-stage:not(.is-in) :is(.cm-nav, .cm-say, .cm-tip, .cm-snd, .cm-dots, .cm-now, .cm-spot) { display: none; }
+.cm-stage:not(.is-in) :is(.cm-nav, .cm-say, .cm-tip, .cm-snd, .cm-play, .cm-dots, .cm-now, .cm-spot, .cm-cap) { display: none; }
 .cm-top { position: absolute; top: max(0.8rem, env(safe-area-inset-top)); right: max(0.8rem, env(safe-area-inset-right)); display: flex; gap: 0.6rem; z-index: 3; }
 .cm-ic, .cm-x { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: rgba(10, 13, 26, 0.62); color: #fff6e2; font-size: 1.15rem; line-height: 1; cursor: pointer; }
 .cm-ic:hover { background: rgba(10, 13, 26, 0.9); }
@@ -7935,7 +7942,7 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-hi { position: absolute; left: 0; top: 0; width: max-content; max-width: min(15rem, calc(100% - 1rem)) !important; margin: 0; padding: 0.35rem 0.75rem; border-radius: 14px 14px 14px 4px; background: rgba(255, 250, 238, 0.96); color: #22303f; font: 600 1rem/1.35 var(--sans, inherit); box-shadow: 0 3px 14px rgba(0, 0, 0, 0.35); pointer-events: none; animation: cm-fade 0.25s ease both; }
 @keyframes cm-fade { from { opacity: 0; } }
 .cm-tip { position: absolute; left: 50%; bottom: calc(8.7rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(24rem, calc(100% - 2rem)) !important; margin: 0; text-align: center; font-weight: 600; line-height: 1.4; text-shadow: 0 1px 3px #000, 0 0 16px #000; pointer-events: none; transition: opacity 0.6s; }
-.is-used .cm-tip, .has-card .cm-tip { opacity: 0; }
+.is-used .cm-tip, .has-card .cm-tip, .is-door .cm-tip, .is-end .cm-tip, .is-portal .cm-tip { opacity: 0; }
 .cm-mouse { display: none; }
 @media (hover: hover) and (pointer: fine) { .cm-mouse { display: inline; } .cm-touch { display: none; } }
 .cm-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 11rem; background: linear-gradient(180deg, transparent, rgba(7, 10, 20, 0.62)); pointer-events: none; }
@@ -7955,21 +7962,89 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-now:hover { background: rgba(10, 13, 26, 0.6); }
 .cm-eras { position: absolute; z-index: 5; left: 50%; bottom: calc(5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(24rem, calc(100% - 1.4rem)); max-height: calc(100% - 9.5rem); overflow: auto; padding: 0.9rem; border-radius: 16px; background: #fffaf0; color: #26313d; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
 .cm-eras p { margin: 0 0 0.4rem 0.6rem; color: #14284b; }
-.cm-eras ul { margin: 0; padding: 0; list-style: none; }
-.cm-eras li { margin: 0; }
-.cm-eras li button { display: flex; gap: 0.8rem; align-items: baseline; width: 100%; min-height: 44px; padding: 0.55rem 0.6rem; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.cm-eras li strong { font-family: var(--serif); color: #8a5a10; min-width: 2.7rem; }
-.cm-eras li button:hover { background: #f3e8d2; }
-.cm-eras li [aria-current] { background: #f3e2bd; }
+.cm-eras .cm-plan-h { font-family: var(--serif); font-size: 1.12rem; }
+.cm-eras .cm-plan-h:not(:first-child) { margin-top: 0.9rem; }
+/* the floor plan: the hall down the middle, four rooms on each side, as one walks past them */
+.cm-plan { display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr); border: 3px solid #5f7f6e; border-radius: 6px; background: #5f7f6e; gap: 3px; }
+.cm-plan button { border: 0; border-radius: 0; background: #fdf6e6; color: inherit; font: inherit; cursor: pointer; padding: 0.5rem 0.55rem; text-align: left; min-height: 5.2rem; position: relative; }
+.cm-plan button:hover { background: #f3e8d2; }
+.cm-plan [aria-current] { background: #f3dfae; }
+.cm-hall { grid-column: 2; grid-row: 1 / 5; display: grid; place-items: center; padding: 0 !important; }
+.cm-hall span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 1rem/1 var(--serif); color: #2f5346; }
+.cm-room { display: flex; flex-direction: column; gap: 0.15rem; line-height: 1.2; font-size: 0.95rem !important; }
+.cm-room:nth-child(even) { grid-column: 1; }
+.cm-room:nth-child(odd) { grid-column: 3; }
+.cm-room strong { font: 700 1.2rem/1 var(--serif); color: #8a5a10; }
+.cm-five { display: flex; gap: 4px; margin-top: auto; }
+.cm-five i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #8a5a10; }
+.cm-five .is-seen { background: #8a5a10; }
+.cm-room.is-done::after { content: "✓"; position: absolute; right: 0.35rem; bottom: 0.35rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 2px solid #96321f; border-radius: 50%; color: #96321f; font-weight: 700; transform: rotate(-14deg); }
+.cm-eras .cm-book { margin: 0.7rem 0 0 0.2rem; line-height: 1.4; }
+.cm-tours { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.cm-tours button { min-height: 44px; padding: 0.4rem 0.85rem; border: 1.5px solid #5f7f6e; border-radius: 1.4rem; background: #fff; color: #14284b; font: inherit; font-weight: 600; cursor: pointer; }
+.cm-tours button:hover { background: #e9f1ea; }
+.cm-eras .cm-you-n { margin: 0.7rem 0 0 0.2rem; }
+/* the guide: her words as she says them, the button that starts and holds the tour, the stamp of a finished room */
+.cm-cap { position: absolute; z-index: 2; left: 50%; bottom: calc(8.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(40rem, calc(100% - 1.6rem)) !important; margin: 0; padding: 0.55rem 0.95rem; border-radius: 12px; background: rgba(8, 11, 22, 0.78); color: #fffaf0; font-size: 1.12rem; line-height: 1.42; text-align: center; text-wrap: balance; pointer-events: none; }
+.cm-cap:empty, .has-card .cm-cap, .has-list .cm-cap { display: none; }
+.is-telling:not(.has-card) .cm-say, .is-telling .cm-tip { visibility: hidden; }
+.cm-play { width: auto; min-width: 46px; padding: 0 1rem 0 0.8rem; border-radius: 23px; font: 600 1rem/1 var(--sans, inherit); }
+.cm-play > span { display: flex; align-items: center; gap: 0.5rem; }
+.cm-p1 i { width: 0; height: 0; border-left: 12px solid var(--cm-gold); border-block: 8px solid transparent; }
+.cm-p2 i { width: 12px; height: 14px; border-inline: 4px solid var(--cm-gold); }
+.cm-play .cm-p2, .is-tour .cm-play .cm-p1 { display: none; }
+.is-tour .cm-play .cm-p2 { display: flex; }
+.cm-stamp { position: absolute; z-index: 5; left: 50%; top: 24%; transform: translateX(-50%); display: grid; justify-items: center; gap: 0.7rem; width: min(17rem, calc(100% - 2rem)); margin: 0; text-align: center; font-weight: 600; line-height: 1.35; text-shadow: 0 1px 3px #000, 0 0 14px #000; pointer-events: none; }
+.cm-stamp b { display: grid; place-items: center; width: 8.2rem; height: 8.2rem; border: 5px double #ffe9c4; border-radius: 50%; background: rgba(150, 50, 31, 0.94); color: #ffe9c4; font: 700 2.3rem/1 var(--serif); text-shadow: none; box-shadow: 0 0 0 5px rgba(150, 50, 31, 0.94), 0 14px 40px rgba(0, 0, 0, 0.5); transform: rotate(-9deg); animation: cm-press 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes cm-press { from { opacity: 0; transform: rotate(4deg) scale(1.9); } }
+/* what the label of a piece adds to its card */
+.cm-card .cm-piece { font-size: 0.98rem; color: #d8cfba; margin: 0 0 0.6rem; }
+.cm-stage .cm-card .cm-piece { color: #5a5348; }
+.cm-listen .btn { margin: 0.1rem 0 0.2rem; }
+.cm-listen .btn::before { content: ""; display: inline-block; margin-right: 0.6rem; border-left: 11px solid currentColor; border-block: 7px solid transparent; }
+.cm-listen .is-on::before { width: 11px; height: 13px; border: 0; border-inline: 4px solid currentColor; }
+.cm-h2, .cm-listen .is-on .cm-h1 { display: none; }
+.cm-listen .is-on .cm-h2 { display: inline; }
+.cm .cm-text { margin: 0 0 0.6rem; padding: 0; border: 0; background: none; }
+.cm-era .cm-text summary { margin-left: 0; }
+.cm-text summary { cursor: pointer; font-weight: 600; padding: 0.45rem 0; min-height: 44px; }
+.cm-stage .cm-card .cm-text { margin: 0; }
+.cm-stage .cm-text summary, .cm-stage .cm-text[open] > summary { color: #0b4f8f; }
+.cm-list .cm-intro { color: #f3ecdf; margin: 0.8rem 0 0; font: 400 1.15rem/1.5 var(--serif); max-width: 46rem !important; }
+.cm-more-b { position: absolute; z-index: 2; left: 50%; bottom: calc(8.6rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: none; min-height: 44px; width: max-content; max-width: calc(100% - 1.6rem); padding: 0.4rem 1.1rem; border: 1px solid rgba(255, 227, 161, 0.7); border-radius: 1.4rem; background: rgba(8, 11, 22, 0.72); color: #ffe9c4; font: 600 1rem/1.3 var(--sans, inherit); cursor: pointer; }
+.cm-more-b:hover { background: rgba(8, 11, 22, 0.95); }
+.cm-stage.is-in:is(.is-door, .is-end):not(.is-telling, .has-card, .has-case, .has-list, .is-tour) .cm-more-b { display: block; }
+.has-case :is(.cm-nav, .cm-dots, .cm-now, .cm-spot, .cm-cap, .cm-say) { visibility: hidden; }
+.cm-rest { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.cm-list .cm-rest { max-width: 46rem; }
+.cm-rest li { position: relative; margin: 0; padding: 0.75rem 0 0.75rem 3.7rem; border-top: 1px solid rgba(160, 130, 70, 0.4); line-height: 1.45; }
+.cm-rest b { position: absolute; left: 0; font-family: var(--serif); color: var(--cm-gold); }
+.cm-stage .cm-rest b { color: #8a5a10; }
+.cm-rest a { display: block; font-weight: 600; }
+.cm-list .cm-rest span { color: #e9e2d3; }
+.cm-era .cm-also { margin: 1.8rem 0 0; color: #fffaf0; }
+/* the page: the second way in, and the short tours */
+.cm-go .cm-ghost { background: rgba(10, 13, 26, 0.45); border-color: #ffe3a1; color: #fff6e2; }
+.cm-go .cm-ghost:hover { background: rgba(10, 13, 26, 0.75); }
+.cm-under { margin: 0.8rem 0 0; font-size: 1rem; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); }
+.cm-trails { margin: 0 0 clamp(2rem, 6vw, 3.4rem); display: none; }
+.cm-on .cm-trails { display: block; }
+.cm-list .cm-trails h2 { margin-bottom: 0.4rem; }
+.cm-trails ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 0.8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.cm-trails li { margin: 0; }
+.cm-trails button { width: 100%; min-height: 4.6rem; padding: 0.8rem 1.1rem; border: 1px solid rgba(240, 198, 90, 0.55); border-radius: 12px; background: rgba(255, 243, 214, 0.06); color: #fff3d6; font: inherit; text-align: left; cursor: pointer; }
+.cm-trails button:hover { background: rgba(255, 243, 214, 0.14); }
+.cm-trails strong { display: block; font: 700 1.2rem/1.25 var(--serif); }
+.cm-trails span { color: var(--cm-gold); }
 .cm-veil { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: #fff1cf; opacity: 0; visibility: hidden; transition: opacity 0.65s ease, visibility 0s 0.65s; }
 .cm-veil::before { content: attr(data-to); font: 700 clamp(4rem, 18vw, 9rem)/1 var(--serif); color: #9a6a17; }
 .cm-veil.is-on { opacity: 1; visibility: visible; transition: opacity 0.6s ease; }
-.cm-n2, .cm-n3, .cm-end { display: none; }
-.is-end .cm-n1, .is-door .cm-n1 { display: none; }
-.is-end .cm-n2, .is-door .cm-n3 { display: inline; }
-.is-end .cm-end { display: inline-flex; }
-.is-end .cm-nav .btn { min-width: 9.4rem; padding-inline: 1rem; }
-.is-end .cm-next { background: transparent; border-color: rgba(255, 243, 214, 0.7); color: #fff6e2; order: 3; }
+.cm-n2, .cm-n3, .cm-n4, .cm-end, .cm-in { display: none; }
+.is-end .cm-n1, .is-door .cm-n1, .is-hall .cm-n1 { display: none; }
+.is-end .cm-n2, .is-door .cm-n3, .is-hall .cm-n4 { display: inline; }
+.is-end .cm-end, .is-portal .cm-in { display: inline-flex; }
+:is(.is-end, .is-portal) .cm-nav .btn { min-width: 9.4rem; padding-inline: 1rem; }
+:is(.is-end, .is-portal) .cm-next { background: transparent; border-color: rgba(255, 243, 214, 0.7); color: #fff6e2; order: 3; }
 
 .cm-stage .cm-card { position: absolute; z-index: 4; left: 50%; bottom: calc(0.9rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(33rem, calc(100% - 1.6rem)); max-height: min(60%, 30rem); overflow: auto; overscroll-behavior: contain; padding: 1.15rem 1.25rem 0.9rem; border-radius: 16px; background: #fffaf0; color: #26313d; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); animation: cm-up 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
 .cm-stage .cm-card .cm-year { color: #8a5a10; }
@@ -7978,10 +8053,16 @@ html[lang=de] .cm-hero h1 { font-size: clamp(1.75rem, 5vw, 3.8rem); }
 .cm-x { position: absolute; top: 0.6rem; right: 0.6rem; background: #efe6d3; color: #26313d; }
 @keyframes cm-up { from { opacity: 0; transform: translate(-50%, 18px); } }
 .has-card :is(.cm-nav, .cm-dots, .cm-now), .has-list :is(.cm-say, .cm-tip) { visibility: hidden; }
-@media (max-width: 359px) { .is-end .cm-nav { gap: 0.4rem; padding: 0 0.5rem; } .is-end .cm-nav .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.4rem; font-size: 0.95rem; line-height: 1.2; } .cm-end { min-height: 48px; } .is-end .cm-now { bottom: calc(4.6rem + env(safe-area-inset-bottom)); } .is-end .cm-dots { bottom: calc(6.5rem + env(safe-area-inset-bottom)); } }
+@media (max-width: 359px) { :is(.is-end, .is-portal) .cm-nav { gap: 0.4rem; padding: 0 0.5rem; } :is(.is-end, .is-portal) .cm-nav .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.4rem; font-size: 0.95rem; line-height: 1.2; } .cm-end { min-height: 48px; } }
+@media (max-width: 400px) and (min-height: 461px) { :is(.is-end, .is-portal) .cm-now { bottom: calc(4.7rem + env(safe-area-inset-bottom)); } :is(.is-end, .is-portal) .cm-dots { bottom: calc(6.6rem + env(safe-area-inset-bottom)); } :is(.is-end, .is-portal) :is(.cm-cap, .cm-more-b) { bottom: calc(9rem + env(safe-area-inset-bottom)); } }
 @media (min-width: 900px) { .cm-stage .cm-card { left: auto; right: max(2rem, 5vw); bottom: auto; top: 50%; transform: translateY(-50%); width: 24rem; animation-name: cm-side; } }
 @keyframes cm-side { from { opacity: 0; transform: translate(18px, -50%); } }
-@media (max-height: 460px) { .cm-nav { justify-content: flex-end; bottom: 0.6rem; } .cm-dots { left: 0.4rem; bottom: 2.2rem; transform: none; } .cm-now { left: 0.4rem; bottom: 0.3rem; transform: none; } .cm-stage::after { height: 6rem; } .cm-tip { bottom: 5rem; } .cm-eras { bottom: 0.6rem; max-height: calc(100% - 1.2rem); } .cm-stage .cm-card { max-height: calc(100% - 1.6rem); } }
+@media (max-height: 460px) { .cm-nav { justify-content: flex-end; bottom: 0.6rem; } .cm-dots { left: 0.4rem; bottom: 2.2rem; transform: none; } .cm-now { left: 0.4rem; bottom: 0.3rem; transform: none; } .cm-stage::after { height: 6rem; } .cm-tip { bottom: 5rem; } .cm-eras { bottom: 0.6rem; max-height: calc(100% - 1.2rem); } .cm-stage .cm-card { max-height: calc(100% - 1.6rem); } .cm-more-b { left: 0.6rem; bottom: 4.6rem; transform: none; } .cm-cap { bottom: 3.9rem; left: 0.6rem; transform: none; max-width: min(34rem, calc(100% - 1.2rem)) !important; font-size: 1rem; } }
+@media (max-width: 350px) { .is-hall .cm-dots button { width: 29px; } }
+@media (max-width: 340px) { .cm-cap { font-size: 1rem; line-height: 1.35; } }
+/* a phone held sideways: her words take the bottom line, the dots and the era wait until she is done */
+@media (max-height: 460px) and (min-width: 560px) { .is-telling:not(.is-door, .is-end, .is-portal) .cm-cap:not(:empty) { bottom: 0.6rem; font-size: 1.02rem; } .is-telling:not(.is-door, .is-end, .is-portal):has(.cm-cap:not(:empty)) :is(.cm-dots, .cm-now) { visibility: hidden; } }
+@media (max-width: 420px) { .cm-say { right: 0.9rem; top: calc(max(0.8rem, env(safe-area-inset-top)) + 3.5rem); } }
 @media (prefers-reduced-motion: reduce) { .cm-stage *, .cm-stage canvas { animation: none !important; transition: none !important; } }
 /* the door to it, on the history page */
 .hx-new { margin: 0.9rem 0 0; }

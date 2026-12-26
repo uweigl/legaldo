@@ -194,12 +194,19 @@ r.get('/leyes/:id/video.vtt', (req, res) => {
 // The country's history told through its laws: eight eras with their scenes and moments (config/law-eras.js), and every
 // history line of every law, year by year, in the page itself (folded under its era)
 const E = require('../../config/law-eras');
+const GUIDE = require('../../config/law-walk-guide'), VOICE = require('../../config/law-walk-voice.json');
+// One spoken text in a language: its recording, and when each sentence starts (no recording yet: read at a speaking pace)
+const spoken = (key, text, lang, asset) => {
+  const v = VOICE[key] && VOICE[key][lang]; if (v) return { src: asset(`/audio/camino/${lang}-${key}.mp3`), sec: v.sec, at: v.at, text: v.text };
+  const lines = text[lang].split(/(?<=[.!?])(?<!\d\.)\s+/), at = []; let s = 0.1; for (const l of lines) { at.push(Math.round(s * 100) / 100); s += l.length / 14 + 0.5; } return { sec: Math.round(s * 10) / 10, at, text: lines };
+};
 r.get('/leyes/historia', (req, res) => {
   const t = tr(res);
   const rows = timeline().map((x) => ({ ...x, t: E.threadOf(x.law.topic) }));
   const now = Math.max(new Date().getFullYear(), rows[rows.length - 1].year);
   const moment = (m) => ({ ...m, l: leyes.byId[m.law], h: E.lineOf(leyes, m), t: E.threadOf(leyes.byId[m.law].topic) });
-  const eras = E.ERAS.map((e) => ({ ...e, end: e.to || now, moments: e.moments.map(moment), windows: (e.windows || []).map((w) => ({ ...w, l: leyes.byId[w.law], t: E.threadOf(leyes.byId[w.law].topic), film: Boolean(LV().video(w.law, res.locals.lang)) })), rows: rows.filter((x) => E.eraOf(x.year) === e) }));
+  const lang = GUIDE.hall[res.locals.lang] ? res.locals.lang : 'es', asset = res.locals.asset || ((p) => p);
+  const eras = E.ERAS.map((e) => ({ ...e, voice: spoken(e.id + '-0', GUIDE.rooms[e.id].say, lang, asset), end: e.to || now, moments: e.moments.map(moment), windows: (e.windows || []).map((w) => ({ ...w, l: leyes.byId[w.law], t: E.threadOf(leyes.byId[w.law].topic), film: Boolean(LV().video(w.law, res.locals.lang)) })), rows: rows.filter((x) => E.eraOf(x.year) === e) }));
   res.render('laws-history', {
     title: t('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte'),
     description: t('Un viaje visual de 1844 a hoy: la historia de la República Dominicana contada por sus leyes, época por época, en palabras sencillas.',
@@ -219,15 +226,19 @@ r.get('/leyes/historia/camino', (req, res) => {
   const eras = E.ERAS.map((e) => ({
     ...WALK[e.id], id: e.id, from: e.from, name: e.name,
     stops: WALK[e.id].stops.map((x) => { const m = e.moments.find((q) => q.law === x.law && q.year === x.year && (x.n === undefined || (q.n || 0) === x.n)); return { ...m, say: x.say, you: x.you, h: E.lineOf(leyes, m) }; }),
+    more: e.moments.filter((q) => !WALK[e.id].stops.some((x) => q.law === x.law && q.year === x.year && (x.n === undefined || (q.n || 0) === x.n))).map((q) => ({ ...q, h: E.lineOf(leyes, q) })),
   }));
-  const at = eras.findIndex((e) => e.id === req.query.epoca);
+  const at = eras.findIndex((e) => e.id === req.query.epoca), lang = GUIDE.hall[res.locals.lang] ? res.locals.lang : 'es', asset = res.locals.asset || ((p) => p), voice = { hall: spoken('hall', GUIDE.hall, lang, asset), end: spoken('end', GUIDE.end, lang, asset) };
+  for (const e of eras) { const g = GUIDE.rooms[e.id]; e.guide = g; voice[e.id + '-0'] = spoken(e.id + '-0', g.say, lang, asset); g.stops.forEach((q, i) => { voice[`${e.id}-${i + 1}`] = spoken(`${e.id}-${i + 1}`, q.say, lang, asset); }); }
+  const tours = Object.entries(GUIDE.tours).map(([id, x]) => ({ id, name: x, stops: x.stops.map(([e, n]) => [eras.findIndex((q) => q.id === e), n]) }));
   res.render('laws-walk', {
-    title: t('Camine la historia dominicana en 3D, de 1844 a hoy', 'Walk through Dominican history in 3D, from 1844 to today', 'Durch die dominikanische Geschichte gehen, in 3D, von 1844 bis heute'),
-    description: t('Ocho épocas dominicanas en 3D: camine con Leo de una calle de 1844 a una azotea de hoy y toque las 40 leyes y momentos que cambiaron la vida de la gente.',
-      'Eight Dominican eras in 3D: walk with Leo from a street in 1844 to a rooftop today and touch the 40 laws and moments that changed people’s lives.',
-      'Acht dominikanische Epochen in 3D: Gehen Sie mit Leo von einer Straße 1844 bis zu einer Dachterrasse heute und berühren Sie 40 Gesetze und Momente, die das Leben veränderten.'),
+    title: t('Museo en 3D de las leyes dominicanas, de 1844 a hoy', '3D museum of Dominican laws, from 1844 to today', '3D-Museum der dominikanischen Gesetze, von 1844 bis heute'),
+    description: t('Un museo gratis en 3D: ocho salas, 40 piezas y una guía que habla. Camine con Leo de una calle de 1844 a una azotea de hoy y vea las leyes que cambiaron la vida de la gente.',
+      'A free museum in 3D: eight rooms, 40 pieces and a guide who talks. Walk with Leo from a street in 1844 to a rooftop today and see the laws that changed people’s lives.',
+      'Ein kostenloses Museum in 3D: acht Säle, 40 Stücke und eine Führung, die spricht. Gehen Sie mit Leo von einer Straße 1844 bis zu einer Dachterrasse heute und sehen Sie die Gesetze, die das Leben veränderten.'),
+    voice, guide: GUIDE, tours, minutes: Math.round((Object.entries(voice).reduce((a, [k, v]) => a + (k === 'hall' ? 0 : v.sec), 0) + 50 * 7) / 60),
     ogImage: '/img/camino/compartir.jpg',   // no words on it: one for the three languages
-    eras, at: Math.max(0, at), mats: WALK_PICS, vida: Object.fromEntries(Object.entries(VIDA).map(([k, x]) => [k, x[res.locals.lang] || x.es])),
+    eras, at, mats: WALK_PICS, vida: Object.fromEntries(Object.entries(VIDA).map(([k, x]) => [k, x[res.locals.lang] || x.es])),
     birth: E.BIRTH.map((x) => ({ year: x.year, law: x.law, text: x[res.locals.lang] || x.es })),
   });
 });

@@ -294,7 +294,7 @@ def save(lmuv, VL, out):
     bufs = [u.tobytes(), ix.tobytes(), c.tobytes(), ci.tobytes()]
     V3 = lambda a: None if a is None else [round(float(q), 3) for q in (a[0], a[2], -a[1])]; d = unit(-np.array(ST['sun']))
     h = json.dumps(dict(P=290, UV=500, stride=v.dtype.itemsize, idx=len(ix), wide=ix.dtype.itemsize == 4, cstride=c.dtype.itemsize, cidx=len(ci), CP=4000, palms=[[x, h, -y, s] for x, y, h, s in palms], glows=[[g[0], g[2], -g[1], g[3], g[4]] for g in glows], sizes=[len(b) for b in bufs],
-        mats=[m[0] for m in MATS], rel=[m[2] for m in MATS], wet=[m[3] for m in MATS], sun=V3(d), water=ST['water'], door=ST['door'] and dict(at=V3(ST['door'][:3]), turn=ST['door'][3] if len(ST['door']) > 3 else 0), floor=ST['floor'],
+        mats=[m[0] for m in MATS], rel=[m[2] for m in MATS], wet=[m[3] for m in MATS], sun=V3(d), water=ST['water'], door=ST['door'] and dict(at=V3(ST['door'][:3]), turn=ST['door'][3] if len(ST['door']) > 3 else 0), floor=ST['floor'], **({'portals': [dict(at=V3(q[:3]), turn=round(q[3], 4)) for q in ST['portals']]} if 'portals' in ST else {}),
         stops=[dict(s=q['s'], x=q['x'], look=q['look'], thing=V3(q['thing']), perch=V3(q['perch'])) for q in STOPS], sheets=[dict(q, at=V3(q['at'])) for q in SHEETS])).encode(); h += b' ' * (-len(h) % 4)
     open(out, 'wb').write(struct.pack('<I', len(h)) + h + b''.join(b + b'\0' * (-len(b) % 4) for b in bufs)); print(len(u), 'verts', len(ix) // 3, 'tris', sum(map(len, bufs)) // 1024, 'KB')
 
