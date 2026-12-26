@@ -15,13 +15,13 @@ box((2.3, .2, 0), (4.3, 2.2, .5), STONE, '#cfcac0', skip='b'); tank(3.3, 1.2, .5
 for y in (3.0, 4.4):
     with at((-4.15, y, 0), 90):
         box((-.42, -.17, .08), (.42, .17, .72), FLAT, '#d9d6cc', 60); [box((x - .03, -.2, 0), (x + .03, .2, .08), FLAT, '#6b665c') for x in (-.3, .3)]; box((.24, -.175, .12), (.40, -.17, .68), FLAT, '#c4c0b4', 40); quad([(-.08 + .27 * math.cos(a) - .02, -.172, .40 + .27 * math.sin(a)) for a in np.linspace(0, 6.283, 25)[:-1]], FLAT, '#17181b'); [pipe([(-.10 + r * math.cos(a), -.18, .40 + r * math.sin(a)) for a in np.linspace(0, 6.283, 25)], .005, FLAT, '#8b8680', 90, 4) for r in (.06, .11, .16, .21, .26)]; [pipe([(-.10, -.176, .40), (-.10 + .27 * math.cos(a), -.176, .40 + .27 * math.sin(a))], .005, FLAT, '#8b8680', 90, 4) for a in np.linspace(0, 6.283, 9)[:-1]]
-# 1: a bin for each thing
+# 1: a bin for each thing (their lids move: public/js/camino-vivo.js)
 for i, (c, n) in enumerate((('#2468a8', 'papel'), ('#d9a21b', 'plastico'), ('#2f7d46', 'organico'))):
     x, y = 4.05, 8.0 + i * .74; b = len(P)
     with at((x, y, .06), -90):
         w0, w1, d0, d1, h = .22, .28, .22, .29, .84; lo = [(-w0, -d0), (w0, -d0), (w0, d0), (-w0, d0)]; hi = [(-w1, -d1), (w1, -d1), (w1, d1), (-w1, d1)]
         for k in range(4): a, e = lo[k], lo[(k + 1) % 4]; f, g = hi[(k + 1) % 4], hi[k]; quad([(*a, 0), (*e, 0), (*f, h), (*g, h)], FLAT, c, 90)
-        box((-.31, -.33, h), (.31, .31, h + .05), FLAT, shade(c, 1.15), 110); box((-.25, -.2, h + .05), (.25, .24, h + .08), FLAT, shade(c, 1.1), 110); pipe([(-.24, .30, .02), (.24, .30, .02)], .06, FLAT, '#17181b', 60, 12)
+        pipe([(-.24, .30, .02), (.24, .30, .02)], .06, FLAT, '#17181b', 60, 12)
     sheet(n, (x - .287, y, .56), .34, .136, 'w', 0, .12)
 # 2: a ball, a swing made of a tyre's place: first, play
 ball((-2.6, 15.4, 0), .115)

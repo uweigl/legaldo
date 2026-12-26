@@ -6,7 +6,7 @@
   'use strict';
   window.CaminoGuia = function (o) {
     const { root, box, ids, hall, api } = o, $ = (s, el) => (el || box).querySelector(s), $$ = (s, el) => Array.from((el || box).querySelectorAll(s));
-    const V = JSON.parse(root.dataset.voice), cap = $('[data-cm-cap]'), stamp = $('[data-cm-stamp]'), bufs = new Map(), told = new Set(); let cur = null, still = 0, owed = '', top = 0, tour = null, timer = 0;
+    const V = JSON.parse(root.dataset.voice), cap = $('[data-cm-cap]'), stamp = $('[data-cm-stamp]'), bufs = new Map(), told = new Set(); let turns = 0, cur = null, still = 0, owed = '', top = 0, tour = null, timer = 0;
     const on = () => Boolean(window.LegalSound && window.LegalSound.on() && api.ctx()), key = (era, n) => (era === hall ? 'hall' : ids[era] + '-' + n);
 
     // ---------- the voice ----------
@@ -16,7 +16,7 @@
       if (!c || c.node || !on() || !V[c.k].src) { if (c) c.wait = 0; return; } c.wait = 3;
       fetched(c.k).then((b) => { if (cur !== c || c.node || !on()) return; const x = api.ctx(), n = x.createBufferSource(), g = x.createGain(); n.buffer = b; n.connect(g); g.connect(x.destination); n.start(0, Math.min(c.t, b.duration - 0.05)); c.node = n; c.gain = g; c.from = x.currentTime - c.t; c.wait = 0; }).catch(() => { c.wait = 0; });
     }
-    function tell(k, n) { stop(); if (!V[k]) return; cur = { k, n, t: 0, line: -1, wait: 0, node: null }; told.add(k); box.classList.add('is-telling'); marks(); voice(cur); }
+    function tell(k, n) { stop(); if (!V[k]) return; cur = { k, n, id: ++turns, t: 0, line: -1, wait: 0, node: null }; told.add(k); box.classList.add('is-telling'); marks(); voice(cur); }
     function stop() { if (!cur) return; hush(cur, 0.35); cur = null; box.classList.remove('is-telling'); cap.textContent = ''; top = 0; marks(); }
     const marks = () => $$('[data-cm-hear]').forEach((b) => { const m = Boolean(cur && b.dataset.cmHear === cur.k); b.classList.toggle('is-on', m); b.setAttribute('aria-pressed', String(m)); });
     const advance = (c, dt) => { const x = c.node && api.ctx(); if (c.node && x.state === 'running') c.t = x.currentTime - c.from; else if (c.wait > 0) c.wait -= dt; else { if (c.node && x.state !== 'running') hush(c, 0.01); c.t += dt; } };
@@ -68,7 +68,7 @@
       else if ((b = at('[data-cm-tour]'))) { api.close(); guide(b.dataset.cmTour, api.era()); } else if (at('[data-cm-play]')) { if (!tour) guide('todo', api.era()); else if (tour.held) resume(); else hold(); }
     });
     book();
-    return { step, hold, skip, get top() { return cur ? top : 0; }, stop, visit, guide, book, get telling() { return Boolean(cur); }, get touring() { return Boolean(tour && !tour.held); }, get now() { return cur && { k: cur.k, t: cur.t, live: Boolean(cur.node) }; },
+    return { words: (k) => V[k], step, hold, skip, get top() { return cur ? top : 0; }, stop, visit, guide, book, get telling() { return Boolean(cur); }, get touring() { return Boolean(tour && !tour.held); }, get now() { return cur && { k: cur.k, n: cur.n, id: cur.id, t: cur.t, live: Boolean(cur.node) }; },
       room(era) { if (tour && !tour.held) return; if (tour) { tour = null; tag(); } if (!told.has(key(era, 0))) tell(key(era, 0), 0); }, sound() { if (cur) { if (on()) voice(cur); else hush(cur, 0.05); } }, end() { stop(); tour = null; tag(); } };
   };
 })();

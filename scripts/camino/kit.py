@@ -90,6 +90,8 @@ def front(side, y0, y1, h, lay, tint, holes, base=.55, cornice=True):
         if sill: lo, hi = sorted((x - s * D, x + s * .13)); box((lo, a - .1, sill - .09), (hi, b + .1, sill), STONE, '#e6d6b4')
         xb = x - s * D
         if kind in ('door', 'arch'):
+            q = [(xb, a, .012), (xb, b, .012), (x, b, .012), (x, a, .012)]; quad(q[::-1] if s > 0 else q, STONE, '#d8c8a8')           # the threshold, and the dark behind the leaves
+            q = [(xb - s * .01, a, 0), (xb - s * .01, b, 0), (xb - s * .01, b, sp), (xb - s * .01, a, sp)]; quad(q if s > 0 else q[::-1], FLAT, '#0c0b0c')
             col = {'arch': '#a87a52', 'door': rnd.choice(['#8d6440', '#6f7f6a', '#6d7c86', '#8a5a3c'])}[kind]
             for a2, b2 in ((a, yc - .01), (yc + .01, b)): planks(side, xb, a2, b2, .02, top, col)
             for z in (.35, 1.15, 1.95):

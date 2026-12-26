@@ -2,7 +2,7 @@
 <%
   const A = locals.asset || ((p) => p);
   const lineLang = (h) => (lang === 'de' && !h.de ? ' lang="en"' : '');
-  const files = { gl: A('/js/camino-gl.js'), eras: A('/js/camino-eras.js'), guia: A('/js/camino-guia.js'), postal: A('/js/camino-postal.js'), vida: A('/js/camino-vida.js'), doors: eras.map((e) => A('/img/camino/d-' + e.id + '.webp')), cast: A('/camino/vida.bin'), leo: A('/camino/leo.bin'), puerta: A('/camino/puerta.bin'), mats: {}, scenes: {} };
+  const files = { gl: A('/js/camino-gl.js'), eras: A('/js/camino-eras.js'), guia: A('/js/camino-guia.js'), postal: A('/js/camino-postal.js'), vida: A('/js/camino-vida.js'), oido: A('/js/camino-oido.js'), vivo: A('/js/camino-vivo.js'), doors: eras.map((e) => A('/img/camino/d-' + e.id + '.webp')), cast: A('/camino/vida.bin'), leo: A('/camino/leo.bin'), puerta: A('/camino/puerta.bin'), mats: {}, scenes: {} };
   mats.forEach((n) => { files.mats[n] = [A('/camino/' + n + '.webp'), A('/camino/' + n + '-h.webp')]; });
   eras.forEach((e) => { files.scenes[e.id] = [A('/camino/' + e.id + '.bin'), A('/camino/' + e.id + '.webp')]; });
   files.scenes.vestibulo = [A('/camino/vestibulo.bin'), A('/camino/vestibulo.webp')];
@@ -31,7 +31,7 @@
       </form><% } %>
     </article><% };
 %>
-<div class="cm" data-cm data-files="<%= JSON.stringify(files) %>" data-start="<%= at < 0 ? 'vestibulo' : eras[at].id %>" data-voice="<%= JSON.stringify(voice) %>" data-tours="<%= JSON.stringify(Object.fromEntries(tours.map((x) => [x.id, x.stops]))) %>" data-amb="<%= A('/js/historia-ambiente.js') %>">
+<div class="cm" data-cm data-files="<%= JSON.stringify(files) %>" data-start="<%= at < 0 ? 'vestibulo' : eras[at].id %>" data-voice="<%= JSON.stringify(voice) %>" data-tours="<%= JSON.stringify(Object.fromEntries(tours.map((x) => [x.id, x.stops]))) %>" data-amb="<%= A('/js/historia-ambiente.js') %>" data-musica="<%= A('/js/camino-musica.js') %>">
   <section class="cm-hero" aria-labelledby="cm-h1">
     <picture class="cm-pic"><source media="(max-width: 700px)" srcset="<%= A('/img/camino/calle-m.webp') %>" width="900" height="1200"><img src="<%= A('/img/camino/calle.webp') %>" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
     <div class="cm-hero-in">

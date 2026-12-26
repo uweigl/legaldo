@@ -22,9 +22,7 @@ box((5.0, 10.2, -1.2), (5.42, 14.0, .22), STONE, '#dccaa4', 10, skip='b'); groun
 ground(5.4, 8.8, 6.2, 10.2, 0, GR, '#d6df9c', 3.4); ground(5.4, 8.8, 14, 15.2, 0, GR, '#d6df9c', 3.4)
 # 1: the gate that shares the water out
 for y in (11.2, 13.0): box((5.9, y - .07, -1.2), (6.06, y + .07, 1.55), WOOD, '#a98457', 10, True)
-box((5.9, 11.0, 1.55), (6.06, 13.2, 1.72), WOOD, '#8f6c45', 10); box((5.94, 11.27, -.25), (6.02, 12.93, .62), WOOD, '#c09a68', 20); pipe([(5.98, 12.1, .6), (5.98, 12.1, 2.05)], .028, FLAT, '#4a4643', 120, 8)
-for a in np.linspace(0, math.pi, 4)[:3]: pipe([(5.98 - .02, 12.1 - .3 * math.cos(a), 1.9 - .3 * math.sin(a)), (5.98 - .02, 12.1 + .3 * math.cos(a), 1.9 + .3 * math.sin(a))], .014, FLAT, '#8f2d22', 90, 6)
-pipe([(5.96, 12.1 + .3 * math.cos(a), 1.9 + .3 * math.sin(a)) for a in np.linspace(0, 6.283, 21)], .02, FLAT, '#8f2d22', 110, 6)
+box((5.9, 11.0, 1.55), (6.06, 13.2, 1.72), WOOD, '#8f6c45', 10)   # the gate itself, its rod and its wheel move: public/js/camino-vivo.js
 prop('wooden_bucket_01', (4.75, 11.0, 0), 20, .34, tris=900); 
 # ---------- rows of young crops, fence, trees ----------
 def corn(x, y, h, k):

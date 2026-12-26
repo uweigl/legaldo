@@ -36,23 +36,24 @@
   const stuff = async (h) => { const n = h.mats, q = await count(n.flatMap((m) => FILES.mats[m]).map((u) => once(u, pic))); return [q.filter((x, i) => i % 2 === 0), q.filter((x, i) => i % 2)]; };
   const parts = (id) => [once(FILES.scenes[id][0], file), once(FILES.scenes[id][1], pic), ...(id === IDS[HALL] ? FILES.doors.map((u) => once(u, pic)) : [])];
   async function first() {
-    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia)]);
+    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia), window.CaminoOido ? Promise.resolve() : script(FILES.oido), window.CaminoVivo ? Promise.resolve() : script(FILES.vivo)]);
     const [lb, gb] = await count([once(FILES.leo, file), once(FILES.puerta, file)]);
     E = window.CaminoGL(canvas); if (!E) throw new Error('webgl'); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world();
     const h = world.head(gb); gate = world.scene(h, ...(await stuff(h)), null, 512);
     try { await Promise.all([document.fonts.load('700 60px "Libre Caslon Text"'), document.fonts.load('italic 40px "Libre Caslon Text"')]); } catch { /* the page's other serif will do */ }
-    art.glow = flat.picture(glowSheet());
+    art.glow = flat.picture(glowSheet()); vivo = window.CaminoVivo({ E, flat, get calm() { return calm.matches; }, blank: (n) => blanks[n] || [0.8, 0.74, 0.56] });
+    if (!ear) ear = window.CaminoOido({ ctx: () => ctx || (ctx = new AC()), on: heardOn, amb: D.amb, musica: D.musica, eye: () => eye, heading: () => heading, telling: () => guia.telling, busy: () => card >= 0 || Boolean(kase) });
     if (!guia) guia = window.CaminoGuia({ root, box, ids: IDS, hall: HALL, api: { ctx: () => ctx, sound, pass, era: () => era, walk: (i) => walk(i, true), close: () => { shut(); eras(false); }, hall: (full) => { full.forEach((f, i) => { const b = $$('[data-cm-era="' + IDS[HALL] + '"] [data-cm-spot]', box)[i]; if (b) b.classList.toggle('is-seen', f); }); } } });
   }
   // one era: its shapes and pictures in, those of the last one out
   async function stand(i) {
     const id = IDS[i], [ab, light, ...views] = await count(parts(id)), h = world.head(ab), [a, b] = await stuff(h); if (street) street.drop(); Object.keys(art).forEach((k) => { if (k !== 'glow') { E.gl.deleteTexture(art[k]); delete art[k]; } });
     street = world.scene(h, a, b, light, small()); era = i; C = window.CaminoEras[id]; [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
-    h.sheets.forEach((q) => { if (C.papers[q.n] && !art[q.n]) art[q.n] = flat.picture(C.papers[q.n]()); });
+    blanks = {}; Object.keys(C.papers).forEach((n) => { const c = C.papers[n](), q = c.getContext('2d').getImageData(c.width * 0.94, c.height * 0.5, 4, 4).data; art[n] = flat.picture(c); blanks[n] = [0, 1, 2].map((i) => Math.pow(q[i] / 255, 2.2)); });
     door = i < LAST ? h.door : null; if (door) art.next = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[i + 1] + '"]').dataset.year)); art.here = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + id + '"]').dataset.year));
     STOPS = h.stops.map((q) => ({ ...q })); if (door) { const [x, y, z] = door.at, t = door.turn; STOPS.push({ s: -z - 3.1 * Math.cos(t), x: x + 3.1 * Math.sin(t), thing: null, door: true, perch: [x + 1.54 * Math.cos(t), y + 1.0, z - 1.54 * Math.sin(t)], look: 0.5 }); END = -z + 0.3; } else END = STOPS[STOPS.length - 1].s + 0.6;
     const part = $('[data-cm-era="' + id + '"]', box); $$('[data-cm-era]', box).forEach((e) => { e.hidden = e !== part; }); spots = $$('[data-cm-spot]', part); cards = $$('[data-cm-card]', part); says = $$('[data-cm-say]', part); dots = $$('[data-cm-dot]', part);
-    s = 0; v = 0; auto = null; yaw = pitch = dy = dp = 0; stop = 0; said = -1; card = -1; seen = new Set(); going = 0; bird.lp = null; land(0, true); if (life) life.stand(id); foot = 0; near2 = 0; box.classList.remove('has-card', 'is-portal', 'is-door', 'is-end'); box.classList.toggle('is-hall', i === HALL); $$('[data-cm-to]', box).forEach((b) => { if (Number(b.dataset.cmTo) === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    vivo.stand(id, STOPS, h, art); s = 0; v = 0; auto = null; yaw = pitch = dy = dp = 0; stop = 0; said = -1; card = -1; seen = new Set(); going = 0; bird.lp = null; land(0, true); if (life) life.stand(id); foot = 0; near2 = 0; box.classList.remove('has-card', 'is-portal', 'is-door', 'is-end'); box.classList.toggle('is-hall', i === HALL); $$('[data-cm-to]', box).forEach((b) => { if (Number(b.dataset.cmTo) === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
   // the neighbours, the animals and the air come once the street stands: nobody waits for them, and without them it still works
   async function wake() { if (life || !street) return; try { const [ab] = await Promise.all([once(FILES.cast, file), window.CaminoVida ? null : script(FILES.vida)]); if (life || !street) return; const l = window.CaminoVida(E, ab, E.SHADE); l.stand(IDS[era]); life = l; } catch (e) { if (window.console) console.warn(e); } }
@@ -177,27 +178,14 @@
     b.blink -= dt; if (b.blink < 0) b.blink = 1.8 + 3.4 * Math.abs(Math.sin(T * 7.3)); const c = b.blink < 0.16 ? Math.sin(Math.PI * b.blink / 0.16) : 0; b.lid = mix(0.36, 1, c); b.puff = Math.max(0, b.puff - dt * 0.9);
   }
 
-  // ---------- sound: the night of 1844, and the road at first light, by the site's own speaker ----------
-  const AC = window.AudioContext || window.webkitAudioContext; let ctx = null, wk = null; const amb = {}, near = {}, lastAt = {};
-  const unlock = () => { if (AC && window.LegalSound && window.LegalSound.on()) { if (!ctx) ctx = new AC(); ctx.resume().catch(() => {}); } };   // inside the tap itself: later a phone would refuse
-  function hear() {
-    const on = AC && window.Worker && window.LegalSound && window.LegalSound.on(); if (!on) { quiet(); return; }
-    if (!ctx) ctx = new AC(); if (!wk) { wk = new Worker(D.amb); wk.onmessage = (e) => { const m = e.data, b = ctx.createBuffer(2, m.ch[0].length, m.rate); b.getChannelData(0).set(m.ch[0]); b.getChannelData(1).set(m.ch[1]); if (/^[pv]-/.test(m.name)) { near[m.name] = b; return; } const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(ctx.destination); src.start(); amb[m.name] = g; }; }
-    if (C) C.sound.forEach((q) => { if (!(q[0] in amb)) { amb[q[0]] = null; wk.postMessage(q[0]); } }); const g = 'p-' + (C ? C.ground : 'piedra'); if (!(g in near)) { near[g] = null; wk.postMessage(g); } ctx.resume().catch(() => {});
-  }
-  // one sound from its own place: softer the farther, on the side where it is; made the first time it is needed
-  const heard = (name, x, z, loud, pitch) => {
-    if (!ctx || ctx.state !== 'running' || going) return; if (!(name in near)) { near[name] = null; wk.postMessage(name); return; } const b = near[name], d = Math.hypot(x - eye[0], z - eye[2]); if (!b || d > 26) return;
-    const t = ctx.currentTime; if (t - (lastAt[name] || -9) < Math.min(0.12, b.duration * 0.5) || (name === 'v-guitarra' && t - (lastAt[name] || -9) < 8.5)) return; lastAt[name] = t;
-    const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; src.playbackRate.value = pitch || 1; g.gain.value = loud * (guia.telling ? 0.35 : card >= 0 ? 0.4 : 1) / (1 + Math.pow(d / 3.2, 1.7)); src.connect(g); const a = Math.atan2(x - eye[0], eye[2] - z) - heading; if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = clamp(Math.sin(a) * 0.85, -0.85, 0.85); g.connect(p); p.connect(ctx.destination); } else g.connect(ctx.destination); src.start();
-  };
-  const quiet = () => { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); };
+  // ---------- sound, by the site's own speaker (camino-oido.js) ----------
+  const AC = window.AudioContext || window.webkitAudioContext; let ctx = null; const heardOn = () => Boolean(AC && window.LegalSound && window.LegalSound.on());
+  const unlock = () => { if (heardOn()) { if (!ctx) ctx = new AC(); ctx.resume().catch(() => {}); } };   // inside the tap itself: later a phone would refuse
+  const hear = () => { if (C) ear.room(IDS[era], C, vivo.sounds); }, quiet = () => { if (ear) ear.quiet(); }, heard = (...a) => { if (ear && !going) ear.heard(...a); };
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-sound-switch]') && box.open) setTimeout(() => { hear(); guia.sound(); }, 0); });
-  // each era sounds from its place on; the ones around it fall silent
-  const level = () => { if (!ctx || ctx.state !== 'running' || !C) return; const t = ctx.currentTime, k = guia.telling ? 0.3 : card >= 0 ? 0.5 : 1, on = {}; C.sound.forEach((q, i) => { const n = C.sound[i + 1]; on[q[0]] = (i ? step(q[1] - 2, q[1] + 2, s) : 1) * (n ? 1 - step(n[1] - 2, n[1] + 2, s) : 1); }); if (going) for (const n in on) on[n] = 0; for (const n in amb) if (amb[n]) amb[n].gain.setTargetAtTime(k * (on[n] || 0), t, 0.5); };
 
   // ---------- one picture ----------
-  let side = null, eye = [0, 1.62, 0], fovE = 0, heading = 0, last4 = null, life = null, now = null, foot = 0; const hiBox = $('[data-cm-hi]', box), WORDS = JSON.parse(hiBox.dataset.words);
+  let side = null, eye = [0, 1.62, 0], fovE = 0, heading = 0, last4 = null, life = null, now = null, foot = 0, vivo = null, ear = null, blanks = {}; const hiBox = $('[data-cm-hi]', box), WORDS = JSON.parse(hiBox.dataset.words), SAID = JSON.parse(hiBox.dataset.said || '{}');
   // the ground one walks on, when it is not flat: [metres, height]
   const floor = (q) => { const f = street ? street.h.floor : []; if (!f.length) return 0; let i = 0; while (i < f.length - 1 && q > f[i + 1][0]) i++; const a = f[i], b = f[i + 1]; return !b || q <= a[0] ? a[1] : mix(a[1], b[1], (q - a[0]) / (b[0] - a[0])); };
   const pathX = (q) => { const z = STOPS[STOPS.length - 1]; if (door && q > z.s) return mix(z.x, door.at[0], step(z.s, z.s + 1.9, q)); let i = 0; while (i < STOPS.length - 2 && q > STOPS[i + 1].s) i++; const a = STOPS[i], b = STOPS[i + 1]; return mix(a.x, b.x, step(a.s, b.s, q)); };
@@ -255,20 +243,23 @@
     fly(dt);
 
     // the hour of the era, by how far one has walked
-    hour = window.CaminoHour(C.light, s); const g = hour, dawn = g.dawn, out = C.out ? step(C.out[0], C.out[1], s) : 0, fl = 1 + 0.05 * Math.sin(T * 11) + 0.04 * Math.sin(T * 17.3 + 1) + 0.03 * Math.sin(T * 29); level();
+    { const n = guia.now, w = n && guia.words(n.k); vivo.step({ dt, s, stop, card: era === HALL ? -1 : card, now: n, at: w ? w.at : [0], sec: w ? w.sec : 0, sound: (name, q, loud) => heard(name, q[0], q[2], loud, 1, q[1]) }); }
+    hour = vivo.light(window.CaminoHour(C.light, s)); const g = hour, dawn = g.dawn, out = C.out ? step(C.out[0], C.out[1], s) : 0, fl = 1 + 0.05 * Math.sin(T * 11) + 0.04 * Math.sin(T * 17.3 + 1) + 0.03 * Math.sin(T * 29);
+    ear.step({ s, step, rain: vivo.rain, going: Boolean(going), door: Math.max(door ? step(7, 1.8, Math.abs(-door.at[2] - s)) : 0, era === HALL ? STOPS.reduce((m, q, i) => (i ? Math.max(m, step(2.6, 0.8, Math.abs(q.s - s))) : m), 0) : 0, era && s < 4 && era !== HALL ? step(5, 1, s) : 0) });
     const root4 = M.all(M.move(bird.p[0], bird.p[1] + (bird.lift || 0), bird.p[2]), M.ry(bird.turn), M.rx(bird.tilt || 0), M.rz(bird.bank), M.size(SCALE)), flying = bird.t < 1, up1 = M.at(root4, [0, 0, 0]);
     const lp = flying ? [bird.p[0], bird.p[1] - 0.26, bird.p[2]] : [bird.p[0] + Math.cos(bird.turn) * 0.24, bird.p[1], bird.p[2] - Math.sin(bird.turn) * 0.24], lo = g.lamp;
     if (bird.lp) { const k = Math.min(1, dt * (flying ? 9 : 6)); bird.lp = mix3(bird.lp, lp, k); } else bird.lp = lp; const lamp = [bird.lp[0], bird.lp[1] + 0.11, bird.lp[2]];
     const V = M.look(eye, Y, P), VP0 = M.mul(M.lens(fov, ratio, 0.08, 220), V), VP = shift || up2 > 0.001 ? M.mul(M.move(shift ? shift[12] : 0, (shift ? shift[13] : 0) + up2 * 2, 0), VP0) : VP0, right = [Math.cos(Y), 0, Math.sin(Y)], upv = [V[1], V[5], V[9]];
     const outAt = C.out ? (street.glows.find((q) => q[4] === C.out[2]) || [0, 0, 0]).slice(0, 3) : [0, 0, 0], wm = g.warm * fl;
-    const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: g.sky, uGround: g.ground, uSunDir: street.h.sun, uSun: g.sun, uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: g.lampC.map((q) => q * wm), uOut: out, uOutAt: outAt, uFogC: g.fogC, uFog: g.fog, uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([Math.sin(g.glow), 0.28, -Math.cos(g.glow)]), uZenith: g.zenith, uHorizon: g.horizon, uNight: g.night, uCloud: g.cloud, uCloudC: g.cloudC, uDisc: g.disc, uGlowAz: g.glow, uHillH: g.hillH, uHillK: g.hillK, uHillC: g.hillC, uDeep: g.deep, uWind: calm.matches ? 0 : 1, uSelf: [g.self, g.self, g.self], uRight: right, uUp: upv };
+    const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: g.sky, uGround: g.ground, uSunDir: street.h.sun, uSun: g.sun, uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: g.lampC.map((q) => q * wm), uOut: out, uOutAt: outAt, uFogC: g.fogC, uFog: g.fog, uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([Math.sin(g.glow), 0.28, -Math.cos(g.glow)]), uZenith: g.zenith, uHorizon: g.horizon, uNight: g.night, uCloud: g.cloud, uCloudC: g.cloudC, uDisc: g.disc, uGlowAz: g.glow, uHillH: g.hillH, uHillK: g.hillK, uHillC: g.hillC, uDeep: g.deep, uWind: calm.matches ? 0 : 1, uSelf: [g.self, g.self, g.self], uRight: right, uUp: upv, uSpot: g.spot, uSpotC: g.spotC, uRain: vivo.rain };
     const gl = E.gl; gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.DEPTH_TEST); gl.clearColor(0.01, 0.015, 0.03, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); last4 = VP;
     street.draw(view); let warm = [];
-    for (const q of street.h.sheets) { const z = -q.at[2]; if (art[q.n] && s > z - 24 && s < z + 5) flat.sheet(view, M.all(M.move(...q.at), ...LIE(q), scale3(q.w, q.h)), art[q.n], q.own * fl, (C.lit || []).includes(q.n) ? [1, 1, 1] : [1.0 * g.warm, 0.64 * g.warm, 0.34 * g.warm], (C.flat || []).includes(q.n) ? 0 : 1); }
+    for (const q of street.h.sheets) { const z = -q.at[2]; const y = vivo.sheet(q); if (art[q.n] && s > z - 24 && s < z + 5) flat.sheet(view, y ? y.m : M.all(M.move(...q.at), ...LIE(q), scale3(q.w, q.h)), art[q.n], q.own * fl, (C.lit || []).includes(q.n) ? [1, 1, 1] : [1.0 * g.warm, 0.64 * g.warm, 0.34 * g.warm], (C.flat || []).includes(q.n) ? 0 : 1, y && y.ink, y && y.paper); }
+    const lights = vivo.draw(view, s);
     if (C.more) C.more({ s, T, view, flat, M, scale: scale3, step, mix, E, glow: art.glow });
     if (life) {   // everybody else: they move, look up, wave, and never stand between the visitor and what they came to see
       const st2 = STOPS[stop], here = st2.thing && Math.abs(s - st2.s) < 2.6 ? [st2.thing, st2.perch] : s < 3 ? [STOPS[0].perch] : bird.t === 1 && Math.abs(-bird.p[2] - s) < 6 ? [bird.p] : [];
-      now = { s, v, x, dt: calm.matches ? 0 : dt, still: calm.matches, eye, end: END, view, floor, leo: STOPS[bird.at].perch, focus: here, glows: street.glows, lamp: lo * fl + 0.001, busy: card >= 0 || Boolean(kase) || !!going || guia.telling, sees: (a) => { const q = a.at && a.shown && last4 && over(a); return !!q && clear(q, 16); }, stencil: true, scale: scale3, flat, sound: (n, a, loud) => { const q = a.at || [a.x, 0, -a.s]; heard(n, q[0], q[2], loud); } };
+      now = { s, v, x, dt: calm.matches ? 0 : dt, still: calm.matches, eye, end: END, view, floor, leo: STOPS[bird.at].perch, focus: here, glows: street.glows, lamp: lo * fl + 0.001, busy: card >= 0 || Boolean(kase) || !!going || guia.telling, sees: (a) => { const q = a.at && a.shown && last4 && over(a); return !!q && clear(q, 16); }, stencil: true, scale: scale3, flat, sound: (n, a, loud) => { const q = a.at || [a.x, 0, -a.s]; heard(n, q[0], q[2], loud); }, line: (a) => { if (ear && a.at) ear.line(SAID[a.say], a.at, a.k < 0.9 ? 1.1 : 1); } };
       life.step(now); warm = life.draw(now);
     }
     if (door) gateway(view, door.at, door.turn, art.next, step(4.6, 1.7, Math.abs(-door.at[2] - s)), fl);
@@ -278,7 +269,7 @@
     const face = { uLamp: [bird.p[0] + (eye[0] - bird.p[0]) * 0.36 + 0.12, bird.p[1] + 0.62, bird.p[2] + (eye[2] - bird.p[2]) * 0.36], uLampC: view.uLampC.map((c) => c * 1.7), uSky: mix3(view.uSky, g.leo, g.leoK), uSun: view.uSun.map((c) => c * 1.2 + 0.02) };
     if (!root.caminoTest.bare) flat.shadow(view, M.all(M.move(bird.p[0], (flying ? 0.09 : bird.p[1]) + 0.006, bird.p[2]), M.rx(-Math.PI / 2), scale3(flying ? 0.7 : 0.42, flying ? 0.7 : 0.42)), flying ? 0.30 : 0.62);
     if (!root.caminoTest.bare) leo.draw(Object.assign({}, view, face), pose); if (lo > 0.02) flat.lantern(Object.assign({}, view), M.all(M.move(...bird.lp), M.ry(bird.turn)), lo * fl);
-    if (street.h.water) world.sea(view, street.h.water); world.sky(view); if (life && !calm.matches) warm = warm.concat(life.air(now));
+    if (street.h.water) world.sea(view, street.h.water); world.sky(view); if (life && !calm.matches) warm = warm.concat(life.air(now)); vivo.wet(view, eye); warm = warm.concat(lights);
     const hal = street.glows.map((g) => ({ p: [g[0], g[1], g[2]], s: g[3] * 1.7, c: [1.0, 0.50, 0.17], a: (C.out && g[4] === C.out[2] ? 1 - out : 1) * wm * 0.85 })).concat({ p: [lamp[0], lamp[1] - 0.04, lamp[2]], s: 0.62, c: [1, 0.5, 0.17], a: 0.75 * lo * fl }).concat(warm).filter((g) => g.a > 0.02 && g.p[2] < eye[2] + 1); flat.halos(view, hal);
 
     // what can be touched: the browser's own buttons, laid over the picture
@@ -308,6 +299,6 @@
   const norm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
   const scale3 = (x, y, z) => { const m = M.id(); m[0] = x; m[5] = y; m[10] = z || 1; return m; };
   // for our own checks: stand somewhere and draw one picture
-  root.caminoTest = { frames(n) { running = false; cancelAnimationFrame(raf); for (let i = 0; i < n; i++) sim(1 / 20); }, get life() { return life; }, get now() { return now; }, get guia() { return guia; }, get near() { return near2; }, orbit(a, b) { orb = a; orbUp = b; }, open, shut, wake, leo: () => ({ x0: Math.round(bird.sx - bird.sr * 0.78), x1: Math.round(bird.sx + bird.sr * 0.78), y0: Math.round(bird.sy - bird.sr * 1.05), y1: Math.round(bird.sy + bird.sr * 1.05), W, H, spot: spots.map((b) => (b.hidden ? 0 : 1)).join('') }), ends: (q) => page(q), go: (i) => stand(i).then(() => { running = false; }), get stops() { return STOPS; }, at(q, frames, turn, tilt) { running = false; dy = turn || 0; dp = tilt || 0; cancelAnimationFrame(raf); auto = null; hold = null; v = 0; s = q; const k = frames || 90; for (let i = 0; i < k; i++) { if (i < k - 1) sim(1 / 20); else draw(1 / 20); } E.gl.finish(); return E.gl.getError(); } };
+  root.caminoTest = { frames(n) { running = false; cancelAnimationFrame(raf); for (let i = 0; i < n; i++) sim(1 / 20); }, get life() { return life; }, get now() { return now; }, get guia() { return guia; }, get vivo() { return vivo; }, get ear() { return ear; }, get near() { return near2; }, orbit(a, b) { orb = a; orbUp = b; }, open, shut, wake, leo: () => ({ x0: Math.round(bird.sx - bird.sr * 0.78), x1: Math.round(bird.sx + bird.sr * 0.78), y0: Math.round(bird.sy - bird.sr * 1.05), y1: Math.round(bird.sy + bird.sr * 1.05), W, H, spot: spots.map((b) => (b.hidden ? 0 : 1)).join('') }), ends: (q) => page(q), go: (i) => stand(i).then(() => { running = false; }), get stops() { return STOPS; }, at(q, frames, turn, tilt) { running = false; dy = turn || 0; dp = tilt || 0; cancelAnimationFrame(raf); auto = null; hold = null; v = 0; s = q; const k = frames || 90; for (let i = 0; i < k; i++) { if (i < k - 1) sim(1 / 20); else draw(1 / 20); } E.gl.finish(); return E.gl.getError(); } };
   function sim(dt) { const ld = life && life.draw, la = life && life.air; if (life) { life.draw = () => []; life.air = () => []; } const n = { street: street.draw, sky: world.sky, sea: world.sea, gate: gate.draw, leo: leo.draw, f: { ...flat } }; street.draw = world.sky = world.sea = gate.draw = leo.draw = () => {}; ['sheet', 'flag', 'lantern', 'halos', 'shadow'].forEach((k) => { flat[k] = () => {}; }); draw(dt); street.draw = n.street; world.sky = n.sky; world.sea = n.sea; gate.draw = n.gate; leo.draw = n.leo; Object.assign(flat, n.f); if (life) { life.draw = ld; life.air = la; } }
 })();
