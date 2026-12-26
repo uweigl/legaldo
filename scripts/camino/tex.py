@@ -1,10 +1,10 @@
 # albedo and height pictures of the street, one per layer, from Poly Haven (CC0)
 import sys, os; from PIL import Image, ImageFilter; import numpy as np
 T, out = sys.argv[1], sys.argv[2]
-S = [('cob', 'cobblestone_floor_04', 1024, 62, 0, .46), ('stone', 'coral_stone_wall', 1024, 62, 0, .60), ('plas', 'plastered_wall_03', 1024, 55, 1, .74), ('wood', 'medieval_wood', 1024, 62, 0, .42), ('tile', 'clay_floor_001', 512, 60, 1, .60), ('earth', 'dirt_floor', 512, 62, 0, .42), ('bark', 'palm_tree_bark', 512, 60, 1, .62),
+S = [('cob', 'cobblestone_floor_04', 1024, 62, 0, .46), ('stone', 'coral_stone_wall', 1024, 62, 0, .60), ('plas', 'plastered_wall_03', 1024, 55, 1, .74), ('wood', 'medieval_wood', 1024, 46, 0, .42), ('tile', 'clay_floor_001', 512, 60, 1, .60), ('earth', 'dirt_floor', 512, 62, 0, .42), ('bark', 'palm_tree_bark', 512, 60, 1, .62),
      # the later eras; 1 = grey, painted by the colour of each piece
      ('sand', 'coast_sand_01', 512, 58, 0, .52), ('checker', 'checkered_pavement_tiles', 1024, 58, 0, .42), ('grass', 'leafy_grass', 512, 46, 0, .46), ('block', 'concrete_block_wall', 512, 58, 1, .60), ('conc', 'brushed_concrete', 512, 55, 1, .62), ('iron', 'corrugated_iron_02', 512, 55, 1, .62),
-     ('boards', 'blue_painted_planks', 1024, 58, 1, .66), ('planks', 'wood_planks', 1024, 58, 0, .46), ('slab', 'large_floor_tiles_02', 512, 58, 1, .62), ('marble', 'marble_01', 1024, 55, 0, .66)]
+     ('boards', 'blue_painted_planks', 1024, 50, 1, .66), ('planks', 'wood_planks', 1024, 58, 0, .46), ('slab', 'large_floor_tiles_02', 512, 58, 1, .62), ('marble', 'marble_01', 1024, 55, 0, .66)]
 only = sys.argv[3:]                                                       # python tex.py <folder of scans> <out> [names]
 tot = 0
 for n, i, s, q, grey, tgt in S:
