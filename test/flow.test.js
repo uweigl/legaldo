@@ -2317,7 +2317,7 @@ test('en trámite: the lawyer notes the file is with an outside office; the case
   const id = Number(caseUrl.split('/').pop());
   const { run } = require('../src/db');
   // Hired, paid, documents in: the lawyer's turn.
-  run(`UPDATE cases SET service_id = 'vecinos', quote_accepted_at = ?, payment_status = 'paid', status = 'in_progress', unread_admin = 0 WHERE id = ?`, new Date().toISOString(), id);
+  run(`UPDATE cases SET service_id = 'vecinos', created_at = '2026-12-01T12:00:00.000Z', quote_accepted_at = ?, payment_status = 'paid', status = 'in_progress', unread_admin = 0 WHERE id = ?`, new Date().toISOString(), id);   // opened before its list grew (config/docs-added.js)
   const office = require('../src/routes/admin-extra');
   const stepNow = () => office.loadCases().find((x) => x.id === id);
   const law = browser();
