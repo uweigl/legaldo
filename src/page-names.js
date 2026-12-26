@@ -6,7 +6,7 @@ const EXTRA = {
   '/': { es: 'Inicio', en: 'Home', de: 'Startseite' }, '/portal': { es: 'Oficina Digital', en: 'Digital Office', de: 'Digitales Büro' },
   '/respuestas': { es: 'Preguntas legales', en: 'Legal questions', de: 'Rechtsfragen' }, '/cifras': { es: 'Cifras oficiales', en: 'Official figures', de: 'Amtliche Zahlen' },
   '/guias': { es: 'Guías', en: 'Guides', de: 'Ratgeber' }, '/leyes/videos': { es: 'Leyes en video', en: 'Law videos', de: 'Gesetze im Video' },
-  '/leyes/historia/camino': { es: 'Paseo en 3D por 1844', en: '3D walk through 1844', de: '3D-Spaziergang durch 1844' },
+  '/leyes/historia/camino': { es: 'Paseo en 3D por la historia', en: '3D walk through history', de: '3D-Spaziergang durch die Geschichte' },
   '/leyes/historia': { es: 'Historia de las leyes', en: 'History of the laws', de: 'Geschichte der Gesetze' }, '/plantillas': { es: 'Plantillas', en: 'Templates', de: 'Vorlagen' },
   '/abogados': { es: 'Abogados por lugar', en: 'Lawyers by place', de: 'Anwälte nach Ort' }, '/seguridad': { es: 'Seguridad', en: 'Security', de: 'Sicherheit' },
   '/verificar': { es: 'Verificar un documento', en: 'Verify a document', de: 'Dokument prüfen' }, '/buscar': { es: 'Buscador', en: 'Search', de: 'Suche' },

@@ -136,26 +136,27 @@ void main() {
   // The map holds three lights one above the other (open sky, moon, lamps); the hour decides how much of each there is.
   const STREET_V = HEAD + `
 layout(location=0) in vec3 p; layout(location=1) in float lay; layout(location=2) in vec3 n; layout(location=3) in vec2 uv; layout(location=4) in vec2 lm; layout(location=5) in vec4 c; layout(location=6) in vec4 vl;
-uniform mat4 uVP; uniform float uP, uUV; out vec3 vP, vN, vC, vL; out vec2 vUV, vLM; out float vG, vS; flat out int vLay;
-void main() { vP = p / uP; vN = n; vUV = uv / uUV; vLM = lm; vC = c.rgb; vG = c.a; vL = vl.rgb; vS = vl.a; vLay = int(lay + .5); gl_Position = uVP * vec4(vP, 1); }`;
+uniform mat4 uVP, uAt; uniform float uP, uUV; out vec3 vP, vN, vC, vL; out vec2 vUV, vLM; out float vG, vS; flat out int vLay;
+void main() { vP = (uAt * vec4(p / uP, 1)).xyz; vN = mat3(uAt) * n; vUV = uv / uUV; vLM = lm; vC = c.rgb; vG = c.a; vL = vl.rgb; vS = vl.a; vLay = int(lay + .5); gl_Position = uVP * vec4(vP, 1); }`;
   const STREET_F = HEAD + 'precision mediump sampler2DArray;\n' + LIGHT + `
 in vec3 vP, vN, vC, vL; in vec2 vUV, vLM; in float vG, vS; flat in int vLay; out vec4 o;
-uniform sampler2DArray uPic, uHigh; uniform sampler2D uLM; uniform vec3 uWarm, uDawnC, uDawnD; uniform float uOut, uSunI;
+uniform sampler2DArray uPic, uHigh; uniform sampler2D uLM; uniform vec3 uWarm, uDawnC, uDawnD; uniform vec3 uOutAt, uSelf; uniform float uOut, uRel[7], uWet[7];
 void main() {
   vec3 n = normalize(vN), c = lin(vC), v = uEye - vP; float dv = length(v); v /= dv;
   if (vLay == 9) { o = vec4(film(fog(c * uWarm * (1.6 + .5 * sin(vP.y * 3.)), vP)), 1); return; }
+  if (vLay == 10) { o = vec4(film(fog(c * uSelf, vP)), 1); return; }
   float h = .5, near = 1. - smoothstep(7., 16., dv); vec3 m = n;
   if (vLay < 7) {
     c *= lin(texture(uPic, vec3(vUV, vLay)).rgb) * 1.9; h = texture(uHigh, vec3(vUV, vLay)).r;
     if (near > .01) {                                                       // relief from the height picture
       vec3 px = dFdx(vP), py = dFdy(vP); vec2 tx = dFdx(vUV), ty = dFdy(vUV); vec3 a = cross(py, n), b = cross(n, px), T = a * tx.x + b * ty.x, B = a * tx.y + b * ty.y; float k = inversesqrt(max(max(dot(T, T), dot(B, B)), 1e-12));
       float e = 1.6 / 1024., hx = texture(uHigh, vec3(vUV + vec2(e, 0), vLay)).r - texture(uHigh, vec3(vUV - vec2(e, 0), vLay)).r, hy = texture(uHigh, vec3(vUV + vec2(0, e), vLay)).r - texture(uHigh, vec3(vUV - vec2(0, e), vLay)).r;
-      m = normalize(n - (T * hx + B * hy) * k * near * (vLay == 0 ? 3.2 : vLay == 2 ? 1.1 : 2.4));
+      m = normalize(n - (T * hx + B * hy) * k * near * uRel[vLay]);
     }
   }
   vec3 L = vS > .5 ? vL : vec3(texture(uLM, vec2(vLM.x, vLM.y / 3.)).r, texture(uLM, vec2(vLM.x, (vLM.y + 1.) / 3.)).r, texture(uLM, vec2(vLM.x, (vLM.y + 2.) / 3.)).r);
   L = L * L * vec3(1., 1.1, 9.);
-  float dark = 1. - uOut * (1. - smoothstep(3., 7., distance(vP.xz, vec2(3.3, -30.35)))), cav = vLay < 7 ? mix(.62, 1.12, h) : 1.;
+  float dark = 1. - uOut * (1. - smoothstep(3., 7., distance(vP.xz, uOutAt.xz))), cav = vLay < 7 ? mix(.62, 1.12, h) : 1.;
   float bend = mix(1., clamp((dot(m, uSunDir) + .15) / max(.15, dot(n, uSunDir) + .15), .3, 1.8), near);
   vec3 l = uLamp - vP; float dl = length(l); l /= dl; vec3 lc = uLampC / (.25 + dl * dl);
   vec3 up = normalize(n + (m - n) * 1.4); float side = clamp(dot(m - n, vec3(0, .6, 0)) + 1., .4, 1.6);
@@ -163,7 +164,7 @@ void main() {
   vec3 lit = (mix(uGround, uSky, up.y * .5 + .5) + dawn) * L.x * cav * side + uSun * L.y * bend + uWarm * L.z * dark * side * cav + lc * max(0., dot(m, l)) * .9;
   vec3 col = c * lit;
   // damp stone: it catches the sky, the moon and the lantern at a low angle
-  float g = vG * (vLay == 0 ? smoothstep(.95, .25, h) * .8 + .35 : 1.), f = .04 + .96 * pow(1. - max(0., dot(m, v)), 5.); vec3 r = reflect(-v, m);
+  float g = vG * (vLay < 7 && uWet[vLay] > .5 ? smoothstep(.95, .25, h) * .8 + .35 : 1.), f = .04 + .96 * pow(1. - max(0., dot(m, v)), 5.); vec3 r = reflect(-v, m);
   float e = exp2(4. + 5. * g); col += g * f * (mix(uGround, uSky + dawn * .8, smoothstep(-.1, .6, r.y)) * 1.6 * L.x + uWarm * L.z * dark * .8);
   col += g * (.05 + f) * e * .03 * (uSun * L.y * pow(max(0., dot(r, uSunDir)), e) + lc * pow(max(0., dot(r, l)), e));
   o = vec4(film(fog(col, vP)), 1);
@@ -171,19 +172,32 @@ void main() {
   // the sky: night with stars and a moon behind the visitor's shoulder, daybreak ahead, the mountains in one dark line
   const SKY_V = HEAD + 'out vec2 g; void main() { g = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); gl_Position = vec4(g, .99999, 1); }';
   const SKY_F = HEAD + LIGHT + `
-in vec2 g; out vec4 o; uniform mat4 uInv; uniform float uDawn; uniform vec3 uZenith, uHorizon;
+in vec2 g; out vec4 o; uniform mat4 uInv; uniform float uDawn, uNight, uCloud, uDisc, uGlowAz, uHillH, uHillK; uniform vec3 uZenith, uHorizon, uCloudC, uHillC;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * noise(p); p = p * 2.03 + 17.; a *= .5; } return s; }
 void main() {
   vec4 w = uInv * vec4(g, 1, 1); vec3 d = normalize(w.xyz / w.w - uEye); float az = atan(d.x, -d.z), y = d.y;
   vec3 c = mix(uHorizon, uZenith, pow(clamp(y * 1.25 + .02, 0., 1.), .55));
-  float east = exp(-az * az * 1.6); c += vec3(1.25, .50, .16) * uDawn * uDawn * east * exp(-max(0., y) * 5.) * 1.5 + vec3(.55, .20, .22) * uDawn * exp(-max(0., y) * 3.5) * (.25 + .75 * east);
-  float cl = smoothstep(.48, .80, fbm(vec2(az * 2.2 + uTime * .004, y * 9.))) * smoothstep(.02, .16, y) * smoothstep(.85, .3, y); c = mix(c, uHorizon * .75 + vec3(1.1, .42, .24) * uDawn * uDawn * (.2 + .8 * east) * exp(-y * 3.) + vec3(.012, .016, .026), cl * (.35 + .30 * uDawn));
-  vec2 sp = vec2(az * 60., y * 75.), ci = floor(sp); float st = hash(ci); vec2 so = fract(sp) - .5 - (vec2(hash(ci + 3.), hash(ci + 7.)) - .5) * .6; c += step(.955, st) * smoothstep(.16, .0, length(so)) * (.35 + 1.3 * fract(st * 91.)) * (.75 + .25 * sin(uTime * (1. + 3. * fract(st * 37.)) + st * 90.)) * (1. - uDawn) * (1. - uDawn) * smoothstep(.03, .25, y) * (1. - cl) * vec3(.9, .95, 1.1);
-  float md = acos(clamp(dot(d, normalize(uSunDir)), -1., 1.)); c += (smoothstep(.032, .029, md) * vec3(1.5, 1.45, 1.25) * (.8 + .2 * noise(d.xy * 90.)) + vec3(.16, .19, .26) * exp(-md * 7.)) * (1. - uDawn);
-  for (int i = 0; i < 3; i++) { float k = float(i), r = (.150 - .042 * k) * (.55 + .75 * fbm(vec2(az * (1.7 + k * 1.3) + k * 9.3, k * 3.1))); float f = smoothstep(r + .0025, r - .0015, y); vec3 hill = mix(uHorizon * (.62 - .20 * k) + vec3(.004, .007, .012), vec3(.20, .16, .22) * (.8 - .24 * k), uDawn * .75); c = mix(c, hill, f); }
+  float da = atan(sin(az - uGlowAz), cos(az - uGlowAz)), east = exp(-da * da * 1.6); c += vec3(1.25, .50, .16) * uDawn * uDawn * east * exp(-max(0., y) * 5.) * 1.5 + vec3(.55, .20, .22) * uDawn * exp(-max(0., y) * 3.5) * (.25 + .75 * east);
+  float cl = smoothstep(.48, .80, fbm(vec2(az * 2.2 + uTime * .004, y * 9.))) * smoothstep(.02, .16, y) * smoothstep(.85, .3, y); c = mix(c, uHorizon * .75 + vec3(1.1, .42, .24) * uDawn * uDawn * (.2 + .8 * east) * exp(-y * 3.) + vec3(.012, .016, .026) + uCloudC, cl * (.35 + .30 * uDawn + uCloud));
+  vec2 sp = vec2(az * 60., y * 75.), ci = floor(sp); float st = hash(ci); vec2 so = fract(sp) - .5 - (vec2(hash(ci + 3.), hash(ci + 7.)) - .5) * .6; c += step(.955, st) * smoothstep(.16, .0, length(so)) * (.35 + 1.3 * fract(st * 91.)) * (.75 + .25 * sin(uTime * (1. + 3. * fract(st * 37.)) + st * 90.)) * uNight * smoothstep(.03, .25, y) * (1. - cl) * vec3(.9, .95, 1.1);
+  float md = acos(clamp(dot(d, normalize(uSunDir)), -1., 1.)); c += (smoothstep(.032, .029, md) * vec3(1.5, 1.45, 1.25) * (.8 + .2 * noise(d.xy * 90.)) + vec3(.16, .19, .26) * exp(-md * 7.)) * uNight + vec3(1., .82, .55) * uDisc * (smoothstep(.045, .030, md) * 6. + exp(-md * 9.) * .9);
+  for (int i = 0; i < 3; i++) { float k = float(i), r = uHillH * (.150 - .042 * k) * (.55 + .75 * fbm(vec2(az * (1.7 + k * 1.3) + k * 9.3, k * 3.1))); float f = smoothstep(r + .0025, r - .0015, y); vec3 hill = mix(uHorizon * (.62 - .20 * k) + vec3(.004, .007, .012), vec3(.20, .16, .22) * (.8 - .24 * k), uDawn * .75); hill = mix(hill, mix(uHillC, uHorizon, .55 - .22 * k), uHillK); c = mix(c, hill, f); }
   o = vec4(film(c + (hash(gl_FragCoord.xy + uTime) - .5) * .006), 1);
+}`;
+  // the sea: small waves that carry the sky and the sun, darker where one looks down into it
+  const SEA_V = HEAD + 'layout(location=0) in vec2 g; uniform mat4 uVP; uniform vec4 uBox; uniform float uY; out vec3 vP; void main() { vec2 q = mix(uBox.xy, uBox.zw, g * g * (3. - 2. * g)); vP = vec3(q.x, uY, q.y); gl_Position = uVP * vec4(vP, 1); }';
+  const SEA_F = HEAD + LIGHT + `
+in vec3 vP; out vec4 o; uniform vec3 uZenith, uHorizon, uDawnC, uDeep; uniform float uDisc, uDawn, uGlowAz;
+vec2 wave(vec2 p, vec2 d, float f, float s, float a) { return d * cos(dot(p, d) * f + uTime * s) * a * f; }
+void main() {
+  vec3 v = uEye - vP; float dv = length(v); v /= dv; vec2 p = vP.xz, g = wave(p, vec2(.8, .6), 1.1, 1.1, .035) + wave(p, vec2(-.5, .87), 1.9, 1.5, .020); float k = 1. - smoothstep(12., 60., dv);
+  g += k * (wave(p, vec2(.95, -.3), 4.3, 2.4, .008) + wave(p + g, vec2(.2, .98), 7.1, 3.3, .0045) + wave(p - g * 2., vec2(-.8, .6), 12.7, 4.6, .0022));
+  vec3 n = normalize(vec3(-g.x, 1, -g.y)), r = reflect(-v, n); r.y = abs(r.y); float f = .03 + .97 * pow(1. - max(0., dot(n, v)), 5.);
+  float az = atan(r.x, -r.z) - uGlowAz; vec3 sky = mix(uHorizon, uZenith, pow(clamp(r.y * 1.25, 0., 1.), .55)) + vec3(1.1, .45, .16) * uDawn * uDawn * exp(-az * az * 1.6) * exp(-r.y * 5.);
+  vec3 c = mix(uDeep * (uSky + uSun * .5), sky, f) + (pow(max(0., dot(r, uSunDir)), 260.) * 9. + pow(max(0., dot(r, uSunDir)), 26.) * .22) * (uSun + uDisc * vec3(.9, .7, .45)) * f * 3. + lampAt(vP) * f * .4;
+  o = vec4(film(fog(c, vP)), 1);
 }`;
   const PALM_V = HEAD + `
 layout(location=0) in vec3 p; layout(location=1) in vec2 t; layout(location=2) in vec4 at; uniform mat4 uVP; uniform float uP, uTime; out vec3 vP; out vec2 vT;
@@ -192,9 +206,9 @@ void main() { float a = at.w * 2.4, c = cos(a), s = sin(a); vec3 q = p / uP; flo
 in vec3 vP; in vec2 vT; uniform vec3 uDawnC; out vec4 o; void main() { vec3 n = normalize(cross(dFdx(vP), dFdy(vP))), c = mix(vec3(.035, .085, .018), vec3(.12, .19, .05), vT.x) * vT.y * 1.3; float b = abs(dot(n, uSunDir)); o = vec4(film(fog(c * (uSky * (.55 + .45 * abs(n.y)) + uGround * .5 + uSun * b * .8 + uDawnC * (.35 + .65 * abs(n.z)) + lampAt(vP) * .5), vP)), 1); }`;
   // flat pieces: 0 a sheet with writing, 1 the flag, 2 a halo of light, 3 a soft shadow
   const FLAT_V = HEAD + `
-layout(location=0) in vec2 g; uniform mat4 uVP, uAt; uniform int uKind; uniform float uTime, uSize; uniform vec3 uMid, uRight, uUp; out vec2 vG; out vec3 vP, vN;
+layout(location=0) in vec2 g; uniform mat4 uVP, uAt; uniform int uKind; uniform float uTime, uSize, uCurl; uniform vec3 uMid, uRight, uUp; out vec2 vG; out vec3 vP, vN;
 void main() { vG = g; vec3 q = vec3(g - .5, 0); vN = vec3(0, 0, 1);
-  if (uKind == 0) { q.z = .035 * pow(abs(g.x * 2. - 1.), 3.) * (.4 + g.y); vN = normalize(vec3(-.10 * (g.x * 2. - 1.), 0, 1)); }
+  if (uKind == 0) { q.z = uCurl * .035 * pow(abs(g.x * 2. - 1.), 3.) * (.4 + g.y); vN = normalize(vec3(-.10 * uCurl * (g.x * 2. - 1.), 0, 1)); }
   if (uKind == 1) { float a = g.x * 6.2 - uTime * 3.4 + g.y * 1.1, k = .055 * sqrt(g.x + .001) * (1. + g.x); q = vec3(g.x, g.y - 1. - .10 * g.x * g.x + .02 * sin(a * .7) * g.x, sin(a) * k + .05 * sin(uTime * 1.3) * g.x); q.x *= .97; vN = normalize(vec3(-cos(a) * k * 6.2, .15, 1)); }
   vec4 w = uKind == 2 ? vec4(uMid + (uRight * (g.x - .5) + uUp * (g.y - .5)) * uSize, 1) : uAt * vec4(q, 1); if (uKind != 2) vN = mat3(uAt) * vN; vP = w.xyz; gl_Position = uVP * w; }`;
   const FLAT_F = HEAD + LIGHT + SHADE.replace('in vec3 vP, vN;', 'in vec3 vP, vN;') + `
@@ -220,7 +234,7 @@ void main() {
       for (const [t, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); }
       gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
       const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; i < n; i++) { const a = gl.getActiveUniform(p, i), nm = a.name.replace('[0]', ''); u[nm] = { at: gl.getUniformLocation(p, a.name), t: a.type }; }
-      const set = (k, v) => { const x = u[k]; if (!x) return; switch (x.t) { case gl.FLOAT: gl.uniform1f(x.at, v); break; case gl.FLOAT_VEC2: gl.uniform2fv(x.at, v); break; case gl.FLOAT_VEC3: gl.uniform3fv(x.at, v); break; case gl.FLOAT_VEC4: gl.uniform4fv(x.at, v); break; case gl.FLOAT_MAT4: gl.uniformMatrix4fv(x.at, false, v); break; default: gl.uniform1i(x.at, v); } };
+      const set = (k, v) => { const x = u[k]; if (!x) return; switch (x.t) { case gl.FLOAT: if (v.length) gl.uniform1fv(x.at, v); else gl.uniform1f(x.at, v); break; case gl.FLOAT_VEC2: gl.uniform2fv(x.at, v); break; case gl.FLOAT_VEC3: gl.uniform3fv(x.at, v); break; case gl.FLOAT_VEC4: gl.uniform4fv(x.at, v); break; case gl.FLOAT_MAT4: gl.uniformMatrix4fv(x.at, false, v); break; default: gl.uniform1i(x.at, v); } };
       return { p, set, use(vals) { gl.useProgram(p); for (const k in vals) set(k, vals[k]); } };
     };
     const buf = (data, target) => { const b = gl.createBuffer(); gl.bindBuffer(target || gl.ARRAY_BUFFER, b); gl.bufferData(target || gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; };
@@ -259,19 +273,32 @@ void main() {
       pics.forEach((p, i) => { x.drawImage(p, 0, 0, size, size); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, size, size, 1, outer, gl.UNSIGNED_BYTE, c); });
     }, gl.REPEAT, true);
 
-    E.street = (ab, pics, highs, light, size) => {
-      const h = open(ab), Q = prog(STREET_V, STREET_F), Y = prog(SKY_V, SKY_F), PP = prog(PALM_V, PALM_F), va = gl.createVertexArray(), s = h.stride; gl.bindVertexArray(va); buf(h.bufs[0]);
-      attr(0, 3, gl.SHORT, false, s, 0); attr(1, 1, gl.UNSIGNED_SHORT, false, s, 6); attr(2, 3, gl.BYTE, true, s, 8); attr(3, 2, gl.SHORT, false, s, 12); attr(4, 2, gl.UNSIGNED_SHORT, true, s, 16); attr(5, 4, gl.UNSIGNED_BYTE, true, s, 20); attr(6, 4, gl.UNSIGNED_BYTE, true, s, 24); buf(h.bufs[1], gl.ELEMENT_ARRAY_BUFFER);
-      const pv = gl.createVertexArray(), k = h.cstride; gl.bindVertexArray(pv); buf(h.bufs[2]); attr(0, 3, gl.SHORT, false, k, 0); attr(1, 2, gl.UNSIGNED_BYTE, true, k, 6); buf(new Float32Array(h.palms.flat())); attr(2, 4, gl.FLOAT, false, 0, 0, 1); buf(h.bufs[3], gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null); const nov = gl.createVertexArray();
-      const A = stack(pics, size, gl.RGBA8, gl.RGBA), B = stack(highs, size, gl.R8, gl.RED), LT = texture(gl.TEXTURE_2D, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, light), gl.CLAMP_TO_EDGE); gl.bindTexture(gl.TEXTURE_2D, LT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    // The programs are made once; each era brings its shapes, its light and the pictures it is made of, and gives them back.
+    E.world = () => {
+      const Q = prog(STREET_V, STREET_F), Y = prog(SKY_V, SKY_F), PP = prog(PALM_V, PALM_F), SW = prog(SEA_V, SEA_F), nov = gl.createVertexArray(), ONE = M.id();
+      const g = [], gi = [], NG = 40; for (let j = 0; j <= NG; j++) for (let i = 0; i <= NG; i++) g.push(i / NG, j / NG); for (let j = 0; j < NG; j++) for (let i = 0; i < NG; i++) { const a = j * (NG + 1) + i; gi.push(a, a + 1, a + NG + 2, a, a + NG + 2, a + NG + 1); }
+      const wv = gl.createVertexArray(); gl.bindVertexArray(wv); buf(new Float32Array(g)); attr(0, 2, gl.FLOAT, false, 0, 0); buf(new Uint16Array(gi), gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null);
+      const head = (b) => open(b);
+      const scene = (h, pics, highs, light, size) => {
+        const va = gl.createVertexArray(), s = h.stride, own = []; const keep = (x) => { own.push(x); return x; }; gl.bindVertexArray(va); keep(buf(h.bufs[0]));
+        attr(0, 3, gl.SHORT, false, s, 0); attr(1, 1, gl.UNSIGNED_SHORT, false, s, 6); attr(2, 3, gl.BYTE, true, s, 8); attr(3, 2, gl.SHORT, false, s, 12); attr(4, 2, gl.UNSIGNED_SHORT, true, s, 16); attr(5, 4, gl.UNSIGNED_BYTE, true, s, 20); attr(6, 4, gl.UNSIGNED_BYTE, true, s, 24); keep(buf(h.bufs[1], gl.ELEMENT_ARRAY_BUFFER));
+        const pv = gl.createVertexArray(), k = h.cstride; if (h.palms.length) { gl.bindVertexArray(pv); keep(buf(h.bufs[2])); attr(0, 3, gl.SHORT, false, k, 0); attr(1, 2, gl.UNSIGNED_BYTE, true, k, 6); keep(buf(new Float32Array(h.palms.flat()))); attr(2, 4, gl.FLOAT, false, 0, 0, 1); keep(buf(h.bufs[3], gl.ELEMENT_ARRAY_BUFFER)); } gl.bindVertexArray(null);
+        const A = stack(pics, size, gl.RGBA8, gl.RGBA), B = stack(highs, size, gl.R8, gl.RED), LT = light && texture(gl.TEXTURE_2D, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, light), gl.CLAMP_TO_EDGE); if (LT) { gl.bindTexture(gl.TEXTURE_2D, LT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); }
+        return {
+          h, glows: h.glows,
+          // the pieces of a file, all or a part of them, standing or moved
+          draw(view, at, part, open2) {
+            bind(0, gl.TEXTURE_2D_ARRAY, A); bind(1, gl.TEXTURE_2D_ARRAY, B); if (LT) bind(2, gl.TEXTURE_2D, LT); if (!at || !open2) gl.enable(gl.CULL_FACE);
+            Q.use(Object.assign({}, view, { uP: h.P, uUV: h.UV, uPic: 0, uHigh: 1, uLM: 2, uAt: at || ONE, uRel: h.rel, uWet: h.wet })); gl.bindVertexArray(va); const [from, n] = part || [0, h.idx]; gl.drawElements(gl.TRIANGLES, n, h.wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, from * (h.wide ? 4 : 2)); gl.disable(gl.CULL_FACE);
+            if (h.palms.length && !at) { PP.use(Object.assign({}, view, { uP: h.CP })); gl.bindVertexArray(pv); gl.drawElementsInstanced(gl.TRIANGLES, h.cidx, gl.UNSIGNED_SHORT, 0, h.palms.length); }
+          },
+          drop() { own.forEach((b) => gl.deleteBuffer(b)); gl.deleteVertexArray(va); gl.deleteVertexArray(pv); [A, B, LT].forEach((t) => t && gl.deleteTexture(t)); },
+        };
+      };
       return {
-        glows: h.glows,
-        draw(view) {
-          bind(0, gl.TEXTURE_2D_ARRAY, A); bind(1, gl.TEXTURE_2D_ARRAY, B); bind(2, gl.TEXTURE_2D, LT);
-          gl.enable(gl.CULL_FACE); Q.use(Object.assign({}, view, { uP: h.P, uUV: h.UV, uPic: 0, uHigh: 1, uLM: 2 })); gl.bindVertexArray(va); gl.drawElements(gl.TRIANGLES, h.idx, h.wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); gl.disable(gl.CULL_FACE);
-          PP.use(Object.assign({}, view, { uP: h.CP })); gl.bindVertexArray(pv); gl.drawElementsInstanced(gl.TRIANGLES, h.cidx, gl.UNSIGNED_SHORT, 0, h.palms.length);
-        },
+        head, scene,
         sky(view) { gl.depthFunc(gl.LEQUAL); Y.use(view); gl.bindVertexArray(nov); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthFunc(gl.LESS); },
+        sea(view, w) { SW.use(Object.assign({}, view, { uBox: w.slice(0, 4), uY: w[4] })); gl.bindVertexArray(wv); gl.drawElements(gl.TRIANGLES, gi.length, gl.UNSIGNED_SHORT, 0); },
       };
     };
 
@@ -285,7 +312,8 @@ void main() {
       const go = (view, more) => { Q.use(Object.assign({}, view, more)); gl.bindVertexArray(va); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0); };
       return {
         picture: (canvas2d) => texture(gl.TEXTURE_2D, () => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, canvas2d); }, gl.CLAMP_TO_EDGE, true),
-        sheet(view, at, tex, own, tint) { bind(3, gl.TEXTURE_2D, tex); go(view, { uKind: 0, uAt: at, uTex: 3, uOwn: own, uTint: tint }); },
+        // curl: 1 a paper, 0 a sign or a screen; drawn a hair before what it lies on
+        sheet(view, at, tex, own, tint, curl) { bind(3, gl.TEXTURE_2D, tex); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4); go(view, { uKind: 0, uAt: at, uTex: 3, uOwn: own, uTint: tint, uCurl: curl === undefined ? 1 : curl }); gl.disable(gl.POLYGON_OFFSET_FILL); },
         flag(view, at) { go(view, { uKind: 1, uAt: at, uTex: 3 }); },
         lantern(view, at, on) { T.use(Object.assign({}, view, { uAt: at, uAlpha: on })); gl.bindVertexArray(tv); gl.drawArrays(gl.TRIANGLES, 0, v.length / 9); },
         halos(view, list) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); list.forEach((q) => go(view, { uKind: 2, uMid: q.p, uSize: q.s, uTint: q.c, uAlpha: q.a, uTex: 3 })); gl.depthMask(true); gl.disable(gl.BLEND); },

@@ -211,17 +211,24 @@ r.get('/leyes/historia', (req, res) => {
   });
 });
 
-// The 3D walk (trial: the street of 1844). The five stops are the moments of the first era; views/laws-walk.ejs, public/js/camino.js
+// The 3D walk through the eight eras (config/law-walk.js, views/laws-walk.ejs, public/js/camino.js). ?epoca=<id> starts there.
+const WALK = require('../../config/law-walk');
+const WALK_PICS = require('node:fs').readdirSync(require('node:path').join(__dirname, '../../public/camino')).filter((f) => /-h\.webp$/.test(f)).map((f) => f.slice(0, -7));
 r.get('/leyes/historia/camino', (req, res) => {
   const t = tr(res);
-  const m = E.ERAS[0].moments.map((x) => ({ ...x, h: E.lineOf(leyes, x) }));
+  const eras = E.ERAS.map((e) => ({
+    ...WALK[e.id], id: e.id, from: e.from, name: e.name,
+    stops: WALK[e.id].stops.map((x) => { const m = e.moments.find((q) => q.law === x.law && q.year === x.year && (x.n === undefined || (q.n || 0) === x.n)); return { ...m, say: x.say, you: x.you, h: E.lineOf(leyes, m) }; }),
+  }));
+  const at = eras.findIndex((e) => e.id === req.query.epoca);
   res.render('laws-walk', {
-    title: t('Camine por la noche de 1844 en 3D', 'Walk through the night of 1844 in 3D', 'Durch die Nacht von 1844 gehen, in 3D'),
-    description: t('Una calle colonial dominicana en 3D: camine con Leo por cinco momentos que cambiaron la ley, de la primera Constitución a la Restauración.',
-      'A Dominican colonial street in 3D: walk with Leo through five moments that changed the law, from the first Constitution to the Restoration.',
-      'Eine dominikanische Kolonialstraße in 3D: Gehen Sie mit Leo durch fünf Momente, die das Recht veränderten, von der ersten Verfassung bis zur Restauration.'),
+    title: t('Camine la historia dominicana en 3D, de 1844 a hoy', 'Walk through Dominican history in 3D, from 1844 to today', 'Durch die dominikanische Geschichte gehen, in 3D, von 1844 bis heute'),
+    description: t('Ocho épocas dominicanas en 3D: camine con Leo de una calle de 1844 a una azotea de hoy y toque las 40 leyes y momentos que cambiaron la vida de la gente.',
+      'Eight Dominican eras in 3D: walk with Leo from a street in 1844 to a rooftop today and touch the 40 laws and moments that changed people’s lives.',
+      'Acht dominikanische Epochen in 3D: Gehen Sie mit Leo von einer Straße 1844 bis zu einer Dachterrasse heute und berühren Sie 40 Gesetze und Momente, die das Leben veränderten.'),
     ogImage: '/img/camino/compartir.jpg',   // no words on it: one for the three languages
-    stops: [m[1], m[0], ...m.slice(2)],
+    eras, at: Math.max(0, at), mats: WALK_PICS,
+    birth: E.BIRTH.map((x) => ({ year: x.year, law: x.law, text: x[res.locals.lang] || x.es })),
   });
 });
 

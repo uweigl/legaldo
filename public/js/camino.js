@@ -1,7 +1,8 @@
-// /leyes/historia/camino: the 3D walk (trial: 1844). The page reads whole without this file: five cards in order.
-// With it, "Caminar" opens the street: hold a finger (or the mouse, or ↑) to walk, let go to stop, drag to look round.
-// Leo flies ahead from stop to stop and says one sentence; what can be looked at glows, and opens its card.
-// Nothing of the street is loaded before the tap. camino-gl.js draws; the words are all in views/laws-walk.ejs.
+// /leyes/historia/camino: the 3D walk through eight eras. The page reads whole without this file: every stop is a card in a
+// list. With it, "Caminar" opens the street of an era: hold a finger (or the mouse, or ↑) to walk, let go to stop, drag to
+// look round. Leo flies ahead from stop to stop and says one sentence; what can be looked at glows, and opens its card. A
+// door stands at the end of each era, and the next one is behind it. One era is loaded at a time, never before a tap.
+// camino-gl.js draws, camino-eras.js holds hours and papers, scripts/camino/<era>.py the places; the words are in the view.
 (function () {
   'use strict';
   const root = document.querySelector('[data-cm]'); if (!root) return;
@@ -14,78 +15,117 @@
   const sound = (n) => { if (window.LegalSound) window.LegalSound.play(n); };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t), step = (a, b, x) => ease(clamp((x - a) / (b - a), 0, 1)), mix3 = (a, b, t) => a.map((x, i) => mix(x, b[i], t));
 
-  // ---------- the stops: where the visitor stands (metres along the street), what glows, where Leo lands ----------
-  const X = 3.75, STOPS = [
-    { s: 0, x: 0, thing: null, perch: [-3.36, 0.545, -5.9] },
-    { s: 6.6, x: 0.5, thing: [-3.93, 1.62, -8.58], perch: [-3.28, 0.975, -9.75] },
-    { s: 14.8, x: 0.5, thing: [3.22, 0.98, -16.47], perch: [3.34, 0.62, -17.02] },
-    { s: 22.4, x: 0.3, thing: [-3.82, 1.24, -24.30], perch: [-3.70, 0.95, -24.92] },
-    { s: 28.2, x: -0.3, thing: [3.33, 2.32, -30.35], perch: [3.36, 0.895, -29.55] },
-    { s: 37.2, x: 0, thing: [1.15, 5.45, -47.2], perch: [-0.75, 0.92, -42.3] },
-  ], END = 38, SCALE = 0.155;
-  const spots = $$('[data-cm-spot]', box), cards = $$('[data-cm-card]', box), says = $$('[data-cm-say]', box), dots = $$('[data-cm-dot]', box);
+  // ---------- the era one stands in: its stops come with its shapes ----------
+  const IDS = $$('[data-cm-era]', box).map((e) => e.dataset.cmEra), LAST = IDS.length - 1, SCALE = 0.135 * 1.15;
+  let era = 0, STOPS = [{ s: 0, x: 0, thing: null, perch: [0, 0, -4], look: 0.4 }], END = 1, C = null, door = null, spots = [], cards = [], says = [], dots = [], going = 0;
+  const veil = $('[data-cm-veil]', box);
 
-  let E = null, M = null, leo = null, street = null, flat = null, art = {}, running = false, raf = 0, last = 0, T = 0, W = 0, H = 0, res = 1, slow = 0;
+  let E = null, M = null, leo = null, world = null, street = null, gate = null, flat = null, art = {}, hour = null, running = false, raf = 0, last = 0, T = 0, W = 0, H = 0, res = 1, slow = 0;
   let s = 0, v = 0, want = 0, auto = null, yaw = 0, pitch = 0, dy = 0, dp = 0, focus = 0, stop = 0, seen = new Set(), card = -1;
   const bird = { at: 0, from: null, to: null, t: 1, p: [0, 0, 0], turn: 0, open: 0, flap: 0, bank: 0, lid: 0, blink: 2, yaw: 0, pitch: 0, roll: 0, look: 0, puff: 0 };
 
   // ---------- loading ----------
-  const bar = $('[data-cm-bar]', box), pct = $('[data-cm-pct]', box); let got = 0;
-  const ALL = 20, tick = () => { got++; bar.style.transform = 'scaleX(' + got / ALL + ')'; pct.textContent = Math.round(got / ALL * 100) + ' %'; };
-  const script = (src) => new Promise((ok, no) => { const x = document.createElement('script'); x.src = src; x.onload = () => { tick(); ok(); }; x.onerror = () => no(new Error(src)); document.head.append(x); });
-  const file = (src) => fetch(src).then((r) => { if (!r.ok) throw new Error(src); return r.arrayBuffer(); }).then((b) => { tick(); return b; });
-  const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => { tick(); (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), () => ok(i)); }; i.onerror = () => no(new Error(src)); i.src = src; });
-  async function load() {
-    const F = JSON.parse(D.files), small = Math.min(screen.width, screen.height) * (devicePixelRatio || 1) < 700 ? 512 : 1024;
-    const [, cb, lb, light, ...p] = await Promise.all([window.CaminoGL ? tick() : script(F.gl), file(F.calle), file(F.leo), pic(F.luz), ...F.pics.map(pic), ...F.highs.map(pic)]);
-    E = window.CaminoGL(canvas); if (!E) throw new Error('webgl'); M = window.CaminoGL.M;
-    const n = F.pics.length; street = E.street(cb, p.slice(0, n), p.slice(n), light, small); tick(); leo = E.leo(lb); flat = E.flat(); tick();
+  const bar = $('[data-cm-bar]', box), pct = $('[data-cm-pct]', box), FILES = JSON.parse(D.files); let got = 0, all = 1;
+  const tick = () => { got++; const k = Math.min(1, got / all); bar.style.transform = 'scaleX(' + k + ')'; pct.textContent = Math.round(k * 100) + ' %'; };
+  const kept = new Map(), once = (src, get) => { if (!kept.has(src)) { const p = get(src); kept.set(src, p); p.catch(() => kept.delete(src)); } return kept.get(src); };
+  const script = (src) => new Promise((ok, no) => { const x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = () => no(new Error(src)); document.head.append(x); });
+  const file = (src) => fetch(src).then((q) => { if (!q.ok) throw new Error(src); return q.arrayBuffer(); });
+  const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => { (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), () => ok(i)); }; i.onerror = () => no(new Error(src)); i.src = src; });
+  const count = (list) => { all += list.length; return Promise.all(list.map((p) => p.then((v) => { tick(); return v; }))); };
+  const small = () => (Math.min(screen.width, screen.height) * (devicePixelRatio || 1) < 700 ? 512 : 1024);
+  const stuff = async (h) => { const n = h.mats, q = await count(n.flatMap((m) => FILES.mats[m]).map((u) => once(u, pic))); return [q.filter((x, i) => i % 2 === 0), q.filter((x, i) => i % 2)]; };
+  const parts = (id) => [once(FILES.scenes[id][0], file), once(FILES.scenes[id][1], pic)];
+  async function first() {
+    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), window.CaminoEras ? Promise.resolve() : script(FILES.eras)]);
+    const [lb, gb] = await count([once(FILES.leo, file), once(FILES.puerta, file)]);
+    E = window.CaminoGL(canvas); if (!E) throw new Error('webgl'); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world();
+    const h = world.head(gb); gate = world.scene(h, ...(await stuff(h)), null, 512);
     try { await Promise.all([document.fonts.load('700 60px "Libre Caslon Text"'), document.fonts.load('italic 40px "Libre Caslon Text"')]); } catch { /* the page's other serif will do */ }
-    art.door = flat.picture(doorSheet()); art.left = flat.picture(bookPage(0)); art.right = flat.picture(bookPage(1)); tick();
+    art.glow = flat.picture(glowSheet());
   }
-  // The sheets one can read in the street, written with the page's own type
-  const sheet = (w, h, bg, seed) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, w, h); let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 34; i++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 1), a = 0.05 * rnd(); g.addColorStop(0, 'rgba(120,80,30,' + a + ')'); g.addColorStop(1, 'rgba(120,80,30,0)'); x.save(); x.translate(rnd() * w, rnd() * h); x.scale(60 + rnd() * 200, 40 + rnd() * 160); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); } x.fillStyle = '#33200f'; x.textAlign = 'center'; return [c, x, rnd]; };
-  const lines = (x, rnd, x0, x1, y0, y1, gap) => { x.strokeStyle = 'rgba(58,38,18,.72)'; x.lineWidth = 3; for (let y = y0; y < y1; y += gap) { x.beginPath(); let a = x0; const e = x1 - (rnd() < 0.2 ? (x1 - x0) * 0.4 * rnd() : 0); x.moveTo(a, y); while (a < e) { a += 9; x.lineTo(a, y + (rnd() - 0.5) * 7); if (rnd() < 0.16) { a += 13; x.moveTo(a, y); } } x.stroke(); } };
-  function doorSheet() { const [c, x, r] = sheet(640, 900, '#eddcb2', 11), f = '"Libre Caslon Text", Georgia, serif'; x.font = '700 62px ' + f; x.fillText('CONSTITUCIÓN', 320, 120, 560); x.font = 'italic 40px ' + f; x.fillText('San Cristóbal', 320, 190); x.fillText('6 de noviembre de 1844', 320, 244); x.fillRect(250, 276, 140, 3); lines(x, r, 70, 570, 330, 850, 30); x.fillStyle = '#2a2622'; [[44, 36], [596, 36]].forEach((p) => { x.beginPath(); x.arc(p[0], p[1], 9, 0, 7); x.fill(); }); return c; }
-  function bookPage(k) { const [c, x, r] = sheet(420, 600, '#efe2c2', 23 + k), f = '"Libre Caslon Text", Georgia, serif'; if (k) { lines(x, r, 40, 380, 70, 560, 26); } else { x.font = '700 58px ' + f; x.fillText('CODE', 210, 200); x.fillText('CIVIL', 210, 268); x.font = 'italic 32px ' + f; x.fillText('des Français', 210, 330); x.fillRect(160, 360, 100, 3); } return c; }
-
+  // one era: its shapes and pictures in, those of the last one out
+  async function stand(i) {
+    const id = IDS[i], [ab, light] = await count(parts(id)), h = world.head(ab), [a, b] = await stuff(h); if (street) street.drop(); Object.keys(art).forEach((k) => { if (k !== 'glow') { E.gl.deleteTexture(art[k]); delete art[k]; } });
+    street = world.scene(h, a, b, light, small()); era = i; C = window.CaminoEras[id]; [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u));
+    h.sheets.forEach((q) => { if (C.papers[q.n] && !art[q.n]) art[q.n] = flat.picture(C.papers[q.n]()); });
+    door = i < LAST ? h.door : null; if (door) art.next = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[i + 1] + '"]').dataset.year)); art.here = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + id + '"]').dataset.year));
+    STOPS = h.stops.map((q) => ({ ...q })); if (door) { const [x, y, z] = door.at, t = door.turn; STOPS.push({ s: -z - 3.1 * Math.cos(t), x: x + 3.1 * Math.sin(t), thing: null, door: true, perch: [x + 1.54 * Math.cos(t), y + 1.0, z - 1.54 * Math.sin(t)], look: 0.5 }); END = -z + 0.3; } else END = STOPS[STOPS.length - 1].s + 0.6;
+    const part = $('[data-cm-era="' + id + '"]', box); $$('[data-cm-era]', box).forEach((e) => { e.hidden = e !== part; }); spots = $$('[data-cm-spot]', part); cards = $$('[data-cm-card]', part); says = $$('[data-cm-say]', part); dots = $$('[data-cm-dot]', part);
+    s = 0; v = 0; auto = null; yaw = pitch = dy = dp = 0; stop = 0; said = -1; card = -1; seen = new Set(); going = 0; bird.lp = null; land(0, true); box.classList.remove('has-card'); $$('[data-cm-to]', box).forEach((b) => { if (Number(b.dataset.cmTo) === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  const glowSheet = () => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#fff6dd'); g.addColorStop(0.7, '#ffe2a0'); g.addColorStop(1, '#f6bf62'); x.fillStyle = g; x.fillRect(0, 0, 64, 128); return c; };
+  const yearSheet = (t) => { const c = document.createElement('canvas'); c.width = 640; c.height = 160; const x = c.getContext('2d'); x.fillStyle = '#b3a17c'; x.fillRect(0, 0, 640, 160); x.fillStyle = '#1f1406'; x.textAlign = 'center'; x.font = '700 104px "Libre Caslon Text", Georgia, serif'; x.fillText(t, 320, 116, 600); return c; };
   // ---------- opening and leaving ----------
   let ready = null, back = null;
-  async function enter() {
+  async function enter(at) {
     back = document.activeElement; box.showModal(); document.documentElement.classList.add('cm-lock'); box.classList.remove('is-bad'); size();
-    ready = ready || load();
-    try { await ready; } catch (e) { ready = null; got = 0; box.classList.add('is-bad'); $('[data-cm-bad]', box).focus(); return; }
-    if (!box.open) return;
-    box.classList.add('is-in'); if (!seen.size) { s = 0; land(0, true); } hear(); running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); speak(stop); canvas.focus({ preventScroll: true });
+    try { if (!ready) { got = 0; all = 0; ready = first(); } await ready; if (!street || at !== era) { box.classList.remove('is-in'); await stand(at); } } catch (e) { if (window.console) console.warn(e); fail(); return; }
+    if (box.open) start();
+  }
+  function fail() { ready = null; street = null; got = 0; all = 0; kept.clear(); running = false; box.classList.remove('is-in'); box.classList.add('is-bad'); $('[data-cm-bad]', box).focus(); }
+  function start() { box.classList.add('is-in'); hear(); running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); speak(stop); canvas.focus({ preventScroll: true }); }
+  // through the door (or to an era chosen from the list): light, then the other time
+  async function pass(i) {
+    if (going) return; going = 1; auto = null; hold = null; keys.clear(); shut(true); veil.dataset.to = $$('[data-cm-era]', box)[i].dataset.year; veil.classList.add('is-on'); sound('arrive'); const wait = new Promise((ok) => setTimeout(ok, calm.matches ? 50 : 700));
+    try { got = 0; all = 0; parts(IDS[i]); await wait; running = false; await stand(i); } catch (e) { if (window.console) console.warn(e); veil.classList.remove('is-on'); fail(); return; }
+    running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); hear(); speak(0); setTimeout(() => veil.classList.remove('is-on'), 60); canvas.focus({ preventScroll: true });
   }
   function leave() { running = false; cancelAnimationFrame(raf); want = 0; auto = null; quiet(); document.documentElement.classList.remove('cm-lock'); shut(true); if (back && back.focus) back.focus(); }
-  go.addEventListener('click', enter); $('[data-cm-again]', box).addEventListener('click', () => { box.close(); enter(); });
+  const from = Math.max(0, IDS.indexOf(D.start)); go.addEventListener('click', () => enter(street ? era : from)); $('[data-cm-again]', box).addEventListener('click', () => { box.close(); enter(era || from); });
+  $$('[data-cm-from]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => enter(Number(b.dataset.cmFrom))); });
+  const list = $('[data-cm-list]', box), eras = (on) => { list.hidden = !on; box.classList.toggle('has-list', on); $$('[data-cm-eras]', box).forEach((b) => b.setAttribute('aria-expanded', String(on))); };
+  $$('[data-cm-eras]', box).forEach((b) => b.addEventListener('click', () => { eras(list.hidden); if (!list.hidden) $('[aria-current]', list).focus(); }));
+  $$('[data-cm-to]', box).forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.cmTo); eras(false); if (i !== era) pass(i); else canvas.focus({ preventScroll: true }); }));
   $$('[data-cm-close]', box).forEach((b) => b.addEventListener('click', () => box.close())); box.addEventListener('close', leave);
-  box.addEventListener('cancel', (e) => { if (card >= 0) { e.preventDefault(); shut(); } });
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); running = false; ready = null; got = 0; seen.clear(); box.classList.remove('is-in'); box.classList.add('is-bad'); });
+  box.addEventListener('cancel', (e) => { if (!list.hidden) { e.preventDefault(); eras(false); canvas.focus({ preventScroll: true }); } else if (card >= 0) { e.preventDefault(); shut(); } });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (box.open) fail(); else { ready = null; street = null; kept.clear(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { running = false; cancelAnimationFrame(raf); quiet(); } else if (box.open && box.classList.contains('is-in')) { running = true; last = 0; raf = requestAnimationFrame(frame); hear(); } });
 
   // ---------- walking and looking ----------
   let hold = null; const keys = new Set();
-  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; if (hold) return; canvas.setPointerCapture(e.pointerId); hold = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0, t: performance.now(), walk: 0 }; hold.walk = setTimeout(() => { if (hold && hold.far < 12) { hold.on = true; auto = null; shut(); used(); } }, 170); });
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; if (hold || going) return; eras(false); canvas.setPointerCapture(e.pointerId); hold = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0, t: performance.now(), walk: 0 }; hold.walk = setTimeout(() => { if (hold && hold.far < 12) { hold.on = true; auto = null; shut(); used(); } }, 170); });
   canvas.addEventListener('pointermove', (e) => { if (!hold || e.pointerId !== hold.id) return; const x = e.clientX - hold.x, y = e.clientY - hold.y; hold.x = e.clientX; hold.y = e.clientY; hold.far += Math.abs(x) + Math.abs(y); const k = 2.4 / Math.max(320, Math.min(W, H) || 320) * (hold.on ? 0.6 : 1); dy = clamp(dy - x * k, -2.6, 2.6); dp = clamp(dp + y * k, -0.9, 1.0); });
   const up = (e) => { if (!hold || e.pointerId !== hold.id) return; clearTimeout(hold.walk); if (hold.far < 10 && !hold.on && performance.now() - hold.t < 400) tap(e.clientX, e.clientY); hold = null; };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  box.addEventListener('wheel', (e) => { if (e.target.closest('[data-cm-card]') || !running) return; e.preventDefault(); auto = null; if (card >= 0) shut(); v = clamp(v + e.deltaY * (e.deltaMode ? 0.09 : 0.0032), -3.2, 3.2); used(); }, { passive: false });
+  box.addEventListener('wheel', (e) => { if (e.target.closest('[data-cm-card], [data-cm-list]') || !running) return; e.preventDefault(); auto = null; if (card >= 0) shut(); v = clamp(v + e.deltaY * (e.deltaMode ? 0.09 : 0.0032), -3.2, 3.2); used(); }, { passive: false });
   const KEY = { ArrowUp: 1, w: 1, W: 1, ArrowDown: -1, s: -1, S: -1 };
-  box.addEventListener('keydown', (e) => { if (e.target.closest('[data-cm-card]') && e.key !== 'Escape') return; if (KEY[e.key]) { keys.add(KEY[e.key]); auto = null; shut(); used(); e.preventDefault(); } else if (e.key === 'ArrowLeft') { dy += 0.16; e.preventDefault(); } else if (e.key === 'ArrowRight') { dy -= 0.16; e.preventDefault(); } });
+  box.addEventListener('keydown', (e) => { if (e.target.closest('[data-cm-card], [data-cm-list]') && e.key !== 'Escape') return; if (KEY[e.key]) { keys.add(KEY[e.key]); auto = null; shut(); used(); e.preventDefault(); } else if (e.key === 'ArrowLeft') { dy += 0.16; e.preventDefault(); } else if (e.key === 'ArrowRight') { dy -= 0.16; e.preventDefault(); } });
   box.addEventListener('keyup', (e) => { if (KEY[e.key]) keys.delete(KEY[e.key]); }); window.addEventListener('blur', () => keys.clear());
   const walk = (i) => { shut(); auto = clamp(i, 0, STOPS.length - 1); dy *= 0.3; dp = 0; used(); if (calm.matches) { s = STOPS[auto].s; auto = null; } };
-  dots.forEach((b, i) => b.addEventListener('click', () => walk(i))); $('[data-cm-next]', box).addEventListener('click', () => { if (stop === STOPS.length - 1 && s > STOPS[stop].s - 0.5) { walk(0); return; } walk(s < STOPS[stop].s - 0.5 ? stop : stop + 1); });
+  box.addEventListener('click', (e) => {
+    const q = (sel) => e.target.closest(sel), at = (sel, list2) => { const b = q(sel); return b ? list2.indexOf(b) : -1; }; let i;
+    if ((i = at('[data-cm-dot]', dots)) >= 0) walk(i); else if ((i = at('[data-cm-spot]', spots)) >= 0) open(i); else if (q('[data-cm-shut]')) shut(); else if (q('[data-cm-mine]')) { open(cards.length - 1); you.scrollIntoView({ block: 'start' }); you.born.focus({ preventScroll: true }); }
+    else if (q('[data-cm-next]')) { if (stop === STOPS.length - 1 && s > STOPS[stop].s - 0.5) { if (era < LAST) pass(era + 1); else pass(0); return; } walk(s < STOPS[stop].s - 0.5 ? stop : stop + 1); }
+  });
   const used = () => { box.classList.add('is-used'); };
   function tap(x, y) { if (Math.hypot(x - bird.sx, y - bird.sy) < bird.sr * 1.1) { sound('hoot'); bird.look = 2.4; bird.puff = 1; bird.blink = 0.4; speak(bird.at); } else if (card >= 0) shut(); }
 
   // ---------- cards and Leo's words ----------
-  spots.forEach((b, i) => b.addEventListener('click', () => open(i)));
   function open(i) { shut(); card = i; cards[i].hidden = false; auto = i + 1; box.classList.add('has-card'); seen.add(i + 1); spots[i].classList.add('is-seen'); dots[i + 1].classList.add('is-seen'); sound('page'); $('h3', cards[i]).focus({ preventScroll: true }); }
   function shut(silent) { if (card < 0) return; const i = card; cards[i].hidden = true; card = -1; box.classList.remove('has-card'); if (!silent) { sound('page'); spots[i].focus({ preventScroll: true }); if (document.activeElement !== spots[i]) canvas.focus({ preventScroll: true }); } }
-  $$('[data-cm-shut]', box).forEach((b) => b.addEventListener('click', () => shut()));
   let said = -1; function speak(i) { if (said === i) return; says.forEach((p, k) => { p.hidden = k !== i; }); said = i; }
+
+  // ---------- the visitor's own year: what was already law, what came later; nothing leaves the page ----------
+  const you = $('[data-cm-you]', box); if (you) {
+    const out = $('[data-cm-out]', you), bad = $('.cm-you-bad', you), rights = JSON.parse(you.dataset.rights), say = out.dataset, put = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => o[k]); let born = 0;
+    you.addEventListener('submit', (e) => {
+      e.preventDefault(); born = Number(you.born.value); const ok = born >= 1900 && born <= new Date().getFullYear(); bad.hidden = ok; out.hidden = !ok; if (!ok) { you.born.focus(); return; }
+      $('[data-cm-sum]', out).textContent = put(say.sum, { y: born, t: rights.length, n: rights.filter((q) => q.year < born).length }); const ul = $('ul', out); ul.textContent = '';
+      rights.forEach((q) => { const li = document.createElement('li'), b = document.createElement('b'), sm = document.createElement('small'), n = q.year - born; b.textContent = q.year; sm.textContent = n < 0 ? say.had : n === 0 ? say.came0 : n === 1 ? say.came1 : put(say.came, { n }); if (n >= 0) li.className = 'is-later'; li.append(b, q.text, sm); ul.append(li); });
+      sound('step'); out.focus({ preventScroll: true }); out.scrollIntoView({ block: 'nearest' });
+    });
+    $('[data-cm-pic]', out).addEventListener('click', async () => {
+      const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'); draw(0.001); x.drawImage(canvas, (canvas.width - Math.min(canvas.width, canvas.height * 0.8)) / 2, 0, Math.min(canvas.width, canvas.height * 0.8), Math.min(canvas.height, canvas.width / 0.8), 0, 0, 1080, 1350);
+      const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, 'rgba(10,14,30,.50)'); g.addColorStop(1, 'rgba(10,14,30,.92)'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350); const later = rights.filter((q) => q.year >= born), SF = '"Libre Caslon Text", Georgia, serif', SS = '"Public Sans", Arial, sans-serif';
+      const wrap = (t, px, py, w, lh) => { let l = ''; for (const word of t.split(' ')) { if (l && x.measureText(l + ' ' + word).width > w) { x.fillText(l, px, py); py += lh; l = word; } else l = l ? l + ' ' + word : word; } x.fillText(l, px, py); return py + lh; };
+      x.fillStyle = '#fff6e2'; x.font = '700 66px ' + SF; let y2 = wrap(put(say.pic, { y: born, n: later.length }), 80, 150, 920, 80) + 10;
+      later.slice(0, 9).forEach((q) => { x.fillStyle = '#f0c65a'; x.font = '700 40px ' + SF; x.fillText(String(q.year), 80, y2 + 34); x.fillStyle = '#fff6e2'; x.font = '34px ' + SS; y2 = Math.max(y2 + 78, wrap(q.text, 220, y2 + 34, 780, 42)); });
+      x.fillStyle = '#f0c65a'; x.font = '700 38px ' + SS; x.fillText(say.foot, 80, 1290);
+      const b = await new Promise((ok) => c.toBlob(ok, 'image/png')), f = new File([b], 'mi-historia-juris.png', { type: 'image/png' });
+      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = f.name; a.click();
+    });
+  }
 
   // ---------- Leo: he waits at the next stop, takes off when the visitor comes past, and lands looking at them ----------
   const facing = (p) => Math.atan2(pathX(s) - p[0], -s - p[2]);
@@ -112,16 +152,19 @@
   const AC = window.AudioContext || window.webkitAudioContext; let ctx = null, wk = null; const amb = {};
   function hear() {
     const on = AC && window.Worker && window.LegalSound && window.LegalSound.on(); if (!on) { quiet(); return; }
-    if (!ctx) { ctx = new AC(); wk = new Worker(D.amb); wk.onmessage = (e) => { const m = e.data, b = ctx.createBuffer(2, m.ch[0].length, m.rate); b.getChannelData(0).set(m.ch[0]); b.getChannelData(1).set(m.ch[1]); const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(ctx.destination); src.start(); amb[m.name] = g; }; wk.postMessage('republica'); wk.postMessage('camino'); }
-    ctx.resume().catch(() => {});
+    if (!ctx) { ctx = new AC(); wk = new Worker(D.amb); wk.onmessage = (e) => { const m = e.data, b = ctx.createBuffer(2, m.ch[0].length, m.rate); b.getChannelData(0).set(m.ch[0]); b.getChannelData(1).set(m.ch[1]); const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(ctx.destination); src.start(); amb[m.name] = g; }; }
+    if (C) C.sound.forEach((q) => { if (!(q[0] in amb)) { amb[q[0]] = null; wk.postMessage(q[0]); } }); ctx.resume().catch(() => {});
   }
   const quiet = () => { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); };
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-sound-switch]') && box.open) setTimeout(hear, 0); });
-  const level = (dawn) => { if (!ctx || ctx.state !== 'running') return; const t = ctx.currentTime, k = card >= 0 ? 0.5 : 1; if (amb.republica) amb.republica.gain.setTargetAtTime(k * (1 - step(0.35, 0.95, dawn)), t, 0.6); if (amb.camino) amb.camino.gain.setTargetAtTime(k * step(0.3, 0.9, dawn), t, 0.6); };
+  // each era sounds from its place on; the ones around it fall silent
+  const level = () => { if (!ctx || ctx.state !== 'running' || !C) return; const t = ctx.currentTime, k = card >= 0 ? 0.5 : 1, on = {}; C.sound.forEach((q, i) => { const n = C.sound[i + 1]; on[q[0]] = (i ? step(q[1] - 2, q[1] + 2, s) : 1) * (n ? 1 - step(n[1] - 2, n[1] + 2, s) : 1); }); if (going) for (const n in on) on[n] = 0; for (const n in amb) if (amb[n]) amb[n].gain.setTargetAtTime(k * (on[n] || 0), t, 0.5); };
 
   // ---------- one picture ----------
-  let eye = [0, 1.62, 0];
-  const pathX = (q) => { let i = 0; while (i < STOPS.length - 2 && q > STOPS[i + 1].s) i++; const a = STOPS[i], b = STOPS[i + 1]; return mix(a.x, b.x, step(a.s, b.s, q)); };
+  let eye = [0, 1.62, 0], fovE = 0;
+  // the ground one walks on, when it is not flat: [metres, height]
+  const floor = (q) => { const f = street ? street.h.floor : []; if (!f.length) return 0; let i = 0; while (i < f.length - 1 && q > f[i + 1][0]) i++; const a = f[i], b = f[i + 1]; return !b || q <= a[0] ? a[1] : mix(a[1], b[1], (q - a[0]) / (b[0] - a[0])); };
+  const pathX = (q) => { const z = STOPS[STOPS.length - 1]; if (door && q > z.s) return mix(z.x, door.at[0], step(z.s, z.s + 1.9, q)); let i = 0; while (i < STOPS.length - 2 && q > STOPS[i + 1].s) i++; const a = STOPS[i], b = STOPS[i + 1]; return mix(a.x, b.x, step(a.s, b.s, q)); };
   function size() { const r = box.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); const d = Math.min(devicePixelRatio || 1, 2) * res; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); }
   window.addEventListener('resize', () => { if (box.open) size(); });
   function frame(now) {
@@ -133,52 +176,72 @@
     T += dt;
     // walking: a hold, a key, the wheel, or on its own to a chosen stop
     const near = STOPS.reduce((m, q, i) => (i && !seen.has('p' + i) ? Math.min(m, Math.abs(s - q.s)) : m), 9), pace = 2.35 * mix(0.55, 1, step(0, 1.6, near)); want = hold && hold.on ? pace : keys.has(1) ? pace : keys.has(-1) ? -2 : 0;
-    if (auto !== null) { const d = STOPS[auto].s - s; want = clamp(d * 1.1, -4.2, 4.2); if (Math.abs(d) < 0.03) { auto = null; want = 0; } }
-    v += (want - v) * Math.min(1, dt * (want ? 4 : 5)); if (Math.abs(v) < 0.004 && !want) v = 0; s = clamp(s + v * dt, 0, END); if (s === 0 || s === END) v = auto === null ? 0 : v;
+    if (going) want = v; else if (auto !== null) { const d = STOPS[auto].s - s; want = clamp(d * 1.1, -4.2, 4.2); if (Math.abs(d) < 0.03) { auto = null; want = 0; } }
+    v += (want - v) * Math.min(1, dt * (want ? 4 : 5)); if (Math.abs(v) < 0.004 && !want) v = 0; s = clamp(s + v * dt, 0, END); if (door && !going && s > END - 0.9 && v > 0) pass(era + 1); if (s === 0 || s === END) v = auto === null ? 0 : v;
     STOPS.forEach((q, i) => { if (s > q.s + 0.9) seen.add('p' + i); });
     let n = 0; for (let i = 1; i < STOPS.length; i++) if (s > (STOPS[i - 1].s * 0.62 + STOPS[i].s * 0.38)) n = i; if (n !== stop) { stop = n; }
     if (bird.at !== (s < 1.2 ? 0 : Math.max(1, stop)) && bird.t === 1) land(s < 1.2 ? 0 : Math.max(1, stop));
     dots.forEach((b, i) => { if (i === stop) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
 
     // where the visitor stands and what draws their eyes
-    const bob = calm.matches ? 0 : Math.min(1, Math.abs(v) / 2) * 0.022, x = pathX(s); eye = [x + Math.sin(s * 2.3) * bob * 0.6, 1.62 + Math.abs(Math.sin(s * 2.3)) * bob, -s];
-    const ratio = W / H, tall = ratio < 0.85, fov = tall ? 1.08 : ratio < 1.4 ? 0.95 : 0.86; let ty = 0, tp = tall ? -0.03 : -0.01, w = 0; const st = STOPS[stop], f = st.thing ? 1 - step(0.4, 3.4, Math.abs(s - st.s)) : 0;
-    if (st.thing) { const a = st.thing, b = st.perch, q = mix3(a, [b[0], b[1] + 0.28, b[2]], stop === 5 ? 0.52 : stop === 4 ? 0.45 : 0.42); ty = Math.atan2(q[0] - eye[0], -(q[2] - eye[2])); tp = Math.atan2(q[1] - eye[1], Math.hypot(q[0] - eye[0], q[2] - eye[2])); w = f * (Math.abs(v) > 1 && auto === null ? 0.55 : 1); }
+    const bob = calm.matches ? 0 : Math.min(1, Math.abs(v) / 2) * 0.022, x = pathX(s); eye = [x + Math.sin(s * 2.3) * bob * 0.6, floor(s) + 1.62 + Math.abs(Math.sin(s * 2.3)) * bob, -s];
+    const ratio = W / H, tall = ratio < 0.85, fov0 = tall ? 1.08 : ratio < 1.4 ? 0.95 : 0.86; let fov1 = fov0, ty = 0, tp = tall ? -0.03 : -0.01, w = 0; const st = STOPS[stop], f = st.thing ? 1 - step(0.4, 3.4, Math.abs(s - st.s)) : 0;
+    if (st.thing) { const a = st.thing, b = st.perch, q = mix3(a, [b[0], b[1] + 0.28, b[2]], st.look); ty = Math.atan2(q[0] - eye[0], -(q[2] - eye[2])); tp = Math.atan2(q[1] - eye[1], Math.hypot(q[0] - eye[0], q[2] - eye[2])); w = f * (Math.abs(v) > 1 && auto === null ? 0.55 : 1); }
+    else if (st.door) { const d = door.at; ty = Math.atan2(d[0] - eye[0], -(d[2] - eye[2])); tp = 0.10; w = s > -d[2] - 0.6 ? 0 : step(6.5, 3, Math.abs(s - st.s)); }
     else { const b = STOPS[0].perch; ty = Math.atan2(b[0] - eye[0], -(b[2] - eye[2])) * 0.62; tp = -0.05; w = 1 - step(0.5, 4, s); }
+    // Leo is never cut off: at a stop the view turns, and opens if it must, until he and the object both fit
+    if (w > 0) {
+      const side = (p, m) => { const dx = p[0] - eye[0], dz = -(p[2] - eye[2]), a = Math.atan2(dx, dz), k = Math.atan(m / Math.max(0.5, Math.hypot(dx, dz))); return [a - k, a + k]; }, fit = [side(st.perch, 0.30)]; if (st.thing) fit.push(side(st.thing, 0.12)); if (st.door) fit.push(side(door.at, 0.75));
+      const lo2 = Math.min(...fit.map((q) => q[0])), hi2 = Math.max(...fit.map((q) => q[1])), need = (hi2 - lo2) / 2 / 0.92; let hf = Math.atan(Math.tan(fov0 / 2) * ratio);
+      if (need > hf) { fov1 = Math.min(1.5, 2 * Math.atan(Math.tan(Math.min(1.3, need)) / ratio)); hf = Math.atan(Math.tan(fov1 / 2) * ratio); fov1 = mix(fov0, fov1, w); }
+      const a = hi2 - hf * 0.92, b = lo2 + hf * 0.92; ty = a <= b ? clamp(ty, a, b) : (lo2 + hi2) / 2;
+    }
     if (Math.abs(v) > 0.3 && !(hold && hold.far > 14)) { dy *= Math.exp(-dt * 0.9); dp *= Math.exp(-dt * 0.9); }
-    const q = Math.min(1, dt * 2.4); yaw = mix(yaw, ty * w, q); pitch = mix(pitch, mix(tall ? -0.03 : 0, tp, w), q); const Y = yaw - dy, P = clamp(pitch + dp, -1.2, 1.35) - (tall && card >= 0 ? 0.20 : 0) - (H < 460 ? 0.15 * w : 0);
+    const q = Math.min(1, dt * 2.4); yaw = mix(yaw, ty * w, q); fovE = fovE ? mix(fovE, fov1, q) : fov1; const fov = fovE; pitch = mix(pitch, mix(tall ? -0.03 : 0, tp, w), q); const Y = yaw - dy, P = clamp(pitch + dp, -1.2, 1.35) - (tall && card >= 0 ? 0.20 : 0) - (H < 460 ? 0.15 * w : 0);
     fly(dt);
 
-    // the hour: night until the last lantern, then day breaks
-    const dawn = step(28.6, 36.6, s), out = step(26.6, 28.6, s), fl = 1 + 0.05 * Math.sin(T * 11) + 0.04 * Math.sin(T * 17.3 + 1) + 0.03 * Math.sin(T * 29); level(dawn);
+    // the hour of the era, by how far one has walked
+    hour = window.CaminoHour(C.light, s); const g = hour, dawn = g.dawn, out = C.out ? step(C.out[0], C.out[1], s) : 0, fl = 1 + 0.05 * Math.sin(T * 11) + 0.04 * Math.sin(T * 17.3 + 1) + 0.03 * Math.sin(T * 29); level();
     const root4 = M.all(M.move(bird.p[0], bird.p[1] + (bird.lift || 0), bird.p[2]), M.ry(bird.turn), M.rx(bird.tilt || 0), M.rz(bird.bank), M.size(SCALE)), flying = bird.t < 1, up1 = M.at(root4, [0, 0, 0]);
-    const lp = flying ? [bird.p[0], bird.p[1] - 0.26, bird.p[2]] : [bird.p[0] + Math.cos(bird.turn) * 0.24, bird.p[1], bird.p[2] - Math.sin(bird.turn) * 0.24], lo = 1 - dawn * 0.85;
+    const lp = flying ? [bird.p[0], bird.p[1] - 0.26, bird.p[2]] : [bird.p[0] + Math.cos(bird.turn) * 0.24, bird.p[1], bird.p[2] - Math.sin(bird.turn) * 0.24], lo = g.lamp;
     if (bird.lp) { const k = Math.min(1, dt * (flying ? 9 : 6)); bird.lp = mix3(bird.lp, lp, k); } else bird.lp = lp; const lamp = [bird.lp[0], bird.lp[1] + 0.11, bird.lp[2]];
     const V = M.look(eye, Y, P), VP = M.mul(M.lens(fov, ratio, 0.08, 220), V), right = [Math.cos(Y), 0, Math.sin(Y)], upv = [V[1], V[5], V[9]];
-    const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: mix3([0.060, 0.092, 0.175], [0.50, 0.44, 0.52], dawn), uGround: mix3([0.026, 0.030, 0.045], [0.22, 0.17, 0.16], dawn), uSunDir: norm([0.52, 0.70, 0.38]), uSun: mix3([0.27, 0.36, 0.56], [0.10, 0.10, 0.14], dawn), uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: [1.9 * fl * (1 - 0.75 * dawn), 0.92 * fl * (1 - 0.75 * dawn), 0.33 * fl * (1 - 0.75 * dawn)], uOut: out, uFogC: mix3([0.012, 0.018, 0.036], [0.42, 0.27, 0.24], dawn), uFog: mix(0.00022, 0.00030, dawn), uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([0, 0.28, -1]), uZenith: mix3([0.004, 0.008, 0.024], [0.075, 0.125, 0.29], dawn), uHorizon: mix3([0.020, 0.034, 0.070], [0.52, 0.36, 0.36], dawn), uRight: right, uUp: upv };
+    const outAt = C.out ? (street.glows.find((q) => q[4] === C.out[2]) || [0, 0, 0]).slice(0, 3) : [0, 0, 0], wm = g.warm * fl;
+    const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: g.sky, uGround: g.ground, uSunDir: street.h.sun, uSun: g.sun, uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: g.lampC.map((q) => q * wm), uOut: out, uOutAt: outAt, uFogC: g.fogC, uFog: g.fog, uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([Math.sin(g.glow), 0.28, -Math.cos(g.glow)]), uZenith: g.zenith, uHorizon: g.horizon, uNight: g.night, uCloud: g.cloud, uCloudC: g.cloudC, uDisc: g.disc, uGlowAz: g.glow, uHillH: g.hillH, uHillK: g.hillK, uHillC: g.hillC, uDeep: g.deep, uSelf: [g.self, g.self, g.self], uRight: right, uUp: upv };
     const gl = E.gl; gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.DEPTH_TEST); gl.clearColor(0.01, 0.015, 0.03, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     street.draw(view);
-    const own = (c) => c.map((a) => a * (1 - 0.7 * dawn));
-    if (s < 26) flat.sheet(view, M.all(M.move(-3.975, 1.62, -8.58), M.ry(Math.PI / 2), M.rz(-0.02), scale3(0.54, 0.76)), art.door, 0.62 * fl, own([1.0, 0.66, 0.36]));
-    if (s > 12 && s < 38) { flat.sheet(view, M.all(M.move(-3.865, 1.002, -24.215), M.ry(Math.PI / 2), M.rx(-Math.PI / 2 + 0.10), scale3(0.18, 0.24)), art.left, 0.75 * fl, own([1.0, 0.62, 0.32])); flat.sheet(view, M.all(M.move(-3.865, 1.002, -24.40), M.ry(Math.PI / 2), M.rx(-Math.PI / 2 + 0.10), scale3(0.18, 0.24)), art.right, 0.75 * fl, own([1.0, 0.62, 0.32])); }
-    const rise = step(31.5, 37, s); if (s > 24) flat.flag(view, M.all(M.move(0.05, mix(2.7, 6.45, rise), -47.2), M.ry(-0.12), scale3(2.7, 1.72, 1.9)));
-    const pose = { root: root4, yaw: bird.yaw, pitch: bird.pitch, roll: bird.roll, open: bird.open, flap: bird.flap, bend: bird.bend || 0, feet: bird.feet || 0, lid: bird.lid, puff: bird.puff * 0.22 + 0.01 * Math.sin(T * 1.7), pupil: mix(0.33, 0.27, dawn), wind: flying ? 2.2 : 0.8, gaze: [clamp(-bird.roll, -0.2, 0.2), 0.04] };
-    const face = { uLamp: [bird.p[0] + (eye[0] - bird.p[0]) * 0.36 + 0.12, bird.p[1] + 0.62, bird.p[2] + (eye[2] - bird.p[2]) * 0.36], uLampC: view.uLampC.map((c) => c * 1.7), uSky: mix3(view.uSky, [0.30, 0.25, 0.22], 0.22 * (1 - dawn)), uSun: view.uSun.map((c) => c * 1.2 + 0.02) };
+    for (const q of street.h.sheets) { const z = -q.at[2]; if (art[q.n] && s > z - 24 && s < z + 5) flat.sheet(view, M.all(M.move(...q.at), ...LIE(q), scale3(q.w, q.h)), art[q.n], q.own * fl, (C.lit || []).includes(q.n) ? [1, 1, 1] : [1.0 * g.warm, 0.64 * g.warm, 0.34 * g.warm], (C.flat || []).includes(q.n) ? 0 : 1); }
+    if (C.more) C.more({ s, T, view, flat, M, scale: scale3, step, mix, E, glow: art.glow });
+    if (door) gateway(view, door.at, door.turn, art.next, step(4.6, 1.7, Math.abs(-door.at[2] - s)), fl);
+    if (era && s < 9) gateway(view, [STOPS[0].x, floor(0), 1.7], 0, art.here, 0, fl);
+    const pose = { root: root4, yaw: bird.yaw, pitch: bird.pitch, roll: bird.roll, open: bird.open, flap: bird.flap, bend: bird.bend || 0, feet: bird.feet || 0, lid: bird.lid, puff: bird.puff * 0.22 + 0.01 * Math.sin(T * 1.7), pupil: g.lamp > 0.5 ? 0.33 : 0.27, wind: flying ? 2.2 : 0.8, gaze: [clamp(-bird.roll, -0.2, 0.2), 0.04] };
+    const face = { uLamp: [bird.p[0] + (eye[0] - bird.p[0]) * 0.36 + 0.12, bird.p[1] + 0.62, bird.p[2] + (eye[2] - bird.p[2]) * 0.36], uLampC: view.uLampC.map((c) => c * 1.7), uSky: mix3(view.uSky, g.leo, g.leoK), uSun: view.uSun.map((c) => c * 1.2 + 0.02) };
     flat.shadow(view, M.all(M.move(bird.p[0], (flying ? 0.09 : bird.p[1]) + 0.006, bird.p[2]), M.rx(-Math.PI / 2), scale3(flying ? 0.7 : 0.42, flying ? 0.7 : 0.42)), flying ? 0.30 : 0.62);
-    leo.draw(Object.assign({}, view, face), pose); flat.lantern(Object.assign({}, view), M.all(M.move(...bird.lp), M.ry(bird.turn)), lo * fl);
-    street.sky(view);
-    const hal = street.glows.map((g) => ({ p: [g[0], g[1], g[2]], s: g[3] * 1.7, c: [1.0, 0.50, 0.17], a: (g[4] === 4 ? 1 - out : 1) * fl * (1 - 0.6 * dawn) * 0.85 })).concat({ p: [lamp[0], lamp[1] - 0.04, lamp[2]], s: 0.62, c: [1, 0.5, 0.17], a: 0.75 * lo * fl }).filter((g) => g.a > 0.02 && g.p[2] < eye[2] + 1); flat.halos(view, hal);
+    leo.draw(Object.assign({}, view, face), pose); if (lo > 0.02) flat.lantern(Object.assign({}, view), M.all(M.move(...bird.lp), M.ry(bird.turn)), lo * fl);
+    if (street.h.water) world.sea(view, street.h.water); world.sky(view);
+    const hal = street.glows.map((g) => ({ p: [g[0], g[1], g[2]], s: g[3] * 1.7, c: [1.0, 0.50, 0.17], a: (C.out && g[4] === C.out[2] ? 1 - out : 1) * wm * 0.85 })).concat({ p: [lamp[0], lamp[1] - 0.04, lamp[2]], s: 0.62, c: [1, 0.5, 0.17], a: 0.75 * lo * fl }).filter((g) => g.a > 0.02 && g.p[2] < eye[2] + 1); flat.halos(view, hal);
 
     // what can be touched: the browser's own buttons, laid over the picture
     const put = (el, p, show) => { const c = M.at(VP, p), on = show && c[3] > 0.2, px = (c[0] / c[3] * 0.5 + 0.5) * W, py = (0.5 - c[1] / c[3] * 0.5) * H, ok = on && px > 6 && px < W - 6 && py > 40 && py < H - 60; if (el.hidden !== !ok) el.hidden = !ok; if (ok) el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)'; return c; };
-    spots.forEach((b, i) => { const q = STOPS[i + 1]; put(b, q.thing, card < 0 && s > q.s - (i === 4 ? 1.6 : 6.5) && s < q.s + 2.4); });
+    spots.forEach((b, i) => { const q = STOPS[i + 1]; put(b, q.thing, card < 0 && !going && s > q.s - Math.min(6.5, (q.s - STOPS[i].s) * 0.62) && s < q.s + 2.4); });
     const c = M.at(VP, [bird.p[0], bird.p[1] + 0.26, bird.p[2]]); bird.sx = c[3] > 0 ? (c[0] / c[3] * 0.5 + 0.5) * W : -9999; bird.sy = (0.5 - c[1] / c[3] * 0.5) * H; bird.sr = 0.28 / Math.max(0.3, c[3]) * H / Math.tan(fov / 2) / 2 * 1.2;
     if (bird.t === 1 && Math.abs(s - STOPS[bird.at].s) < 6.2) speak(bird.at);
-    box.classList.toggle('is-day', dawn > 0.6); box.classList.toggle('is-end', stop === STOPS.length - 1 && s > STOPS[stop].s - 1.2);
+    const fin = stop === STOPS.length - 1 && s > STOPS[stop].s - 1.2; box.classList.toggle('is-end', fin && era === LAST); box.classList.toggle('is-door', fin && era < LAST);
+    if (stop > 1 && era < LAST && !going) parts(IDS[era + 1]).forEach((p) => p.catch(() => {}));
+  }
+  // how a drawn paper lies: flat with its top turned, or upright and looking to a side
+  const LIE = (q) => { const r = q.turn * Math.PI / 180; return q.face === 'up' ? [M.ry(r), M.rx(-Math.PI / 2)] : [M.ry({ s: 0, e: 1, n: 2, w: -1 }[q.face] * Math.PI / 2), M.rz(r)]; };
+  // the door between two times: it opens as one comes near, on light
+  function gateway(view, at, turn, year, open, fl) {
+    if (C.door) view = Object.assign({}, view, { uSky: view.uSky.map((q) => q * C.door), uGround: view.uGround.map((q) => q * C.door), uSun: view.uSun.map((q) => q * C.door) });
+    const A = M.all(M.move(...at), M.ry(turn)), h = gate.h, a = open * 1.62, W = 0.85;
+    gate.draw(view, A, h.parts[0], true); gate.draw(view, M.all(A, M.move(-W, 0, 0), M.ry(-a)), h.parts[1], true); gate.draw(view, M.all(A, M.move(W, 0, 0), M.ry(a)), h.parts[2], true);
+    if (year) flat.sheet(view, M.all(A, M.move(0, 2.96, 0.206), scale3(1.24, 0.31)), year, 0.25, [1, 0.9, 0.7], 0);
+    if (open > 0.01) flat.sheet(view, M.all(A, M.move(0, 1.31, -0.14), scale3(1.7, 2.62)), art.glow, 1.1 + 0.1 * fl, [1, 0.92, 0.74], 0);
   }
   const norm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
   const scale3 = (x, y, z) => { const m = M.id(); m[0] = x; m[5] = y; m[10] = z || 1; return m; };
   // for our own checks: stand somewhere and draw one picture
-  root.caminoTest = { at(q, frames, turn, tilt) { running = false; dy = turn || 0; dp = tilt || 0; cancelAnimationFrame(raf); auto = null; hold = null; v = 0; s = q; const k = frames || 90; for (let i = 0; i < k; i++) { if (i < k - 1) sim(1 / 20); else draw(1 / 20); } E.gl.finish(); return E.gl.getError(); } };
-  function sim(dt) { const n = { street: street.draw, sky: street.sky, leo: leo.draw, f: { ...flat } }; street.draw = street.sky = leo.draw = () => {}; ['sheet', 'flag', 'lantern', 'halos', 'shadow'].forEach((k) => { flat[k] = () => {}; }); draw(dt); street.draw = n.street; street.sky = n.sky; leo.draw = n.leo; Object.assign(flat, n.f); }
+  root.caminoTest = { leo: () => ({ x0: Math.round(bird.sx - bird.sr * 0.78), x1: Math.round(bird.sx + bird.sr * 0.78), y0: Math.round(bird.sy - bird.sr * 1.05), y1: Math.round(bird.sy + bird.sr * 1.05), W, H, spot: spots.map((b) => (b.hidden ? 0 : 1)).join('') }), go: (i) => stand(i).then(() => { running = false; }), get stops() { return STOPS; }, at(q, frames, turn, tilt) { running = false; dy = turn || 0; dp = tilt || 0; cancelAnimationFrame(raf); auto = null; hold = null; v = 0; s = q; const k = frames || 90; for (let i = 0; i < k; i++) { if (i < k - 1) sim(1 / 20); else draw(1 / 20); } E.gl.finish(); return E.gl.getError(); } };
+  function sim(dt) { const n = { street: street.draw, sky: world.sky, sea: world.sea, gate: gate.draw, leo: leo.draw, f: { ...flat } }; street.draw = world.sky = world.sea = gate.draw = leo.draw = () => {}; ['sheet', 'flag', 'lantern', 'halos', 'shadow'].forEach((k) => { flat[k] = () => {}; }); draw(dt); street.draw = n.street; world.sky = n.sky; world.sea = n.sea; gate.draw = n.gate; leo.draw = n.leo; Object.assign(flat, n.f); }
 })();
