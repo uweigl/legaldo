@@ -144,7 +144,7 @@ def sky(world, h, sun):
     import bpy, cielo; world.use_nodes = True; w = Net(world.node_tree); bg = next(n for n in world.node_tree.nodes if n.type == 'BACKGROUND'); want = np.array(h['sky']) + np.array([.95, .52, .30]) * h['dawn'] * .5; tot = 0
     for n, k in ((h['pic'], 1 - h.get('turn', 0) if h.get('next') else 1), (h.get('next'), h.get('turn', 0))):
         if not n or k < .01: continue
-        a, at = cielo.read(n); H2, W2 = a.shape[:2]; az = h['glow'] if n in ('alba', 'tarde') else math.atan2(sun[0], sun[1]); tot = tot + k * np.roll(a, round((.25 + az / (2 * math.pi) - at) * W2), 1)
+        a, at = cielo.read(n); H2, W2 = a.shape[:2]; az = h['glow'] if n in ('alba', 'claro') else math.atan2(sun[0], sun[1]); tot = tot + k * np.roll(a, round((.25 + az / (2 * math.pi) - at) * W2), 1)
     q = bpy.data.images.new('cielo', W2, H2, float_buffer=True); q.colorspace_settings.name = 'Non-Color'; e = np.ones((H2, W2, 4), np.float32); e[:, :, :3] = (tot * want)[::-1]; q.pixels.foreach_set(e.ravel()); q.update();
     w.put(bg.inputs[0], w.node('ShaderNodeTexEnvironment', _set=dict(image=q)))
 def fold(x): return np.sqrt(np.clip(x / (1 + x.max(2, keepdims=True)), 0, 1))

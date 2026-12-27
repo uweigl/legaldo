@@ -47,9 +47,9 @@
   // the photographed skies, one for each hour a room goes through; once here they stay
   const skies = new Map(), hoursOf = (id) => [...new Set(window.CaminoEras[id].light.map((q) => q[1].pic))], sky = (n) => pic(FILES.cielo[n]).then((im) => { if (!skies.has(n)) { const gl = E.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); skies.set(n, t); } });
   const heaven = (g, sun) => {
-    const at = (n) => window.CaminoCielos[n].at - (/alba|tarde/.test(n) ? g.glow : Math.atan2(sun[0], -sun[2])) / (2 * Math.PI), a = g.pic, b = g.next || a, t = g.next ? g.turn : 0; if (!skies.has(a) || !skies.has(b)) return {};
-    const C2 = window.CaminoCielos, c = g.sky.map((v, i) => v + [0.95, 0.52, 0.30][i] * g.dawn * 0.5), low = c.map((v, i) => 0.62 * v * mix(C2[a].low[i], C2[b].low[i], t)), high = c.map((v, i) => v * mix(C2[a].high[i], C2[b].high[i], t));
-    return { skies: [skies.get(a), skies.get(b)], uSkT: [at(a), at(b), t, 1], uSkC: c, uHorizon: low, uZenith: high };
+    const at = (n) => window.CaminoCielos[n].at - (/alba|claro/.test(n) ? g.glow : Math.atan2(sun[0], -sun[2])) / (2 * Math.PI), a = g.pic, b = g.next || a, t = g.next ? g.turn : 0; if (!skies.has(a) || !skies.has(b)) return {};
+    const C2 = window.CaminoCielos, see = g.show || [1, 1, 1], c = g.sky.map((v, i) => v + [0.95, 0.52, 0.30][i] * g.dawn * 0.5), low = c.map((v, i) => 0.62 * v * mix(C2[a].low[i], C2[b].low[i], t)), high = c.map((v, i) => v * mix(C2[a].high[i], C2[b].high[i], t));
+    return { skies: [skies.get(a), skies.get(b)], uSkT: [at(a), at(b), t, 1], uSkC: c.map((v, i) => v * see[i]), uHorizon: low.map((v, i) => v * (0.4 + 0.6 * see[i])), uZenith: high };
   };
   const parts = (id) => [once(FILES.scenes[id][0], file), once(FILES.scenes[id][1], pic), ...(id === IDS[HALL] ? FILES.doors.map((u) => once(u, pic)) : [])];
   async function first() {
