@@ -9,7 +9,8 @@ before(() => new Promise((ok) => { server = app.listen(0, () => { base = 'http:/
 after(() => { server.close(); fs.rmSync(process.env.DATA_DIR, { recursive: true, force: true }); });
 const PUB = path.join(__dirname, '../public');
 
-const open = (file) => { const b = fs.readFileSync(path.join(PUB, file)), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n)); let o = 4 + n; h.bufs = h.sizes.map((s) => { const x = b.subarray(o, o + s); o += s + (-s & 3); return x; }); assert.equal(o, b.length); return h; };
+const unpack = (b, st) => { const r = Buffer.alloc(b.length), n = Math.floor(b.length / st); for (let j = 0, k = 0; j < st; j++) for (let i = 0, v = 0; i < n; i++) r[i * st + j] = v = (v + b[k++]) & 255; b.copy(r, n * st, n * st); return r; };
+const open = (file) => { const b = fs.readFileSync(path.join(PUB, file)), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n)); let o = 4 + n; h.bufs = h.sizes.map((s) => { const x = b.subarray(o, o + s); o += s + (-s & 3); return x; }); assert.equal(o, b.length); assert.ok(h.pack, file + ' went through scripts/camino/apretar.py'); h.bufs = h.bufs.map((x, i) => (h.pack[i] ? unpack(x, h.pack[i]) : x)); return h; };
 
 const E = require('../config/law-eras'), leyes = require('../config/leyes'), W = require('../config/law-walk'), IDS = E.ERAS.map((e) => e.id), ALL = [...IDS, 'vestibulo'], G = require('../config/law-walk-guide'), VOICE = require('../config/law-walk-voice.json');
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&#34;');
@@ -34,7 +35,7 @@ test('the walk starts in the era one asks for, and the history leads to each', a
 
 test('the walk: every file exists and every era opens with less than 3 MB', async () => {
   const f = await files(), size = (u) => { const b = fs.readFileSync(path.join(PUB, u.split('?')[0])); return /\.(js|bin)/.test(u) ? zlib.gzipSync(b).length : b.length; }, sum = (l) => l.reduce((a, u) => a + size(u), 0);
-  const base0 = sum([f.gl, f.eras, f.guia, f.oido, f.vivo, f.leo, f.puerta]), door = open('camino/puerta.bin').mats; assert.deepEqual(Object.keys(f.scenes), ALL);
+  const base0 = sum([f.gl, f.eras, f.guia, f.oido, f.vivo, f.leo, f.puerta, f.tierra, ...f.flora]), door = open('camino/puerta.bin').mats; assert.deepEqual(Object.keys(f.scenes), ALL);
   for (const id of ALL) { const h = open(`camino/${id}.bin`), t = base0 + sum(f.scenes[id]) + (id === 'vestibulo' ? sum(f.doors) : 0) + sum([...new Set([...h.mats, ...door])].flatMap((m) => f.mats[m])); assert.ok(t < 3e6, id + ' ' + t + ' bytes'); }
   assert.equal((await get(f.scenes.hoy[0].split('?')[0])).status, 200);
 });

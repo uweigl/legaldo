@@ -12,7 +12,7 @@
   // ---------- who is where ----------
   const SK = ['#8a5a3c', '#6a4129', '#a5704a', '#4f3120', '#b98258'], N = (o) => ({ ...o });
   const man = (x, s, yaw, act, o) => N({ m: 'hombre', x, s, yaw, act, skin: 0, top: '#e9e2d2', low: '#5b4a3c', hair: '#17110e', wear: ['pelo'], ...o });
-  const woman = (x, s, yaw, act, o) => N({ m: 'mujer', x, s, yaw, act, skin: 0, top: '#d8543c', low: '#d8543c', hair: '#17110e', wear: ['mono'], ...o });
+  const woman = (x, s, yaw, act, o) => N({ m: act === 'sit' ? 'sentada' : 'mujer', x, s, yaw, act, skin: 0, top: '#d8543c', low: '#d8543c', hair: '#17110e', wear: ['mono'], ...o });
   const modern = (...q) => ({ ...woman(...q), m: 'moderna' });
   const kid = (o) => ({ k: 0.68, headK: 1.22, ...o });
   const HAT = { wear: ['pelo', 'sombrero'], x2: '#e2c78c' }, W0 = 0, E0 = PI / 2, S0 = PI, O0 = -PI / 2;                     // faces the start, east, the end, west

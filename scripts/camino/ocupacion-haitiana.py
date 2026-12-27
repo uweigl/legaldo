@@ -3,7 +3,7 @@ a candle at dusk. No soldiers, no portraits, no flags: the years are told by key
 from kit import *
 rnd.seed(1822)
 mats(ground=('cob', 2.0, 3.0, 0), wood=('wood', 1.5, 2.4))
-ST.update(sun=(-.46, .30, -.84), soft=2.2, door=(0, 45.6, 0, 0))
+ST.update(coco=1, sun=(-.46, .30, -.84), soft=2.2, door=(0, 45.6, 0, 0))
 FAR[0] = lambda p, lay: .06 if lay == EARTH and p[:, 0].max() - p[:, 0].min() > 6 else .3 if p[:, 1].min() > 48 or abs(p[:, 0]).min() > 11 or p[:, 1].max() < -3 else .5 if p[:, 2].min() > 3.4 else 1.0
 G0, G1 = 18.0, 19.7                                                                  # the wall of the city
 # ---------- the street, inside ----------
@@ -103,6 +103,7 @@ for d in (-1, 1): yy = 38.5 + d * .85; a, b = sorted((yy + d * .02, yy + d * .82
 SX = -X - .10; sheet('juramento', (SX - .01, 38.62, .956), .30, .38, 'up', 90, 0)
 lathe((SX, 38.05, .95), [(.055, 0), (.06, .012), (.02, .02), (.016, .07), (.03, .085), (.03, .095)], FLAT, '#a8803a', 170, 14); lathe((SX, 38.05, 1.045), [(.013, 0), (.013, .13), (.002, .132)], FLAT, '#f2e8cd', 40, 8)
 glows.append([SX, 38.05, 1.205, .42, 3]); lamps += [((3.2, 29.6, 2.3), 16, .3), ((SX, 38.05, 1.26), 15, .03), ((xb - 1.1, 38.5, 2.4), 22, .25)]
+for i, (x, y) in enumerate(((7.4, 23.2), (8.3, 26.4), (-9.4, 33.5), (7.8, 41.2), (8.6, 42.6))): grown('platano', (x, y, 0), .95 + .12 * (i % 3), i * 1.3, (.9, .95, .8))   # plantains, as in every yard
 # ---------- what grows and what stands far off ----------
 tree((6.4, 24.0, 0), 4.6, 2.0, '#4f7f35', 1); tree((-7.4, 29.5, 0), 5.0, 2.2, '#4a7a35', 2); tree((5.8, 37.5, 0), 4.4, 1.9, '#5d8a3c', 3); tree((-9.5, 45, 0), 5.0, 2.2, '#4f7f35', 4)
 for x, y, s in ((9.8, 27, 1.1), (-10.5, 24, 1.2), (8.4, 43, 1.0), (4.6, 47.5, 1.05), (-5.2, 47.5, 1.1), (-13, 38, 1.15), (13, 35, 1.2)): palms.append((x, y, 6.6 * s, s)); pipe([(x, y, -.2), (x + .15, y, 3), (x, y, 6.6 * s)], lambda u: .2 * (1.2 - .5 * u), BARK, '#a89a82', 0, 9)

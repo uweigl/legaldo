@@ -2,7 +2,7 @@
 from kit import *
 rnd.seed(1884)
 mats(ground=('cob', 2.0, 3.0, 0), earth=('sand', 3.2, 2.0))
-ST.update(sun=(-.66, .30, -.56), water=(4.2, -140, 170, 60, -1.25), door=(.6, 43.6, 0, 0))
+ST.update(coco=1, sun=(-.66, .30, -.56), water=(4.2, -140, 170, 60, -1.25), door=(.6, 43.6, 0, 0))
 E = 4.2                                                                             # the edge of the quay
 for i in range(12):
     for j in range(5): a, b = -X + j * 1.52, -X + (j + 1) * 1.52; quad([(a, -14 + i * 5, 0), (min(b, 3.75), -14 + i * 5, 0), (min(b, 3.75), -9 + i * 5, 0), (a, -9 + i * 5, 0)], COB, '#e4d6bd', 40)

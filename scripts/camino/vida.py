@@ -46,7 +46,10 @@ class Body:
         v, t = thin(v, t, s.tris)
         for _ in range(3): e = s.field(v); v = v - s.grad(v) * e[:, None] * .8                    # back onto the true shape after thinning
         if s.name in TAILOR: v, t = cut(v, t, TAILOR[s.name])
-        nn = s.grad(v); D = np.stack([s.one(q, v) for q in s.prims if not q[12]], 1); pr = [q for q in s.prims if not q[12]]
+        nn = s.grad(v)
+        if s.name in TAILOR:                                                            # the folds of the clothes, in the light rather than in the shape
+            e = .003; at = lambda q: folds(s.name, q); g = np.stack([(at(v + V(*(e if i == j else 0 for j in range(3)))) - at(v - V(*(e if i == j else 0 for j in range(3))))) / (2 * e) for i in range(3)], 1); g -= np.sum(g * nn, 1, keepdims=True) * nn; s.lay = nn - g * 1.6; s.lay /= np.linalg.norm(s.lay, axis=1, keepdims=True)
+        D = np.stack([s.one(q, v) for q in s.prims if not q[12]], 1); pr = [q for q in s.prims if not q[12]]
         w = np.exp(-np.maximum(D - D.min(1, keepdims=True), 0) / .006); w /= w.sum(1, keepdims=True); hard = D.argmin(1); col = np.zeros((len(v), 3)); slot = np.array([pr[i][7] for i in hard]); mat = np.array([pr[i][8] for i in hard])
         same = np.stack([[(pr[j][7] == sl) for j in range(len(pr))] for sl in slot]); ww = w * same; ww /= ww.sum(1, keepdims=True); col = ww @ np.array([q[6] for q in pr])
         B = np.full((len(v), len(s.bones)), 9.)
@@ -56,7 +59,7 @@ class Body:
         ao = np.ones(len(v))
         for h, k in ((.015, .5), (.04, .35), (.09, .3)): ao -= np.clip(1 - s.field(v + nn * h) / h, 0, 1) * k
         if s.paint: col, slot, mat = s.paint(v, nn, col.copy(), slot.copy(), mat.copy())
-        d = dict(v=v, n=nn, t=t, c=np.clip(col, 0, 1), ao=np.clip(ao, .12, 1), a=a, b=b, w=wa, slot=slot, mat=mat); return sew(d, TAILOR[s.name]) if s.name in TAILOR else d
+        d = dict(v=v, n=nn, t=t, c=np.clip(col, 0, 1), ao=np.clip(ao, .12, 1), a=a, b=b, w=wa, slot=slot, mat=mat); return sew(dict(d, lay=s.lay, dip=at(v)), TAILOR[s.name]) if s.name in TAILOR else d
     def outward(s, v, t): q = v[t[:400]]; n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); return np.sum(n * s.grad(q.mean(1)))
     def grad(s, v): e = .002; g = np.stack([s.field(v + V(*(e if i == j else 0 for j in range(3)))) - s.field(v - V(*(e if i == j else 0 for j in range(3)))) for i in range(3)], 1); return g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
 OUT = .5                                                                                # the arms are sculpted away from the body, so nothing melts together; the browser lets them hang
@@ -70,13 +73,15 @@ def spread(s, w=.172):
         s.prims[i] = tuple(q)
     s.bones = [(n, V(*(V(g * w, 1.285, 0) + V([math.cos(OUT * g), -math.sin(OUT * g), 0], [math.sin(OUT * g), math.cos(OUT * g), 0], [0, 0, 1]) @ (p - V(g * w, 1.285, 0)))) if n[:4] == 'fore' and len(s.bones) > 3 else p, k) for n, p, k in s.bones for g in [1 if n[-1] == 'L' else -1]]
 # clothes end on a clean line: the body is cut along the seams, and each piece has one colour
-TAILOR = dict(hombre=dict(w=.172, sleeve=.235, belt=(.905, .945)), moderna=dict(w=.15, sleeve=.16, belt=(.945, .945)), mujer=dict(w=.15, sleeve=.16, belt=(.97, 1.0), hem=.462), dama=dict(w=.15, sleeve=.44, belt=(.97, 1.0), hem=.088))
+TAILOR = dict(hombre=dict(w=.172, sleeve=.235, belt=(.905, .945)), moderna=dict(w=.15, sleeve=.16, belt=(.945, .945)), mujer=dict(w=.15, sleeve=.16, belt=(.97, 1.0), hem=.462), sentada=dict(w=.15, sleeve=.16, belt=(.97, 1.0), hem=.482), dama=dict(w=.15, sleeve=.44, belt=(.97, 1.0), hem=.088))
 def along(p, q):
     g = np.where(p[:, 0] > 0, 1., -1.); x, y = p[:, 0] * g - q['w'], p[:, 1] - 1.285; return x * math.sin(OUT + .2) - y * math.cos(OUT + .2), x * math.cos(OUT + .2) + y * math.sin(OUT + .2)   # how far down the arm, how far off its line
 def onarm(p, q): d, o = along(p, q); return (d > .06) & (np.abs(o) < .13) & (np.abs(p[:, 0]) > q['w'] + .02) & ((np.abs(p[:, 0]) > .24) | (p[:, 1] > 1.05))
+# the neckline goes round the neck and leaves the shoulders covered
+def collar(p): return p[:, 1] - np.hypot(p[:, 0], p[:, 2] + .004) * .6 - 1.326
 def cut(v, t, q):
-    ys = [q['belt'][0], q['belt'][1], .105, 1.335] + ([q['hem'] + .012] if 'hem' in q else [])
-    for f in [lambda p, y=y: (p[:, 1] - y, ~onarm(p, q)) for y in ys] + [lambda p: (along(p, q)[0] - q['sleeve'], onarm(p, q))]:
+    ys = [q['belt'][0], q['belt'][1], .105] + ([q['hem'] + .012] if 'hem' in q else [])
+    for f in [lambda p, y=y: (p[:, 1] - y, ~onarm(p, q)) for y in ys] + [lambda p: (collar(p), ~onarm(p, q)), lambda p: (along(p, q)[0] - q['sleeve'], onarm(p, q))]:
         d, ok = f(v); d = np.where(np.abs(d) < 1e-6, 1e-6, d); V2 = list(v); T2 = []; mid = {}
         def m(a, b):
             k = (min(a, b), max(a, b))
@@ -91,11 +96,11 @@ def cut(v, t, q):
     return v, t
 def sew(d, q):
     v, t = d['v'], d['t']; p = v[t].mean(1); arm = onarm(p, q); u = along(p, q)[0]; y = p[:, 1]; n = len(t); lo, hi = q['belt']; hem = q.get('hem')
-    sl = np.where(arm, np.where(u < q['sleeve'], TOP, SKIN), np.where(y > 1.335, SKIN, np.where(y > hi, TOP, np.where(y > lo, XTRA if hem else OWN, np.where(y > (hem + .012 if hem else .105), LOW, np.where(y > .105, SKIN, OWN))))))
-    mt = np.where((sl == TOP) | (sl == LOW) | (sl == XTRA), CLOTH, np.where(sl == OWN, HORN, CLAY)); k = t.ravel(); o = {a: d[a][k] for a in ('v', 'n', 'c', 'ao', 'a', 'b', 'w')}; fs, fm = np.repeat(sl, 3), np.repeat(mt, 3); x = o['v']; c = np.ones((3 * n, 3))
+    sl = np.where(arm, np.where(u < q['sleeve'], TOP, SKIN), np.where(collar(p) > 0, SKIN, np.where(y > hi, TOP, np.where(y > lo, XTRA if hem else OWN, np.where(y > (hem + .012 if hem else .105), LOW, np.where(y > .105, SKIN, OWN))))))
+    mt = np.where((sl == TOP) | (sl == LOW) | (sl == XTRA), CLOTH, np.where(sl == OWN, HORN, CLAY)); k = t.ravel(); o = {a: d[a][k] for a in ('v', 'n', 'c', 'ao', 'a', 'b', 'w')}; soft = np.repeat(mt, 3) == CLOTH; o['n'] = np.where(soft[:, None], d['lay'][k], o['n']); o['ao'] = np.clip(o['ao'] * np.where(soft, 1 + d['dip'][k] * 55, 1), .1, 1); fs, fm = np.repeat(sl, 3), np.repeat(mt, 3); x = o['v']; c = np.ones((3 * n, 3))
     c[fs == OWN] = hx('#2b1a10'); f = (fs == LOW) & (hem is not None); c[f] *= (.90 + .12 * np.sin(np.arctan2(x[f, 0], x[f, 2]) * 13))[:, None]
     f = (fs == TOP) & (np.repeat(arm, 3)) & (along(x, q)[0] > q['sleeve'] - .02); c[f] *= .86                               # a hem on the sleeve
-    return dict(o, c=c, t=np.arange(3 * n).reshape(-1, 3), slot=fs, mat=fm)
+    return dict(o, c=np.clip(c, 0, 1), t=np.arange(3 * n).reshape(-1, 3), slot=fs, mat=fm)
 def rot(a):
     x, y, z = [math.radians(q) for q in a]; cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
     return V([1, 0, 0], [0, cx, -sx], [0, sx, cx]) @ V([cy, 0, sy], [0, 1, 0], [-sy, 0, cy]) @ V([cz, -sz, 0], [sz, cz, 0], [0, 0, 1])
@@ -114,21 +119,40 @@ def frame(s, girl=False):
     for n, x in (('L', 1), ('R', -1)): s.bone('arm' + n, (x * w, 1.285, 0), 'chest').bone('fore' + n, (x * (w + .055), 1.02, 0), 'arm' + n)
     for n, x in (('L', 1), ('R', -1)): s.bone('leg' + n, (x * .085, .89, 0), 'hip').bone('shin' + n, (x * .095, .47, .005), 'leg' + n).bone('foot' + n, (x * .10, .085, -.015), 'shin' + n)
     return s
+# legs and shoes; under a skirt only what shows below its hem
+def lower(s, legs, under=False):
+    for n, x in (('L', 1), ('R', -1)):
+        h, kn, an = V(x * .085, .89, 0), V(x * .095, .47, .005), V(x * .10, .10, -.012); bare = legs == SKIN; mt = CLAY if bare else CLOTH; c = kn + (an - kn) * .30 + V(0, 0, -.012)
+        if not under: s.cone('leg' + n, h, kn, .089, .060 if not bare else .056, slot=legs, mat=mt, k=.03).egg('leg' + n, (x * .096, .474, .010), (.052, .058, .054), slot=legs, mat=mt, k=.04)
+        if bare: s.cone('shin' + n, kn, c, .052, .054, slot=legs, mat=mt, k=.03).cone('shin' + n, c, an, .054, .031, slot=legs, mat=mt, k=.03)
+        else: s.cone('shin' + n, kn, c, .060, .060, slot=legs, mat=mt, k=.03).cone('shin' + n, c, an, .060, .052, slot=legs, mat=mt, k=.03)
+        # a shoe: heel, arch and toe on a flat sole
+        s.egg('foot' + n, (x * .102, .052, .000), (.040, .046, .056), '#3a2416', mat=HORN, k=.012).egg('foot' + n, (x * .105, .038, .075), (.044, .034, .080), '#3a2416', mat=HORN, k=.03).egg('foot' + n, (x * .104, -.060, .045), (.10, .066, .20), cut=True)
+    return s
 def limbs(s, girl=False, sleeve=1.0, legs=LOW):
     w = .15 if girl else .172; a = .042 if girl else .05
-    s.cone('head', (0, 1.33, 0), (0, 1.40, .005), .043 if girl else .052, .045, slot=SKIN).egg('head', (0, 1.505, .012), (.098, .128, .108), slot=SKIN, k=.03)
+    # a head like an egg with a soft jaw, a neck that runs into the shoulders; no face
+    s.cone('head', (0, 1.325, -.004), (0, 1.41, .004), .046 if girl else .056, .043 if girl else .050, slot=SKIN).egg('head', (0, 1.520, .002), (.098, .112, .110), slot=SKIN, k=.03).egg('head', (0, 1.462, .030), (.070, .080, .078), slot=SKIN, k=.05)
+    for x in (1, -1): s.cone('chest', (x * .035, 1.325, -.012), (x * w * .92, 1.275, -.006), .034, .046 if girl else .056, slot=TOP, mat=CLOTH, k=.05)
     for n, x in (('L', 1), ('R', -1)):
-        S, E, H = (x * w, 1.285, 0), (x * (w + .055), 1.02, 0), (x * (w + .075), .80, .02)
-        s.cone('arm' + n, S, E, a + .008, a - .006, slot=TOP, mat=CLOTH, k=.03)
-        if sleeve > 1: s.cone('fore' + n, E, tuple(np.array(E) + (np.array(H) - E) * .72), a - .002, a - .008, slot=TOP, mat=CLOTH, k=.02).cone('fore' + n, E, H, a - .012, .026, slot=SKIN, k=.004)
-        else: s.cone('fore' + n, E, H, a - .011, .027, slot=SKIN, k=.012)
-        s.egg('fore' + n, (x * (w + .082), .735, .03), (.024, .058, .038), slot=SKIN, k=.025).cone('fore' + n, (x * (w + .068), .765, .055), (x * (w + .062), .725, .068), .013, .011, slot=SKIN, k=.014)
-    for n, x in (('L', 1), ('R', -1)):
-        h, kn, an = (x * .085, .89, 0), (x * .095, .47, .005), (x * .10, .10, -.012)
-        s.cone('leg' + n, h, kn, .088, .062, slot=legs, mat=CLOTH if legs != SKIN else CLAY, k=.03).cone('shin' + n, kn, an, .062, .048 if legs != SKIN else .034, slot=legs, mat=CLOTH if legs != SKIN else CLAY, k=.03)
-        s.egg('foot' + n, (x * .104, .043, .045), (.044, .042, .112), '#3a2416', mat=HORN, k=.012)
-    return s
-man = limbs(frame(Body('hombre', .013, 3000)), sleeve=1)
+        S, E, H = V(x * w, 1.285, 0), V(x * (w + .055), 1.02, 0), V(x * (w + .075), .80, .02); m = E + (H - E) * .30
+        s.egg('arm' + n, (x * (w + .004), 1.272, 0), (a + .014, a + .020, a + .012), slot=TOP, mat=CLOTH, k=.04).cone('arm' + n, S, E, a + .005, a - .009, slot=TOP, mat=CLOTH, k=.03)
+        if sleeve > 1: s.cone('fore' + n, E, tuple(E + (H - E) * .72), a - .003, a - .006, slot=TOP, mat=CLOTH, k=.02).cone('fore' + n, E, H, a - .012, .024, slot=SKIN, k=.004)
+        else: s.cone('fore' + n, E, m, a - .011, a - .009, slot=SKIN, k=.014).cone('fore' + n, m, H, a - .010, .0225, slot=SKIN, k=.02)
+        # a hand: the palm, four fingers a little bent, the thumb in front
+        g = .86 if girl else 1; h0 = V(x * (w + .080), .772, .026); s.egg('fore' + n, (x * (w + .081), .762, .030), (.0175 * g, .036, .034 * g), slot=SKIN, k=.022)
+        for i in range(4): z = .052 - i * .0165; l = (.050, .058, .054, .042)[i] * g; q0 = V(x * (w + .082), .742, .028 + (z - .028) * g); q1 = q0 + V(x * .004, -l * .55, .002); q2 = q1 + V(-x * .012, -l * .55, .001); s.cone('fore' + n, q0, q1, .0092 * g, .0086 * g, slot=SKIN, k=.006).cone('fore' + n, q1, q2, .0086 * g, .0070 * g, slot=SKIN, k=.004)
+        s.cone('fore' + n, (x * (w + .072), .775, .050), (x * (w + .064), .742, .068), .0115 * g, .0100 * g, slot=SKIN, k=.012).cone('fore' + n, (x * (w + .064), .742, .068), (x * (w + .062), .720, .070), .0100 * g, .0078 * g, slot=SKIN, k=.004)
+    return lower(s, legs)
+# cloth falls in folds: where a joint pinches it, and in long soft lines down from the waist
+def folds(name, v):
+    x, y, z = v[:, 0], v[:, 1], v[:, 2]; g = np.where(x > 0, 1., -1.); r = lambda c, s: np.exp(-((y - c) / s) ** 2); t = np.arctan2(x, z)
+    b = r(.95, .07) * np.sin(y * 120 + np.sin(t * 2 + 1) * 3.0) * .9 + r(1.24, .05) * np.sin((y + np.abs(x) * .8) * 95) * .35 * (z > 0) + r(1.09, .06) * np.sin(y * 85 + x * 30 * g) * .4
+    if name in ('hombre', 'moderna'): q = np.abs(x) - .095; b += r(.47, .055) * np.sin(y * 150 + np.abs(q) * 40) * .8 + r(.15, .05) * np.sin(y * 170 + z * 25) * 1.0 + r(.83, .05) * np.sin((y - np.abs(q) * 1.4) * 110) * .8 + r(.65, .12) * np.sin(t * 5 + y * 9) * .3
+    elif name in ('mujer', 'sentada'): b += ((y < .93) & (y > .45)) * np.sin(t * 13 + np.sin(y * 7)) * np.clip((.95 - y) / .4, 0, 1) * 2.6
+    else: b += ((y < .93) & (y > .08)) * np.sin(t * 13 + np.sin(y * 5)) * np.clip((.95 - y) / .6, 0, 1) * 3.6
+    return b * .0022
+man = limbs(frame(Body('hombre', .0085, 4300)), sleeve=1)
 man.cone('chest', (0, 1.06, 0), (0, 1.24, 0), .148, .168, slot=TOP, mat=CLOTH, flat=.66, k=.04).cone('hip', (0, .93, 0), (0, 1.04, 0), .142, .146, slot=TOP, mat=CLOTH, flat=.70, k=.03).cone('hip', (-.05, .885, 0), (.05, .885, 0), .098, .098, slot=LOW, mat=CLOTH, k=.02)
 def dress_man(v, n, c, slot, mat):
     y, x, z = v[:, 1], v[:, 0], v[:, 2]; t = slot == TOP
@@ -137,7 +161,7 @@ def dress_man(v, n, c, slot, mat):
 man.paint = dress_man
 def skirted(s, hem, wide, girl=True):
     s.cone('chest', (0, 1.08, 0), (0, 1.235, 0), .118, .138, slot=TOP, mat=CLOTH, flat=.70, k=.04).cone('hip', (0, .99, 0), (0, 1.06, 0), .104, .108, slot=TOP, mat=CLOTH, flat=.76, k=.03).egg('chest', (.055, 1.19, .062), (.055, .05, .05), slot=TOP, mat=CLOTH, k=.05).egg('chest', (-.055, 1.19, .062), (.055, .05, .05), slot=TOP, mat=CLOTH, k=.05)
-    s.cone('hip', (0, .97, 0), (0, hem + wide * .45, 0), .105, wide, slot=LOW, mat=CLOTH, flat=.9, k=.02); s.egg('hip', (0, hem - .25, 0), (.6, .25, .6), cut=True)
+    s.cone('hip', (0, .97, 0), (0, hem + wide * .45, 0), .105, wide, slot=LOW, mat=CLOTH, flat=.9, k=.02); s.egg('hip', (0, hem - .25, 0), (.6, .25, .6), cut=True); lower(s, SKIN, True)
     def weigh(v, a, b, w):
         i = {q[0]: j for j, q in enumerate(s.bones)}; r = np.hypot(v[:, 0], v[:, 2]); sk = (v[:, 1] < .95) & (v[:, 1] > hem - .01) & ((v[:, 1] > .5) | (r > .13)) & (np.abs(v[:, 0]) < .16 + (wide - .10) * np.clip((.97 - v[:, 1]) / .5, 0, 1))
         hand = np.isin(a, [i[q] for q in ('foreL', 'foreR', 'armL', 'armR')]); sk &= ~hand; side = np.where(v[:, 0] > 0, i['legL'], i['legR']); k = .5 * wave(-v[:, 1], -.92, -.45) * np.clip(np.abs(v[:, 0]) / .09, 0, 1); return np.where(sk, i['hip'], a), np.where(sk, side, b), np.where(sk, 1 - k, w)
@@ -146,9 +170,23 @@ def skirted(s, hem, wide, girl=True):
         l = slot == LOW; an = np.arctan2(v[:, 0], v[:, 2]); c[l] *= (.90 + .12 * np.sin(an[l] * 13))[:, None]                 # folds
         h = l & (v[:, 1] < hem + .05); c[h] *= .8; be = (v[:, 1] > .975) & (v[:, 1] < 1.005) & (np.abs(v[:, 0]) < .13) & (slot == TOP); slot[be] = XTRA; return c, slot, mat
     s.paint = paint; return s
-skirted(limbs(frame(Body('mujer', .013, 3200), True), True, legs=SKIN), .46, .20)
-moderna = skirted(limbs(frame(Body('moderna', .013, 3000), True), True), .30, .25); del moderna.prims[-2:]; moderna.weigh = None; moderna.cone('hip', (0, .97, 0), (0, 1.06, 0), .118, .108, slot=TOP, mat=CLOTH, flat=.76, k=.03).cone('hip', (-.045, .895, -.008), (.045, .895, -.008), .102, .102, slot=LOW, mat=CLOTH, k=.03); moderna.paint = None
-skirted(limbs(frame(Body('dama', .013, 3200), True), True, 2, legs=SKIN), .085, .30)       # the long skirt of the 1800s
+skirted(limbs(frame(Body('mujer', .0085, 4000), True), True, legs=SKIN), .46, .20)
+# the same woman on a chair: a narrower skirt that lies over her legs and goes where they go
+q = skirted(limbs(frame(Body('sentada', .0085, 3600), True), True, legs=SKIN), .48, .150)
+def lap(v, a, b, w, s=q, old=q.weigh):
+    i = {z[0]: j for j, z in enumerate(s.bones)}; hand = np.isin(a, [i[z] for z in ('foreL', 'foreR', 'armL', 'armR')]); sk = (v[:, 1] < .97) & (v[:, 1] > .47) & ~hand; side = np.where(v[:, 0] > 0, i['legL'], i['legR']); k = wave(-v[:, 1], -.97, -.80); return np.where(sk, i['hip'], a), np.where(sk, side, b), np.where(sk, 1 - k, w)
+q.weigh = lap
+# what shows under a hem belongs to the leg alone, never to the hip
+def below(s, hem, old):
+    def f(v, a, b, w):
+        a, b, w = old(v, a, b, w); i = {z[0]: j for j, z in enumerate(s.bones)}; L = v[:, 0] > 0; lo = v[:, 1] <= hem; ft = v[:, 1] < .075
+        bad = lo & (np.isin(a, [i['hip'], i['chest']]) | (np.isin(b, [i['hip'], i['chest']]) & (w < 1))); to = np.where(ft, np.where(L, i['footL'], i['footR']), np.where(L, i['shinL'], i['shinR'])); return np.where(bad, to, a), np.where(bad, to, b), np.where(bad, 1., w)
+    s.weigh = f
+q = MODELS['sentada']; below(q, .470, q.weigh)
+q = MODELS['mujer']; below(q, .450, q.weigh)
+moderna = skirted(limbs(frame(Body('moderna', .0085, 4300), True), True), .30, .25); del moderna.prims[-12:]; moderna.weigh = None; moderna.cone('hip', (0, .97, 0), (0, 1.06, 0), .118, .108, slot=TOP, mat=CLOTH, flat=.76, k=.03).cone('hip', (-.045, .895, -.008), (.045, .895, -.008), .102, .102, slot=LOW, mat=CLOTH, k=.03); moderna.paint = None
+skirted(limbs(frame(Body('dama', .0085, 3800), True), True, 2, legs=SKIN), .085, .30)       # the long skirt of the 1800s
+q = MODELS['dama']; below(q, .078, q.weigh)
 # what they wear on the head, over the same skeleton
 def worn(name, tris=500, cell=.009, k=.015): return Body(name, cell, tris, k).bone('head', (0, 1.37, 0))
 worn('pelo').egg('head', (0, 1.535, -.008), (.106, .112, .112), slot=HAIR, mat=FUR).egg('head', (0, 1.47, .085), (.12, .085, .06), cut=True)

@@ -2,7 +2,7 @@
 from kit import *
 rnd.seed(1962)
 mats(ground=('earth', 3.0, 2.4, 0), stone=('stone', 2.2, 2.4), plas=('boards', 1.7, 1.6), tile=('iron', 1.1, 2.6), earth=('grass', 4.2, 1.4), wood=('wood', 1.5, 2.4))
-ST.update(sun=(-.60, .34, -.50), roofs=False, water=(5.6, -13.6, 60, -10.6, -.42), door=(.3, 42.4, 0, 0)); BO, GR = PLAS, EARTH
+ST.update(coco=2, sun=(-.60, .34, -.50), roofs=False, water=(5.6, -13.6, 60, -10.6, -.42), door=(.3, 42.4, 0, 0)); BO, GR = PLAS, EARTH
 FAR[0] = lambda p, lay: .06 if lay == GR and p[:, 0].max() - p[:, 0].min() > 8 else .4 if abs(p[:, 0]).min() > 9 or p[:, 1].min() > 46 else 1.0
 # ---------- the path, the fields, the canal ----------
 px = lambda y: .35 * math.sin(y * .16); wd = 1.75
@@ -14,12 +14,12 @@ for i in range(34):
             e, f = wd + k * 2.4, min(wd + (k + 1) * 2.4, 5.4 if s > 0 and 7.5 < b and a < 15 else 99)
             if f <= e: continue
             q = [(px(a) + s * e, a, .0 if k else -.005), (px(a) + s * f, a, .02), (px(b) + s * f, b, .02), (px(b) + s * e, b, .0 if k else -.005)]; quad(q if s > 0 else q[::-1], GR, '#dfe6a8')
-        ground(*((8.8, 60) if s > 0 else (-60, -8.8)), a, b, -.02, GR, '#ccd98e', 26) if not (s > 0 and 9 < a + .9 < 15) else None
-ground(-60, 60, 51, 130, -.05, GR, '#b9cc82', 40); ground(-60, 60, -30, -10, -.05, GR, '#b9cc82', 40)
+        ground(*((8.8, 60) if s > 0 else (-60, -8.8)), a, b, -.02, GR, '#aebc84', 26) if not (s > 0 and 9 < a + .9 < 15) else None
+ground(-60, 60, 51, 130, -.05, GR, '#a4b47c', 40); ground(-60, 60, -30, -10, -.05, GR, '#a4b47c', 40)
 quad([(5.4, 10.6, .02), (5.4, 13.6, .02), (5.4, 13.6, -1.2), (5.4, 10.6, -1.2)][::-1], STONE, '#cdbb98')
 for y0, y1 in ((10.2, 10.6), (13.6, 14.0)): box((5.42, y0, -1.2), (60, y1, .22), STONE, '#dccaa4', 10, skip='b')
-box((5.0, 10.2, -1.2), (5.42, 14.0, .22), STONE, '#dccaa4', 10, skip='b'); ground(8.8, 60, 9.8, 10.2, -.02, GR, '#ccd98e', 26); ground(8.8, 60, 14, 15.2, -.02, GR, '#ccd98e', 26)
-ground(5.4, 8.8, 6.2, 10.2, 0, GR, '#d6df9c', 3.4); ground(5.4, 8.8, 14, 15.2, 0, GR, '#d6df9c', 3.4)
+box((5.0, 10.2, -1.2), (5.42, 14.0, .22), STONE, '#dccaa4', 10, skip='b'); ground(8.8, 60, 9.8, 10.2, -.02, GR, '#aebc84', 26); ground(8.8, 60, 14, 15.2, -.02, GR, '#aebc84', 26)
+ground(5.4, 8.8, 6.2, 10.2, 0, GR, '#b4c08a', 3.4); ground(5.4, 8.8, 14, 15.2, 0, GR, '#b4c08a', 3.4)
 # 1: the gate that shares the water out
 for y in (11.2, 13.0): box((5.9, y - .07, -1.2), (6.06, y + .07, 1.55), WOOD, '#a98457', 10, True)
 box((5.9, 11.0, 1.55), (6.06, 13.2, 1.72), WOOD, '#8f6c45', 10)   # the gate itself, its rod and its wheel move: public/js/camino-vivo.js
@@ -39,6 +39,7 @@ for y in np.arange(-6, 40, 2.3):
     if not 9.5 < y < 14.2: x = 3.1 + px(y); pipe([(x, y, -.05), (x + rnd.uniform(-.03, .03), y, 1.12)], .055, WOOD, '#a5875f', 0, 6, True)
 for z in (.45, .78, 1.03):
     for a, b in ((-6, 8.0), (14.7, 40)): pipe([(3.1 + px(y) - .05, y, z + .015 * math.sin(y * 3)) for y in np.arange(a, b, 1.15)], .006, FLAT, '#8b8680', 80, 3)
+for i, (x, y) in enumerate(((-9.2, -0.8), (-8.4, 2.0), (6.9, 4.4), (8.6, 30.5), (-7.4, 43.6))): grown('platano', (x, y, 0), .95 + .12 * (i % 3), i * 1.3, (.9, .95, .8))   # plantains, as in every yard
 # ---------- the house with its porch, painted boards and a tin roof ----------
 hx0, hx1, hy0, hy1, PF, HH = -9.0, -5.1, 13.2, 28.6, -2.75, 2.75; TINT, TRIM = '#7fc0b4', '#f3ead2'; FZ = .34
 box((hx0, hy0, 0), (PF, hy1, FZ - .02), STONE, '#d9c7a2', skip='bt'); [box((hx1, hy0 + i * .22, FZ - .04), (PF + .04, hy0 + (i + 1) * .22 - .008, FZ), WOOD, shade('#c59b6a', rnd.uniform(.86, 1.08)), 30, skip='b') for i in range(70)]

@@ -71,7 +71,8 @@ for side in (-1, 1):                                                            
     a, b = sorted((side * 3.6, side * 5.4)); box((a, 46.2, .36), (b, 46.75, .48), STONE, '#efe2c4', 20); [box((side * (3.6 + q) - .12, 46.28, 0), (side * (3.6 + q) + .12, 46.68, .36), STONE, '#d2c19c', skip='bt') for q in (.25, 1.55)]
 palms += [(-6.8, 44.6, 8.6, 1), (7.4, 45.4, 9.4, 2), (-9.4, 50.5, 10.4, 3), (5.2, 55.6, 9.0, 4), (-4.4, 58.0, 10.2, 5), (10.8, 52.6, 8.4, 6), (-14.5, 60, 11, 7), (15.5, 62, 10.5, 8)]
 for x, y, h, s in palms:
-    pr = [(.30, 0), (.24, .3)] + [(.17 + .05 * math.sin(math.pi * u), .3 + (h - 1.7) * u) for u in np.linspace(0, 1, 7)]; lathe((x, y, 0), pr, BARK, '#cfc6b4', 10, 14); lathe((x, y, h - 1.4), [(.17, 0), (.20, .25), (.15, 1.0), (.07, 1.45)], FLAT, '#6c8a3c', 90, 12)
+    pr = [(.30, 0), (.24, .3)] + [(.17 + .05 * math.sin(math.pi * u), .3 + (h - 1.7) * u) for u in np.linspace(0, 1, 7)]; lathe((x, y, 0), pr, BARK, '#cfc6b4', 10, 14)
+palms[:] = [(x, y, h - 1.4, s) for x, y, h, s in palms]
 # ---------- where the visitor stands, what glows, where Leo lands ----------
 stop(0, 0, None, (-3.36, 5.9, .545))
 stop(6.6, .5, (-3.93, 8.58, 1.62), (-3.28, 9.75, .975))

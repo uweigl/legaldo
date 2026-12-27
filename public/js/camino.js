@@ -34,7 +34,7 @@
   const count = (list) => { all += list.length; return Promise.all(list.map((p) => p.then((v) => { tick(); return v; }))); };
   // how fine a picture this device can carry: 0 the light drawing, 1 glow and film tones, 2 shadows, reflections and focus, 3 mirrors and deep stones too.
   // A guess from what the browser tells; while walking it is lowered as soon as the picture stutters, and kept for the next visit.
-  let level = 0, luz = null; const KEPT = 'juris-museo-luz';
+  let level = 0, luz = null, tierra = null, green = null; const FAR = 1400; const KEPT = 'juris-museo-luz';
   const guess = () => {
     const ask = new URLSearchParams(location.search).get('luz'); if (ask && /^[0-3]$/.test(ask)) return Number(ask);
     const c = document.createElement('canvas').getContext('webgl2'); if (!c) return 0; const x = c.getExtension('WEBGL_debug_renderer_info'), who = String(c.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : c.RENDERER)); const loss = c.getExtension('WEBGL_lose_context'); if (loss) loss.loseContext();
@@ -47,9 +47,9 @@
   const parts = (id) => [once(FILES.scenes[id][0], file), once(FILES.scenes[id][1], pic), ...(id === IDS[HALL] ? FILES.doors.map((u) => once(u, pic)) : [])];
   async function first() {
     level = guess();
-    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), level && !window.CaminoLuz ? script(FILES.luz) : Promise.resolve(), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia), window.CaminoOido ? Promise.resolve() : script(FILES.oido), window.CaminoVivo ? Promise.resolve() : script(FILES.vivo)]);
-    const [lb, gb] = await count([once(FILES.leo, file), once(FILES.puerta, file)]);
-    E = window.CaminoGL(canvas, level > 0); if (!E) throw new Error('webgl'); luz = level ? window.CaminoLuz(E) : null; if (luz) size(); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world();
+    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), level && !window.CaminoLuz ? script(FILES.luz) : Promise.resolve(), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia), window.CaminoOido ? Promise.resolve() : script(FILES.oido), window.CaminoVivo ? Promise.resolve() : script(FILES.vivo), window.CaminoTierra ? Promise.resolve() : script(FILES.tierra)]);
+    const [lb, gb, fb, fi] = await count([once(FILES.leo, file), once(FILES.puerta, file), once(FILES.flora[0], file), once(FILES.flora[1], pic)]);
+    E = window.CaminoGL(canvas, level > 0); if (!E) throw new Error('webgl'); luz = level ? window.CaminoLuz(E) : null; if (luz) size(); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world(); tierra = window.CaminoTierra(E, fb, fi);
     const h = world.head(gb); gate = world.scene(h, ...(await stuff(h)), null, 512);
     try { await Promise.all([document.fonts.load('700 60px "Libre Caslon Text"'), document.fonts.load('italic 40px "Libre Caslon Text"')]); } catch { /* the page's other serif will do */ }
     art.glow = flat.picture(glowSheet()); vivo = window.CaminoVivo({ E, flat, get calm() { return calm.matches; }, blank: (n) => blanks[n] || [0.8, 0.74, 0.56] });
@@ -58,8 +58,8 @@
   }
   // one era: its shapes and pictures in, those of the last one out
   async function stand(i) {
-    const id = IDS[i], [ab, light, ...views] = await count(parts(id)), h = world.head(ab), [a, b] = await stuff(h); if (street) street.drop(); Object.keys(art).forEach((k) => { if (k !== 'glow') { E.gl.deleteTexture(art[k]); delete art[k]; } });
-    street = world.scene(h, a, b, light, small()); era = i; C = window.CaminoEras[id]; opened = 4; if (luz) luz.fresh(); fineLight(id); [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
+    const id = IDS[i], [ab, light, ...views] = await count(parts(id)), h = world.head(ab), [a, b] = await stuff(h); if (street) { street.drop(); green.drop(); } Object.keys(art).forEach((k) => { if (k !== 'glow') { E.gl.deleteTexture(art[k]); delete art[k]; } });
+    street = world.scene(h, a, b, light, small()); green = tierra.room(id, h, h.water); era = i; C = window.CaminoEras[id]; opened = 4; if (luz) luz.fresh(); fineLight(id); [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
     blanks = {}; Object.keys(C.papers).forEach((n) => { const c = C.papers[n](), q = c.getContext('2d').getImageData(c.width * 0.94, c.height * 0.5, 4, 4).data; art[n] = flat.picture(c); blanks[n] = [0, 1, 2].map((i) => Math.pow(q[i] / 255, 2.2)); });
     door = i < LAST ? h.door : null; if (door) art.next = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[i + 1] + '"]').dataset.year)); art.here = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + id + '"]').dataset.year));
     STOPS = h.stops.map((q) => ({ ...q })); if (door) { const [x, y, z] = door.at, t = door.turn; STOPS.push({ s: -z - 3.1 * Math.cos(t), x: x + 3.1 * Math.sin(t), thing: null, door: true, perch: [x + 1.54 * Math.cos(t), y + 1.0, z - 1.54 * Math.sin(t)], look: 0.5 }); END = -z + 0.3; } else END = STOPS[STOPS.length - 1].s + 0.6;
@@ -283,9 +283,11 @@
     const root4 = M.all(M.move(bird.p[0], bird.p[1] + (bird.lift || 0), bird.p[2]), M.ry(bird.turn), M.rx(bird.tilt || 0), M.rz(bird.bank), M.size(SCALE)), flying = bird.t < 1, up1 = M.at(root4, [0, 0, 0]);
     const lp = flying ? [bird.p[0], bird.p[1] - 0.26, bird.p[2]] : [bird.p[0] + Math.cos(bird.turn) * 0.24, bird.p[1], bird.p[2] - Math.sin(bird.turn) * 0.24], lo = g.lamp;
     if (bird.lp) { const k = Math.min(1, dt * (flying ? 9 : 6)); bird.lp = mix3(bird.lp, lp, k); } else bird.lp = lp; const lamp = [bird.lp[0], bird.lp[1] + 0.11, bird.lp[2]];
-    const V = M.look(eye, Y, P), VP0 = M.mul(M.lens(fov, ratio, 0.08, 220), V), VP = shift || up2 > 0.001 ? M.mul(M.move(shift ? shift[12] : 0, (shift ? shift[13] : 0) + up2 * 2, 0), VP0) : VP0, right = [Math.cos(Y), 0, Math.sin(Y)], upv = [V[1], V[5], V[9]];
+    const V = M.look(eye, Y, P), VP0 = M.mul(M.lens(fov, ratio, 0.08, FAR), V), VP = shift || up2 > 0.001 ? M.mul(M.move(shift ? shift[12] : 0, (shift ? shift[13] : 0) + up2 * 2, 0), VP0) : VP0, right = [Math.cos(Y), 0, Math.sin(Y)], upv = [V[1], V[5], V[9]];
     const outAt = C.out ? (street.glows.find((q) => q[4] === C.out[2]) || [0, 0, 0]).slice(0, 3) : [0, 0, 0], wm = g.warm * fl;
-    const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: g.sky, uGround: g.ground, uSunDir: street.h.sun, uSun: g.sun, uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: g.lampC.map((q) => q * wm), uOut: out, uOutAt: outAt, uFogC: g.fogC, uFog: g.fog, uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([Math.sin(g.glow), 0.28, -Math.cos(g.glow)]), uZenith: g.zenith, uHorizon: g.horizon, uNight: g.night, uCloud: g.cloud, uCloudC: g.cloudC, uDisc: g.disc, uGlowAz: g.glow, uHillH: g.hillH, uHillK: g.hillK, uHillC: g.hillC, uDeep: g.deep, uWind: calm.matches ? 0 : 1, uSelf: [g.self, g.self, g.self], uRight: right, uUp: upv, uSpot: g.spot, uSpotC: g.spotC, uRain: vivo.rain, uHaze: luz ? (C.haze === undefined ? 0.13 : C.haze) : 0 };
+    const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: g.sky, uGround: g.ground, uSunDir: street.h.sun, uSun: g.sun, uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: g.lampC.map((q) => q * wm), uOut: out, uOutAt: outAt, uFogC: g.fogC, uFog: g.fog, uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([Math.sin(g.glow), 0.28, -Math.cos(g.glow)]), uZenith: g.zenith, uHorizon: g.horizon, uNight: g.night, uCloud: g.cloud, uCloudC: g.cloudC, uDisc: g.disc, uGlowAz: g.glow, uHillH: 0, uHillK: g.hillK, uHillC: g.hillC, uDeep: g.deep, uWind: calm.matches ? 0 : 1, uSelf: [g.self, g.self, g.self], uRight: right, uUp: upv, uSpot: g.spot, uSpotC: g.spotC, uRain: vivo.rain, uHaze: luz ? (C.haze === undefined ? 0.13 : C.haze) : 0 };
+    // the room with all that grows in it, and behind it the country and the sky; a mirror needs fewer leaves
+    const share = () => (E.over ? 0.35 : level ? 1 : 0.6), plants = (q) => { street.draw(q); if (!dry) green.draw(q, share()); }, beyond = (q) => { if (!dry) green.land(q, share()); world.sky(q); };
     const gl = E.gl; last4 = VP; let warm = [], lights = [];
     if (life) {   // everybody else: they move, look up, wave, and never stand between the visitor and what they came to see
       const st2 = STOPS[stop], here = st2.thing && Math.abs(s - st2.s) < 2.6 ? [st2.thing, st2.perch] : s < 3 ? [STOPS[0].perch] : bird.t === 1 && Math.abs(-bird.p[2] - s) < 6 ? [bird.p] : [];
@@ -305,25 +307,25 @@
     let sunny = false; if (luz && !dry) {
       // first what the light sees of all that moves, then the room as the shining things see it, then the floor's mirror
       const sd = street.h.sun, k = step(0.12, 0.6, g.sun[0]) * (era === HALL ? 0.8 : 1); sunny = luz.shadows(sd, eye, Y, k, () => { if (life) { now.cast = true; life.draw(now); now.cast = false; } tell(); extra(); doors(); owl(); });
-      const spare = () => { if (level < 2) return; const st3 = STOPS[stop], at = near2 > 0.5 && st3.thing ? [st3.thing[0] * 0.75, st3.thing[1] + 0.35, st3.thing[2] + 0.3] : [eye[0], eye[1], eye[2] - 1.2]; luz.look(view, at, () => { street.draw(view); papers(); doors(); if (street.h.water) world.sea(view, street.h.water); world.sky(view); }); };
+      const spare = () => { if (level < 2) return; const st3 = STOPS[stop], at = near2 > 0.5 && st3.thing ? [st3.thing[0] * 0.75, st3.thing[1] + 0.35, st3.thing[2] + 0.3] : [eye[0], eye[1], eye[2] - 1.2]; luz.look(view, at, () => { plants(view); papers(); doors(); if (street.h.water) world.sea(view, street.h.water); beyond(view); }); };
       if (!luz.full) for (let i = 0; i < 6; i++) spare(); else if (++shot % 3 === 0) spare();
       const w = street.h.water, pool = w && Math.min(Math.abs(eye[0] - w[0]), Math.abs(eye[0] - w[2])) < 14 ? w[4] : null, shine = pool !== null ? 0.8 : Math.max(C.mirror || 0, vivo.rain * 0.7);
-      luz.mirror(view, pool !== null ? pool : floor(s), shine, () => { street.draw(view); papers(); tell(); extra(); doors(); if (life) { now.cast = true; life.draw(now); now.cast = false; } owl(); world.sky(view); });
+      luz.mirror(view, pool !== null ? pool : floor(s), shine, () => { plants(view); papers(); tell(); extra(); doors(); if (life) { now.cast = true; life.draw(now); now.cast = false; } owl(); beyond(view); });
     }
     if (luz) luz.begin(); else gl.viewport(0, 0, canvas.width, canvas.height);
     gl.enable(gl.DEPTH_TEST); gl.clearColor(0.01, 0.015, 0.03, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
-    street.draw(view); papers(); lights = vivo.draw(view, s); if (fiesta) lights.push(...line(view, fl)); extra();
+    plants(view); papers(); lights = vivo.draw(view, s); if (fiesta) lights.push(...line(view, fl)); extra();
     if (life) { now.sunny = sunny; warm = life.draw(now); }
     doors();
     if (!root.caminoTest.bare) flat.shadow(view, M.all(M.move(bird.p[0], (flying ? 0.09 : bird.p[1]) + 0.006, bird.p[2]), M.rx(-Math.PI / 2), scale3(flying ? 0.7 : 0.42, flying ? 0.7 : 0.42)), (flying ? 0.30 : 0.62) * (sunny ? 0.7 : 1));
     owl(); if (lo > 0.02) flat.lantern(Object.assign({}, view), M.all(M.move(...bird.lp), M.ry(bird.turn)), lo * fl);
-    if (street.h.water) world.sea(view, street.h.water); world.sky(view);
+    if (street.h.water) world.sea(view, street.h.water); beyond(view);
     if (luz && C.beams && level > 0) { const k = clamp(g.sun[0] * 0.5, 0, 1) * (1 - vivo.rain) * (C.beamK || 1); if (k > 0.03) flat.beams(view, C.beams, C.beamDir || street.h.sun, g.sun.map((q) => q * 0.055 * k)); }
     if (life && !calm.matches) warm = warm.concat(life.air(now)); vivo.wet(view, eye); warm = warm.concat(lights);
     const hal = street.glows.map((g) => ({ p: [g[0], g[1], g[2]], s: g[3] * 1.7, c: [1.0, 0.50, 0.17], a: (C.out && g[4] === C.out[2] ? 1 - out : 1) * wm * 0.85 })).concat({ p: [lamp[0], lamp[1] - 0.04, lamp[2]], s: 0.62, c: [1, 0.5, 0.17], a: 0.75 * lo * fl }).concat(warm).filter((g) => g.a > 0.02 && g.p[2] < eye[2] + 1); flat.halos(view, hal);
     if (luz && !dry) {
       const sd = street.h.sun, c = M.at(VP, [eye[0] + sd[0] * 100, eye[1] + sd[1] * 100, eye[2] + sd[2] * 100]), sx = c[0] / c[3] * 0.5 + 0.5, sy = c[1] / c[3] * 0.5 + 0.5, seen = c[3] > 0 ? step(1.6, 1.0, Math.max(Math.abs(sx - 0.5), Math.abs(sy - 0.5)) * 2) : 0, th = STOPS[stop].thing;
-      luz.end({ glow: 0.030 + 0.045 * g.night + 0.012 * dawn, knee: g.night > 0.5 ? 0.7 : 1.7, rays: level > 1 ? seen * g.disc * (1 - vivo.rain) * 0.5 : 0, sun: [sx, sy], focus: th ? Math.hypot(th[0] - eye[0], th[1] - eye[1], th[2] - eye[2]) + 0.35 : 1, open: level > 1 && th ? near2 * near2 * 0.85 : 0, near: 0.08, far: 220, still: calm.matches });
+      luz.end({ glow: 0.030 + 0.045 * g.night + 0.012 * dawn, knee: g.night > 0.5 ? 0.7 : 1.7, rays: level > 1 ? seen * g.disc * (1 - vivo.rain) * 0.5 : 0, sun: [sx, sy], focus: th ? Math.hypot(th[0] - eye[0], th[1] - eye[1], th[2] - eye[2]) + 0.35 : 1, open: level > 1 && th ? near2 * near2 * 0.85 : 0, near: 0.08, far: FAR, still: calm.matches });
     }
 
     // what can be touched: the browser's own buttons, laid over the picture

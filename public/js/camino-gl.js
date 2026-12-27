@@ -234,11 +234,6 @@ void main() {
   vec3 c = mix(uDeep * (uSky + uSun * .5), sky, f) + (pow(max(0., dot(r, uSunDir)), 260.) * 9. + pow(max(0., dot(r, uSunDir)), 26.) * .22) * (uSun + uDisc * vec3(.9, .7, .45)) * f * 3. + lampAt(vP) * f * .4;
   o = vec4(film(fog(c, vP)), 1);
 }`;
-  const PALM_V = HEAD + `
-layout(location=0) in vec3 p; layout(location=1) in vec2 t; layout(location=2) in vec4 at; uniform mat4 uVP; uniform float uP, uTime; out vec3 vP; out vec2 vT;
-void main() { float a = at.w * 2.4, c = cos(a), s = sin(a); vec3 q = p / uP; float r = length(q); q = vec3(q.x * c - q.z * s, q.y, q.x * s + q.z * c); q.xy += vec2(.10, .05) * r * r * .25 * (sin(uTime * 1.1 + at.w * 2. + q.x) + .4 * sin(uTime * 2.7 + q.z * 2.)); vP = q + at.xyz; vT = t; gl_Position = uVP * vec4(vP, 1); }`;
-  const PALM_F = HEAD + LIGHT + `
-in vec3 vP; in vec2 vT; uniform vec3 uDawnC; out vec4 o; void main() { vec3 n = normalize(cross(dFdx(vP), dFdy(vP))), c = mix(vec3(.035, .085, .018), vec3(.12, .19, .05), vT.x) * vT.y * 1.3; float b = abs(dot(n, uSunDir)); if (uFine > .5) c += c * vec3(1.3, 1.1, .2) * 1.6 * pow(max(0., dot(normalize(vP - uEye), uSunDir)), 3.); o = vec4(film(fog(c * (uSky * (.55 + .45 * abs(n.y)) + uGround * .5 + uSun * b * .8 + uDawnC * (.35 + .65 * abs(n.z)) + lampAt(vP) * .5), vP)), 1); }`;
   // flat pieces: 0 a sheet with writing, 1 the flag, 2 a halo of light, 3 a soft shadow
   const FLAT_V = HEAD + `
 layout(location=0) in vec2 g; uniform mat4 uVP, uAt; uniform int uKind; uniform float uTime, uSize, uCurl; uniform vec3 uMid, uRight, uUp; out vec2 vG; out vec3 vP, vN;
@@ -280,7 +275,9 @@ void main() {
     const buf = (data, target) => { const b = gl.createBuffer(); gl.bindBuffer(target || gl.ARRAY_BUFFER, b); gl.bufferData(target || gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; };
     const attr = (i, n, type, norm, stride, off, div) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, norm, stride, off); if (div) gl.vertexAttribDivisor(i, div); };
     // a file of ours: its length, a JSON header, then the buffers one after the other
-    const open = (ab) => { const n = new DataView(ab).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 4, n))); let o = 4 + n; h.bufs = h.sizes.map((s) => { const b = new Uint8Array(ab, o, s); o += s + (-s & 3); return b; }); return h; };
+    // a shape file keeps each byte as its difference from the point before, column by column (scripts/camino/apretar.py)
+    const unpack = (b, st) => { const r = new Uint8Array(b.length), n = Math.floor(b.length / st); for (let j = 0, k = 0; j < st; j++) for (let i = 0, v = 0, q = j; i < n; i++, q += st) r[q] = v = v + b[k++] & 255; for (let i = n * st; i < b.length; i++) r[i] = b[i]; return r; };
+    const open = (ab) => { const n = new DataView(ab).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 4, n))); let o = 4 + n; h.bufs = h.sizes.map((s, i) => { const b = new Uint8Array(ab, o, s); o += s + (-s & 3); return h.pack && h.pack[i] ? unpack(b, h.pack[i]) : b; }); return h; };
     const E = { gl, M, prog, buf, attr, open, HEAD, LIGHT, SHADE, base: { uClip: -999 }, over: null };
 
     E.leo = (ab) => {
@@ -315,14 +312,14 @@ void main() {
 
     // The programs are made once; each era brings its shapes, its light and the pictures it is made of, and gives them back.
     E.world = () => {
-      const Q = prog(STREET_V, STREET_F), Y = prog(SKY_V, SKY_F), PP = prog(PALM_V, PALM_F), SW = prog(SEA_V, SEA_F), nov = gl.createVertexArray(), ONE = M.id();
+      const Q = prog(STREET_V, STREET_F), Y = prog(SKY_V, SKY_F), SW = prog(SEA_V, SEA_F), nov = gl.createVertexArray(), ONE = M.id();
       const g = [], gi = [], NG = 40; for (let j = 0; j <= NG; j++) for (let i = 0; i <= NG; i++) g.push(i / NG, j / NG); for (let j = 0; j < NG; j++) for (let i = 0; i < NG; i++) { const a = j * (NG + 1) + i; gi.push(a, a + 1, a + NG + 2, a, a + NG + 2, a + NG + 1); }
       const wv = gl.createVertexArray(); gl.bindVertexArray(wv); buf(new Float32Array(g)); attr(0, 2, gl.FLOAT, false, 0, 0); buf(new Uint16Array(gi), gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null);
       const head = (b) => open(b);
       const scene = (h, pics, highs, light, size) => {
         const va = gl.createVertexArray(), s = h.stride, own = []; const keep = (x) => { own.push(x); return x; }; gl.bindVertexArray(va); keep(buf(h.bufs[0]));
         attr(0, 3, gl.SHORT, false, s, 0); attr(1, 1, gl.UNSIGNED_SHORT, false, s, 6); attr(2, 3, gl.BYTE, true, s, 8); attr(3, 2, gl.SHORT, false, s, 12); attr(4, 2, gl.UNSIGNED_SHORT, true, s, 16); attr(5, 4, gl.UNSIGNED_BYTE, true, s, 20); attr(6, 4, gl.UNSIGNED_BYTE, true, s, 24); keep(buf(h.bufs[1], gl.ELEMENT_ARRAY_BUFFER));
-        const pv = gl.createVertexArray(), k = h.cstride; if (h.palms.length) { gl.bindVertexArray(pv); keep(buf(h.bufs[2])); attr(0, 3, gl.SHORT, false, k, 0); attr(1, 2, gl.UNSIGNED_BYTE, true, k, 6); keep(buf(new Float32Array(h.palms.flat()))); attr(2, 4, gl.FLOAT, false, 0, 0, 1); keep(buf(h.bufs[3], gl.ELEMENT_ARRAY_BUFFER)); } gl.bindVertexArray(null);
+        gl.bindVertexArray(null);
         const A = stack(pics, size, gl.RGBA8, gl.RGBA), B = stack(highs, size, gl.R8, gl.RED); let LT = light && texture(gl.TEXTURE_2D, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, light), gl.CLAMP_TO_EDGE); if (LT) { gl.bindTexture(gl.TEXTURE_2D, LT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); }
         return {
           h, glows: h.glows,
@@ -330,11 +327,10 @@ void main() {
           draw(view, at, part, open2) {
             bind(0, gl.TEXTURE_2D_ARRAY, A); bind(1, gl.TEXTURE_2D_ARRAY, B); if (LT) bind(2, gl.TEXTURE_2D, LT); if (!at || !open2) gl.enable(gl.CULL_FACE);
             Q.use(Object.assign({}, view, { uP: h.P, uUV: h.UV, uPic: 0, uHigh: 1, uLM: 2, uAt: at || ONE, uRel: h.rel, uWet: h.wet })); gl.bindVertexArray(va); const [from, n] = part || [0, h.idx]; gl.drawElements(gl.TRIANGLES, n, h.wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, from * (h.wide ? 4 : 2)); gl.disable(gl.CULL_FACE);
-            if (h.palms.length && !at) { PP.use(Object.assign({}, view, { uP: h.CP })); gl.bindVertexArray(pv); gl.drawElementsInstanced(gl.TRIANGLES, h.cidx, gl.UNSIGNED_SHORT, 0, h.palms.length); }
           },
           // the same light, finer, when it has come
           light(pic) { if (Math.max(pic.width, pic.height) > gl.getParameter(gl.MAX_TEXTURE_SIZE)) return; const t = texture(gl.TEXTURE_2D, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, pic), gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.deleteTexture(LT); LT = t; },
-          drop() { own.forEach((b) => gl.deleteBuffer(b)); gl.deleteVertexArray(va); gl.deleteVertexArray(pv); [A, B, LT].forEach((t) => t && gl.deleteTexture(t)); },
+          drop() { own.forEach((b) => gl.deleteBuffer(b)); gl.deleteVertexArray(va); [A, B, LT].forEach((t) => t && gl.deleteTexture(t)); },
         };
       };
       return {

@@ -4,7 +4,7 @@ rnd.seed(2000)
 mats(ground=('sand', 3.2, 1.6, 0), stone=('stone', 2.2, 2.0), plas=('boards', 1.7, 1.5), tile=('iron', 1.1, 2.6), earth=('grass', 4.0, 1.4), wood=('planks', 1.5, 1.4))
 ST.update(sun=(-.62, .36, -.60), roofs=False, door=(-.2, 42.0, 0, 0)); BO, IRON = PLAS, TILE
 FAR[0] = lambda p, lay: .06 if lay == EARTH and np.ptp(p[:, 0]) > 8 else .4 if abs(p[:, 0]).min() > 8.5 or p[:, 1].min() > 46 or p[:, 2].min() > 3.8 else 1.0
-ground(-3, 3, -10, 48, 0, COB, '#f0ddba', 2.0, 0, lambda x, y: .02 * math.sin(x * 1.7 + y) * (abs(x) < 2.9)); ground(3, 9, -10, 48, .01, EARTH, '#d9e29c', 3); ground(-9, -3, -10, 48, .0, EARTH, '#d9e29c', 3); [ground(a, b, c, d, -.04, EARTH, '#c4d488', 40) for a, b, c, d in ((-70, -9, -30, 120), (9, 70, -30, 120), (-9, 9, 48, 120), (-9, 9, -30, -10))]
+ground(-3, 3, -10, 48, 0, COB, '#f0ddba', 2.0, 0, lambda x, y: .02 * math.sin(x * 1.7 + y) * (abs(x) < 2.9)); ground(3, 9, -10, 48, .01, EARTH, '#b6c28c', 3); ground(-9, -3, -10, 48, .0, EARTH, '#b6c28c', 3); [ground(a, b, c, d, -.04, EARTH, '#c4d488', 40) for a, b, c, d in ((-70, -9, -30, 120), (9, 70, -30, 120), (-9, 9, 48, 120), (-9, 9, -30, -10))]
 def house(x0, x1, y0, y1, h, rise, tint, trim, holes, side, roofc, porch=0, fz=.16):
     """a wooden house beside the way; side 1 = on the right; holes in its front"""
     f = x0 if side > 0 else x1
@@ -24,7 +24,7 @@ box((PF - .11, SY0, 2.48), (PF + .01, SY1, 2.62), WOOD, '#2f7fb0', 30)
 for i in range(38): y = SY0 + .25 + i * .5; quad([(PF + .02, y - .25, 2.50), (PF + .02, y, 2.28), (PF + .02, y + .25, 2.50)], FLAT, ('#2f7fb0', '#f7f2e2')[i % 2], 20)
 sheet('escuela', (PF + .415, 15.9, 2.86), 2.4, .36, 'e', 0, 0); box((PF + .33, 14.6, 2.66), (PF + .40, 17.2, 3.06), WOOD, '#1c4f7c', 20); sheet('letras', (SX + .02, 23.2 - 2.0, FZ + 2.45), 2.6, .325, 'e', 0, 0)
 # 1: a sapling with its stake
-prop('watering_can_metal_01', (2.35, 7.6, 0), 30, .36, tris=900); lathe((2.95, 8.4, -.01), [(.62, .0), (.5, .08), (.2, .10), (.01, .10)], COB, '#b08a5c', 0, 18, True); pipe([(2.95, 8.4, .05), (2.98, 8.4, .8), (2.94, 8.4, 1.35)], .022, BARK, '#8f7a5c', 0, 7); pipe([(3.12, 8.45, .0), (3.12, 8.45, 1.2)], .02, WOOD, '#c9a06c', 0, 6); [leafy((2.95 + a, 8.4 + b, 1.25 + c), .24, '#5fa03c', 90, .075, 1, 7 + i, True) for i, (a, b, c) in enumerate(((0, 0, .22), (.17, .05, .02), (-.15, -.08, .06), (.02, .14, -.12)))]
+prop('watering_can_metal_01', (2.35, 7.6, 0), 30, .36, tris=900); lathe((2.95, 8.4, -.01), [(.62, .0), (.5, .08), (.2, .10), (.01, .10)], COB, '#b08a5c', 0, 18, True); pipe([(3.12, 8.45, .0), (3.12, 8.45, 1.2)], .02, WOOD, '#c9a06c', 0, 6); grown('retono', (2.95, 8.4, .06), 1.75, .6)
 for i in range(9): a = i * .7; prop('stone_01', (2.95 + .66 * math.cos(a), 8.4 + .66 * math.sin(a), -.03), i * 50, .11, tris=110)
 # 2: the first-aid box on the gallery bench
 def bench(x, y, l, col, z=FZ):
@@ -60,6 +60,7 @@ sack((3.35, 22.55, 0), .36, .5); sack((3.3, 23.1, 0), .36, .48, '#e6dcc4')
 # 5: a desk in the yard, a name on a paper
 prop('SchoolDesk_01', (-2.75, 34.2, 0), 90, .76, tris=1000); prop('SchoolChair_01', (-3.35, 34.2, 0), 90, .84, tris=900); sheet('acta', (-2.72, 34.18, .772), .27, .36, 'up', 86, 0); pipe([(-2.62, 34.44, .775), (-2.76, 34.47, .775)], .005, FLAT, '#1c3f73', 120, 6, True)
 box((-3.9, 32.0, 0), (-3.5, 35.8, .42), STONE, '#e0cda6', skip='b')
+for i, (x, y) in enumerate(((7.6, 3.6), (8.8, 6.2), (-8.6, 0.8), (7.9, 34.4), (-7.8, 40.6), (-8.8, 42.2))): grown('platano', (x, y, 0), .95 + .12 * (i % 3), i * 1.3, (.9, .95, .8))   # plantains, as in every yard
 # ---------- yard: swing tree, fence of pickets, hopscotch, street behind ----------
 tree((5.4, 13.0, 0), 5.4, 2.5, '#4f8a35', 1, 430); tree((-6.4, 5.0, 0), 4.6, 2.0, '#c9542a', 2, 460); tree((5.6, 36.5, 0), 4.8, 2.1, '#4f8a35', 3, 350); tree((-6.6, 37.5, 0), 4.6, 2.0, '#5d9a3c', 4, 320)
 pipe([(5.4, 13.0, 3.2), (3.7, 12.0, 3.35)], .06, BARK, '#8f7a5c', 0, 7); [pipe([(3.95 + s * .02, 12.15 + s * .22, 3.3), (3.95, 12.15 + s * .22, .55)], .010, FLAT, '#c9b48c', 0, 4) for s in (-1, 1)]; box((3.82, 11.88, .52), (4.08, 12.42, .56), WOOD, '#c8322a', 40)

@@ -6,10 +6,10 @@ ST.update(sun=(-.62, .38, -.62), roofs=False, door=(0, 43.4, .54, 0), fill=.26, 
 FAR[0] = lambda p, lay: .06 if lay == GR and np.ptp(p[:, 0]) > 8 else .35 if abs(p[:, 0]).min() > 9 or p[:, 1].min() > 46 or p[:, 2].min() > 6 else 1.0
 FL, W, H, Y0, Y1 = .54, 4.2, 4.9, 6.2, 47.0; WH, ST2 = '#f1ead9', '#e0cfa8'
 # ---------- the square before it, the steps, and the ramp beside them ----------
-ground(-7, 7, -10, 4.4, 0, SL, '#d9d0bd', 2.8); [ground(a, b, c, d, -.03, GR, '#c9da92', 26) for a, b, c, d in ((-60, -7, -40, 90), (7, 60, -40, 90), (-7, 7, -40, -10), (-7, 7, 49, 90))]
+ground(-7, 7, -10, 4.4, 0, SL, '#d9d0bd', 2.8); [ground(a, b, c, d, -.03, GR, '#afbf88', 26) for a, b, c, d in ((-60, -7, -40, 90), (7, 60, -40, 90), (-7, 7, -40, -10), (-7, 7, 49, 90))]
 for i in range(4): box((-W, 4.4 + i * .45, 0), (W if i == 9 else 2.0, Y0 + .01, .135 * (i + 1)), STONE, '#eadfc4', 40, skip='bn')
 box((-W - .5, 4.2, 0), (-W, Y0, 1.0), STONE, '#eadfc4', skip='b')
-[ground(a, b, 4.4, 50, -.03, GR, '#c9da92', 2.8) for a, b in ((-7, -W), (W, 7))]; ground(-W, W, 44, 50, -.03, GR, '#c9da92', 4)
+[ground(a, b, 4.4, 50, -.03, GR, '#afbf88', 2.8) for a, b in ((-7, -W), (W, 7))]; ground(-W, W, 44, 50, -.03, GR, '#afbf88', 4)
 # ---------- the hall ----------
 for i in range(14): [quad([(-W + j * 2.1, Y0 + i * 3, FL), (-W + (j + 1) * 2.1, Y0 + i * 3, FL), (-W + (j + 1) * 2.1, min(Y1, Y0 + (i + 1) * 3), FL), (-W + j * 2.1, min(Y1, Y0 + (i + 1) * 3), FL)], COB, '#fff4de', 170) for j in range(4)]
 HO = [(2.2 + i * 3.4, 2.4, 3.7, 0, True) for i in range(11)]; ST['area'] = [((s * (W + .2), Y0 + a, FL + 2.0), 2.2, 3.2, (-s, 0, -.25)) for a, *_ in HO for s in (-1, 1)]
