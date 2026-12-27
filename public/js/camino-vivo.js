@@ -42,13 +42,6 @@
     // ---------- the pieces, room by room: cue = [sentence, how far into it] of the guide's text ----------
     const seal = (name, y0, h, cue, x, y, z) => ({ cue, dur: 1.6, end: 1.6, sheet: { [name]: (u) => ({ ink: [y0, h, 1, u > 0.62 ? 1.01 : 0] }) }, draw(u) { if (u < 0 || u > 1.6) return; const h2 = u < 0.6 ? 0.30 * (1 - sm(0.1, 0.6, u)) : 0.34 * sm(0.8, 1.5, u), P = at(x, y, z + h2); disc(P, 0, 0, 0.012, 0.036, 0.024, hex('#5b3a22')); rod(P, [0, 0, 0.024], [0, 0, 0.09], 0.012, hex('#7a5330')); disc(P, 0, 0, 0.098, 0.021, 0.03, hex('#7a5330')); }, snd: [[0.6, 'v-sello', 1.2]] });
     const PIECES = {
-      'ocupacion-haitiana': {
-        1: { cue: [1, 0.6], dur: 1.6, end: 1.6, draw(u) { if (u < 0) return; const h = drop(u, 0.5); key(M.all(at(-3.25, 8.62, 1.165 + h, 196 + h * 260)), hex('#8a744e')); glint(-3.22, 8.5, 1.2, 0.8 * sm(0.4, 0.6, u) * (1 - sm(0.8, 1.6, u))); }, snd: [[0.42, 't-llave', 1.2]] },
-        2: { cue: [2, 0.3], dur: 5, end: 5, draw(u) { [[2.86, 14.35, 0.3], [2.83, 14.62, 0.26], [2.87, 15.3, 0.28], [2.84, 15.52, 0.22]].forEach((q, i) => sprout(q[0], q[1], 0.60, sm(i * 0.6, 3 + i * 0.6, u), q[2])); }, snd: [[0.1, 't-brillo', 0.6]] },
-        3: { cue: [2, 0], dur: 3.4, end: 3.4, draw(u) { [[-2.9, 25.7], [-2.2, 25.8], [-1.5, 25.9]].forEach((q, i) => { const v = u - i * 0.9; if (v <= 0) return; const k = v < 0.3 ? 0 : v < 0.6 ? 0.5 : 1; const P = at(q[0], q[1], -0.28 * k + 0.55 * (1 - sm(0, 0.25, v))); rod(P, [0, 0, 0], [0, 0, 1.05], 0.032, WOOD, DULL); box(P, 0, 0, 0.98, 0.075, 0.075, 0.08, hex('#a3261f')); }); }, snd: [0.3, 0.6, 1.2, 1.5, 2.1, 2.4].map((t) => [t, 'v-madera', 1]) },
-        4: written('acte', [1, 0.2], 7, 0.31, 0.60, 11),
-        5: { ...written('juramento', [1, 0], 6.5, 0.40, 0.52, 8), glow: [-3.95, 38.3, 1.24, 0.9] },
-      },
       republica: {
         1: written('constitucion', [1, 0], 9, 0.34, 0.62, 18),
         2: { cue: [1, 0.3], dur: 1.6, end: 1.6, draw(u) { if (u <= 0) return; const h = drop(u, 0.45), P = at(3.02, 16.05, 0.635 + h); flat.solid(view, M.all(P, M.rz(h * 5), scale(0.11, 0.11, 0.11)), 'ring', IRON, SMOOTH); glint(3.02, 16.05, 0.7, 0.7 * sm(0.4, 0.5, u) * (1 - sm(0.6, 1.5, u)), 0.4); }, snd: [[0.42, 't-hierro', 1.1]] },

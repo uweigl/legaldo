@@ -24,19 +24,6 @@
   const gulls = (x, s, y, n, r, o) => Array.from({ length: n }, (_, i) => N({ m: 'vuela', act: 'glide', x, s, y: y + rnd(i) * 1.6, rad: r * (0.7 + 0.6 * rnd(i + 5)), i, k: 2.1, top: '#f4f1ea', low: '#cfd3d6', x2: '#f7f5ef', hair: '#53585e', ...o }));
   const flies = (x, s, y, n, cols, o) => Array.from({ length: n }, (_, i) => N({ m: 'mariposa', act: 'flutter', x, s, y, i, k: 1.35, top: cols[i % cols.length], ...o }));
   const ERAS = {
-    'ocupacion-haitiana': {
-      cast: () => [
-        N({ ...woman(2.1, 10, 0, 'walk', { way: [[2.1, 12], [2.0, 2.4]], v: 0.55, top: '#e6dcc6', low: '#5f6f7c', skin: 0, wear: ['panuelo', 'canasta'], x2: '#efe6d0', carry: 1, say: 'buenas' }), m: 'dama' }),
-        N({ m: 'gato', act: 'cat', x: -3.42, s: 2.6, y: 0.155, yaw: 0.9, top: '#6d6259', low: '#efe6d6', r: 0.35, say: 'gato', snd: 'v-gato' }),
-        man(-6.1, 27.6, O0 - 0.6, 'hoe', { hold: ['azada'], ...HAT, top: '#efe6d2', low: '#6a5844', skin: 3, say: 'siembra', snd: 'v-azada' }), woman(-7.6, 28.6, 0.5, 'talk', { top: '#c98a4a', low: '#7a4a34', skin: 1, wear: ['panuelo'], x2: '#efe6d0' }), kid(man(-6.9, 29.2, 0.3, 'talk', { t: 1, top: '#e6dcc4', low: '#6d5a44', skin: 3 })),
-        N({ m: 'burro', act: 'donkey', x: 3.1, s: 24.2, yaw: -0.7, top: '#857468', low: '#e8dfce', wear: ['arganas'], x2: '#8a5a34', r: 0.9, snd: 'v-burro' }),
-        man(4.12, 30.9, O0, 'sit', { y: 0.22, seat: 0.47, top: '#4a5058', low: '#33302c', skin: 0, hair: '#8d8780', in: 1, say: 'tinta' }), N({ ...woman(4.2, 28.6, 0.35, 'talk', { y: 0.22, top: '#efe4cc', low: '#8a4a3a', skin: 4, wear: ['panuelo'], x2: '#d9b45c', in: 1 }), m: 'dama' }),
-        hen(2.6, 34.2), hen(3.1, 34.9, { top: '#efe6d4', low: '#cfc4ae', x2: '#f4eee0' }),
-        man(-5.44, 37.6, E0 + 0.25, 'sit', { y: 0.2, seat: 0.48, top: '#e9e2d2', low: '#3a3430', skin: 0, in: 1, say: 'velada' }), man(-5.44, 38.55, E0, 'sit', { y: 0.2, seat: 0.48, t: 1.4, top: '#8a5a44', low: '#33302c', skin: 1, in: 1 }), man(-5.44, 39.5, E0 - 0.25, 'sit', { y: 0.2, seat: 0.48, t: 2.6, top: '#5f6b74', low: '#3a3430', skin: 4, in: 1 }),
-        ...flock(0.2, 15.2, 5),
-      ],
-      air: [[1, 40, [-9, 0.3, -34], [9, 2.4, -20], [1, 0.95, 0.75], 0.5], [2, 22, [-9, 0.3, -52], [9, 2.2, -36], [0.9, 1, 0.35], 1]],
-    },
     republica: {
       cast: () => [
         man(1.7, 25, 0, 'walk', { way: [[1.75, 30.5], [1.55, 17]], v: 0.62, hold: ['farol'], arm: 1, ...HAT, top: '#d9d2c0', low: '#3f352c', skin: 1, say: 'sereno', glow: HAND(-0.175) }),
@@ -154,16 +141,16 @@
       // the finale: people of every room have come out into the hall, each group between two doors, clear of the way
       fiesta: { cast: () => [
         woman(2.1, 3.62, 0.36, 'greet', { top: '#2f5f52', low: '#2f5f52', skin: 1, hair: '#2a1c14', wear: ['mono'], in: 1, say: 'museo' }), man(-3.32, 3.1, E0, 'sit', { seat: 0.44, top: '#efe8d6', low: '#6a5a44', skin: 2, hair: '#d8d4cc', wear: ['pelo'], in: 1, say: 'descanso' }),
-        N({ ...woman(-2.9, 8.0, 0.5, 'clap', { top: '#e6dcc6', low: '#5f6f7c', skin: 0, wear: ['panuelo'], x2: '#efe6d0', in: 1 }), m: 'dama' }), man(-1.25, 8.4, 0.35, 'greet', { ...HAT, top: '#efe6d2', low: '#6a5844', skin: 3, in: 1 }), man(1.3, 5.0, -0.45, 'clap', { top: '#f2ecdc', low: '#4a3c30', skin: 1, in: 1 }),
+        man(1.3, 5.0, -0.45, 'clap', { top: '#f2ecdc', low: '#4a3c30', skin: 1, in: 1 }),
         N({ ...woman(2.7, 11.2, -0.4, 'greet', { top: '#f0e4c8', low: '#b0432f', skin: 1, wear: ['panuelo'], x2: '#e0b04a', in: 1 }), m: 'dama' }), man(1.3, 11.8, -0.4, 'clap', { t: 1, ...HAT, top: '#d8c9a8', low: '#5a4632', skin: 0, in: 1 }), modern(2.2, 12.0, -0.3, 'talk', { top: '#e6b84a', low: '#31425c', skin: 3, wear: ['afro'], in: 1, say: 'puertas' }),
         woman(-1.3, 15.2, 0.4, 'greet', { top: '#5d6b72', low: '#5d6b72', skin: 2, wear: ['mono'], in: 1 }), man(-2.6, 15.3, 0.4, 'talk', { ...HAT, top: '#cfc7b4', low: '#cfc7b4', skin: 0, in: 1 }), N({ m: 'gato', act: 'cat', x: -2.3, s: 14.4, yaw: 0.7, top: '#d08a44', low: '#f7efe0', in: 1, r: 0.35, say: 'gato', snd: 'v-gato' }),
         man(3.3, 18.4, -0.8, 'guitar', { stand: 1, hold: ['guitarra'], ...HAT, top: '#f2ecdc', low: '#3f4a52', skin: 2, in: 1, snd: 'v-guitarra' }), woman(1.3, 18.6, -0.4, 'clap', { top: '#e0a63c', low: '#e0a63c', dots: '#fff4d8', skin: 1, wear: ['panuelo'], x2: '#c8322a', in: 1 }),
         man(-3.3, 21.6, 0.6, 'clap', { t: 0.4, wear: ['pelo', 'casco'], x2: '#f2c21a', top: '#4d7fa6', low: '#53606b', skin: 1, in: 1 }), kid(woman(-1.75, 22.6, 0.4, 'cheer', { top: '#f4f0e4', low: '#8a6a44', skin: 3, wear: ['trenzas'], x2: '#c8322a', in: 1 })), woman(-2.6, 22.3, 0.4, 'greet', { top: '#8a4a8c', low: '#8a4a8c', dots: '#f4dff0', skin: 1, wear: ['mono'], in: 1 }),
         kid(man(2.5, 24.9, -0.4, 'cheer', { t: 0.8, top: '#2a7fc0', low: '#c8602c', skin: 1, wear: ['pelo', 'gorra'], x2: '#f0b429', in: 1 })), man(3.3, 25.4, -0.6, 'clap', { t: 0.9, top: '#8fc24a', low: '#5a4c40', skin: 2, in: 1 }), modern(1.45, 29.2, -0.5, 'greet', { top: '#f2ede0', low: '#d8743a', dots: '#ffe7c0', skin: 1, wear: ['afro'], x2: '#c8322a', in: 1 }),
         man(-3.3, 28.4, 0.6, 'greet', { top: '#f4f0e6', low: '#2b3a4c', skin: 3, in: 1 }), modern(-1.3, 28.8, 0.4, 'clap', { t: 0.2, top: '#c8452f', low: '#26323c', skin: 2, wear: ['mono'], in: 1 }),
-        man(0, 35, 0, 'dance', { top: '#f4f0e6', low: '#26303a', skin: 1, turn: 1, in: 1 }), woman(0, 35, 0, 'dance', { top: '#d8322a', low: '#d8322a', skin: 4, wear: ['afro'], turn: -1, in: 1 }), woman(1.9, 34.6, -0.4, 'clap', { t: 0.5, top: '#8a6ab0', low: '#8a6ab0', dots: '#efe4ff', skin: 1, hair: '#d4d0c8', wear: ['mono'], in: 1 }), kid(woman(-1.9, 34.8, 0.4, 'cheer', { t: 1.4, top: '#e2527a', low: '#e2527a', skin: 0, wear: ['trenzas'], x2: '#ffe27a', in: 1 })),
+        man(0, 31.6, 0, 'dance', { top: '#f4f0e6', low: '#26303a', skin: 1, turn: 1, in: 1 }), woman(0, 31.6, 0, 'dance', { top: '#d8322a', low: '#d8322a', skin: 4, wear: ['afro'], turn: -1, in: 1 }), woman(1.9, 31.2, -0.4, 'clap', { t: 0.5, top: '#8a6ab0', low: '#8a6ab0', dots: '#efe4ff', skin: 1, hair: '#d4d0c8', wear: ['mono'], in: 1 }), kid(woman(-1.9, 31.4, 0.4, 'cheer', { t: 1.4, top: '#e2527a', low: '#e2527a', skin: 0, wear: ['trenzas'], x2: '#ffe27a', in: 1 })),
         ...flies(0, 16, 2.6, 4, ['#f0b429', '#f6f0dc', '#e06a3a']),
-      ], air: [[1, 90, [-1.6, 0.3, -33], [1.6, 4.4, 1], [1, 0.95, 0.75], 0.9], [0, 22, [-2.6, 0, -36], [2.6, 4.6, 0], [0.92, 0.62, 0.12], 1], [0, 22, [-2.6, 0, -36], [2.6, 4.6, 0], [0.85, 0.28, 0.12], 1], [0, 18, [-2.6, 0, -36], [2.6, 4.6, 0], [0.2, 0.5, 0.3], 1]] },
+      ], air: [[1, 90, [-1.6, 0.3, -33], [1.6, 4.4, 1], [1, 0.95, 0.75], 0.9], [0, 22, [-2.6, 0, -33], [2.6, 4.6, 0], [0.92, 0.62, 0.12], 1], [0, 22, [-2.6, 0, -33], [2.6, 4.6, 0], [0.85, 0.28, 0.12], 1], [0, 18, [-2.6, 0, -33], [2.6, 4.6, 0], [0.2, 0.5, 0.3], 1]] },
     },
     hoy: {
       cast: () => [

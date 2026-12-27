@@ -2,7 +2,7 @@
 // seam, written here as notes and played by small instruments made of arithmetic: a guitar, a bass, a marimba, an
 // accordion, tambora, güira, bongó, claves. No recordings, no library, no tune that exists outside this file, no anthem.
 // The page runs it in a worker (public/js/camino-oido.js); in Node `node scripts/sound-demo.js <folder> musica` writes the
-// WAVs. Notes are [beat, length in beats, pitch as a MIDI number]. The years of 1822 and 1930 stay sober: no dance there.
+// WAVs. Notes are [beat, length in beats, pitch as a MIDI number]. The years of 1930 stay sober: no dance there.
 (function (root) {
   'use strict';
   var SR = 24000, TAU = Math.PI * 2, hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
@@ -43,8 +43,6 @@
   var S = {
     // the hall: a slow six, open strings, room to look round
     vestibulo: [66, 48, 0.55, function (o) { var c = [D, G, Bm, A7, D, Em, G, A7]; o.over(c, 6, [[0, 0], [1, 1, 0.6], [2, 2, 0.6], [3, 3, 0.7], [4, 2, 0.5], [5, 1, 0.5]], function (b, m, v) { o.gtr(b, m, 0.26 * v, -0.25); }); o.tune([[0, 3, 78], [3, 2, 76], [5, 1, 74], [6, 5, 71], [12, 3, 74], [15, 3, 73], [18, 5, 69], [24, 3, 74], [27, 2, 76], [29, 1, 78], [30, 5, 79], [36, 3, 78], [39, 3, 74], [42, 5, 76]], function (b, d, m) { o.mar(b, m, 0.11, 0.3); }); }],
-    // 1822: one guitar and a drum far off; grave, and still walking
-    'ocupacion-haitiana': [58, 32, 0.5, function (o) { var c = [Am, Dm, E7, Am, F, Dm, E7, Am]; o.over(c, 4, [[0, 0], [1, 2, 0.5], [1.5, 3, 0.5], [2, 4, 0.6], [3, 3, 0.45]], function (b, m, v) { o.gtr(b, m, 0.25 * v, -0.2, 0.35); }); o.tune([[0, 2, 76], [2.5, 1.5, 74], [4, 3, 77], [8, 2, 74], [10.5, 1.5, 71], [12, 3.5, 72], [16, 2, 69], [18, 2, 72], [20, 3, 74], [24, 2, 71], [26, 2, 68], [28, 4, 69]], function (b, d, m) { o.gtr(b, m, 0.2, 0.25, 0.4); }); [0, 8, 16, 24].forEach(function (b) { o.drum(b, 0.2); o.drum(b + 2.5, 0.09); }); }],
     // 1844: a waltz for one guitar, that turns to major when it is day
     republica: [92, 48, 0.5, function (o) { var c = [Em, Am, B7, Em, C, G, B7, Em, G, D, Em, C, G, D, G, B7]; o.over(c, 3, [[0, 0], [1, 2, 0.5], [1, 3, 0.45], [2, 3, 0.45], [2, 4, 0.45]], function (b, m, v) { o.gtr(b, m, 0.25 * v, -0.25, 0.4); }); o.tune([[0, 2, 71], [2, 1, 76], [3, 3, 72], [6, 2, 71], [8, 1, 69], [9, 3, 67], [12, 2, 67], [14, 1, 72], [15, 3, 71], [18, 1, 69], [19, 1, 66], [20, 1, 63], [21, 3, 64], [24, 2, 74], [26, 1, 71], [27, 3, 69], [30, 2, 71], [32, 1, 67], [33, 3, 64], [36, 2, 74], [38, 1, 79], [39, 3, 78], [42, 3, 74], [45, 1, 71], [46, 1, 69], [47, 1, 66]], function (b, d, m) { o.gtr(b, m, 0.24, 0.25, 0.5); }); }],
     // 1884 to 1924: a criolla by the harbour, six quick beats, maracas
@@ -68,7 +66,7 @@
   function perico(o, beats, k) { for (var b = 0; b < beats; b += 4) { o.deep(b, 0.26 * k); o.rim(b + 0.5, 0.09 * k); o.rim(b + 1, 0.09 * k); o.slap(b + 1.5, 0.12 * k); o.rim(b + 2, 0.09 * k); o.deep(b + 2.5, 0.14 * k); [3, 3.25, 3.5, 3.75].forEach(function (q, i) { o.slap(b + q, (0.07 + 0.025 * i) * k); }); for (var i = 0; i < 4; i++) { o.guira(b + i, 0.06 * k, 0.4); o.guira(b + i + 0.5, 0.035 * k); o.guira(b + i + 0.75, 0.035 * k); } } }
 
   // loudness by measurement (scripts/sound-demo.js … musica): the pieces sit well under the voice
-  var LEVEL = { 'todos-cuentan': 0.403, 'ciudad-trujillo': 0.24, 'republica': 0.38, 'vestibulo': 0.363, 'ocupacion-haitiana': 0.359, 'codigos': 0.385, 'hoy': 0.427, 'tierra-y-palabra': 0.389, 'trabajo-y-escuela': 0.343, 'la-persona-primero': 0.355, 'fiesta': 0.309 };
+  var LEVEL = { 'todos-cuentan': 0.403, 'ciudad-trujillo': 0.24, 'republica': 0.38, 'vestibulo': 0.363, 'codigos': 0.385, 'hoy': 0.427, 'tierra-y-palabra': 0.389, 'trabajo-y-escuela': 0.343, 'la-persona-primero': 0.355, 'fiesta': 0.309 };
   var api = { rate: SR, names: Object.keys(S), LEVEL: LEVEL, render: function (name) { var q = S[name], o = Band(q[0], q[1]); q[3](o); return o.finish(LEVEL[name] || 1, q[2]); } };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.onmessage = function (e) { if (!S[e.data]) return; var x = api.render(e.data); root.postMessage({ name: e.data, rate: SR, ch: x }, [x[0].buffer, x[1].buffer]); };

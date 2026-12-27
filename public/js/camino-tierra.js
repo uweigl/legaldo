@@ -53,7 +53,6 @@ void main() {
 
   // what the country looks like round each room: ground (its height), how high the land rises and how far off, what stands there
   const PLACES = {
-    'ocupacion-haitiana': { seed: 3, y: -0.35, hill: 26, mount: 120, trees: 190, palms: 0.34, houses: ['bohio', 9], fields: 0.55 },
     republica: { seed: 8, y: -0.5, hill: 20, mount: 95, trees: 150, palms: 0.5, houses: ['bohio', 8], fields: 0.2, from: 74, town: 0.10 },
     codigos: { seed: 12, y: -0.5, hill: 18, mount: 80, trees: 150, palms: 0.7, houses: ['bohio', 6], fields: 0.5 },
     'ciudad-trujillo': { seed: 5, y: -0.6, hill: 16, mount: 90, trees: 60, palms: 0.4, houses: ['casa', 0], fields: 0, from: 70 },
