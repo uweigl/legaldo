@@ -1,332 +1,48 @@
 {
 "hall": {
 "es": {
-"sec": 19.0,
-"at": [
-0.12,
-4.41,
-10.14,
-13.79
-],
-"text": [
-"Bienvenido, bienvenida al museo de las leyes dominicanas.",
-"Son ocho salas y una antesala, y cada una es un pedazo de nuestra historia.",
-"No hace falta saber de derecho: solo mirar y escuchar.",
-"Elija una puerta, o empiece por 1822. Leo va delante."
-]
-},
-"en": {
-"sec": 17.0,
-"at": [
-0.12,
-3.42,
-8.43,
-12.35
-],
-"text": [
-"Welcome to the museum of Dominican laws.",
-"There are eight rooms and an anteroom, and each one is a piece of our history.",
-"You need not know anything about law: just look and listen.",
-"Choose a door, or start in 1822. Leo leads the way."
-]
-},
-"de": {
-"sec": 17.8,
-"at": [
-0.12,
-3.04,
-7.79,
-11.65
-],
-"text": [
-"Willkommen im Museum der dominikanischen Gesetze.",
-"Es hat acht Säle und einen Vorraum, und jeder ist ein Stück unserer Geschichte.",
-"Sie müssen nichts von Recht verstehen: nur schauen und zuhören.",
-"Wählen Sie eine Tür, oder beginnen Sie im Jahr 1822. Leo geht voraus."
-]
-}
-},
-"ocupacion-haitiana-0": {
-"es": {
 "sec": 16.9,
 "at": [
 0.12,
-2.64,
-8.99,
-14.12
+4.41,
+7.72,
+11.37
 ],
 "text": [
-"Antesala: la ocupación haitiana.",
-"Antes de la República hubo 22 años en que toda la isla tuvo un solo gobierno, el de Haití.",
-"Aquí no hay héroes ni villanos de cuento: hay leyes, y gente que las vivió.",
-"Unas la liberaron. Otras no las quiso."
+"Bienvenido, bienvenida al museo de las leyes dominicanas.",
+"Son ocho salas, y cada una es un pedazo de nuestra historia.",
+"No hace falta saber de derecho: solo mirar y escuchar.",
+"Elija una puerta, o empiece por 1844. Leo va delante."
 ]
 },
 "en": {
-"sec": 19.1,
+"sec": 16.2,
 "at": [
 0.12,
-2.8,
-9.54,
-15.72
+3.42,
+7.47,
+11.38
 ],
 "text": [
-"Anteroom: the Haitian occupation.",
-"Before the Republic came 22 years in which the whole island had a single government, that of Haiti.",
-"There are no storybook heroes or villains here: there are laws, and people who lived under them.",
-"Some set people free. Others they did not want."
+"Welcome to the museum of Dominican laws.",
+"There are eight rooms, and each one is a piece of our history.",
+"You need not know anything about law: just look and listen.",
+"Choose a door, or start in 1844. Leo leads the way."
 ]
 },
 "de": {
-"sec": 20.4,
-"at": [
-0.12,
-2.59,
-9.87,
-15.77,
-17.95
-],
-"text": [
-"Vorraum: die haitianische Besatzung.",
-"Vor der Republik lagen 22 Jahre, in denen die ganze Insel eine einzige Regierung hatte, die von Haiti.",
-"Hier gibt es keine Helden und keine Schurken wie im Märchen, sondern Gesetze und Menschen, die mit ihnen lebten.",
-"Manche Gesetze machten frei.",
-"Andere wollte niemand."
-]
-}
-},
-"ocupacion-haitiana-1": {
-"es": {
-"sec": 19.8,
-"at": [
-0.12,
-1.86,
-12.51
-],
-"text": [
-"Mire las llaves de la ciudad.",
-"El 9 de febrero de 1822, el presidente de Haití, Jean-Pierre Boyer, entra en Santo Domingo con miles de soldados, y se las entregan.",
-"No hubo batalla. Desde ese día, y hasta 1844, aquí mandan las leyes de Haití."
-]
-},
-"en": {
-"sec": 19.9,
-"at": [
-0.12,
-2.16,
-13.69
-],
-"text": [
-"Look at the keys of the city.",
-"On 9 February 1822 the president of Haiti, Jean-Pierre Boyer, enters Santo Domingo with thousands of soldiers, and they are handed to him.",
-"There was no battle. From that day until 1844, the laws of Haiti rule here."
-]
-},
-"de": {
-"sec": 18.8,
-"at": [
-0.12,
-2.52,
-11.14,
-13.84
-],
-"text": [
-"Sehen Sie die Schlüssel der Stadt.",
-"Am 9. Februar 1822 zieht der Präsident Haitis, Jean-Pierre Boyer, mit Tausenden Soldaten in Santo Domingo ein.",
-"Man übergibt ihm die Schlüssel, ohne eine Schlacht.",
-"Von diesem Tag an bis 1844 gelten hier die Gesetze Haitis."
-]
-}
-},
-"ocupacion-haitiana-2": {
-"es": {
-"sec": 18.1,
-"at": [
-0.12,
-3.52,
-6.27,
-11.33,
-15.19
-],
-"text": [
-"Un sombrero y una azada, bajo una palma.",
-"Boyer declara abolida la esclavitud.",
-"Unas siete mil personas quedan libres, y pueden pedir un pedazo de tierra del Estado.",
-"Para ellas, 1822 no fue una derrota.",
-"La misma fecha puede doler y también liberar."
-]
-},
-"en": {
-"sec": 16.6,
-"at": [
-0.12,
-2.43,
-5.04,
-10.48,
-13.55
-],
-"text": [
-"A hat and a hoe, under a palm.",
-"Boyer declares slavery abolished.",
-"About seven thousand people become free, and may ask for a piece of State land.",
-"For them, 1822 was no defeat.",
-"The same date can hurt and also set free."
-]
-},
-"de": {
-"sec": 17.3,
-"at": [
-0.12,
-2.88,
-6.54,
-11.23,
-14.53
-],
-"text": [
-"Ein Hut und eine Hacke, unter einer Palme.",
-"Boyer erklärt die Sklaverei für abgeschafft.",
-"Etwa siebentausend Menschen werden frei und können ein Stück Staatsland beantragen.",
-"Für sie war 1822 keine Niederlage.",
-"Ein Datum kann schmerzen und zugleich befreien."
-]
-}
-},
-"ocupacion-haitiana-3": {
-"es": {
-"sec": 15.4,
-"at": [
-0.12,
-4.65,
-6.87,
-11.27
-],
-"text": [
-"Aquí la tierra tenía muchos dueños, y cada uno guardaba sus acciones.",
-"Eran los terrenos comuneros.",
-"La ley haitiana del 8 de julio de 1824 los prohíbe.",
-"Casi toda la población la rechaza: le estaban midiendo la vida."
-]
-},
-"en": {
-"sec": 16.4,
-"at": [
-0.12,
-4.57,
-11.26
-],
-"text": [
-"Here the land had many owners, and each one kept their shares.",
-"It was called common land. The Haitian law of 8 July 1824 forbids it.",
-"Almost everyone rejects that law: their very lives were being measured out."
-]
-},
-"de": {
-"sec": 15.6,
-"at": [
-0.12,
-5.25,
-11.69
-],
-"text": [
-"Hier hatte das Land viele Eigentümer, und jeder bewahrte seine Anteile auf.",
-"Das haitianische Gesetz vom 8. Juli 1824 verbietet dieses gemeinsame Land.",
-"Fast alle lehnen das Gesetz ab: Man vermaß ihnen das Leben."
-]
-}
-},
-"ocupacion-haitiana-4": {
-"es": {
-"sec": 20.0,
-"at": [
-0.12,
-2.33,
-12.37,
-16.92
-],
-"text": [
-"En esta mesa escribe un notario.",
-"Desde el primero de enero de 1825, el gobierno manda redactar en francés los papeles de notarios, tribunales y oficinas.",
-"Aun así, la mayoría de los actos siguió en español.",
-"La gente firmaba en el idioma en que soñaba."
-]
-},
-"en": {
 "sec": 18.0,
 "at": [
 0.12,
-2.4,
-12.15,
-15.24
+3.04,
+7.43,
+11.29
 ],
 "text": [
-"A notary writes at this table.",
-"From 1 January 1825 the government orders the papers of notaries, courts and offices to be written in French.",
-"Even so, most deeds stayed in Spanish.",
-"People signed in the language they dreamed in."
-]
-},
-"de": {
-"sec": 18.6,
-"at": [
-0.12,
-2.25,
-9.98,
-14.53
-],
-"text": [
-"An diesem Tisch schreibt ein Notar.",
-"Ab dem 1. Januar 1825 müssen Notare, Gerichte und Ämter auf Französisch schreiben.",
-"So will es die Regierung. Trotzdem blieben die meisten Urkunden auf Spanisch.",
-"Die Leute unterschrieben in der Sprache, in der sie träumten."
-]
-}
-},
-"ocupacion-haitiana-5": {
-"es": {
-"sec": 20.7,
-"at": [
-0.12,
-3.15,
-9.33,
-11.59
-],
-"text": [
-"Anochece, y en esta ventana hay una vela.",
-"El 16 de julio de 1838, Juan Pablo Duarte funda en secreto La Trinitaria.",
-"La meta: un país independiente.",
-"Pasarán casi seis años hasta el 27 de febrero de 1844. Lo que vino después está detrás de la próxima puerta."
-]
-},
-"en": {
-"sec": 22.2,
-"at": [
-0.12,
-3.91,
-10.71,
-13.15
-],
-"text": [
-"Night is falling, and a candle burns in this window.",
-"On 16 July 1838, Juan Pablo Duarte founds La Trinitaria in secret.",
-"The goal: an independent country.",
-"Almost six years will pass until 27 February 1844. What came next is behind the next door."
-]
-},
-"de": {
-"sec": 22.7,
-"at": [
-0.12,
-3.5,
-10.27,
-13.37,
-19.16
-],
-"text": [
-"Es wird Abend, und in diesem Fenster brennt eine Kerze.",
-"Am 16. Juli 1838 gründet Juan Pablo Duarte im Geheimen La Trinitaria.",
-"Das Ziel: ein unabhängiges Land.",
-"Bis zum 27. Februar 1844 vergehen fast sechs Jahre.",
-"Was danach kam, liegt hinter der nächsten Tür."
+"Willkommen im Museum der dominikanischen Gesetze.",
+"Es hat acht Säle, und jeder ist ein Stück unserer Geschichte.",
+"Sie müssen nichts von Recht verstehen: nur schauen und zuhören.",
+"Wählen Sie eine Tür, oder beginnen Sie im Jahr 1844. Leo geht voraus."
 ]
 }
 },
