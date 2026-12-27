@@ -33,10 +33,11 @@ test('the walk starts in the era one asks for, and the history leads to each', a
   const h = await (await get('/leyes/historia')).text(); for (const id of IDS) assert.ok(h.includes('/leyes/historia/camino?epoca=' + id), id);
 });
 
+const hours = () => { global.window = {}; delete require.cache[require.resolve('../public/js/camino-eras.js')]; require('../public/js/camino-eras.js'); const w = global.window; delete global.window; delete require.cache[require.resolve('../public/js/camino-eras.js')]; return { eras: w.CaminoEras, skies: w.CaminoCielos }; };
 test('the walk: every file exists and every era opens with less than 3 MB', async () => {
-  const f = await files(), size = (u) => { const b = fs.readFileSync(path.join(PUB, u.split('?')[0])); return /\.(js|bin)/.test(u) ? zlib.gzipSync(b).length : b.length; }, sum = (l) => l.reduce((a, u) => a + size(u), 0);
+  const { eras: ERAS, skies: SKIES } = hours(), f = await files(), size = (u) => { const b = fs.readFileSync(path.join(PUB, u.split('?')[0])); return /\.(js|bin)/.test(u) ? zlib.gzipSync(b).length : b.length; }, sum = (l) => l.reduce((a, u) => a + size(u), 0);
   const base0 = sum([f.gl, f.eras, f.guia, f.oido, f.vivo, f.leo, f.puerta, f.tierra, ...f.flora]), door = open('camino/puerta.bin').mats; assert.deepEqual(Object.keys(f.scenes), ALL);
-  for (const id of ALL) { const h = open(`camino/${id}.bin`), t = base0 + sum(f.scenes[id]) + (id === 'vestibulo' ? sum(f.doors) : 0) + sum([...new Set([...h.mats, ...door])].flatMap((m) => f.mats[m])); assert.ok(t < 3e6, id + ' ' + t + ' bytes'); }
+  for (const id of ALL) { const h = open(`camino/${id}.bin`), t = base0 + sum(f.scenes[id]) + (id === 'vestibulo' ? sum(f.doors) : 0) + sum([...new Set(ERAS[id].light.map((l) => l[1].pic))].map((k) => { assert.ok(SKIES[k], k); return f.cielo[k]; })) + sum([...new Set([...h.mats, ...door])].flatMap((m) => f.mats[m])); assert.ok(t < 3e6, id + ' ' + t + ' bytes'); }
   assert.equal((await get(f.scenes.hoy[0].split('?')[0])).status, 200);
 });
 
@@ -46,6 +47,16 @@ test('the walk: the finer light exists for every room, comes after entering, and
   for (const id of ALL) assert.deepEqual(size(f.fino[id]), size(f.scenes[id][1]).map((n) => n * 2), id);   // four points for each one, so both fit the same shapes
   assert.match(cam, /swiftshader/); assert.match(cam, /level && !window\.CaminoLuz \? script\(FILES\.luz\)/); assert.match(cam, /if \(!u \|\| level < 2\) return/);
   assert.ok(!/blob:|eval\(|WebAssembly|https?:/.test(luz));
+});
+
+test('the walk: the pictures of every room stand where one stops, come after entering, and only for the finer drawing', async () => {
+  const at = require('../config/law-walk-fotos.json'), f = await files(), cam = fs.readFileSync(path.join(PUB, 'js/camino.js'), 'utf8'), foto = fs.readFileSync(path.join(PUB, 'js/camino-foto.js'), 'utf8'); assert.deepEqual(Object.keys(at).sort(), [...ALL].sort());
+  for (const id of ALL) {
+    const h = open(`camino/${id}.bin`), s = at[id].map((q) => q[0]); assert.deepEqual(s, [...s].sort((a, b) => a - b), id); assert.ok(s.every((x, i) => !i || x - s[i - 1] <= 10), id + ': too far apart');
+    for (const q of h.stops) assert.ok(s.some((x) => Math.abs(x - q.s) < 2.6), `${id}: no picture near the stop at ${q.s}`);
+    s.forEach((x, i) => { const n = fs.statSync(path.join(PUB, `camino/f/${id}-${i}.webp`)).size; assert.ok(n > 15e3 && n < 420e3, `${id}-${i}: ${n} bytes`); });
+  }
+  assert.equal(fs.readdirSync(path.join(PUB, 'camino/f')).length, ALL.reduce((a, id) => a + at[id].length, 0)); assert.match(cam, /FILES\.fotos/); assert.ok(!/blob:|eval\(|https?:/.test(foto)); assert.ok(f.telas && f.foto);
 });
 
 test('the walk: shapes and what reads them agree', async () => {
