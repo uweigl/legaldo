@@ -4,7 +4,7 @@ from kit import *
 rnd.seed(8)
 mats(ground=('mosaico', 1.7, .5, 1), stone=('stone', 2.2, 1.0), plas=('plas', 3.4, .35), tile=('slab', 1.8, .8), wood=('planks', 1.5, 1.1))
 H, W, Y0, Y1 = 4.9, 4.3, -5.0, 38.4; WALL, TRIM, DADO, LEAF = '#efe4cb', '#e3cfa2', '#5f7f6e', '#4f7f3c'
-ST.update(sun=(-.42, .30, -.86), soft=1.4, roofs=False, bounce=4, blur=1.6, fill=.34, areaI=1.35); FAR[0] = lambda p, lay: .3 if p[:, 2].min() > 4.4 or p[:, 1].max() < -1 else 1.0
+ST.update(desgaste=.10, sun=(-.42, .30, -.86), soft=1.4, roofs=False, bounce=4, blur=1.6, fill=.34, areaI=1.35); FAR[0] = lambda p, lay: .3 if p[:, 2].min() > 4.4 or p[:, 1].max() < -1 else 1.0
 for y in np.arange(Y0, Y1, 2.5): [quad([(-W + j * 2.15, y, 0), (-W + (j + 1) * 2.15, y, 0), (-W + (j + 1) * 2.15, y + 2.5, 0), (-W + j * 2.15, y + 2.5, 0)], COB, '#ffffff', 170) for j in range(4)]
 # ---------- walls, ceiling, and the strip of sky down the middle ----------
 wall((-W, Y0, 0), 90, Y1 - Y0, H, [], PLAS, WALL, .3, dado=(1.0, DADO), both=False); wall((W, Y1, 0), -90, Y1 - Y0, H, [], PLAS, WALL, .3, dado=(1.0, DADO), both=False)

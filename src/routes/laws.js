@@ -220,6 +220,8 @@ r.get('/leyes/historia', (req, res) => {
 
 // The 3D walk through the nine eras (config/law-walk.js, views/laws-walk.ejs, public/js/camino.js). ?epoca=<id> starts there.
 const WALK = require('../../config/law-walk'), VIDA = require('../../config/law-walk-vida'), VECINOS = require('../../config/law-walk-vecinos.json'), EXTRA = require('../../config/law-walk-extra');
+// the film-quality pictures of each room: how far along, how far aside and how high each was taken (scripts/camino/foto.py)
+const WALK_FOTOS = require('../../config/law-walk-fotos.json');
 const WALK_PICS = require('node:fs').readdirSync(require('node:path').join(__dirname, '../../public/camino')).filter((f) => /-h\.webp$/.test(f)).map((f) => f.slice(0, -7));
 r.get('/leyes/historia/camino', (req, res) => {
   const t = tr(res);
@@ -238,7 +240,7 @@ r.get('/leyes/historia/camino', (req, res) => {
       'Ein kostenloses Museum in 3D: acht Säle und ein Vorraum, 45 Stücke und eine Führung, die spricht. Gehen Sie mit Leo von einer Straße 1822 bis zu einer Dachterrasse heute und sehen Sie die Gesetze, die das Leben veränderten.'),
     voice, guide: GUIDE, tours, minutes: Math.round((Object.entries(voice).reduce((a, [k, v]) => a + (k === 'hall' ? 0 : v.sec), 0) + 50 * 7) / 60),
     ogImage: '/img/camino/compartir.jpg',   // no words on it: one for the three languages
-    eras, at, mats: WALK_PICS, vida: Object.fromEntries(Object.entries(VIDA).map(([k, x]) => [k, x[res.locals.lang] || x.es])), said: Object.fromEntries(Object.keys(VIDA).filter((k) => VECINOS[k] && VECINOS[k][lang] === VIDA[k][lang]).map((k) => [k, asset(`/audio/camino/v/${lang}-${k}.mp3`)])),
+    eras, at, mats: WALK_PICS, fotos: WALK_FOTOS, vida: Object.fromEntries(Object.entries(VIDA).map(([k, x]) => [k, x[res.locals.lang] || x.es])), said: Object.fromEntries(Object.keys(VIDA).filter((k) => VECINOS[k] && VECINOS[k][lang] === VIDA[k][lang]).map((k) => [k, asset(`/audio/camino/v/${lang}-${k}.mp3`)])),
     birth: E.BIRTH.map((x) => ({ year: x.year, law: x.law, text: x[res.locals.lang] || x.es })),
   });
 });

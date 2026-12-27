@@ -2,7 +2,7 @@
 from kit import *
 rnd.seed(2026)
 mats(ground=('slab', 1.6, 1.4, 0), stone=('block', 1.6, 2.0), plas=('conc', 3.0, 1.0), tile=('iron', 1.1, 2.4), earth=('sand', 6.0, 1.0), wood=('planks', 1.5, 1.3))
-ST.update(sun=(-.5, .5, -.7), roofs=False, water=(-160, -300, 160, -95, -17)); CON = PLAS; Z0 = -17
+ST.update(desgaste=.45, sun=(-.5, .5, -.7), roofs=False, water=(-160, -300, 160, -95, -17)); CON = PLAS; Z0 = -17
 FAR[0] = lambda p, lay: .03 if lay == EARTH else .25 if p[:, 2].max() < -.6 or abs(p[:, 0]).min() > 5.2 or p[:, 1].min() > 41 or p[:, 1].max() < -4.6 else 1.0
 W, YA, YB = 4.6, -4.0, 39.6
 ground(-W, W, YA, YB, 0, COB, '#d8b59a', 2.3, 40); [ground(a, b, c, d, Z0, EARTH, '#4a4a4c', 60) for a, b, c, d in ((-160, 160, -90, 95),)]

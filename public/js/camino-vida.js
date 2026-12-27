@@ -186,20 +186,23 @@ layout(location=0) in vec3 p; layout(location=1) in uvec2 ab; layout(location=2)
 uniform mat4 uVP, uB[18]; uniform float uP, uFlatY; uniform vec3 uCast; out vec3 vP, vN, vC, vR; out float vA; flat out uvec2 vS;
 void main() { vec4 q = vec4(p / uP, 1); mat4 a = uB[ab.x], b = uB[ab.y]; vec3 w3 = (a * q * w + b * q * (1. - w)).xyz; vN = mat3(a) * n * w + mat3(b) * n * (1. - w); vR = q.xyz; vC = c.rgb; vA = c.a; vS = sm;
   if (uCast.y > 0.) w3 -= uCast * ((w3.y - uFlatY) / uCast.y); vP = w3; gl_Position = uVP * vec4(w3, 1); }`;
-  const F = (HEAD, LIGHT, SHADE) => HEAD + LIGHT + SHADE + `
-in vec3 vC, vR; in float vA; flat in uvec2 vS; out vec4 o; uniform vec3 uPal[6], uNearP, uNearC, uDots, uCast, uDawnC, uDawnD; uniform float uAlpha, uRough[9], uShine[9], uSoft[9];
+  const F = (HEAD, LIGHT, SHADE) => HEAD + 'precision mediump sampler2DArray;\n' + LIGHT + SHADE + `
+in vec3 vC, vR; uniform sampler2DArray uTela; in float vA; flat in uvec2 vS; out vec4 o; uniform vec3 uPal[6], uNearP, uNearC, uDots, uCast, uDawnC, uDawnD; uniform float uAlpha, uRough[9], uShine[9], uSoft[9];
 float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
 float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); vec2 e = vec2(0, 1); return mix(mix(mix(h3(i), h3(i + e.yxx), f.x), mix(h3(i + e.xyx), h3(i + e.yyx), f.x), f.y), mix(mix(h3(i + e.xxy), h3(i + e.yxy), f.x), mix(h3(i + e.xyy), h3(i + 1.), f.x), f.y), f.z); }
 void main() {
   if (uCast.y > 0.) { o = vec4(0, 0, 0, uAlpha); return; }
   int m = int(vS.y); vec3 n = normalize(vN), c = lin(vC) * uPal[int(vS.x)], v = normalize(uEye - vP); float near = 1. - smoothstep(4., 9., distance(uEye, vP));
   if (vS.x == 3u && uDots.r > 0.) { vec3 g = vR * 15.; vec2 a = vec2(atan(vR.x, vR.z) * 5., vR.y * 15.); vec2 i = floor(a), f = fract(a) - .5 - (vec2(h3(vec3(i, 1)), h3(vec3(i, 2))) - .5) * .5; c = mix(c, uDots, smoothstep(.24, .18, length(f)) * .9); }
-  float t = m == 1 ? n3(vR * vec3(260, 90, 260)) : m == 3 ? n3(vR * vec3(190, 60, 190)) : m == 2 ? n3(vR * vec3(120, 160, 60)) : m == 4 ? .5 + .5 * sin(vR.y * 620.) * sin(atan(vR.x, vR.z) * 46.) : n3(vR * 38.); c *= mix(1., .80 + .40 * t, m == 0 ? .45 : .35 + .65 * near);
-  if (uFine > .5 && (m == 1 || m == 3)) {      // cloth: soft folds that fall down the body, and the weave up close
-    float a = atan(vR.x, vR.z), f = n3(vec3(a * 3.2, vR.y * 1.6, 1.7)) + .45 * n3(vec3(a * 7.5 + vR.y * 2., vR.y * 3.4, 5.1)), w = sin(vR.y * 900.) * sin((a * .16 + vR.x) * 900.) * (1. - clamp(fwidth(vR.y) * 420., 0., 1.));
-    n = bump(n, vP, f * .013 + w * .00022, 1.); c *= (.90 + .16 * smoothstep(.25, 1.05, f)) * (1. + .10 * w);
-  }
-  vec3 r = lit(c, n, vA, uSoft[m], uRough[m], uShine[m]), l = uNearP - vP; float d = dot(l, l); l *= inversesqrt(max(d, 1e-4)); r += c * uNearC / (.35 + d) * max(0., (dot(n, l) + .35) / 1.35) * vA;
+  // scanned stuffs (scripts/camino/telas.py): weave and creases, pores, curls, straw; laid round the body, on arms and shoulders from the side
+  vec2 at = abs(vR.x) > .21 && m != 2 ? vec2(vR.z, vR.y) : vec2(atan(vR.x, vR.z) * .16, vR.y); if (abs(n.y) > .75 && m != 1 && m != 3) at = vR.xz; float t = .5, rough = uRough[m];
+  if (m == 1 || m == 3) { float w = texture(uTela, vec3(at * 5.5, 0)).r, k = texture(uTela, vec3(at * 1.35 + vec2(vC.r * 3., 0), 2)).r, h = texture(uTela, vec3(at.x * 1.6, at.y * .25, 5)).r; bool low = vS.x == 3u; float f = low ? mix(k, h, .45) : k; n = bump(n, vP, (f - .5) * (low ? .026 : .022) + (w - .5) * .0009 * near, 1.); c *= mix(.66, 1.10, smoothstep(.05, .75, f)) * mix(1., .80 + .40 * w, near); c = mix(c, vec3(dot(c, vec3(.3, .6, .1))), .22); }
+  else if (vS.x == 4u) { float k = texture(uTela, vec3(at * 7., 3)).r, k2 = texture(uTela, vec3(at * 17. + .3, 3)).r; n = bump(n, vP, k * .010 + k2 * .004, 1.); c *= mix(.35, 1.25, k * .6 + k2 * .4); rough = .30; }
+  else if (m == 4) { t = texture(uTela, vec3(at * 4., 4)).r; n = bump(n, vP, t * .0030 * near, 1.); c *= mix(.55, 1.15, t); }
+  else if (vS.x == 1u) { t = texture(uTela, vec3(at * 6., 1)).r; n = bump(n, vP, t * .0008 * near, 1.); c *= mix(.86, 1.08, t) * (.92 + .16 * n3(vR * 9.)); }
+  else { t = m == 2 ? n3(vR * vec3(120, 160, 60)) : n3(vR * 38.); c *= mix(1., .80 + .40 * t, .35 + .65 * near); if (m == 2) n = bump(n, vP, t * .004 * near, 1.); }
+  vec3 r = lit(c, n, vA, uSoft[m], rough, uShine[m]), l = uNearP - vP; float d = dot(l, l); l *= inversesqrt(max(d, 1e-4)); r += c * uNearC / (.35 + d) * max(0., (dot(n, l) + .35) / 1.35) * vA;
+  if (vS.x == 1u) r += c * vec3(1.1, .28, .14) * (uSun * .22 * smoothstep(-.35, .1, dot(n, uSunDir)) * smoothstep(.45, .05, dot(n, uSunDir)) + uSky * .05) * vA;     // light goes a little way into skin
   r += c * uDawnC * max(0., dot(n, uDawnD) * .55 + .45) * vA * .8; r += (c + .03) * uSky * pow(1. - max(0., dot(n, v)), 3.) * (m == 1 || m == 2 || m == 3 ? .55 : .2) * vA;
   o = vec4(film(fog(r, vP)), 1);
 }`;
@@ -217,14 +220,15 @@ void main() { float i = float(gl_InstanceID); vec2 g = vec2(gl_VertexID & 1, gl_
 in vec2 vG; in float vA; in vec3 vP; flat in float vI; out vec4 o; uniform vec3 uCol, uRight; uniform float uGive; uniform int uKind;
 void main() { float r = length(vG); if (uKind == 0) { if (r * (1. + .5 * vG.y) > .95) discard; o = vec4(film(fog(uCol * (.7 + .6 * vI) * (uSky * .8 + uSun * .5), vP)), 1); return; } float a = max(0., 1. - r) * vA * uGive; if (uKind == 3) { o = vec4(film(uCol * (uSky + uSun * .3) * .8), a * .32); return; } if (uKind == 1) o = vec4(film(uCol * (uSky * .6 + uSun * .6)), a * .5); else o = vec4(uCol * (pow(a, 2.) + smoothstep(.75, 1., a) * 1.5), 1); }`;
 
-  window.CaminoVida = (E, ab, SHADE) => {
+  window.CaminoVida = (E, ab, SHADE, telas) => {
     const gl = E.gl, M = E.M, h = E.open(ab), Q = E.prog(V(E.HEAD), F(E.HEAD, E.LIGHT, SHADE)), A = E.prog(AV(E.HEAD), AF(E.HEAD, E.LIGHT)), nov = gl.createVertexArray(), va = gl.createVertexArray(), st = h.stride;
     gl.bindVertexArray(va); E.buf(h.bufs[0]); E.attr(0, 3, gl.SHORT, false, st, 0); gl.enableVertexAttribArray(1); gl.vertexAttribIPointer(1, 2, gl.UNSIGNED_BYTE, st, 6); E.attr(2, 3, gl.BYTE, true, st, 8); E.attr(3, 1, gl.UNSIGNED_BYTE, true, st, 11); E.attr(4, 4, gl.UNSIGNED_BYTE, true, st, 12); gl.enableVertexAttribArray(5); gl.vertexAttribIPointer(5, 2, gl.UNSIGNED_BYTE, st, 16); E.buf(h.bufs[1], gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null);
     // every body's first corner stands in the file; its faces count from there, so the pointers move with it
     const own = {}; for (const n in h.models) { const m = h.models[n], v = gl.createVertexArray(), o = m.v * st; gl.bindVertexArray(v); own[n] = v; const b = own.buf || (own.buf = E.buf(h.bufs[0])), x = own.ix || (own.ix = E.buf(h.bufs[1], gl.ELEMENT_ARRAY_BUFFER)); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, x);
       E.attr(0, 3, gl.SHORT, false, st, o); gl.enableVertexAttribArray(1); gl.vertexAttribIPointer(1, 2, gl.UNSIGNED_BYTE, st, o + 6); E.attr(2, 3, gl.BYTE, true, st, o + 8); E.attr(3, 1, gl.UNSIGNED_BYTE, true, st, o + 11); E.attr(4, 4, gl.UNSIGNED_BYTE, true, st, o + 12); gl.enableVertexAttribArray(5); gl.vertexAttribIPointer(5, 2, gl.UNSIGNED_BYTE, st, o + 16); m.ix = {}; m.bones.forEach((q, i) => { m.ix[q[0]] = i; }); }
     gl.bindVertexArray(null); gl.deleteVertexArray(va);
-    const tables = { uRough: new Float32Array([.36, .12, .34, .12, .30, .74, .80, .42, .3]), uShine: new Float32Array([.22, .04, .16, .05, .14, .6, .8, .2, .2]), uSoft: new Float32Array([.35, .4, .3, .45, .2, .1, .05, .1, .4]) };
+    const tela = gl.createTexture(), stuff = () => { gl.activeTexture(gl.TEXTURE0 + 14); gl.bindTexture(gl.TEXTURE_2D_ARRAY, tela); gl.activeTexture(gl.TEXTURE0); }; stuff(); gl.activeTexture(gl.TEXTURE0 + 14); gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.R8, 512, 512, 6, 0, gl.RED, gl.UNSIGNED_BYTE, telas); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0);
+    const tables = { uTela: 14, uRough: new Float32Array([.36, .12, .34, .12, .30, .74, .80, .42, .3]), uShine: new Float32Array([.22, .04, .16, .05, .14, .6, .8, .2, .2]), uSoft: new Float32Array([.35, .4, .3, .45, .2, .1, .05, .1, .4]) };
     const R = new Float32Array(16);
     // the bones of a body: each turns about its joint, and carries the next ones
     const bend = (m, pose, root, B, headK) => { m.bones.forEach((q, i) => {
@@ -346,10 +350,10 @@ void main() { float r = length(vG); if (uKind == 0) { if (r * (1. + .5 * vG.y) >
       // shadows first: soft under the feet, and long ones away from the sun (the finer picture has those from its own map)
       if (!c.cast) for (const a of seen) if (!a.off && !a.on && !a.wall && a.m !== 'ventilador' && a.m !== 'chichigua' && a.m !== 'yola' && a.act !== 'ball') { const w = a.m === 'burro' ? [1.0, 1.7] : a.m === 'perro' ? [0.42, 0.85] : a.m === 'domino' ? [1.3, 1.3] : a.live ? [0.75 * a.k, a.seat ? 1.0 : 0.6 * a.k] : [0.34 * a.k, 0.4 * a.k], y = a.at[1] - a.dy; c.flat.shadow(v, M.all(M.move(a.at[0], y + 0.008, a.at[2]), M.ry(a.yaw), M.rx(-PI / 2), c.scale(w[0], w[1])), c.sunny ? 0.30 : 0.42); }
       if (cast3 && dark > 0.02 && c.stencil && !c.cast && !c.sunny) {
-        gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); Q.use(Object.assign({}, v, tables, { uCast: cast3, uAlpha: dark }));
+        gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); stuff(); Q.use(Object.assign({}, v, tables, { uCast: cast3, uAlpha: dark }));
         for (const a of seen) if (!a.in && !a.on && !a.wall && a.m !== 'yola' && a.m !== 'chichigua' && a.act !== 'glide' && a.act !== 'flutter' && !(a.fly > 1.2)) { Q.set('uFlatY', (a.off ? 0 : a.at[1] - a.dy - (a.act === 'ball' ? a.y : 0)) + 0.012); whole(a, true); } gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST);
       }
-      Q.use(Object.assign({}, v, tables, { uCast: [0, 0, 0], uAlpha: 1 })); const half = [v.uSun.map((q) => q * 0.10), v.uSky.map((q) => q * 0.72)]; let ins = null;
+      stuff(); Q.use(Object.assign({}, v, tables, { uCast: [0, 0, 0], uAlpha: 1 })); const half = [v.uSun.map((q) => q * 0.10), v.uSky.map((q) => q * 0.72)]; let ins = null;
       for (const a of seen) {
         const inside = !!a.in; if (inside !== ins) { ins = inside; Q.set('uSun', inside ? half[0] : v.uSun); Q.set('uSky', inside ? half[1] : v.uSky); }
         // the lamp that hangs nearest warms them as they pass

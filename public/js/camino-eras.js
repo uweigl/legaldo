@@ -4,14 +4,24 @@
   'use strict';
   const F = '"Libre Caslon Text", Georgia, serif', S = '"Public Sans", Arial, sans-serif', T = '"Courier New", Courier, monospace';
   // ---------- hours ----------
-  const NIGHT = { sky: [0.060, 0.092, 0.175], ground: [0.026, 0.030, 0.045], sun: [0.27, 0.36, 0.56], lamp: 1, warm: 1, lampC: [1.9, 0.92, 0.33], fogC: [0.012, 0.018, 0.036], fog: 0.00022, dawn: 0, zenith: [0.004, 0.008, 0.024], horizon: [0.020, 0.034, 0.070], night: 1, cloud: 0, cloudC: [0, 0, 0], disc: 0, hillH: 1, hillK: 0, hillC: [0, 0, 0], deep: [0.01, 0.04, 0.05], self: 1, glow: 0, leo: [0.30, 0.25, 0.22], leoK: 0.22 };
-  const DAWN = { ...NIGHT, sky: [0.50, 0.44, 0.52], ground: [0.22, 0.17, 0.16], sun: [0.10, 0.10, 0.14], lamp: 0.15, warm: 0.25, fogC: [0.42, 0.27, 0.24], fog: 0.00030, dawn: 1, zenith: [0.075, 0.125, 0.29], horizon: [0.52, 0.36, 0.36], night: 0, leoK: 0 };
-  const DAY = { ...NIGHT, sky: [0.62, 0.78, 1.0], ground: [0.30, 0.26, 0.20], sun: [2.0, 1.75, 1.4], lamp: 0, warm: 0.35, fogC: [0.52, 0.66, 0.80], fog: 0.00004, dawn: 0, zenith: [0.10, 0.27, 0.62], horizon: [0.52, 0.68, 0.82], night: 0, cloud: 0.55, cloudC: [0.55, 0.42, 0.34], disc: 0.8, hillK: 1, hillC: [0.05, 0.12, 0.13], deep: [0.012, 0.13, 0.16], leoK: 0 };
-  const GREY = { ...DAY, sky: [0.60, 0.68, 0.80], ground: [0.26, 0.24, 0.22], sun: [0.95, 0.90, 0.85], fogC: [0.52, 0.56, 0.60], fog: 0.00016, zenith: [0.24, 0.31, 0.42], horizon: [0.56, 0.60, 0.65], cloud: 0.9, cloudC: [0.34, 0.33, 0.34], disc: 0 };
-  const MORNING = { ...DAY, sky: [0.52, 0.58, 0.74], ground: [0.27, 0.21, 0.16], sun: [2.15, 1.45, 0.85], fogC: [0.66, 0.56, 0.48], fog: 0.00010, dawn: 0.30, zenith: [0.13, 0.27, 0.52], horizon: [0.74, 0.62, 0.52], cloudC: [0.55, 0.36, 0.24], disc: 1 };
-  const DUSK = { ...NIGHT, sky: [0.24, 0.23, 0.40], ground: [0.10, 0.075, 0.08], sun: [0.05, 0.05, 0.08], lamp: 0.7, warm: 0.9, fogC: [0.20, 0.13, 0.17], fog: 0.00012, dawn: 0.62, zenith: [0.030, 0.055, 0.17], horizon: [0.26, 0.17, 0.25], night: 0.25, leoK: 0.1 };
+  const NIGHT = { pic: 'noche', sky: [0.040, 0.057, 0.100], ground: [0.018, 0.020, 0.028], sun: [0.24, 0.31, 0.46], lamp: 1, warm: 1, lampC: [1.75, 0.98, 0.42], fogC: [0.012, 0.018, 0.036], fog: 0.00022, dawn: 0, zenith: [0.004, 0.008, 0.024], horizon: [0.020, 0.034, 0.070], night: 1, cloud: 0, cloudC: [0, 0, 0], disc: 0, hillH: 1, hillK: 0, hillC: [0, 0, 0], deep: [0.01, 0.04, 0.05], self: 1, glow: 0, leo: [0.30, 0.25, 0.22], leoK: 0.22 };
+  const DAWN = { ...NIGHT, pic: 'alba', sky: [0.50, 0.44, 0.52], ground: [0.22, 0.17, 0.16], sun: [0.10, 0.10, 0.14], lamp: 0.15, warm: 0.25, fogC: [0.42, 0.27, 0.24], fog: 0.00030, dawn: 1, zenith: [0.075, 0.125, 0.29], horizon: [0.52, 0.36, 0.36], night: 0, leoK: 0 };
+  const DAY = { ...NIGHT, pic: 'dia', sky: [0.62, 0.78, 1.0], ground: [0.30, 0.26, 0.20], sun: [2.1, 1.88, 1.58], lamp: 0, warm: 0.35, fogC: [0.52, 0.66, 0.80], fog: 0.00004, dawn: 0, zenith: [0.10, 0.27, 0.62], horizon: [0.52, 0.68, 0.82], night: 0, cloud: 0.55, cloudC: [0.55, 0.42, 0.34], disc: 0.8, hillK: 1, hillC: [0.05, 0.12, 0.13], deep: [0.012, 0.13, 0.16], leoK: 0 };
+  const GREY = { ...DAY, pic: 'gris', sky: [0.60, 0.68, 0.80], ground: [0.26, 0.24, 0.22], sun: [0.95, 0.90, 0.85], fogC: [0.52, 0.56, 0.60], fog: 0.00016, zenith: [0.24, 0.31, 0.42], horizon: [0.56, 0.60, 0.65], cloud: 0.9, cloudC: [0.34, 0.33, 0.34], disc: 0 };
+  const MORNING = { ...DAY, pic: 'manana', sky: [0.52, 0.58, 0.74], ground: [0.27, 0.21, 0.16], sun: [2.15, 1.60, 1.08], fogC: [0.66, 0.56, 0.48], fog: 0.00010, dawn: 0.30, zenith: [0.13, 0.27, 0.52], horizon: [0.74, 0.62, 0.52], cloudC: [0.55, 0.36, 0.24], disc: 1 };
+  const DUSK = { ...NIGHT, pic: 'tarde', sky: [0.24, 0.23, 0.40], ground: [0.10, 0.075, 0.08], sun: [0.05, 0.05, 0.08], lamp: 0.7, warm: 0.9, fogC: [0.20, 0.13, 0.17], fog: 0.00012, dawn: 0.62, zenith: [0.030, 0.055, 0.17], horizon: [0.26, 0.17, 0.25], night: 0.25, leoK: 0.1 };
   const INSIDE = { ...DAY, lampC: [1.75, 1.2, 0.66], sky: [1.25, 1.2, 1.08], ground: [0.16, 0.13, 0.10], sun: [3.0, 2.5, 1.8], warm: 1.0, fogC: [0.16, 0.13, 0.10], fog: 0.00006, leo: [0.30, 0.27, 0.23], leoK: 0.65 };
 
+  // the photographed skies (scripts/camino/cielo.py): where the sun stands in each, its colour low over the land and high up
+  window.CaminoCielos = {
+    noche: { at: 0.599, low: [2.60, 2.43, 2.13], high: [0.61, 0.63, 0.66] },
+    alba: { at: 0.602, low: [3.85, 2.57, 1.16], high: [0.80, 0.87, 0.96] },
+    dia: { at: 0.594, low: [1.16, 1.08, 0.91], high: [1.33, 1.26, 1.14] },
+    claro: { at: 0.601, low: [1.58, 1.13, 0.79], high: [0.53, 0.59, 0.68] },
+    gris: { at: 0.589, low: [0.60, 0.59, 0.57], high: [0.90, 0.93, 0.97] },
+    manana: { at: 0.637, low: [2.66, 2.80, 2.32], high: [0.59, 0.59, 0.63] },
+    tarde: { at: 0.590, low: [1.22, 0.81, 0.62], high: [0.61, 0.73, 0.83] },
+  };
   // ---------- papers ----------
   const page = (w, h, bg, seed, stains) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, w, h); let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
@@ -100,6 +110,6 @@
   window.CaminoPaper = { page, book, print, F, S, T, B, I, R, SB, SN, TY, NIGHT, DAWN, DAY, MORNING, DUSK, INSIDE };
   window.CaminoHour = (keys, s) => {
     let i = 0; while (i < keys.length - 1 && s >= keys[i + 1][0]) i++; const a = keys[i], b = keys[i + 1]; if (!b || s <= a[0]) return a[1];
-    let t = (s - a[0]) / (b[0] - a[0]); t = t * t * (3 - 2 * t); const o = {}; for (const k in a[1]) { const p = a[1][k], q = b[1][k]; o[k] = Array.isArray(p) ? p.map((v, j) => v + (q[j] - v) * t) : p + (q - p) * t; } return o;
+    let t = (s - a[0]) / (b[0] - a[0]); t = t * t * (3 - 2 * t); const o = {}; for (const k in a[1]) { const p = a[1][k], q = b[1][k]; if (k === 'pic') { o.pic = p; o.next = q === p ? '' : q; o.turn = t; } else o[k] = Array.isArray(p) ? p.map((v, j) => v + (q[j] - v) * t) : p + (q - p) * t; } return o;
   };
 })();

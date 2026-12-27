@@ -160,11 +160,20 @@ void main() { vP = (uAt * vec4(p / uP, 1)).xyz;
   float leaf = lay > 6.5 && lay < 7.5 && abs(c.a * 255. - 30.) < 11. && c.g > c.r * 1.12 && c.g > c.b * 1.25 && vl.a > .5 ? uWind : 0.;
   if (leaf > 0.) { float gust = sin(uTime * .9 + vP.x * .35 + vP.z * .28) * .6 + .7, hi = clamp(vP.y * .9, 0., 2.2); vP += leaf * hi * gust * vec3(.022 * sin(uTime * 1.7 + vP.x + vP.z * 1.3) + .009 * sin(uTime * 5.1 + vP.x * 9. + vP.y * 7.), .006 * sin(uTime * 4.3 + vP.z * 8.), .014 * sin(uTime * 2.1 + vP.z * 1.7)); }
   vN = mat3(uAt) * n; vUV = uv / uUV; vLM = lm; vC = c.rgb; vG = c.a; vL = vl.rgb; vS = vl.a; vLay = int(lay + .5); gl_Position = uVP * vec4(vP, 1); }`;
-  const STREET_F = HEAD + 'precision mediump sampler2DArray;\n' + LIGHT + `
+  // with the pictures of the room at hand (camino-foto.js): what each saw of this place, sharpened with the grain of the surface
+  const FOTO = `
+uniform sampler2D uFo0, uFo1; uniform highp samplerCubeShadow uFoZ0, uFoZ1; uniform vec3 uFoA, uFoB, uNowSky, uNowGround, uNowSun, uNowWarm; uniform vec2 uFoW, uFoK; uniform vec4 uFoN; uniform float uPix;
+float met(highp samplerCubeShadow z, vec3 d, float slope) { vec3 a = abs(d); float m = max(a.x, max(a.y, a.z)); m -= .008 + m * (2. / uFoN.z) * (1. + 2.2 * slope); float n = uFoN.w, f = 160.; return texture(z, vec4(d, ((f + n) / (f - n) - 2. * f * n / ((f - n) * m)) * .5 + .5)); }
+vec4 seenBy(sampler2D t, highp samplerCubeShadow z, vec3 at, float w, float k, float wide, vec3 n, float dv, out float grain) {
+  grain = 0.; vec3 d = vP - at; float r = length(d), c = dot(n, -d) / r; if (w <= 0. || c < .02) return vec4(0); float v = met(z, d, min(6., sqrt(1. - c * c) / max(c, .1))); if (v < .02) return vec4(0);
+  vec2 uv = vec2(.5 + atan(d.x, -d.z) / 6.2831853, acos(clamp(d.y / r, -1., 1.)) / 3.1415927); grain = r * 6.2831853 / wide; float lod = log2(max(1., dv * uPix / grain));
+  return vec4(unfold(textureLod(t, uv, lod).rgb), w * k * v * smoothstep(.02, .16, c)); }`;
+  const STREET_F = (foto) => HEAD + (foto ? '#define FOTO\n' : '') + 'precision mediump sampler2DArray;\n' + LIGHT + `
 in vec3 vP, vN, vC, vL; in vec2 vUV, vLM; in float vG, vS; flat in int vLay; out vec4 o;
-uniform sampler2DArray uPic, uHigh; uniform sampler2D uLM; uniform vec3 uWarm, uDawnC, uDawnD; uniform vec3 uOutAt, uSelf; uniform float uOut, uRel[7], uWet[7]; uniform mediump sampler2D uMir; uniform float uMirK, uMirY; uniform vec2 uRes;
+uniform sampler2DArray uPic, uHigh; uniform sampler2D uLM; uniform vec3 uWarm, uDawnC, uDawnD; uniform vec3 uOutAt, uSelf; uniform float uOut, uRel[7], uWet[7]; uniform mediump sampler2D uMir; uniform float uMirK, uMirY; uniform vec2 uRes;` + (foto ? FOTO : '') + `
 void main() {
   vec3 n = normalize(vN), c = lin(vC), v = uEye - vP; float dv = length(v); v /= dv;
+  if (vLay < 9) c = mix(vec3(dot(c, vec3(.3, .6, .1))), c, .84);      // colours as calm as in a photograph
   if (vLay == 9) { o = vec4(film(fog(c * uWarm * (1.6 + .5 * sin(vP.y * 3.)), vP)), 1); return; }
   if (vLay == 10) { o = vec4(film(fog(c * uSelf, vP)), 1); return; }
   float h = .5, near = 1. - smoothstep(7., 16., dv), fine = uFine * (1. - smoothstep(2.5, 6., dv)); vec3 m = n; vec2 uv = vUV; bool leaf = vLay == 7 && abs(vG * 255. - 30.) < 11. && vC.g > vC.r * 1.12 && vC.g > vC.b * 1.25;
@@ -201,17 +210,34 @@ void main() {
   float mir = uMirK * step(abs(vP.y - uMirY), .035) * smoothstep(.9, .97, n.y); if (mir > .01) { vec2 at = gl_FragCoord.xy / uRes + (m.xz - n.xz) * vec2(.05, .09); vec3 s = vec3(0); for (int i = 0; i < 4; i++) s += unfold(texture(uMir, at + vec2(i & 1, i >> 1) * .003 - .0015).rgb); room = mix(room, s * .30, mir); f = mix(f, .06 + .94 * pow(1. - max(0., dot(m, v)), 4.), mir); }
   float e = exp2(4. + 5. * g); col += g * f * room;
   col += g * (.05 + f) * e * .03 * (uSun * L.y * sh * pow(max(0., dot(r, uSunDir)), e) + lc * pow(max(0., dot(r, l)), e));
+
+#ifdef FOTO
+  float ga, gb; vec4 pa = seenBy(uFo0, uFoZ0, uFoA, uFoW.x, uFoK.x, uFoN.x, n, dv, ga), pb = seenBy(uFo1, uFoZ1, uFoB, uFoW.y, uFoK.y, uFoN.y, n, dv, gb); float all = pa.a + pb.a;
+  if (all > .0005) {
+    vec3 pic = (pa.rgb * pa.a + pb.rgb * pb.a) / all; float grain = (ga * pa.a + gb * pb.a) / all, k = smoothstep(.0, .35, all / max(.03, dot(uFoW, vec2(1)))) * max(uFoK.x * step(.01, pa.a), uFoK.y * step(.01, pb.a));
+    if (vLay < 7) { vec2 tx = dFdx(vUV), ty = dFdy(vUV); float per = max(length(tx), length(ty)) / max(1e-5, max(length(dFdx(vP)), length(dFdy(vP)))), rough = log2(max(1., grain * per * 1024.)) + .6; vec3 a = textureGrad(uPic, vec3(vUV, vLay), tx, ty).rgb, b = textureLod(uPic, vec3(vUV, vLay), rough).rgb; float here = log2(max(1e-3, max(length(tx), length(ty)) * 1024.)); pic *= mix(vec3(1), clamp(lin(a) / max(lin(b), .004), .35, 2.4), smoothstep(0., 1., rough - here) * .85); }
+    // what has changed since the picture was made: a flame that flickers, a cloud, somebody's shadow, Leo's lantern
+    vec3 was = (mix(uNowGround, uNowSky, n.y * .5 + .5)) * L.x + uNowSun * L.y + uNowWarm * L.z * dark + .002, is = (mix(uGround, uSky, n.y * .5 + .5)) * L.x + uSun * L.y * sh + uWarm * L.z * dark + .002;
+    pic *= clamp(is / was, .1, 3.) * (1. - .28 * uRain * smoothstep(.2, .9, n.y) * L.x); pic += c * (lc * max(0., dot(m, l)) * .9 + spot(vP, m)) + g * (.05 + f) * e * .03 * lc * pow(max(0., dot(r, l)), e); if (uRain > .01) pic += g * f * room * uRain; col = mix(col, pic, k);
+  }
+#endif
   o = vec4(film(fog(col, vP)), 1);
 }`;
   // the sky: night with stars and a moon behind the visitor's shoulder, daybreak ahead, the mountains in one dark line
   const SKY_V = HEAD + 'out vec2 g; void main() { g = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); gl_Position = vec4(g, .99999, 1); }';
   const SKY_F = HEAD + LIGHT + `
-in vec2 g; out vec4 o; uniform mat4 uInv; uniform float uDawn, uNight, uCloud, uDisc, uGlowAz, uHillH, uHillK; uniform vec3 uZenith, uHorizon, uCloudC, uHillC;
+in vec2 g; out vec4 o; uniform sampler2D uSk0, uSk1; uniform vec4 uSkT; uniform vec3 uSkC; uniform mat4 uInv; uniform float uDawn, uNight, uCloud, uDisc, uGlowAz, uHillH, uHillK; uniform vec3 uZenith, uHorizon, uCloudC, uHillC;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * noise(p); p = p * 2.03 + 17.; a *= .5; } return s; }
 void main() {
   vec4 w = uInv * vec4(g, 1, 1); vec3 d = normalize(w.xyz / w.w - uEye); float az = atan(d.x, -d.z), y = d.y;
+  if (uSkT.w > .5) {   // a photographed sky, in the colour and strength of the hour; between two hours one passes into the other
+    float v = acos(clamp(y, -1., 1.)) / 3.1415927 / (98. / 180.), u = az / 6.2831853; vec3 c = unfold(textureLod(uSk0, vec2(u + uSkT.x, v), 0.).rgb); if (uSkT.z > .003) c = mix(c, unfold(textureLod(uSk1, vec2(u + uSkT.y, v), 0.).rgb), uSkT.z);
+    c *= uSkC; if (uNight > .01) { c *= mix(1., .55, uNight);      // the stars are drawn: in a picture this size they would be smears
+      for (int i = 0; i < 2; i++) { float q = i > 0 ? 150. : 70.; vec2 sp = vec2(az * q * cos(y), y * q * 1.1), ci = floor(sp); float st = hash(ci + float(i) * 17.); vec2 so = fract(sp) - .5 - (vec2(hash(ci + 3.), hash(ci + 7.)) - .5) * .7; c += step(i > 0 ? .90 : .965, st) * smoothstep(i > 0 ? .13 : .09, .0, length(so)) * (.10 + .9 * pow(fract(st * 91.), 4.)) * (.8 + .2 * sin(uTime * (1. + 3. * fract(st * 37.)) + st * 90.)) * uNight * smoothstep(.02, .35, y) * mix(vec3(1., .86, .7), vec3(.8, .9, 1.15), fract(st * 53.)); } }
+    if (uRain > .01) c = mix(c, vec3(dot(c, vec3(.33))) * .8, uRain * .8); o = vec4(film(c + (hash(gl_FragCoord.xy + uTime) - .5) * .004), 1); return;
+  }
   vec3 c = mix(uHorizon, uZenith, pow(clamp(y * 1.25 + .02, 0., 1.), .55));
   float da = atan(sin(az - uGlowAz), cos(az - uGlowAz)), east = exp(-da * da * 1.6); c += vec3(1.25, .50, .16) * uDawn * uDawn * east * exp(-max(0., y) * 5.) * 1.5 + vec3(.55, .20, .22) * uDawn * exp(-max(0., y) * 3.5) * (.25 + .75 * east);
   float cl = smoothstep(.48, .80, fbm(vec2(az * 2.2 + uTime * .004, y * 9.))) * smoothstep(.02, .16, y) * smoothstep(.85, .3, y); c = mix(c, uHorizon * .75 + vec3(1.1, .42, .24) * uDawn * uDawn * (.2 + .8 * east) * exp(-y * 3.) + vec3(.012, .016, .026) + uCloudC, cl * (.35 + .30 * uDawn + uCloud));
@@ -312,7 +338,7 @@ void main() {
 
     // The programs are made once; each era brings its shapes, its light and the pictures it is made of, and gives them back.
     E.world = () => {
-      const Q = prog(STREET_V, STREET_F), Y = prog(SKY_V, SKY_F), SW = prog(SEA_V, SEA_F), nov = gl.createVertexArray(), ONE = M.id();
+      const Q = prog(STREET_V, STREET_F()), Y = prog(SKY_V, SKY_F), SW = prog(SEA_V, SEA_F), nov = gl.createVertexArray(), ONE = M.id(); let QF = null;
       const g = [], gi = [], NG = 40; for (let j = 0; j <= NG; j++) for (let i = 0; i <= NG; i++) g.push(i / NG, j / NG); for (let j = 0; j < NG; j++) for (let i = 0; i < NG; i++) { const a = j * (NG + 1) + i; gi.push(a, a + 1, a + NG + 2, a, a + NG + 2, a + NG + 1); }
       const wv = gl.createVertexArray(); gl.bindVertexArray(wv); buf(new Float32Array(g)); attr(0, 2, gl.FLOAT, false, 0, 0); buf(new Uint16Array(gi), gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null);
       const head = (b) => open(b);
@@ -326,8 +352,11 @@ void main() {
           // the pieces of a file, all or a part of them, standing or moved
           draw(view, at, part, open2) {
             bind(0, gl.TEXTURE_2D_ARRAY, A); bind(1, gl.TEXTURE_2D_ARRAY, B); if (LT) bind(2, gl.TEXTURE_2D, LT); if (!at || !open2) gl.enable(gl.CULL_FACE);
-            Q.use(Object.assign({}, view, { uP: h.P, uUV: h.UV, uPic: 0, uHigh: 1, uLM: 2, uAt: at || ONE, uRel: h.rel, uWet: h.wet })); gl.bindVertexArray(va); const [from, n] = part || [0, h.idx]; gl.drawElements(gl.TRIANGLES, n, h.wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, from * (h.wide ? 4 : 2)); gl.disable(gl.CULL_FACE);
+            const fo = !at && !E.over && view.foto && view.foto.any ? view.foto : null; if (fo) { if (!QF) QF = prog(STREET_V, STREET_F(true)); view.fotos.bind(fo); }
+            (fo ? QF : Q).use(Object.assign({}, view, fo || {}, fo ? { uFo0: 8, uFo1: 9, uFoZ0: 10, uFoZ1: 11 } : {}, { uP: h.P, uUV: h.UV, uPic: 0, uHigh: 1, uLM: 2, uAt: at || ONE, uRel: h.rel, uWet: h.wet })); gl.bindVertexArray(va); const [from, n] = part || [0, h.idx]; gl.drawElements(gl.TRIANGLES, n, h.wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, from * (h.wide ? 4 : 2)); gl.disable(gl.CULL_FACE);
           },
+          // only where it stands, for the distances of a picture
+          shape(Z, VP) { Z.use({ uVP: VP, uP: h.P }); gl.bindVertexArray(va); gl.drawElements(gl.TRIANGLES, h.idx, h.wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); },
           // the same light, finer, when it has come
           light(pic) { if (Math.max(pic.width, pic.height) > gl.getParameter(gl.MAX_TEXTURE_SIZE)) return; const t = texture(gl.TEXTURE_2D, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, pic), gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.deleteTexture(LT); LT = t; },
           drop() { own.forEach((b) => gl.deleteBuffer(b)); gl.deleteVertexArray(va); [A, B, LT].forEach((t) => t && gl.deleteTexture(t)); },
@@ -335,7 +364,7 @@ void main() {
       };
       return {
         head, scene,
-        sky(view) { gl.depthFunc(gl.LEQUAL); Y.use(view); gl.bindVertexArray(nov); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthFunc(gl.LESS); },
+        sky(view) { gl.depthFunc(gl.LEQUAL); if (view.skies) { bind(12, gl.TEXTURE_2D, view.skies[0]); bind(13, gl.TEXTURE_2D, view.skies[1]); gl.activeTexture(gl.TEXTURE0); } Y.use(Object.assign({ uSk0: 12, uSk1: 13, uSkT: [0, 0, 0, 0] }, view)); gl.bindVertexArray(nov); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthFunc(gl.LESS); },
         sea(view, w) { SW.use(Object.assign({}, view, { uBox: w.slice(0, 4), uY: w[4] })); gl.bindVertexArray(wv); gl.drawElements(gl.TRIANGLES, gi.length, gl.UNSIGNED_SHORT, 0); },
       };
     };

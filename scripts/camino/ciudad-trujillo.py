@@ -3,7 +3,7 @@ from kit import *
 rnd.seed(1930)
 mats(ground=('checker', 3.2, 1.2, 1), tile=('planks', 1.5, 1.6), earth=('conc', 3.0, 1.0))
 H, W, Y1 = 4.3, 4.3, 44.0; CREAM, GREEN = '#d8ceb0', '#7f9484'
-ST.update(sun=(-.74, .16, -.52), soft=.9, roofs=False, door=(0, 42.6, 0, 0), bounce=4, blur=1.6, fill=.15, areaI=2.0); FAR[0] = lambda p, lay: .22 if p[:, 2].min() > 4.2 else 1.0
+ST.update(desgaste=.25, sun=(-.74, .16, -.52), soft=.9, roofs=False, door=(0, 42.6, 0, 0), bounce=4, blur=1.6, fill=.15, areaI=2.0); FAR[0] = lambda p, lay: .22 if p[:, 2].min() > 4.2 else 1.0
 for i in range(17): [quad([(-W + j * 2.15, -7 + i * 3, 0), (-W + (j + 1) * 2.15, -7 + i * 3, 0), (-W + (j + 1) * 2.15, -4 + i * 3, 0), (-W + j * 2.15, -4 + i * 3, 0)], COB, '#f1e6cf', 150) for j in range(4)]
 # ---------- the shell: tall windows on the right, doors on the left, ceiling with beams ----------
 wins = [(-7 + 3.2 + i * 3.6, 1.35, 2.5, .95, False, 'blind') for i in range(14)]; ST['area'] = [((W - .06, y, 2.2), 1.3, 2.4, (-1, 0, -.12)) for y, *_ in wins if -6 < y < 43]

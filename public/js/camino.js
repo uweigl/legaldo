@@ -34,7 +34,7 @@
   const count = (list) => { all += list.length; return Promise.all(list.map((p) => p.then((v) => { tick(); return v; }))); };
   // how fine a picture this device can carry: 0 the light drawing, 1 glow and film tones, 2 shadows, reflections and focus, 3 mirrors and deep stones too.
   // A guess from what the browser tells; while walking it is lowered as soon as the picture stutters, and kept for the next visit.
-  let level = 0, luz = null, tierra = null, green = null; const FAR = 1400; const KEPT = 'juris-museo-luz';
+  let level = 0, luz = null, fotos = null, hang = null, tierra = null, green = null; const FAR = 1400; const KEPT = 'juris-museo-luz';
   const guess = () => {
     const ask = new URLSearchParams(location.search).get('luz'); if (ask && /^[0-3]$/.test(ask)) return Number(ask);
     const c = document.createElement('canvas').getContext('webgl2'); if (!c) return 0; const x = c.getExtension('WEBGL_debug_renderer_info'), who = String(c.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : c.RENDERER)); const loss = c.getExtension('WEBGL_lose_context'); if (loss) loss.loseContext();
@@ -44,12 +44,19 @@
   };
   const small = () => (Math.min(screen.width, screen.height) * (devicePixelRatio || 1) < 700 ? 512 : 1024);
   const stuff = async (h) => { const n = h.mats, q = await count(n.flatMap((m) => FILES.mats[m]).map((u) => once(u, pic))); return [q.filter((x, i) => i % 2 === 0), q.filter((x, i) => i % 2)]; };
+  // the photographed skies, one for each hour a room goes through; once here they stay
+  const skies = new Map(), hoursOf = (id) => [...new Set(window.CaminoEras[id].light.map((q) => q[1].pic))], sky = (n) => pic(FILES.cielo[n]).then((im) => { if (!skies.has(n)) { const gl = E.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); skies.set(n, t); } });
+  const heaven = (g, sun) => {
+    const at = (n) => window.CaminoCielos[n].at - (/alba|tarde/.test(n) ? g.glow : Math.atan2(sun[0], -sun[2])) / (2 * Math.PI), a = g.pic, b = g.next || a, t = g.next ? g.turn : 0; if (!skies.has(a) || !skies.has(b)) return {};
+    const C2 = window.CaminoCielos, c = g.sky.map((v, i) => v + [0.95, 0.52, 0.30][i] * g.dawn * 0.5), low = c.map((v, i) => 0.62 * v * mix(C2[a].low[i], C2[b].low[i], t)), high = c.map((v, i) => v * mix(C2[a].high[i], C2[b].high[i], t));
+    return { skies: [skies.get(a), skies.get(b)], uSkT: [at(a), at(b), t, 1], uSkC: c, uHorizon: low, uZenith: high };
+  };
   const parts = (id) => [once(FILES.scenes[id][0], file), once(FILES.scenes[id][1], pic), ...(id === IDS[HALL] ? FILES.doors.map((u) => once(u, pic)) : [])];
   async function first() {
     level = guess();
-    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), level && !window.CaminoLuz ? script(FILES.luz) : Promise.resolve(), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia), window.CaminoOido ? Promise.resolve() : script(FILES.oido), window.CaminoVivo ? Promise.resolve() : script(FILES.vivo), window.CaminoTierra ? Promise.resolve() : script(FILES.tierra)]);
+    await count([window.CaminoGL ? Promise.resolve() : script(FILES.gl), level && !window.CaminoLuz ? script(FILES.luz) : Promise.resolve(), window.CaminoEras ? Promise.resolve() : script(FILES.eras), window.CaminoGuia ? Promise.resolve() : script(FILES.guia), window.CaminoOido ? Promise.resolve() : script(FILES.oido), level && !window.CaminoFoto ? script(FILES.fotos) : Promise.resolve(), window.CaminoVivo ? Promise.resolve() : script(FILES.vivo), window.CaminoTierra ? Promise.resolve() : script(FILES.tierra)]);
     const [lb, gb, fb, fi] = await count([once(FILES.leo, file), once(FILES.puerta, file), once(FILES.flora[0], file), once(FILES.flora[1], pic)]);
-    E = window.CaminoGL(canvas, level > 0); if (!E) throw new Error('webgl'); luz = level ? window.CaminoLuz(E) : null; if (luz) size(); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world(); tierra = window.CaminoTierra(E, fb, fi);
+    E = window.CaminoGL(canvas, level > 0); if (!E) throw new Error('webgl'); luz = level ? window.CaminoLuz(E) : null; fotos = level ? window.CaminoFoto(E, small() * 2) : null; if (luz) size(); M = window.CaminoGL.M; leo = E.leo(lb); flat = E.flat(); world = E.world(); tierra = window.CaminoTierra(E, fb, fi);
     const h = world.head(gb); gate = world.scene(h, ...(await stuff(h)), null, 512);
     try { await Promise.all([document.fonts.load('700 60px "Libre Caslon Text"'), document.fonts.load('italic 40px "Libre Caslon Text"')]); } catch { /* the page's other serif will do */ }
     art.glow = flat.picture(glowSheet()); vivo = window.CaminoVivo({ E, flat, get calm() { return calm.matches; }, blank: (n) => blanks[n] || [0.8, 0.74, 0.56] });
@@ -58,8 +65,8 @@
   }
   // one era: its shapes and pictures in, those of the last one out
   async function stand(i) {
-    const id = IDS[i], [ab, light, ...views] = await count(parts(id)), h = world.head(ab), [a, b] = await stuff(h); if (street) { street.drop(); green.drop(); } Object.keys(art).forEach((k) => { if (k !== 'glow') { E.gl.deleteTexture(art[k]); delete art[k]; } });
-    street = world.scene(h, a, b, light, small()); green = tierra.room(id, h, h.water); era = i; C = window.CaminoEras[id]; opened = 4; if (luz) luz.fresh(); fineLight(id); [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
+    const id = IDS[i], [ab, light, ...views] = await count(parts(id)), h = world.head(ab), [a, b] = await stuff(h); await count(hoursOf(id).filter((n) => !skies.has(n)).map(sky)); if (street) { street.drop(); green.drop(); } if (hang) hang.drop(); hang = null; Object.keys(art).forEach((k) => { if (k !== 'glow') { E.gl.deleteTexture(art[k]); delete art[k]; } });
+    street = world.scene(h, a, b, light, small()); green = tierra.room(id, h, h.water); era = i; C = window.CaminoEras[id]; opened = 4; if (luz) luz.fresh(); fineLight(id); if (fotos && FILES.foto[id]) { const [at, urls] = FILES.foto[id]; hang = fotos(street, at, urls, pic); } [FILES.scenes[id][0], FILES.scenes[id][1]].forEach((u) => kept.delete(u)); views.forEach((im, k) => { art['v' + k] = flat.picture(im); art['y' + k] = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[k] + '"]').dataset.year)); });
     blanks = {}; Object.keys(C.papers).forEach((n) => { const c = C.papers[n](), q = c.getContext('2d').getImageData(c.width * 0.94, c.height * 0.5, 4, 4).data; art[n] = flat.picture(c); blanks[n] = [0, 1, 2].map((i) => Math.pow(q[i] / 255, 2.2)); });
     door = i < LAST ? h.door : null; if (door) art.next = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + IDS[i + 1] + '"]').dataset.year)); art.here = flat.picture(yearSheet(box.querySelector('[data-cm-era="' + id + '"]').dataset.year));
     STOPS = h.stops.map((q) => ({ ...q })); if (door) { const [x, y, z] = door.at, t = door.turn; STOPS.push({ s: -z - 3.1 * Math.cos(t), x: x + 3.1 * Math.sin(t), thing: null, door: true, perch: [x + 1.54 * Math.cos(t), y + 1.0, z - 1.54 * Math.sin(t)], look: 0.5 }); END = -z + 0.3; } else END = STOPS[STOPS.length - 1].s + 0.6;
@@ -69,7 +76,7 @@
   // the room's own light once more, twice as fine, fetched when the room already stands
   function fineLight(id) { const u = FILES.fino && FILES.fino[id]; if (!u || level < 2) return; const mine = street; setTimeout(() => pic(u).then((im) => { if (street === mine && level > 1) street.light(im); }, () => {}), root.caminoTest.quick ? 0 : 900); }
   // the neighbours, the animals and the air come once the street stands: nobody waits for them, and without them it still works
-  async function wake() { if (life || !street) return; try { const [ab] = await Promise.all([once(FILES.cast, file), window.CaminoVida ? null : script(FILES.vida)]); if (life || !street) return; const l = window.CaminoVida(E, ab, E.SHADE); l.stand(IDS[era], fiesta); life = l; } catch (e) { if (window.console) console.warn(e); } }
+  async function wake() { if (life || !street) return; try { const [ab, telas] = await Promise.all([once(FILES.cast, file), once(FILES.telas, pic), window.CaminoVida ? null : script(FILES.vida)]); if (life || !street) return; const l = window.CaminoVida(E, ab, E.SHADE, telas); l.stand(IDS[era], fiesta); life = l; } catch (e) { if (window.console) console.warn(e); } }
   const glowSheet = () => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#fff6dd'); g.addColorStop(0.7, '#ffe2a0'); g.addColorStop(1, '#f6bf62'); x.fillStyle = g; x.fillRect(0, 0, 64, 128); return c; };
   const yearSheet = (t) => { const c = document.createElement('canvas'); c.width = 640; c.height = 160; const x = c.getContext('2d'); x.fillStyle = '#b3a17c'; x.fillRect(0, 0, 640, 160); x.fillStyle = '#1f1406'; x.textAlign = 'center'; x.font = '700 104px "Libre Caslon Text", Georgia, serif'; x.fillText(t, 320, 116, 600); return c; };
   // ---------- opening and leaving ----------
@@ -79,7 +86,7 @@
     try { if (!ready) { got = 0; all = 0; ready = first(); } await ready; if (!street || at !== era) { box.classList.remove('is-in'); fiesta = false; await stand(at); } } catch (e) { if (window.console) console.warn(e); fail(); return; }
     if (box.open) start();
   }
-  function fail() { ready = null; street = null; life = null; got = 0; all = 0; kept.clear(); running = false; box.classList.remove('is-in'); box.classList.add('is-bad'); $('[data-cm-bad]', box).focus(); }
+  function fail() { ready = null; skies.clear(); street = null; life = null; got = 0; all = 0; kept.clear(); running = false; box.classList.remove('is-in'); box.classList.add('is-bad'); $('[data-cm-bad]', box).focus(); }
   function start() { box.classList.add('is-in'); hear(); running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); speak(stop); canvas.focus({ preventScroll: true }); wake(); if (tourTo) { guia.guide(tourTo, era); tourTo = ''; } else if (!fiesta) guia.room(era); }
   // through the door (or to an era chosen from the list): light, then the other time
   async function pass(i) {
@@ -96,7 +103,7 @@
   $$('[data-cm-to]', box).forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.cmTo); eras(false); if (i !== era) pass(i); else canvas.focus({ preventScroll: true }); }));
   $$('[data-cm-close]', box).forEach((b) => b.addEventListener('click', () => box.close())); box.addEventListener('close', leave);
   box.addEventListener('cancel', (e) => { if (!post.hidden) { e.preventDefault(); postal(false); } else if (!list.hidden) { e.preventDefault(); eras(false); canvas.focus({ preventScroll: true }); } else if (card >= 0 || kase) { e.preventDefault(); shut(); } });
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (box.open) fail(); else { ready = null; street = null; life = null; kept.clear(); } });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (box.open) fail(); else { ready = null; skies.clear(); street = null; life = null; kept.clear(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { running = false; cancelAnimationFrame(raf); quiet(); } else if (box.open && box.classList.contains('is-in')) { running = true; last = 0; raf = requestAnimationFrame(frame); hear(); } });
 
   // ---------- a postcard of what one sees ----------
@@ -278,7 +285,7 @@
 
     // the hour of the era, by how far one has walked
     { const n = guia.now, w = n && guia.words(n.k); vivo.step({ dt, s, stop, card: era === HALL ? -1 : card, now: n, at: w ? w.at : [0], sec: w ? w.sec : 0, sound: (name, q, loud) => heard(name, q[0], q[2], loud, 1, q[1]) }); }
-    hour = vivo.light(window.CaminoHour(C.light, s)); const g = hour, dawn = g.dawn, out = C.out ? step(C.out[0], C.out[1], s) : 0, fl = 1 + 0.05 * Math.sin(T * 11) + 0.04 * Math.sin(T * 17.3 + 1) + 0.03 * Math.sin(T * 29);
+    const plain = window.CaminoHour(C.light, s); hour = vivo.light(plain); const g = hour, dawn = g.dawn, out = C.out ? step(C.out[0], C.out[1], s) : 0, fl = 1 + 0.05 * Math.sin(T * 11) + 0.04 * Math.sin(T * 17.3 + 1) + 0.03 * Math.sin(T * 29);
     ear.step({ s, step, rain: vivo.rain, going: Boolean(going), door: Math.max(door ? step(7, 1.8, Math.abs(-door.at[2] - s)) : 0, era === HALL ? STOPS.reduce((m, q, i) => (i ? Math.max(m, step(2.6, 0.8, Math.abs(q.s - s))) : m), 0) : 0, era && s < 4 && era !== HALL ? step(5, 1, s) : 0) });
     const root4 = M.all(M.move(bird.p[0], bird.p[1] + (bird.lift || 0), bird.p[2]), M.ry(bird.turn), M.rx(bird.tilt || 0), M.rz(bird.bank), M.size(SCALE)), flying = bird.t < 1, up1 = M.at(root4, [0, 0, 0]);
     const lp = flying ? [bird.p[0], bird.p[1] - 0.26, bird.p[2]] : [bird.p[0] + Math.cos(bird.turn) * 0.24, bird.p[1], bird.p[2] - Math.sin(bird.turn) * 0.24], lo = g.lamp;
@@ -286,9 +293,10 @@
     const V = M.look(eye, Y, P), VP0 = M.mul(M.lens(fov, ratio, 0.08, FAR), V), VP = shift || up2 > 0.001 ? M.mul(M.move(shift ? shift[12] : 0, (shift ? shift[13] : 0) + up2 * 2, 0), VP0) : VP0, right = [Math.cos(Y), 0, Math.sin(Y)], upv = [V[1], V[5], V[9]];
     const outAt = C.out ? (street.glows.find((q) => q[4] === C.out[2]) || [0, 0, 0]).slice(0, 3) : [0, 0, 0], wm = g.warm * fl;
     const view = { uVP: VP, uInv: M.inv(VP), uEye: eye, uTime: T, uSky: g.sky, uGround: g.ground, uSunDir: street.h.sun, uSun: g.sun, uLamp: [lamp[0] + (eye[0] - lamp[0]) * 0.10, lamp[1] + 0.12, lamp[2] + (eye[2] - lamp[2]) * 0.10], uLampC: [1.35 * fl * lo, 0.66 * fl * lo, 0.23 * fl * lo], uWarm: g.lampC.map((q) => q * wm), uOut: out, uOutAt: outAt, uFogC: g.fogC, uFog: g.fog, uDawn: dawn, uDawnC: [0.95 * dawn, 0.52 * dawn, 0.30 * dawn], uDawnD: norm([Math.sin(g.glow), 0.28, -Math.cos(g.glow)]), uZenith: g.zenith, uHorizon: g.horizon, uNight: g.night, uCloud: g.cloud, uCloudC: g.cloudC, uDisc: g.disc, uGlowAz: g.glow, uHillH: 0, uHillK: g.hillK, uHillC: g.hillC, uDeep: g.deep, uWind: calm.matches ? 0 : 1, uSelf: [g.self, g.self, g.self], uRight: right, uUp: upv, uSpot: g.spot, uSpotC: g.spotC, uRain: vivo.rain, uHaze: luz ? (C.haze === undefined ? 0.13 : C.haze) : 0 };
+    if (hang && level) Object.assign(view, { fotos: hang, foto: hang.step(s, dt), uPix: 2 * Math.tan(fov / 2) / canvas.height, uNowSky: plain.sky, uNowGround: plain.ground, uNowSun: plain.sun, uNowWarm: plain.lampC.map((q) => q * plain.warm) });
     // the room with all that grows in it, and behind it the country and the sky; a mirror needs fewer leaves
     const share = () => (E.over ? 0.35 : level ? 1 : 0.6), plants = (q) => { street.draw(q); if (!dry) green.draw(q, share()); }, beyond = (q) => { if (!dry) green.land(q, share()); world.sky(q); };
-    const gl = E.gl; last4 = VP; let warm = [], lights = [];
+    Object.assign(view, heaven(g, street.h.sun)); const gl = E.gl; last4 = VP; let warm = [], lights = [];
     if (life) {   // everybody else: they move, look up, wave, and never stand between the visitor and what they came to see
       const st2 = STOPS[stop], here = st2.thing && Math.abs(s - st2.s) < 2.6 ? [st2.thing, st2.perch] : s < 3 ? [STOPS[0].perch] : bird.t === 1 && Math.abs(-bird.p[2] - s) < 6 ? [bird.p] : [];
       now = { s, v, x, dt: calm.matches ? 0 : dt, still: calm.matches, eye, end: END, view, floor, leo: STOPS[bird.at].perch, focus: here, glows: street.glows, lamp: lo * fl + 0.001, busy: card >= 0 || Boolean(kase) || !!going || guia.telling, sees: (a) => { const q = a.at && a.shown && last4 && over(a); return !!q && clear(q, 16); }, stencil: true, scale: scale3, flat, sound: (n, a, loud) => { const q = a.at || [a.x, 0, -a.s]; heard(n, q[0], q[2], loud); }, line: (a) => { if (ear && a.at) ear.line(SAID[a.say], a.at, a.k < 0.9 ? 1.1 : 1); } };
@@ -357,6 +365,6 @@
   const norm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
   const scale3 = (x, y, z) => { const m = M.id(); m[0] = x; m[5] = y; m[10] = z || 1; return m; };
   // for our own checks: stand somewhere and draw one picture
-  root.caminoTest = { get level() { return level; }, set level(n) { level = Math.min(n, luz ? 3 : 0); size(); }, frames(n) { running = false; cancelAnimationFrame(raf); for (let i = 0; i < n; i++) sim(1 / 20); }, get life() { return life; }, get now() { return now; }, get guia() { return guia; }, get vivo() { return vivo; }, get ear() { return ear; }, get near() { return near2; }, orbit(a, b) { orb = a; orbUp = b; }, open, shut, wake, leo: () => ({ x0: Math.round(bird.sx - bird.sr * 0.78), x1: Math.round(bird.sx + bird.sr * 0.78), y0: Math.round(bird.sy - bird.sr * 1.05), y1: Math.round(bird.sy + bird.sr * 1.05), W, H, spot: spots.map((b) => (b.hidden ? 0 : 1)).join('') }), ends: (q) => page(q), go: (i) => stand(i).then(() => { running = false; }), get stops() { return STOPS; }, at(q, frames, turn, tilt) { running = false; dy = turn || 0; dp = tilt || 0; cancelAnimationFrame(raf); auto = null; hold = null; v = 0; s = q; const k = frames || 90; for (let i = 0; i < k; i++) { if (i < k - 1) sim(1 / 20); else draw(1 / 20); } E.gl.finish(); return E.gl.getError(); } };
+  root.caminoTest = { get hung() { return !hang || !level || hang.ready(s); }, get level() { return level; }, set level(n) { level = Math.min(n, luz ? 3 : 0); size(); }, frames(n) { running = false; cancelAnimationFrame(raf); for (let i = 0; i < n; i++) sim(1 / 20); }, get life() { return life; }, get now() { return now; }, get guia() { return guia; }, get vivo() { return vivo; }, get ear() { return ear; }, get near() { return near2; }, orbit(a, b) { orb = a; orbUp = b; }, open, shut, wake, leo: () => ({ x0: Math.round(bird.sx - bird.sr * 0.78), x1: Math.round(bird.sx + bird.sr * 0.78), y0: Math.round(bird.sy - bird.sr * 1.05), y1: Math.round(bird.sy + bird.sr * 1.05), W, H, spot: spots.map((b) => (b.hidden ? 0 : 1)).join('') }), ends: (q) => page(q), go: (i) => stand(i).then(() => { running = false; }), get stops() { return STOPS; }, at(q, frames, turn, tilt) { running = false; dy = turn || 0; dp = tilt || 0; cancelAnimationFrame(raf); auto = null; hold = null; v = 0; s = q; const k = frames || 90; for (let i = 0; i < k; i++) { if (i < k - 1) sim(1 / 20); else draw(1 / 20); } E.gl.finish(); return E.gl.getError(); } };
   function sim(dt) { dry = true; const ld = life && life.draw, la = life && life.air; if (life) { life.draw = () => []; life.air = () => []; } const n = { street: street.draw, sky: world.sky, sea: world.sea, gate: gate.draw, leo: leo.draw, f: { ...flat } }; street.draw = world.sky = world.sea = gate.draw = leo.draw = () => {}; ['sheet', 'flag', 'lantern', 'halos', 'shadow'].forEach((k) => { flat[k] = () => {}; }); draw(dt); street.draw = n.street; world.sky = n.sky; world.sea = n.sea; gate.draw = n.gate; leo.draw = n.leo; Object.assign(flat, n.f); if (life) { life.draw = ld; life.air = la; } dry = false; }
 })();

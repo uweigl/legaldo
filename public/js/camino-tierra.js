@@ -21,7 +21,9 @@ void main() {
 in vec3 vP, vN, vC, vL; in vec2 vUV; flat in int vK; out vec4 o; uniform sampler2D uLeaf; uniform sampler2DArray uPic; uniform vec3 uWarm, uDawnC, uDawnD, uHorizon; uniform float uAir;
 void main() {
   vec3 n = normalize(vN), v = uEye - vP; float dv = length(v), a = 1.; v /= dv; vec3 c = vC;
-  if (vK == 0) { vec2 s = vUV * vec2(1024, 1280), dx = dFdx(s), dy = dFdy(s); float lod = max(0., .5 * log2(max(dot(dx, dx), dot(dy, dy)))); vec4 t = texture(uLeaf, vUV); a = t.a * (1. + .28 * lod); a = (a - .45) / max(fwidth(a), .05) + .5; if (a < .35) discard; c *= lin(t.rgb) * .82; }
+  if (vK == 0) { vec2 s = vUV * vec2(1024, 1280), dx = dFdx(s), dy = dFdy(s); float lod = max(0., .5 * log2(max(dot(dx, dx), dot(dy, dy)))); vec4 t = texture(uLeaf, vUV); a = t.a * (1. + .20 * lod); a = (a - .45) / max(fwidth(a), .05) + .5; if (a < .35) discard; vec3 g = lin(t.rgb); float lu = dot(g, vec3(.3, .6, .1));
+    // a real leaf is duller and darker than one thinks, and no two are alike: some dusty, some turning brown
+    g = mix(vec3(lu), g, g.r > g.g ? .84 : .62) * mix(vec3(1.04, .96, .80), vec3(1), step(g.g, g.r)); float w1 = fract(sin(dot(floor(vUV * vec2(46., 58.)) + floor(vP.xz * 1.3), vec2(12.9898, 78.233))) * 43758.5453); g *= mix(.55, 1.25, smoothstep(.05, .75, sqrt(lu))) * (.72 + .5 * w1); g = mix(g, lu * vec3(1.55, 1.05, .45), .5 * smoothstep(.86, 1., w1) * step(g.r, g.g)); c *= g * .74; n = normalize(n + (w1 - .5) * vec3(.7, .2, -.6)); }
   else if (vK == 1) c *= lin(texture(uPic, vec3(vUV * 8., 6)).rgb) * .95;
   else { vec3 g = normalize(cross(dFdx(vP), dFdy(vP))); n = dot(g, v) < 0. ? -g : g; }
   float sun = max(0., (dot(n, uSunDir) + .12) / 1.12), back = pow(max(0., dot(-v, uSunDir)), 3.); vec3 dawn = uDawnC * max(0., dot(n, uDawnD) * .55 + .45), l = uLamp - vP; float dl = dot(l, l);
@@ -38,11 +40,11 @@ float no(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); r
 void main() {
   if (vP.y < uClip) discard; vec3 n = normalize(vN), v = uEye - vP; float d = length(v); v /= d; vec2 p = vP.xz; float near = 1. - smoothstep(60., 420., d), big = no(p * .011 + 3.) * .6 + no(p * .031) * .4;
   // woods: thick on the steep and high places, in patches lower down; the crowns stand out in small bumps
-  float wood = smoothstep(.42, .60, big + vK.x * .55 + (1. - n.y) * .5), cr = no(p * .30) * .6 + no(p * .85) * .4; vec3 c = uGrass * (.80 + .45 * no(p * .06)) * (.86 + .28 * no(p * 1.3) * near);
+  float wood = smoothstep(.42, .60, big + vK.x * .55 + (1. - n.y) * .5), cr = no(p * .30) * .6 + no(p * .85) * .4; vec3 c = mix(vec3(dot(uGrass, vec3(.3, .6, .1))), uGrass, .70) * .86 * (.80 + .45 * no(p * .06)) * (.86 + .28 * no(p * 1.3) * near);
   // fields on the gentle slopes: each its own green, brown or yellow, in rows
   vec2 q = mat2(.88, .47, -.47, .88) * p / vec2(26., 17.), ce = floor(q), fr = fract(q); float id = h2(ce), edge = smoothstep(.0, .06, min(min(fr.x, 1. - fr.x), min(fr.y, 1. - fr.y))), row = .5 + .5 * sin((id < .5 ? q.x * 60. : q.y * 40.)); vec3 f = id < .30 ? uGrass * vec3(.72, .95, .60) : id < .55 ? mix(uGrass, uSoil, .75) : id < .78 ? uGrass * vec3(1.35, 1.25, .75) : uGrass * vec3(.9, 1.05, .9);
   float fk = uFields * step(.34, h2(ce + 9.)) * (1. - smoothstep(.10, .30, vK.x)) * smoothstep(.90, .97, n.y); c = mix(c, f * (.86 + .24 * row * near) * mix(.55, 1., edge), fk * .85); wood *= 1. - fk * .9;
-  c = mix(c, uWood * (.55 + .85 * cr), wood); c = mix(c, uSoil * .9, smoothstep(.62, .50, n.y) * .5 * (1. - wood)); n = normalize(n + wood * vec3(no(p * .30 + 5.) - .5, 0, no(p * .30 + 11.) - .5) * 1.1 * (1. - smoothstep(150., 700., d) * .6));
+  c = mix(c, mix(vec3(dot(uWood, vec3(.3, .6, .1))), uWood, .68) * (.55 + .85 * cr), wood); c = mix(c, uSoil * .9, smoothstep(.62, .50, n.y) * .5 * (1. - wood)); n = normalize(n + wood * vec3(no(p * .30 + 5.) - .5, 0, no(p * .30 + 11.) - .5) * 1.1 * (1. - smoothstep(150., 700., d) * .6));
   float cloud = .62 + .38 * smoothstep(.36, .62, no(p * .0042 + uTime * .006) * .65 + no(p * .011 + uTime * .009) * .35), s = max(0., dot(n, uSunDir));
   vec3 lit = mix(uGround, uSky, n.y * .5 + .5) * (1. - .35 * wood * (1. - cr)) + uSun * s * cloud + uDawnC * max(0., dot(n, uDawnD) * .55 + .45) * .7;
   vec3 col = c * lit; if (uTown > 0.) { vec2 g = p * .16, i = floor(g); float r = h2(i), w = length(fract(g) - .5 - (vec2(h2(i + 3.), h2(i + 7.)) - .5) * .7); col += vec3(1.5, .92, .42) * step(1. - .30 * uTown * (1. - smoothstep(.16, .42, vK.x)), r) * smoothstep(.10 + d * .0007, .0, w) * (.8 + .2 * sin(uTime * 2. + r * 90.)) * 1.6; }

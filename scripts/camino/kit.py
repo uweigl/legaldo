@@ -385,12 +385,14 @@ def pack(ids, size, flat):
 
 # ---------- scanned objects (Poly Haven, CC0): made light, their picture turned into the colour of each corner ----------
 PH = os.environ.get('PH_DIR', os.path.expanduser('~/.cache/juris-ph'))
-def scan(i, tris):
-    f = f'{PH}/light/{i}-{tris}.npz'
+TAG = {}   # corner colour (as an object) -> which scan, how fine, which corner: so foto.py finds the scan's own pictures again
+def scan(i, tris, uv2=False):
+    """uv2: with the place of each corner in the scan's own picture and the name of its material (only foto.py asks)"""
+    f = f'{PH}/light/{i}-{tris}' + ('-uv' if uv2 else '') + '.npz'
     try: return dict(np.load(f))
     except Exception: pass                                                           # not there yet, or cut short
     import bpy; os.makedirs(f'{PH}/light', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); D = bpy.data
-    d = f'{PH}/models/{i}_1k'; bpy.ops.import_scene.gltf(filepath=f'{d}/{next(q for q in os.listdir(d) if q.endswith(".gltf"))}'); dg = bpy.context.evaluated_depsgraph_get(); obs = [o for o in D.objects if o.type == 'MESH']; tot = sum(len(o.data.loops) - 2 * len(o.data.polygons) for o in obs); V, NN, CC, n0 = [], [], [], 0; pics = {}
+    d = f'{PH}/models/{i}_1k'; bpy.ops.import_scene.gltf(filepath=f'{d}/{next(q for q in os.listdir(d) if q.endswith(".gltf"))}'); dg = bpy.context.evaluated_depsgraph_get(); obs = [o for o in D.objects if o.type == 'MESH']; tot = sum(len(o.data.loops) - 2 * len(o.data.polygons) for o in obs); V, NN, CC, n0 = [], [], [], 0; pics = {}; UU, MM = [], []
     for o in obs:
         w = o.modifiers.new('w', 'WELD'); w.merge_threshold = .0004
         if tot > tris: m = o.modifiers.new('d', 'DECIMATE'); m.ratio = tris / tot; m.use_collapse_triangulate = True
@@ -407,14 +409,17 @@ def scan(i, tris):
                 pics[key] = (im, np.clip(np.array(base), 0, 1) ** (1 / 2.2))
             im, base = pics[key]
             for li, vi in zip(t.loops, t.vertices):
-                V.append((M @ np.array([*me.vertices[vi].co, 1]))[:3]); NN.append(unit(R @ np.array(me.corner_normals[li].vector)))
+                UU.append(tuple(uv.data[li].uv) if uv is not None else (0, 0)); MM.append(key or ''); V.append((M @ np.array([*me.vertices[vi].co, 1]))[:3]); NN.append(unit(R @ np.array(me.corner_normals[li].vector)))
                 if im is None or uv is None: CC.append(base)
                 else: a = uv.data[li].uv; CC.append(im[int((a[1] % 1) * im.shape[0]) % im.shape[0], int((a[0] % 1) * im.shape[1]) % im.shape[1]])
         q.to_mesh_clear()
-    V = np.array(V); ar = np.linalg.norm(np.cross(V[1::3] - V[::3], V[2::3] - V[::3]), axis=1) > 2e-7; k = np.repeat(ar, 3); V, NN, CC = V[k], np.array(NN)[k], np.array(CC)[k]
+    V = np.array(V); ar = np.linalg.norm(np.cross(V[1::3] - V[::3], V[2::3] - V[::3]), axis=1) > 2e-7; k = np.repeat(ar, 3); V, NN, CC, UU, MM = V[k], np.array(NN)[k], np.array(CC)[k], np.array(UU)[k], np.array(MM)[k]
     # one colour per place, so neighbours melt into each other
     _, inv = np.unique(np.round(V, 4), axis=0, return_inverse=True); inv = inv.ravel(); s = np.zeros((inv.max() + 1, 3)); n = np.zeros(len(s)); np.add.at(s, inv, CC); np.add.at(n, inv, 1); CC = .6 * CC + .4 * (s / n[:, None])[inv]
-    np.savez_compressed(f + f'.{os.getpid()}.npz', v=V.astype('f4'), n=NN.astype('f4'), c=CC.astype('f4')); os.replace(f + f'.{os.getpid()}.npz', f); print('scan', i, len(V) // 3, 'tris', V.min(0).round(2), V.max(0).round(2), flush=True); return dict(np.load(f))
+    np.savez_compressed(f + f'.{os.getpid()}.npz', v=V.astype('f4'), n=NN.astype('f4'), c=CC.astype('f4'), **(dict(u=UU.astype('f4'), m=MM) if uv2 else {})); os.replace(f + f'.{os.getpid()}.npz', f); print('scan', i, len(V) // 3, 'tris', V.min(0).round(2), V.max(0).round(2), flush=True); return dict(np.load(f))
+def tagged(i, tris, C0, light, tint):
+    for j, c in enumerate(C0): TAG[id(c)] = (i, tris, j, light, tint)
+    return C0
 def prop(i, at, rot=0, h=None, scale=1, tris=1600, tilt=(0, 0), tint=None, gloss=50, light=1.0, sink=0):
     """a scanned object standing at a place; rot in degrees around z; h: its height in metres; returns its box"""
     q = scan(i, tris); v = q['v'].astype(float); lo, hi = v.min(0), v.max(0); v = v - [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]; k = h / (hi[2] - lo[2]) if h else scale; v *= k
@@ -423,7 +428,7 @@ def prop(i, at, rot=0, h=None, scale=1, tris=1600, tilt=(0, 0), tint=None, gloss
     if tilt != (0, 0): v[:, 2] -= v[:, 2].min()
     v += np.array(at) - [0, 0, sink]; n = q['n'] @ R.T; c = np.clip(q['c'] * light, 0, 1)
     if tint: c = np.clip(c.mean(1, keepdims=True) * 1.6 * np.array(hx(tint)) / 255, 0, 1)
-    b = len(P); PROP.append((i, tris, b, len(v), len(F), v.copy(), k, R, (lo + hi) / 2 * [1, 1, 0] + lo * [0, 0, 1], light, tint, gloss)); P.extend(v); N.extend(n); U.extend([(0., 0.)] * len(v)); C.extend([[*(x * 255).astype(int), gloss] for x in c]); L.extend([FLAT] * len(v)); F.extend([[b + j, b + j + 1, b + j + 2] for j in range(0, len(v), 3)]); return v.min(0), v.max(0)
+    b = len(P); PROP.append((i, tris, b, len(v), len(F), v.copy(), k, R, (lo + hi) / 2 * [1, 1, 0] + lo * [0, 0, 1], light, tint, gloss)); P.extend(v); N.extend(n); U.extend([(0., 0.)] * len(v)); C.extend(tagged(i, tris, [[*(x * 255).astype(int), gloss] for x in c], light, tint)); L.extend([FLAT] * len(v)); F.extend([[b + j, b + j + 1, b + j + 2] for j in range(0, len(v), 3)]); return v.min(0), v.max(0)
 
 # ---------- close to where one stops: worn edges instead of razor-sharp ones, rounder curves, finer scans ----------
 def near(ps, far=.62):
@@ -467,7 +472,7 @@ def finer(tris=3600):
         q = scan(i, tris); A = np.linalg.lstsq(np.c_[v0, np.ones(n)], now, rcond=None)[0]; old = scan(i, t); w = (q['v'].astype(float) - (old['v'].astype(float).min(0) + old['v'].astype(float).max(0)) / 2 * [1, 1, 0] - old['v'].astype(float).min(0) * [0, 0, 1]) * k @ R.T
         o = (old['v'][0].astype(float) - (old['v'].astype(float).min(0) + old['v'].astype(float).max(0)) / 2 * [1, 1, 0] - old['v'].astype(float).min(0) * [0, 0, 1]) * k @ R.T; w = np.c_[w + (v0[0] - o), np.ones(len(w))] @ A                                # the same place, turn and size as the lighter one
         T = np.linalg.inv(A[:3]).T; m = q['n'] @ R.T @ T; m /= np.maximum(1e-9, np.linalg.norm(m, axis=1, keepdims=True)); c = np.clip(q['c'] * light, 0, 1); c = np.clip(c.mean(1, keepdims=True) * 1.6 * np.array(hx(tint)) / 255, 0, 1) if tint else c
-        gone.update(range(f, f + n // 3)); h = len(P); P.extend(w); N.extend(m); U.extend([(0., 0.)] * len(w)); C.extend([[*(x * 255).astype(int), gloss] for x in c]); L.extend([FLAT] * len(w)); F.extend([[h + j, h + j + 1, h + j + 2] for j in range(0, len(w), 3)]); k0 += 1
+        gone.update(range(f, f + n // 3)); h = len(P); P.extend(w); N.extend(m); U.extend([(0., 0.)] * len(w)); C.extend(tagged(i, tris, [[*(x * 255).astype(int), gloss] for x in c], light, tint)); L.extend([FLAT] * len(w)); F.extend([[h + j, h + j + 1, h + j + 2] for j in range(0, len(w), 3)]); k0 += 1
     k1 = k2 = 0; todo = [(f, t, e) for f, t, e in BOX if t >= .026 and e - f >= 4 and near([np.mean([P[k] for k in F[i]], 0) for i in range(f, e)], .8)]; seen, seams = {}, set()
     for f, _, e in todo:                                                             # one board built in several lengths stays one board: no groove where they meet
         for i in range(f, e):
@@ -493,5 +498,6 @@ def run(name):
     """python <scene>.py <folder> <size of the light picture> <samples>: writes <name>.bin and <name>.webp"""
     out = sys.argv[1]; size = int(sys.argv[2]); d = f'{out}/{name}'; os.makedirs(d, exist_ok=True); finer()
     for i, (x, y, h, k) in enumerate(palms): grown('coco' if ST.get('coco') and (ST['coco'] == 1 or i % 2) else 'palma', (x, y, h), k if k < 2 else 1 + .04 * (k % 5), (k * 2.4 + i) % 6.28)
+    if os.environ.get('FOTO'): import foto; return foto.run(name)                    # the film-quality pictures of the room (foto.py)
     if sys.argv[3] == '0': return save(np.zeros((len(P), 2)), np.zeros((len(P), 3)), f'{out}/{name}.bin')                                   # only the shapes, to weigh them
     lm, VL = bake(d, size, int(sys.argv[3])); lm[:, 1] = 1 - lm[:, 1]; save(lm, VL, f'{out}/{name}.bin'); light_map(d, f'{out}/{name}.webp'); print('done', name)

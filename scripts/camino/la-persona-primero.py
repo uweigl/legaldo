@@ -2,7 +2,7 @@
 from kit import *
 rnd.seed(2010)
 mats(ground=('marble', 2.6, .8, 1), stone=('stone', 2.2, 1.6), plas=('plas', 2.6, .8), tile=('slab', 1.8, 1.2), earth=('grass', 4.0, 1.4), wood=('planks', 1.5, 1.2))
-ST.update(sun=(-.62, .38, -.62), roofs=False, door=(0, 43.4, .54, 0), fill=.26, blur=1.5, areaI=1.0, bounce=4, floor=[[0, 0], [4.4, 0], [6.2, .54], [100, .54]]); GR, SL = EARTH, TILE
+ST.update(desgaste=.12, sun=(-.62, .38, -.62), roofs=False, door=(0, 43.4, .54, 0), fill=.26, blur=1.5, areaI=1.0, bounce=4, floor=[[0, 0], [4.4, 0], [6.2, .54], [100, .54]]); GR, SL = EARTH, TILE
 FAR[0] = lambda p, lay: .06 if lay == GR and np.ptp(p[:, 0]) > 8 else .35 if abs(p[:, 0]).min() > 9 or p[:, 1].min() > 46 or p[:, 2].min() > 6 else 1.0
 FL, W, H, Y0, Y1 = .54, 4.2, 4.9, 6.2, 47.0; WH, ST2 = '#f1ead9', '#e0cfa8'
 # ---------- the square before it, the steps, and the ramp beside them ----------

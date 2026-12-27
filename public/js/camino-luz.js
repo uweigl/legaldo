@@ -27,7 +27,7 @@ void main() {
   c += unfold(texture(uGlow, g).rgb) * uGlowK + unfold(texture(uRays, g).rgb) * uRayK;
   vec2 v = g - .5; c *= 1. - uShade2 * smoothstep(.25, .95, dot(v, v) * 2.);
   // film: a little more depth in the shadows, a soft shoulder in the light, colours that hold
-  float l = dot(c, vec3(.2126, .7152, .0722)); c = max(vec3(0), mix(vec3(l), c, 1.10)); c *= mix(1., smoothstep(-.02, .20, l), .16);
+  float l = dot(c, vec3(.2126, .7152, .0722)); c = max(vec3(0), mix(vec3(l), c, .97 - .42 * smoothstep(.9, 5., l))); c *= mix(1., smoothstep(-.02, .22, l), .24);
   c = (c * (2.51 * c + .03)) / (c * (2.43 * c + .59) + .14); c = pow(clamp(c, 0., 1.), vec3(1. / 2.2)); c += vec3(-.004, -.001, .006) * (1. - l) * smoothstep(0., .1, l);
   float n = fract(sin(dot(gl_FragCoord.xy + uSeed, vec2(12.9898, 78.233))) * 43758.5453) + fract(sin(dot(gl_FragCoord.xy + uSeed * 1.7, vec2(39.346, 11.135))) * 24634.6345) - 1.; o = vec4(c + n * uGrain, 1);
 }`);
