@@ -361,7 +361,7 @@
     const A = M.all(M.move(...at), M.ry(turn)), h = gate.h, a = open * 1.62, W = 0.85;
     gate.draw(view, A, h.parts[0], true); gate.draw(view, M.all(A, M.move(-W, 0, 0), M.ry(-a)), h.parts[1], true); gate.draw(view, M.all(A, M.move(W, 0, 0), M.ry(a)), h.parts[2], true);
     if (year) flat.sheet(view, M.all(A, M.move(0, 2.96, 0.206), scale3(1.24, 0.31)), year, 0.25, [1, 0.9, 0.7], 0);
-    if (open > 0.01) flat.sheet(view, M.all(A, M.move(0, 1.31, -0.14), scale3(1.7, 2.62)), seen2 || art.glow, seen2 ? 1 : 1.1 + 0.1 * fl, seen2 ? [1, 1, 1] : [1, 0.92, 0.74], 0);
+    if (open > 0.01) flat.sheet(view, M.all(A, M.move(0, 1.31, -0.14), scale3(1.7, 2.62)), seen2 || art.glow, seen2 ? 0.52 : 1.1 + 0.1 * fl, seen2 ? [1, 1, 1] : [1, 0.92, 0.74], 0);
   }
   const norm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
   const scale3 = (x, y, z) => { const m = M.id(); m[0] = x; m[5] = y; m[10] = z || 1; return m; };
