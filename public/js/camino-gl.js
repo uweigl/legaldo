@@ -218,23 +218,24 @@ void main() {
 
 #ifdef FOTO
   float ga, gb; vec4 pa = seenBy(uFo0, uFoZ0, uFoA, uFoW.x, uFoK.x, uFoN.x, n, dv, ga), pb = seenBy(uFo1, uFoZ1, uFoB, uFoW.y, uFoK.y, uFoN.y, n, dv, gb); float all = pa.a + pb.a;
+  // what has changed since the pictures were made: a flame that flickers, a cloud, somebody's shadow, Leo's lantern
+  vec3 px = dFdx(vP), py = dFdy(vP), then_ = mix(uNowGround, uNowSky, n.y * .5 + .5) * L.x + uNowSun * L.y + uNowWarm * L.z * dark + .002; vec2 tx = dFdx(vUV), ty = dFdy(vUV);
+  vec3 since = clamp((mix(uGround, uSky, n.y * .5 + .5) * L.x + uSun * L.y * sh + uWarm * L.z * dark + .002) / then_, .1, 3.) * (1. - .28 * uRain * smoothstep(.2, .9, n.y) * L.x), live = c * (lc * max(0., dot(m, l)) * .9 + spot(vP, m)) + g * (.05 + f) * e * .03 * lc * pow(max(0., dot(r, l)), e) + g * f * room * uRain;
   float fk = all > .0005 ? smoothstep(.0, .35, max(pa.a / max(uFoW.x, .02), pb.a / max(uFoW.y, .02))) : 0.;
   if (fk < .97 && max(uFoK.x * step(.01, uFoW.x), uFoK.y * step(.01, uFoW.y)) > .01) {
-    bool up = abs(n.y) > .7, cut = vLay < 7; vec3 t1 = normalize(cross(n, up ? vec3(1, 0, 0) : vec3(0, 1, 0))), t2 = cross(n, t1) * (up ? 1. : .16), got = vec3(0), one, px = dFdx(vP), py = dFdy(vP), a = cross(py, n), b = cross(n, px); vec2 tx = dFdx(vUV), ty = dFdy(vUV); vec3 T = a * tx.x + b * ty.x, B = a * tx.y + b * ty.y; float det = dot(px, a), sum = 0.; det = abs(det) < 1e-12 ? 1e-12 : det;
+    bool up = abs(n.y) > .7, cut = vLay < 7; vec3 t1 = normalize(cross(n, up ? vec3(1, 0, 0) : vec3(0, 1, 0))), t2 = cross(n, t1) * (up ? 1. : .16), got = vec3(0), one, a = cross(py, n), b = cross(n, px); vec3 T = a * tx.x + b * ty.x, B = a * tx.y + b * ty.y; float det = dot(px, a), sum = 0.; det = abs(det) < 1e-12 ? 1e-12 : det;
     // every point looks round from a slightly other side: no stripes. Only the light is lent, never the colour of the other spot
     float turn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))), R = .10 * (1. + .17 * turn), fl = cut ? log2(max(1., .07 * 1024. * max(length(T), length(B)) / abs(det))) : 0.; vec3 mean = cut ? lin(textureLod(uPic, vec3(vUV, vLay), 9.).rgb) : vec3(1);   // dust and wear have made the colours of the picture meet halfway
-    int many = uFine > 1.5 ? 20 : 12; for (int i = 0; i < many; i++) {
-      float an = float(i) * 2.4 + turn * .9; vec3 go = (t1 * cos(an) + t2 * sin(an)) * R, q = vP + go; float w = 1. / R; R *= many > 12 ? 1.17 : 1.3; vec3 was = cut ? max(mix(mean, lin(textureLod(uPic, vec3(vUV + vec2(dot(go, T), dot(go, B)) / det, vLay), fl).rgb), .7), .02) : vec3(1);
+    int many = uFine > 1.5 ? 26 : 12; for (int i = 0; i < many; i++) {
+      float an = float(i) * 2.4 + turn * .9; vec3 go = (t1 * cos(an) + t2 * sin(an)) * R, q = vP + go; float w = 1. / R; R *= many > 12 ? 1.13 : 1.3; vec3 was = cut ? max(mix(mean, lin(textureLod(uPic, vec3(vUV + vec2(dot(go, T), dot(go, B)) / det, vLay), fl).rgb), .7), .02) : vec3(1);
       if (uFoW.x > 0. && lent(uFo0, uFoZ0, q, uFoA, uFoN.x, n, one)) { got += one / was * w * uFoW.x; sum += w * uFoW.x; } if (uFoW.y > 0. && lent(uFo1, uFoZ1, q, uFoB, uFoN.y, n, one)) { got += one / was * w * uFoW.y; sum += w * uFoW.y; } }
     bool ok = sum > 0.; got /= max(sum, 1e-5);
-    if (ok) { if (cut) got *= mix(mean, lin(textureGrad(uPic, vec3(vUV, vLay), tx, ty).rgb), .7); col = mix(col, got * mix(.72, 1., clamp(L.x * 1.6, 0., 1.)), max(uFoK.x, uFoK.y)); }
+    if (ok) { if (cut) got *= mix(mean, lin(textureGrad(uPic, vec3(vUV, vLay), tx, ty).rgb), .7); col = mix(col, got * mix(.72, 1., clamp(L.x * 1.6, 0., 1.)) * since + live, max(uFoK.x, uFoK.y) * smoothstep(0., 2.5, sum)); }
   }
   if (all > .0005) {
     vec3 pic = (pa.rgb * pa.a + pb.rgb * pb.a) / all; float grain = (ga * pa.a + gb * pb.a) / all, k = smoothstep(.0, .35, max(pa.a / max(uFoW.x, .02), pb.a / max(uFoW.y, .02))) * max(uFoK.x * step(.01, pa.a), uFoK.y * step(.01, pb.a));
-    if (vLay < 7) { vec2 tx = dFdx(vUV), ty = dFdy(vUV); float per = max(length(tx), length(ty)) / max(1e-5, max(length(dFdx(vP)), length(dFdy(vP)))), rough = log2(max(1., grain * per * 1024.)) + .6; vec3 a = textureGrad(uPic, vec3(vUV, vLay), tx, ty).rgb, b = textureLod(uPic, vec3(vUV, vLay), rough).rgb; float here = log2(max(1e-3, max(length(tx), length(ty)) * 1024.)); pic *= mix(vec3(1), clamp(lin(a) / max(lin(b), .004), .35, 2.4), smoothstep(0., 1., rough - here) * .85); }
-    // what has changed since the picture was made: a flame that flickers, a cloud, somebody's shadow, Leo's lantern
-    vec3 was = (mix(uNowGround, uNowSky, n.y * .5 + .5)) * L.x + uNowSun * L.y + uNowWarm * L.z * dark + .002, is = (mix(uGround, uSky, n.y * .5 + .5)) * L.x + uSun * L.y * sh + uWarm * L.z * dark + .002;
-    pic *= clamp(is / was, .1, 3.) * (1. - .28 * uRain * smoothstep(.2, .9, n.y) * L.x); pic += c * (lc * max(0., dot(m, l)) * .9 + spot(vP, m)) + g * (.05 + f) * e * .03 * lc * pow(max(0., dot(r, l)), e); if (uRain > .01) pic += g * f * room * uRain; col = mix(col, pic, k);
+    if (vLay < 7) { float per = max(length(tx), length(ty)) / max(1e-5, max(length(px), length(py))), rough = log2(max(1., grain * per * 1024.)) + .6; vec3 a = textureGrad(uPic, vec3(vUV, vLay), tx, ty).rgb, b = textureLod(uPic, vec3(vUV, vLay), rough).rgb; float here = log2(max(1e-3, max(length(tx), length(ty)) * 1024.)); pic *= mix(vec3(1), clamp(lin(a) / max(lin(b), .004), .35, 2.4), smoothstep(0., 1., rough - here) * .85); }
+    col = mix(col, pic * since + live, k);
   }
 #endif
   o = vec4(film(fog(col, vP)), 1);
