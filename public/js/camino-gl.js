@@ -164,6 +164,10 @@ void main() { vP = (uAt * vec4(p / uP, 1)).xyz;
   const FOTO = `
 uniform sampler2D uFo0, uFo1; uniform highp samplerCubeShadow uFoZ0, uFoZ1; uniform vec3 uFoA, uFoB, uNowSky, uNowGround, uNowSun, uNowWarm; uniform vec2 uFoW, uFoK; uniform vec4 uFoN; uniform float uPix;
 float met(highp samplerCubeShadow z, vec3 d, float slope) { vec3 a = abs(d); float m = max(a.x, max(a.y, a.z)); m -= .008 + m * (2. / uFoN.z) * (1. + 2.2 * slope); float n = uFoN.w, f = 160.; return texture(z, vec4(d, ((f + n) / (f - n) - 2. * f * n / ((f - n) * m)) * .5 + .5)); }
+// a spot no picture could see takes its light from the nearest one on the same surface that a picture did see
+bool lent(sampler2D t, highp samplerCubeShadow z, vec3 q, vec3 at, float wide, vec3 n, out vec3 c) {
+  vec3 d = q - at; float r = length(d); if (dot(n, -d) < .08 * r || met(z, d, 2.) < .9 || met(z, d * (1. + .14 / r), 2.) > .1) return false;
+  c = unfold(textureLod(t, vec2(.5 + atan(d.x, -d.z) / 6.2831853, acos(clamp(d.y / r, -1., 1.)) / 3.1415927), log2(max(1., .07 * wide / (r * 6.2831853)))).rgb); return true; }
 vec4 seenBy(sampler2D t, highp samplerCubeShadow z, vec3 at, float w, float k, float wide, vec3 n, float dv, out float grain) {
   grain = 0.; vec3 d = vP - at; float r = length(d), c = dot(n, -d) / r; if (w <= 0. || c < .02) return vec4(0); float sl = min(6., sqrt(1. - c * c) / max(c, .1)), v = met(z, d, sl); if (v < .02) return vec4(0);
   if (uFine > .5) { vec3 q = normalize(cross(d, abs(d.y) > .8 * r ? vec3(1, 0, 0) : vec3(0, 1, 0))) * r * 3.6 / uFoN.z, u = cross(q, d) / r; sl += 2.; v = min(v, min(min(met(z, d + q + u, sl), met(z, d - q - u, sl)), min(met(z, d + q - u, sl), met(z, d - q + u, sl)))); if (v < .02) return vec4(0); }   // thin bars: what stands beside the line of sight counts too
@@ -206,7 +210,7 @@ void main() {
   // a leaf against the sun lets it through, yellower than it is
   if (leaf && uFine > .5) col += c * vec3(1.35, 1.25, .35) * uSun * (.12 + L.y) * sh * (.75 * pow(max(0., dot(-v, uSunDir)), 3.) + .45 * max(0., -dot(m, uSunDir))) + uSky * L.x * .05 * pow(1. - abs(dot(n, v)), 3.);
   // damp stone: it catches the sky, the moon and the lantern at a low angle
-  float g = vG * (vLay < 7 && uWet[vLay] > .5 ? smoothstep(.95, .25, h) * .8 + .35 : 1.); g = max(g, uRain * smoothstep(.55, .95, n.y) * L.x * (vLay < 7 ? .45 + .5 * smoothstep(.75, .3, h) : .5)); float f = .04 + .96 * pow(1. - max(0., dot(m, v)), 5.); vec3 r = reflect(-v, m), room = mix(uGround, uSky + dawn * .8, smoothstep(-.1, .6, r.y)) * 1.6 * L.x + uWarm * L.z * dark * .8;
+  float g = vG * (vLay < 7 && uWet[vLay] > .5 ? smoothstep(.95, .25, h) * .8 + .35 : 1.); g = max(g, (vLay == 5 ? .12 : 1.) * uRain * smoothstep(.55, .95, n.y) * L.x * (vLay < 7 ? .45 + .5 * smoothstep(.75, .3, h) : .5)); float f = .04 + .96 * pow(1. - max(0., dot(m, v)), 5.); vec3 r = reflect(-v, m), room = mix(uGround, uSky + dawn * .8, smoothstep(-.1, .6, r.y)) * 1.6 * L.x + uWarm * L.z * dark * .8;
   if (uEnvK > 0.) room = mix(room, seen(r, 1. - g * .8) * 1.5, uEnvK * smoothstep(.15, .5, g));
   float mir = uMirK * step(abs(vP.y - uMirY), .035) * smoothstep(.9, .97, n.y); if (mir > .01) { vec2 at = gl_FragCoord.xy / uRes + (m.xz - n.xz) * vec2(.05, .09); vec3 s = vec3(0); for (int i = 0; i < 4; i++) s += unfold(texture(uMir, at + vec2(i & 1, i >> 1) * .003 - .0015).rgb); room = mix(room, s * .30, mir); f = mix(f, .06 + .94 * pow(1. - max(0., dot(m, v)), 4.), mir); }
   float e = exp2(4. + 5. * g); col += g * f * room;
@@ -214,6 +218,17 @@ void main() {
 
 #ifdef FOTO
   float ga, gb; vec4 pa = seenBy(uFo0, uFoZ0, uFoA, uFoW.x, uFoK.x, uFoN.x, n, dv, ga), pb = seenBy(uFo1, uFoZ1, uFoB, uFoW.y, uFoK.y, uFoN.y, n, dv, gb); float all = pa.a + pb.a;
+  float fk = all > .0005 ? smoothstep(.0, .35, max(pa.a / max(uFoW.x, .02), pb.a / max(uFoW.y, .02))) : 0.;
+  if (fk < .97 && max(uFoK.x * step(.01, uFoW.x), uFoK.y * step(.01, uFoW.y)) > .01) {
+    bool up = abs(n.y) > .7, cut = vLay < 7; vec3 t1 = normalize(cross(n, up ? vec3(1, 0, 0) : vec3(0, 1, 0))), t2 = cross(n, t1) * (up ? 1. : .16), got = vec3(0), one, px = dFdx(vP), py = dFdy(vP), a = cross(py, n), b = cross(n, px); vec2 tx = dFdx(vUV), ty = dFdy(vUV); vec3 T = a * tx.x + b * ty.x, B = a * tx.y + b * ty.y; float det = dot(px, a), sum = 0.; det = abs(det) < 1e-12 ? 1e-12 : det;
+    // every point looks round from a slightly other side: no stripes. Only the light is lent, never the colour of the other spot
+    float turn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))), R = .10 * (1. + .17 * turn), fl = cut ? log2(max(1., .07 * 1024. * max(length(T), length(B)) / abs(det))) : 0.; vec3 mean = cut ? lin(textureLod(uPic, vec3(vUV, vLay), 9.).rgb) : vec3(1);   // dust and wear have made the colours of the picture meet halfway
+    int many = uFine > 1.5 ? 20 : 12; for (int i = 0; i < many; i++) {
+      float an = float(i) * 2.4 + turn * .9; vec3 go = (t1 * cos(an) + t2 * sin(an)) * R, q = vP + go; float w = 1. / R; R *= many > 12 ? 1.17 : 1.3; vec3 was = cut ? max(mix(mean, lin(textureLod(uPic, vec3(vUV + vec2(dot(go, T), dot(go, B)) / det, vLay), fl).rgb), .7), .02) : vec3(1);
+      if (uFoW.x > 0. && lent(uFo0, uFoZ0, q, uFoA, uFoN.x, n, one)) { got += one / was * w * uFoW.x; sum += w * uFoW.x; } if (uFoW.y > 0. && lent(uFo1, uFoZ1, q, uFoB, uFoN.y, n, one)) { got += one / was * w * uFoW.y; sum += w * uFoW.y; } }
+    bool ok = sum > 0.; got /= max(sum, 1e-5);
+    if (ok) { if (cut) got *= mix(mean, lin(textureGrad(uPic, vec3(vUV, vLay), tx, ty).rgb), .7); col = mix(col, got * mix(.72, 1., clamp(L.x * 1.6, 0., 1.)), max(uFoK.x, uFoK.y)); }
+  }
   if (all > .0005) {
     vec3 pic = (pa.rgb * pa.a + pb.rgb * pb.a) / all; float grain = (ga * pa.a + gb * pb.a) / all, k = smoothstep(.0, .35, max(pa.a / max(uFoW.x, .02), pb.a / max(uFoW.y, .02))) * max(uFoK.x * step(.01, pa.a), uFoK.y * step(.01, pb.a));
     if (vLay < 7) { vec2 tx = dFdx(vUV), ty = dFdy(vUV); float per = max(length(tx), length(ty)) / max(1e-5, max(length(dFdx(vP)), length(dFdy(vP)))), rough = log2(max(1., grain * per * 1024.)) + .6; vec3 a = textureGrad(uPic, vec3(vUV, vLay), tx, ty).rgb, b = textureLod(uPic, vec3(vUV, vLay), rough).rgb; float here = log2(max(1e-3, max(length(tx), length(ty)) * 1024.)); pic *= mix(vec3(1), clamp(lin(a) / max(lin(b), .004), .35, 2.4), smoothstep(0., 1., rough - here) * .85); }

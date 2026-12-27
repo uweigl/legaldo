@@ -59,7 +59,7 @@ def dome(seed, n, mix, col=(1, 1, 1), tall=1.45, size=.80, lo=.30):
     s.light(mid, rad, .6, lo); order(s); return s
 def fronds(n, L, w, up, sag, stem=0., seed=3, segs=9, old=0, twin=True):
     s = Plant(seed); q = s.q
-    if stem: s.pipe([(0, 0, -.05), (0, 0, stem * .3), (0, 0, stem * .8), (0, 0, stem + .15)], lambda u: .155 - .085 * u ** 1.5, 10, (.16, .30, .075), PLAIN)   # the smooth green shaft of the royal palm
+    if stem: s.pipe([(0, 0, -.05), (0, 0, stem * .3), (0, 0, stem * .8), (0, 0, stem + .15)], lambda u: .155 - .085 * u ** 1.5, 10, (.13, .19, .065), PLAIN)   # the smooth green shaft of the royal palm
     for i in range(n):
         a = i * 2.39996 + q.uniform(-.12, .12); t = i / (n - 1); el = up - (up + old) * t ** 1.15 + q.uniform(-.08, .08); l = L * q.uniform(.92, 1.06) * (.80 + .20 * min(1, t * 4)); g = sag * (.55 + .6 * t); h = np.array([math.cos(a), math.sin(a), 0]); e = np.array([-math.sin(a), math.cos(a), 0]); P = [np.array([0, 0, stem * .97 + .04])]
         for j in range(segs): x = el - g * ((j + .5) / segs) ** 1.25 * 1.55; P.append(P[-1] + (h * math.cos(x) + np.array([0, 0, 1]) * math.sin(x)) * l / segs)
