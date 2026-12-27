@@ -165,7 +165,8 @@ void main() { vP = (uAt * vec4(p / uP, 1)).xyz;
 uniform sampler2D uFo0, uFo1; uniform highp samplerCubeShadow uFoZ0, uFoZ1; uniform vec3 uFoA, uFoB, uNowSky, uNowGround, uNowSun, uNowWarm; uniform vec2 uFoW, uFoK; uniform vec4 uFoN; uniform float uPix;
 float met(highp samplerCubeShadow z, vec3 d, float slope) { vec3 a = abs(d); float m = max(a.x, max(a.y, a.z)); m -= .008 + m * (2. / uFoN.z) * (1. + 2.2 * slope); float n = uFoN.w, f = 160.; return texture(z, vec4(d, ((f + n) / (f - n) - 2. * f * n / ((f - n) * m)) * .5 + .5)); }
 vec4 seenBy(sampler2D t, highp samplerCubeShadow z, vec3 at, float w, float k, float wide, vec3 n, float dv, out float grain) {
-  grain = 0.; vec3 d = vP - at; float r = length(d), c = dot(n, -d) / r; if (w <= 0. || c < .02) return vec4(0); float v = met(z, d, min(6., sqrt(1. - c * c) / max(c, .1))); if (v < .02) return vec4(0);
+  grain = 0.; vec3 d = vP - at; float r = length(d), c = dot(n, -d) / r; if (w <= 0. || c < .02) return vec4(0); float sl = min(6., sqrt(1. - c * c) / max(c, .1)), v = met(z, d, sl); if (v < .02) return vec4(0);
+  if (uFine > .5) { vec3 q = normalize(cross(d, abs(d.y) > .8 * r ? vec3(1, 0, 0) : vec3(0, 1, 0))) * r * 3.6 / uFoN.z, u = cross(q, d) / r; sl += 2.; v = min(v, min(min(met(z, d + q + u, sl), met(z, d - q - u, sl)), min(met(z, d + q - u, sl), met(z, d - q + u, sl)))); if (v < .02) return vec4(0); }   // thin bars: what stands beside the line of sight counts too
   vec2 uv = vec2(.5 + atan(d.x, -d.z) / 6.2831853, acos(clamp(d.y / r, -1., 1.)) / 3.1415927); grain = r * 6.2831853 / wide; float lod = log2(max(1., dv * uPix / grain));
   return vec4(unfold(textureLod(t, uv, lod).rgb), w * k * v * smoothstep(.02, .16, c)); }`;
   const STREET_F = (foto) => HEAD + (foto ? '#define FOTO\n' : '') + 'precision mediump sampler2DArray;\n' + LIGHT + `
@@ -214,7 +215,7 @@ void main() {
 #ifdef FOTO
   float ga, gb; vec4 pa = seenBy(uFo0, uFoZ0, uFoA, uFoW.x, uFoK.x, uFoN.x, n, dv, ga), pb = seenBy(uFo1, uFoZ1, uFoB, uFoW.y, uFoK.y, uFoN.y, n, dv, gb); float all = pa.a + pb.a;
   if (all > .0005) {
-    vec3 pic = (pa.rgb * pa.a + pb.rgb * pb.a) / all; float grain = (ga * pa.a + gb * pb.a) / all, k = smoothstep(.0, .35, all / max(.03, dot(uFoW, vec2(1)))) * max(uFoK.x * step(.01, pa.a), uFoK.y * step(.01, pb.a));
+    vec3 pic = (pa.rgb * pa.a + pb.rgb * pb.a) / all; float grain = (ga * pa.a + gb * pb.a) / all, k = smoothstep(.0, .35, max(pa.a / max(uFoW.x, .02), pb.a / max(uFoW.y, .02))) * max(uFoK.x * step(.01, pa.a), uFoK.y * step(.01, pb.a));
     if (vLay < 7) { vec2 tx = dFdx(vUV), ty = dFdy(vUV); float per = max(length(tx), length(ty)) / max(1e-5, max(length(dFdx(vP)), length(dFdy(vP)))), rough = log2(max(1., grain * per * 1024.)) + .6; vec3 a = textureGrad(uPic, vec3(vUV, vLay), tx, ty).rgb, b = textureLod(uPic, vec3(vUV, vLay), rough).rgb; float here = log2(max(1e-3, max(length(tx), length(ty)) * 1024.)); pic *= mix(vec3(1), clamp(lin(a) / max(lin(b), .004), .35, 2.4), smoothstep(0., 1., rough - here) * .85); }
     // what has changed since the picture was made: a flame that flickers, a cloud, somebody's shadow, Leo's lantern
     vec3 was = (mix(uNowGround, uNowSky, n.y * .5 + .5)) * L.x + uNowSun * L.y + uNowWarm * L.z * dark + .002, is = (mix(uGround, uSky, n.y * .5 + .5)) * L.x + uSun * L.y * sh + uWarm * L.z * dark + .002;

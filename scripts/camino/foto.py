@@ -33,6 +33,10 @@ def places():
 
 def surface(n):
     """one scanned surface as the browser has it, at the size of the scan: colour evened out as in tex.py, height, roughness"""
+    if n == 'mosaico':                                                              # our own cement tiles, as the browser has them
+        f = f'{PH}/foto/{n}'; q = os.path.join(HERE, '../../public/camino/mosaico')
+        if not os.path.exists(f + '-d.png'): Image.open(q + '.webp').convert('RGB').resize((2048, 2048), Image.LANCZOS).save(f + '-d.png'); Image.open(q + '-h.webp').convert('L').resize((2048, 2048), Image.LANCZOS).save(f + '-h.png'); Image.new('L', (64, 64), 120).save(f + '-r.png')
+        return f
     src, grey, tgt = SCAN[n]; out = f'{PH}/foto'; os.makedirs(out, exist_ok=True); f = f'{out}/{n}'
     if not os.path.exists(f + '-d.png'):
         from PIL import ImageFilter; T = f'{PH}/tex'; g = lambda k: next((p for p in (f'{T}/{src}_{k}_2k.jpg', f'{T}/{src}_{k}_1k.jpg') if os.path.exists(p)), None)
@@ -65,8 +69,8 @@ def scanned():
     return uv, mat, mul, gray, kinds
 def fill(w, bs, c, h):
     """a room's own even light, as the browser's light picture has it"""
-    k = ST.get('fill', 0) * .5
-    if k: w.put(bs.inputs['Emission Color'], w.times(c, (*h['sky'], 1))); bs.inputs['Emission Strength'].default_value = k
+    k = ST.get('fill', 0) * .5; warm = [a * h['warm'] * (0 if k else .012) for a in h['lampC']]   # and by night a breath of the lamps, from walls beyond the walls
+    if k or sum(warm) > .004: w.put(bs.inputs['Emission Color'], w.times(c, (*[a + b / (k or 1) for a, b in zip(h['sky'] if k else (0, 0, 0), warm)], 1))); k = k or 1.; bs.inputs['Emission Strength'].default_value = k
 def own_material(i, name, h):
     """the pictures a scan brings along: colour, normals, roughness and metal"""
     import bpy; d = f'{PH}/models/{i}_1k'; g = json.load(open(f'{d}/' + next(q for q in os.listdir(d) if q.endswith('.gltf')))); m = next((q for q in g['materials'] if q['name'] == name), g['materials'][0]); r = m.get('pbrMetallicRoughness', {}); at = lambda t: f"{d}/{g['images'][g['textures'][t['index']]['source']]['uri']}" if t else None
@@ -111,7 +115,7 @@ def material(k, wear, hour):
     big = w.noise(geo, .55, 5.); mid = w.noise(geo, 3.1, 6., .62); fine = w.noise(geo, 23., 5., .7)
     if k < 7:
         n, sc, rel, wet = MATS[k]; f = surface(n); uv = at('uv', 1); g = w.pic(f + '-h.png', uv, True); c = w.times(w.times(w.pic(f + '-d.png', uv), (1.9, 1.9, 1.9, 1)), col); r = w.pic(f + '-r.png', uv, True)
-        rough = w.m('SUBTRACT', w.m('MULTIPLY_ADD', r, .75, .22), w.m('MULTIPLY', gl, .55)); hh = g; amt = .010 * rel
+        rough = w.m('SUBTRACT', w.m('MULTIPLY_ADD', r, .75, .22), w.m('MULTIPLY', gl, .55)); hh = g; amt = (.007 if k == STONE else .010) * rel
         # nothing is one even colour: broad drifts of tone, and dust and grime in what lies low
         c = w.times(c, w.mix(w.step(big, .3, .7), (*(1 - (1 - np.array([.80, .78, .75])) * (.35 + .65 * wear)), 1), (*(1 + .12 * (.35 + .65 * wear) * np.ones(3)), 1))); c = w.times(c, w.mix(w.step(mid, .36, .62), (*(1 - (1 - np.array([.86, .84, .81])) * (.35 + .65 * wear)), 1), (1.05, 1.05, 1.05, 1)))
         low = w.m('MULTIPLY', w.step(g, .45, .12), .15 + .40 * wear); c = w.mix(low, c, w.times(c, (.50, .45, .39, 1)))
@@ -127,7 +131,7 @@ def material(k, wear, hour):
             c = w.mix(pool, c, w.times(c, (.42, .40, .38, 1))); rough = w.m('MULTIPLY_ADD', pool, -.95, rough); rough = w.m('MAXIMUM', rough, .03); hh = w.m('MULTIPLY', g, w.m('SUBTRACT', 1., w.m('MULTIPLY', pool, .85))); spec = w.m('MAXIMUM', spec, w.m('MULTIPLY', pool, .5))
         if wet: rough = w.m('SUBTRACT', rough, w.m('MULTIPLY', w.step(g, .75, .25), .32)); rough = w.m('MAXIMUM', rough, .04); spec = w.m('MAXIMUM', spec, .4)
         nor = w.node('ShaderNodeBump', Height=hh, Distance=amt, Strength=1.); nor = w.node('ShaderNodeBump', Height=fine, Distance=.0012, Strength=.7, Normal=nor)
-        if k in (STONE, PLAS) and wear: nor = w.node('ShaderNodeBump', Height=w.noise(geo, 1.3, 2.), Distance=.05, Strength=.8, Normal=nor)      # built by hand: never quite flat
+        if k in (STONE, PLAS) and wear: nor = w.node('ShaderNodeBump', Height=w.noise(geo, 1.3, 2.), Distance=.03, Strength=.6, Normal=nor)      # built by hand: never quite flat
     else:
         c = w.times(col, w.mix(w.step(mid, .3, .7), (.84, .82, .80, 1), (1.08, 1.08, 1.08, 1))); c = w.mix(w.m('MULTIPLY', w.step(fine, .52, .72), .35), c, w.times(c, (.6, .57, .52, 1))); rough = w.m('ADD', rough, w.m('MULTIPLY', w.m('SUBTRACT', fine, .5), .3)); nor = w.node('ShaderNodeBump', Height=fine, Distance=.0009, Strength=.5)
         if k == 11: bs.inputs['Metallic'].default_value = .9; rough = w.m('MULTIPLY_ADD', fine, .3, .16)
@@ -163,7 +167,7 @@ def run(name):
             l = D.lights.new('l', kind); l.color = col; l.energy = e; [setattr(l, a, b) for a, b in kw.items()]; q = D.objects.new('l', l); q.location = p; q.visible_camera = False; sc.collection.objects.link(q); return q
         light('SUN', h['sun'], math.pi, (0, 0, 50), angle=math.radians(max(ST['soft'], .6))).rotation_euler = Vector(ST['sun']).to_track_quat('-Z', 'Y').to_euler(); warm = [a * h['warm'] for a in h['lampC']]; gone = H['out'] and min(1, max(0, (s - H['out'][0]) / (H['out'][1] - H['out'][0])))
         for p, e, r in lamps:
-            k = 1 - gone if gone and any(g[4] == H['out'][2] and np.linalg.norm(np.array(g[:3]) - p) < .6 for g in glows) else 1; light('POINT', warm, e * k, p, shadow_soft_size=r)
+            k = 1 - gone if gone and any(g[4] == H['out'][2] and np.linalg.norm(np.array(g[:3]) - p) < .6 for g in glows) else 1; light('POINT', warm, e * k * .8, p, shadow_soft_size=max(r, .07))
         for p, a, b, d in ST.get('area', []): light('AREA', h['sky'], a * b * math.pi * ST.get('areaI', 1), p, shape='RECTANGLE', size=a, size_y=b).rotation_euler = Vector(d).to_track_quat('-Z', 'Y').to_euler()
         f = f'{out}/{name}-{i}'; sc.render.filepath = f + '.exr'; bpy.ops.render.render(write_still=True); im = D.images.load(f + '.exr'); im.colorspace_settings.name = 'Non-Color'; a = np.empty(W * (W // 2) * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(W // 2, W, 4)[::-1]; D.images.remove(im)
         rgb = a[:, :, :3] / np.maximum(a[:, :, 3:], .02); hole = a[:, :, 3] < .02; rgb[hole] = 0; print(name, i, 's', round(s, 1), 'median', np.round(np.median(rgb[~hole], 0), 3), 'in', round(time.time() - t0), 's', flush=True); save(f, rgb, hole)
