@@ -4,6 +4,7 @@
 <% const svc = (id) => services.byId[id];
    const both = (s) => price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : '');   // the whole fee: both currencies, what it is per, what is paid to start
    const quick = [['prestaciones-reclamo', 'Me despidieron', 'I was fired', 'Mir wurde gekündigt'], ['sucesion', 'Una herencia', 'An inheritance', 'Eine Erbschaft'], ['divorcio', 'Divorcio', 'Divorce', 'Scheidung'], ['srl', 'Abrir una empresa', 'Start a company', 'Firma gründen'], ['cobro', 'Me deben dinero', 'I am owed money', 'Man schuldet mir Geld'], ['residencia-temporal', 'Residencia', 'Residency', 'Aufenthalt']].filter((q) => svc(q[0])); %>
+<% if (homeNotice) { %><aside class="ho-notice" aria-label="<%= tr('Aviso con fecha límite', 'Notice with a deadline', 'Hinweis mit Frist') %>"><p class="wrap"><span><%= L(homeNotice.say) %></span> <a href="<%= homeNotice.href %>"><%= L(homeNotice.more) %></a></p></aside><% } %>
 <section class="hero c1-hero ho-hero">
   <div class="wrap ho-grid">
     <div class="ho-say">

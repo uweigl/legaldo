@@ -1231,6 +1231,13 @@ test('a recovery case: the client pays the advance, the lawyer records what was 
   assert.equal(require('../src/pay').plan(get('SELECT * FROM cases WHERE id = ?', id)).phase, 'done');
 });
 
+test('the home page notice of a deadline: through its last day in Santo Domingo, then gone; its link leads to the right part', async () => {
+  const { current, NOTICES } = require('../config/home-notice');
+  assert.ok(current(new Date('2026-12-28T12:00:00Z'))); assert.ok(current(new Date('2027-01-01T03:59:00Z')), 'still 31 December there'); assert.equal(current(new Date('2027-01-01T04:01:00Z')), null);
+  const home = await (await browser().get('/')).text(); assert.equal(home.includes('class="ho-notice"'), Boolean(current()));
+  for (const n of NOTICES) { const [path, id] = n.href.split('#'), r = await browser().get(path); assert.equal(r.status, 200); assert.match((await r.text()).split(`id="${id}"`)[1].slice(0, 400), /amnist/i); for (const l of ['es', 'en', 'de']) assert.ok(n.say[l] && n.more[l]); }
+});
+
 test('the home page holds the first step: text, papers and prices; without scripts it opens the intake with the text', async () => {
   const b = browser();
   const home = await (await b.get('/')).text();

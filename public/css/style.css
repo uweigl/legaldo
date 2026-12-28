@@ -3435,6 +3435,11 @@ html body.h-patria .footer-quote { display: none; }
 .c1-acc-btn:focus-visible, .c1-fold-btn:focus-visible, .c1-more-btn:focus-visible, .c1-quote-btn:focus-visible { outline: 3px solid var(--ambar, #e9b13c); outline-offset: 3px; border-radius: 8px; }
 .c1-acc-closed > span { display: none; }
 
+/* A deadline of the law above the hero (config/home-notice.js) */
+.ho-notice { background: var(--gold-soft); border-bottom: 1px solid #e6cf97; font-size: 0.95rem; line-height: 1.35; }
+.ho-notice p { margin-block: 0; padding-block: 0.3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 0.8rem; }
+@media (max-width: 760px) { .ho-notice p { justify-content: flex-start; } }
+.ho-notice a { color: var(--teal); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
 /* ---- Hero: quieter chips, decoration at rest (all widths) ---- */
 .c1-hero::before, .c1-hero::after { animation: none; }
 .c1-hero::before { opacity: 0.5; }
